@@ -1,0 +1,49 @@
+{
+  "sectionId": "7.4",
+  "questions": [
+    {
+      "id": "mx-c07-s04-01",
+      "type": "number",
+      "stem": "在 x>0 上，y′+y/x=10，y(1)=2。求 y(2)。",
+      "options": [],
+      "answer": "17/2",
+      "origin": "练习场同 ID，采用在用版本",
+      "details": {
+        "id": "mx-c07-s04-01",
+        "sectionId": "7.4",
+        "skillId": "linear-factor",
+        "role": "基础题",
+        "level": 1,
+        "kind": "numeric",
+        "prompt": "在 x>0 上，y′+y/x=10，y(1)=2。求 y(2)。",
+        "answer": {
+          "type": "number",
+          "value": "17/2"
+        },
+        "hints": [
+          "左边能否凑成乘积导数？",
+          "等式两边同时乘 x。"
+        ],
+        "solution": [
+          "得到 (xy)′=10x，从 1 积到 2 得 2y(2)−2=5(4−1)。",
+          "所以 y(2)=(2+3×5)/2=17/2。",
+          "自查：积分得到的是 xy，在 x=2 处必须再除以 2。"
+        ],
+        "commonErrors": [
+          {
+            "wrong": "忘记还原 y",
+            "why": "积分得到的是 xy，在 x=2 处必须再除以 2。"
+          }
+        ],
+        "source": {
+          "type": "original",
+          "ref": "咪爱高数 · 离线规则 v1 · B07 · linear-factor · k=5",
+          "url": "",
+          "verified": false
+        },
+        "work": "\\mu=e^{\\int\\frac1x dx}=x,\\quad (xy)'=10x\\Rightarrow xy=\\frac{10}{2}x^2+C;\\quad y(1)=2\\Rightarrow C=2-\\frac{10}{2};\\quad y(2)=10+\\frac{C}{2}=\\frac{34}{4}=\\frac{17}{2}",
+        "key": "7.4:arena-mx-c07-s04-01"
+      }
+    }
+  ]
+}

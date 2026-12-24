@@ -1,0 +1,522 @@
+{
+  "sectionId": "12.6",
+  "questions": [
+    {
+      "id": "N01",
+      "category": "概念辨析",
+      "level": "L1",
+      "skill": "uniform-convergence-definition",
+      "requires": [],
+      "type": "choice",
+      "stem": "函数项级数∑u_n(x)在区间I上一致收敛于S(x)的定义是哪项？",
+      "options": [
+        {
+          "text": "∀ε>0，存在只依赖ε的N，使n>N时对所有x∈I都有|S_n(x)−S(x)|<ε",
+          "why": "对：N不依赖x，是一致收敛的关键。"
+        },
+        {
+          "text": "对每个固定的x，部分和S_n(x)收敛于S(x)",
+          "why": "错：这只是逐点收敛。"
+        },
+        {
+          "text": "每一项u_n(x)都有界",
+          "why": "错：有界不保证收敛或一致收敛。"
+        },
+        {
+          "text": "S_n(x)在I上连续",
+          "why": "错：连续性不是定义本身。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "一致收敛：N可统一选，不随x变。",
+        "比较逐点收敛中N可依赖x。"
+      ],
+      "solution": [
+        "一致收敛定义为sup_x|S_n(x)−S(x)|→0。",
+        "第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "逐点收敛",
+          "why": "漏掉N对x一致。"
+        },
+        {
+          "wrong": "各项有界",
+          "why": "与收敛无关。"
+        }
+      ],
+      "pet": "一致收敛：误差上确界趋于0，N不依赖x。",
+      "check": "独立验证：f_n=x/n在[0,1]上sup=1/n→0，一致收敛，第一项吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §12.6 一致收敛概念（PDF p.293–300 / 书页286–293）",
+        "solutionRef": "教材一致收敛定义",
+        "solutionMode": "依据教材定义独立辨析并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N02",
+      "category": "概念辨析",
+      "level": "L1",
+      "skill": "weierstrass-m-test",
+      "requires": [
+        "N01"
+      ],
+      "type": "choice",
+      "stem": "魏尔斯特拉斯M判别法的条件与结论是哪项？",
+      "options": [
+        {
+          "text": "对一切x∈I有|u_n(x)|≤M_n，且∑M_n收敛，则∑u_n(x)在I上一致收敛",
+          "why": "对：用收敛正项级数统一控制余项。"
+        },
+        {
+          "text": "只要∑M_n发散，∑u_n就处处发散",
+          "why": "错：M判别法不提供发散结论。"
+        },
+        {
+          "text": "只要u_n(x)→0就一致收敛",
+          "why": "错：逐项趋0不够。"
+        },
+        {
+          "text": "M_n可以依赖x",
+          "why": "错：M_n必须是常数才能统一控制。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "找与x无关的上界M_n。",
+        "∑M_n收敛给一致控制。"
+      ],
+      "solution": [
+        "M判别法：|u_n(x)|≤M_n且∑M_n收敛⇒一致收敛。",
+        "第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "M_n依赖x",
+          "why": "那就失去一致性。"
+        },
+        {
+          "wrong": "M发散也判发散",
+          "why": "M法只是充分条件。"
+        }
+      ],
+      "pet": "M判别法：找常数M_n控制，∑M_n收敛。",
+      "check": "独立验证：sin(nx)/n²≤1/n²，∑1/n²收敛，第一项吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §12.6 魏尔斯特拉斯M判别法（PDF p.293–300 / 书页286–293）",
+        "solutionRef": "教材M判别法",
+        "solutionMode": "依据教材定理独立辨析并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N03",
+      "category": "基础题",
+      "level": "L1",
+      "skill": "m-test-sine-quadratic",
+      "requires": [
+        "N02"
+      ],
+      "type": "number",
+      "stem": "对级数∑_{n=1}∞ sin(nx)/n²，用M判别法取控制项M_n=1/n^p，最自然的p是多少？",
+      "options": [],
+      "answer": "2",
+      "hints": [
+        "|sin(nx)|≤1。",
+        "|sin(nx)/n²|≤1/n²。"
+      ],
+      "solution": [
+        "取M_n=1/n²，M_n与x无关。",
+        "∑1/n²收敛，故p=2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1",
+          "why": "∑1/n发散，不能作为收敛控制级数。"
+        },
+        {
+          "wrong": "0",
+          "why": "常数控制级数发散。"
+        }
+      ],
+      "pet": "sin有界1，分母n²，p=2。",
+      "check": "独立验证：p=2收敛，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §12.6 M判别法应用（PDF p.293–300 / 书页286–293）",
+        "solutionRef": "教材M判别法",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N04",
+      "category": "基础题",
+      "level": "L1",
+      "skill": "m-test-half-interval-sum",
+      "requires": [
+        "N02"
+      ],
+      "type": "number",
+      "stem": "在[0,1/2]上，用M_n=(1/2)^n控制x^n，从n=1开始的控制级数∑M_n的和是多少？",
+      "options": [],
+      "answer": "1",
+      "hints": [
+        "|x^n|≤(1/2)^n。",
+        "∑_{n=1}∞(1/2)^n=(1/2)/(1−1/2)。"
+      ],
+      "solution": [
+        "公比1/2，首项1/2。",
+        "和=(1/2)/(1/2)=1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "2",
+          "why": "用了n从0起算的和。"
+        },
+        {
+          "wrong": "1/2",
+          "why": "只算首项。"
+        }
+      ],
+      "pet": "∑(1/2)^n=1。",
+      "check": "独立验证：和1，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §12.6 几何控制级数（PDF p.293–300 / 书页286–293）",
+        "solutionRef": "教材M判别法",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N05",
+      "category": "概念辨析",
+      "level": "L1",
+      "skill": "pointwise-limit-x-power",
+      "requires": [
+        "N01"
+      ],
+      "type": "choice",
+      "stem": "函数列f_n(x)=x^n在[0,1]上的逐点极限函数在哪项描述正确？",
+      "options": [
+        {
+          "text": "在0≤x<1时极限为0，在x=1时极限为1，极限函数不连续",
+          "why": "对：每个0≤x<1的x，x^n→0；x=1恒为1。"
+        },
+        {
+          "text": "在整个[0,1]上极限为0",
+          "why": "错：x=1处恒为1，不能忽略端点。"
+        },
+        {
+          "text": "在整个[0,1]上极限为1",
+          "why": "错：0≤x<1时x^n→0。"
+        },
+        {
+          "text": "极限不存在",
+          "why": "错：每个点极限都存在，只是不连续。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "分x=1与0≤x<1两类。",
+        "x^n在x=1不趋0。"
+      ],
+      "solution": [
+        "0≤x<1时x^n→0，x=1时x^n=1。",
+        "极限函数在1处跳跃不连续，第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "处处0",
+          "why": "漏x=1端点。"
+        },
+        {
+          "wrong": "处处1",
+          "why": "x<1时会趋0。"
+        }
+      ],
+      "pet": "x^n极限在[0,1)为0，在1为1，不连续。",
+      "check": "独立验证：逐点分类，第一项吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §12.6 逐点收敛例子（PDF p.293–300 / 书页286–293）",
+        "solutionRef": "教材函数列例子",
+        "solutionMode": "依据教材概念独立辨析并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N06",
+      "category": "概念辨析",
+      "level": "L1",
+      "skill": "uniform-limit-continuity",
+      "requires": [
+        "N01"
+      ],
+      "type": "choice",
+      "stem": "若连续函数列f_n(x)在区间I上一致收敛于f(x)，则关于f(x)的结论哪项正确？",
+      "options": [
+        {
+          "text": "f(x)在I上连续",
+          "why": "对：一致收敛保持连续性。"
+        },
+        {
+          "text": "f(x)一定不连续",
+          "why": "错：那是非一致收敛可能出现的现象。"
+        },
+        {
+          "text": "f(x)一定可导",
+          "why": "错：一致收敛不保证可导。"
+        },
+        {
+          "text": "f_n的导数必一致收敛",
+          "why": "错：导数需额外条件。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "一致收敛可交换极限次序。",
+        "连续性在一致极限下保持。"
+      ],
+      "solution": [
+        "一致收敛的连续函数列极限函数仍连续。",
+        "第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "不连续",
+          "why": "那是x^n反例未一致收敛。"
+        },
+        {
+          "wrong": "必可导",
+          "why": "连续极限未必可导。"
+        }
+      ],
+      "pet": "一致收敛的连续函数列，极限连续。",
+      "check": "独立验证：x/n在[0,1]一致收敛到0，连续，第一项吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §12.6 一致收敛级数基本性质（PDF p.293–300 / 书页286–293）",
+        "solutionRef": "教材连续性定理",
+        "solutionMode": "依据教材定理独立辨析并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N07",
+      "category": "概念辨析",
+      "level": "L1",
+      "skill": "uniform-term-integration",
+      "requires": [
+        "N01"
+      ],
+      "type": "choice",
+      "stem": "若连续函数项级数∑u_n(x)在[a,b]上一致收敛，能否逐项积分？",
+      "options": [
+        {
+          "text": "可以，∫_a^b∑u_n dx=∑∫_a^b u_n dx",
+          "why": "对：一致收敛下逐项积分定理成立。"
+        },
+        {
+          "text": "不可以，必须先逐项求导",
+          "why": "错：逐项积分不需先求导。"
+        },
+        {
+          "text": "只有每一项为常数才可",
+          "why": "错：定理对连续函数项成立。"
+        },
+        {
+          "text": "必须每项非负",
+          "why": "错：符号不是条件。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "一致收敛的核心性质之一。",
+        "积分与求和可交换次序。"
+      ],
+      "solution": [
+        "一致收敛的连续函数项级数可逐项积分。",
+        "第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "不可积分",
+          "why": "一致收敛正是保证条件。"
+        },
+        {
+          "wrong": "需非负",
+          "why": "不需要。"
+        }
+      ],
+      "pet": "一致收敛连续级数可逐项积分。",
+      "check": "独立验证：∑x/2^n一致收敛，积分等于逐项积分和，第一项吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §12.6 逐项积分（PDF p.293–300 / 书页286–293）",
+        "solutionRef": "教材逐项积分定理",
+        "solutionMode": "依据教材定理独立辨析并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N08",
+      "category": "基础题",
+      "level": "L1",
+      "skill": "uniform-max-error-linear",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "在[0,1]上，f_n(x)=x/n。求n=3时f_n(x)与零函数的最大绝对误差。",
+      "options": [],
+      "answer": "1/3",
+      "hints": [
+        "x∈[0,1]，|x/n|≤1/n。",
+        "最大值在x=1取得。"
+      ],
+      "solution": [
+        "|x/3|≤1/3，在x=1取等号。",
+        "所以最大绝对误差为1/3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "0",
+          "why": "除x=0外不恒0；最大在1。"
+        },
+        {
+          "wrong": "3",
+          "why": "取倒数错；误差1/3。"
+        }
+      ],
+      "pet": "x/n最大误差1/n，n=3为1/3。",
+      "check": "独立验证：1/3，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §12.6 一致误差估计（PDF p.293–300 / 书页286–293）",
+        "solutionRef": "教材一致收敛检验",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N09",
+      "category": "概念辨析",
+      "level": "L2",
+      "skill": "uniform-term-differentiation-condition",
+      "requires": [
+        "N01"
+      ],
+      "type": "choice",
+      "stem": "关于函数项级数逐项求导，下列哪项说法正确？",
+      "options": [
+        {
+          "text": "除原级数收敛外，通常还需导函数级数一致收敛，才能逐项求导",
+          "why": "对：逐项求导定理需要导级数一致收敛等条件。"
+        },
+        {
+          "text": "原级数一致收敛就一定可以逐项求导",
+          "why": "错：一致收敛本身不足以保证。"
+        },
+        {
+          "text": "逐项求导后不必判断新级数收敛性",
+          "why": "错：导级数需收敛甚至一致收敛。"
+        },
+        {
+          "text": "只有有限项时可求导",
+          "why": "错：满足条件的无穷级数也可逐项求导。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "求导比积分条件更强。",
+        "需要导函数级数一致收敛。"
+      ],
+      "solution": [
+        "逐项求导需原级数在某点收敛且导级数一致收敛等。",
+        "第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "原一致收敛即可",
+          "why": "条件不够。"
+        },
+        {
+          "wrong": "新级数不判",
+          "why": "必须判导级数。"
+        }
+      ],
+      "pet": "逐项求导需导级数一致收敛等附加条件。",
+      "check": "独立验证：∑sin(nx)/n²原一致收敛，导级数∑cos(nx)/n不一致收敛，不能直接逐项求导，第一项吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §12.6 逐项求导（PDF p.293–300 / 书页286–293）",
+        "solutionRef": "教材逐项求导条件",
+        "solutionMode": "依据教材定理独立辨析并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N10",
+      "category": "概念辨析",
+      "level": "L2",
+      "skill": "uniform-x-power-nonuniform",
+      "requires": [
+        "N05"
+      ],
+      "type": "choice",
+      "stem": "函数列f_n(x)=x^n在[0,1]上是否一致收敛？",
+      "options": [
+        {
+          "text": "不一致收敛，因为sup_{x∈[0,1]}|x^n−S(x)|=1不趋于0",
+          "why": "对：对任意n，x→1−时x^n接近1，而上确界含端点x=1差值1。"
+        },
+        {
+          "text": "一致收敛于0",
+          "why": "错：x=1处f_n(1)=1不趋0，且上确界不趋0。"
+        },
+        {
+          "text": "一致收敛于1",
+          "why": "错：x<1时极限0。"
+        },
+        {
+          "text": "无法判断因为极限不连续",
+          "why": "错：极限不连续恰可用于说明不一致。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "逐点极限S在1为1，在[0,1)为0。",
+        "计算sup|f_n−S|，它恒为1。"
+      ],
+      "solution": [
+        "x=1处|1−1|=0，但在x<1接近1处x^n→1。",
+        "整体上确界为1，不趋于0，故不一致收敛，第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "一致收敛0",
+          "why": "漏端点x=1。"
+        },
+        {
+          "wrong": "极限不连续所以无法判",
+          "why": "不连续正说明不一致收敛。"
+        }
+      ],
+      "pet": "x^n在[0,1]上不一致收敛，上确界误差恒1。",
+      "check": "独立验证：sup误差1，第一项吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §12.6 非一致收敛例子（PDF p.293–300 / 书页286–293）",
+        "solutionRef": "教材一致收敛判别",
+        "solutionMode": "依据教材方法独立辨析并验证",
+        "verified": true
+      }
+    }
+  ]
+}

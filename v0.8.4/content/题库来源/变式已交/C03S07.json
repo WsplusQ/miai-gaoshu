@@ -1,0 +1,1267 @@
+{
+  "sectionId": "3.7",
+  "methods": [
+    {
+      "id": "M01",
+      "skill": "curvature-circle-reciprocal-radius",
+      "source": "由圆的半径与曲率关系构造数值。",
+      "boundary": "R>0，曲率半径等于圆半径。"
+    },
+    {
+      "id": "M02",
+      "skill": "curvature-parabola-vertex",
+      "source": "由抛物线顶点处切线水平计算曲率。",
+      "boundary": "a≠0，顶点处 y′=0、y″=2a。"
+    },
+    {
+      "id": "M03",
+      "skill": "curvature-sine-peak",
+      "source": "由正弦曲线波峰处切线水平计算曲率。",
+      "boundary": "a>0，k>0，在 x=π/(2k) 处 y′=0、y″=−ak²。"
+    },
+    {
+      "id": "M04",
+      "skill": "curvature-ellipse-parametric",
+      "source": "由参数方程曲率公式计算椭圆端点曲率。",
+      "boundary": "a>0，b>0，参数点 t=0 对应 (a,0)。"
+    },
+    {
+      "id": "M05",
+      "skill": "arc-differential-line-pythagorean",
+      "source": "由勾股数构造直线弧微分的有限数值。",
+      "boundary": "c>0 且 c²=1+a²，x 增大时 ds/dx=c。"
+    },
+    {
+      "id": "M06",
+      "skill": "curvature-circle-center-parabola",
+      "source": "由抛物线顶点曲率圆中心计算纵坐标。",
+      "boundary": "a>0，顶点处曲率中心位于法线上方。"
+    }
+  ],
+  "variants": [
+    {
+      "id": "3.7:M01:V01",
+      "parentId": "M01",
+      "slot": 1,
+      "params": {
+        "R": 1
+      },
+      "skill": "curvature-circle-reciprocal-radius",
+      "type": "number",
+      "stem": "设圆的半径为 1，求该圆的曲率。",
+      "options": [],
+      "answer": "1",
+      "hints": [
+        "曲率是曲率半径的倒数。",
+        "圆的曲率半径等于它的半径。"
+      ],
+      "solution": [
+        "圆的曲率半径 R=1。",
+        "故曲率 K=1/R=1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "2",
+          "why": "把曲率半径误当成曲率。"
+        },
+        {
+          "wrong": "2",
+          "why": "把直径 2R 误当成曲率。"
+        }
+      ],
+      "pet": "曲率与曲率半径互为倒数，先认清问的是哪一个。",
+      "check": "独立验算：K·R=1，代入 R=1 得 K=1。"
+    },
+    {
+      "id": "3.7:M01:V02",
+      "parentId": "M01",
+      "slot": 2,
+      "params": {
+        "R": 2
+      },
+      "skill": "curvature-circle-reciprocal-radius",
+      "type": "number",
+      "stem": "设圆的半径为 2，求该圆的曲率。",
+      "options": [],
+      "answer": "1/2",
+      "hints": [
+        "曲率是曲率半径的倒数。",
+        "圆的曲率半径等于它的半径。"
+      ],
+      "solution": [
+        "圆的曲率半径 R=2。",
+        "故曲率 K=1/R=1/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "2",
+          "why": "把曲率半径误当成曲率。"
+        },
+        {
+          "wrong": "4",
+          "why": "把直径 2R 误当成曲率。"
+        }
+      ],
+      "pet": "曲率与曲率半径互为倒数，先认清问的是哪一个。",
+      "check": "独立验算：K·R=1，代入 R=2 得 K=1/2。"
+    },
+    {
+      "id": "3.7:M01:V03",
+      "parentId": "M01",
+      "slot": 3,
+      "params": {
+        "R": 3
+      },
+      "skill": "curvature-circle-reciprocal-radius",
+      "type": "number",
+      "stem": "设圆的半径为 3，求该圆的曲率。",
+      "options": [],
+      "answer": "1/3",
+      "hints": [
+        "曲率是曲率半径的倒数。",
+        "圆的曲率半径等于它的半径。"
+      ],
+      "solution": [
+        "圆的曲率半径 R=3。",
+        "故曲率 K=1/R=1/3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "3",
+          "why": "把曲率半径误当成曲率。"
+        },
+        {
+          "wrong": "6",
+          "why": "把直径 2R 误当成曲率。"
+        }
+      ],
+      "pet": "曲率与曲率半径互为倒数，先认清问的是哪一个。",
+      "check": "独立验算：K·R=1，代入 R=3 得 K=1/3。"
+    },
+    {
+      "id": "3.7:M01:V04",
+      "parentId": "M01",
+      "slot": 4,
+      "params": {
+        "R": "1/2"
+      },
+      "skill": "curvature-circle-reciprocal-radius",
+      "type": "number",
+      "stem": "设圆的半径为 1/2，求该圆的曲率。",
+      "options": [],
+      "answer": "2",
+      "hints": [
+        "曲率是曲率半径的倒数。",
+        "圆的曲率半径等于它的半径。"
+      ],
+      "solution": [
+        "圆的曲率半径 R=1/2。",
+        "故曲率 K=1/R=2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/2",
+          "why": "把曲率半径误当成曲率。"
+        },
+        {
+          "wrong": "1",
+          "why": "把直径 2R 误当成曲率。"
+        }
+      ],
+      "pet": "曲率与曲率半径互为倒数，先认清问的是哪一个。",
+      "check": "独立验算：K·R=1，代入 R=1/2 得 K=2。"
+    },
+    {
+      "id": "3.7:M01:V05",
+      "parentId": "M01",
+      "slot": 5,
+      "params": {
+        "R": 4
+      },
+      "skill": "curvature-circle-reciprocal-radius",
+      "type": "number",
+      "stem": "设圆的半径为 4，求该圆的曲率。",
+      "options": [],
+      "answer": "1/4",
+      "hints": [
+        "曲率是曲率半径的倒数。",
+        "圆的曲率半径等于它的半径。"
+      ],
+      "solution": [
+        "圆的曲率半径 R=4。",
+        "故曲率 K=1/R=1/4。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "4",
+          "why": "把曲率半径误当成曲率。"
+        },
+        {
+          "wrong": "8",
+          "why": "把直径 2R 误当成曲率。"
+        }
+      ],
+      "pet": "曲率与曲率半径互为倒数，先认清问的是哪一个。",
+      "check": "独立验算：K·R=1，代入 R=4 得 K=1/4。"
+    },
+    {
+      "id": "3.7:M01:V06",
+      "parentId": "M01",
+      "slot": 6,
+      "params": {
+        "R": "3/2"
+      },
+      "skill": "curvature-circle-reciprocal-radius",
+      "type": "number",
+      "stem": "设圆的半径为 3/2，求该圆的曲率。",
+      "options": [],
+      "answer": "2/3",
+      "hints": [
+        "曲率是曲率半径的倒数。",
+        "圆的曲率半径等于它的半径。"
+      ],
+      "solution": [
+        "圆的曲率半径 R=3/2。",
+        "故曲率 K=1/R=2/3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "3/2",
+          "why": "把曲率半径误当成曲率。"
+        },
+        {
+          "wrong": "3",
+          "why": "把直径 2R 误当成曲率。"
+        }
+      ],
+      "pet": "曲率与曲率半径互为倒数，先认清问的是哪一个。",
+      "check": "独立验算：K·R=1，代入 R=3/2 得 K=2/3。"
+    },
+    {
+      "id": "3.7:M02:V01",
+      "parentId": "M02",
+      "slot": 1,
+      "params": {
+        "a": 2,
+        "b": -4,
+        "c": 3
+      },
+      "skill": "curvature-parabola-vertex",
+      "type": "number",
+      "stem": "设 f(x)=(2)x²+(-4)x+(3)。求曲线 y=f(x) 在顶点处的曲率。",
+      "options": [],
+      "answer": "4",
+      "hints": [
+        "先求顶点横坐标，并注意抛物线在该点切线水平。",
+        "顶点处 y′=0，因此曲率 K=|y″|。"
+      ],
+      "solution": [
+        "顶点横坐标 xv=−b/(2a)=1。",
+        "f″(x)=2a，故顶点处 K=|2a|=4。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "5",
+          "why": "曲率应取二阶导数的绝对值，漏掉绝对值。"
+        },
+        {
+          "wrong": "1",
+          "why": "把顶点横坐标误当成曲率。"
+        }
+      ],
+      "pet": "切线水平时曲率公式只剩二阶导数的绝对值。",
+      "check": "独立验算：顶点处 f′=0、f″=2a，所以 K=|2a|=4。"
+    },
+    {
+      "id": "3.7:M02:V02",
+      "parentId": "M02",
+      "slot": 2,
+      "params": {
+        "a": -1,
+        "b": 2,
+        "c": -4
+      },
+      "skill": "curvature-parabola-vertex",
+      "type": "number",
+      "stem": "设 f(x)=(-1)x²+(2)x+(-4)。求曲线 y=f(x) 在顶点处的曲率。",
+      "options": [],
+      "answer": "2",
+      "hints": [
+        "先求顶点横坐标，并注意抛物线在该点切线水平。",
+        "顶点处 y′=0，因此曲率 K=|y″|。"
+      ],
+      "solution": [
+        "顶点横坐标 xv=−b/(2a)=1。",
+        "f″(x)=2a，故顶点处 K=|2a|=2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-2",
+          "why": "曲率应取二阶导数的绝对值，漏掉绝对值。"
+        },
+        {
+          "wrong": "1",
+          "why": "把顶点横坐标误当成曲率。"
+        }
+      ],
+      "pet": "切线水平时曲率公式只剩二阶导数的绝对值。",
+      "check": "独立验算：顶点处 f′=0、f″=2a，所以 K=|2a|=2。"
+    },
+    {
+      "id": "3.7:M02:V03",
+      "parentId": "M02",
+      "slot": 3,
+      "params": {
+        "a": 3,
+        "b": 1,
+        "c": 5
+      },
+      "skill": "curvature-parabola-vertex",
+      "type": "number",
+      "stem": "设 f(x)=(3)x²+(1)x+(5)。求曲线 y=f(x) 在顶点处的曲率。",
+      "options": [],
+      "answer": "6",
+      "hints": [
+        "先求顶点横坐标，并注意抛物线在该点切线水平。",
+        "顶点处 y′=0，因此曲率 K=|y″|。"
+      ],
+      "solution": [
+        "顶点横坐标 xv=−b/(2a)=-1/6。",
+        "f″(x)=2a，故顶点处 K=|2a|=6。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "7",
+          "why": "曲率应取二阶导数的绝对值，漏掉绝对值。"
+        },
+        {
+          "wrong": "1/6",
+          "why": "把顶点横坐标误当成曲率。"
+        }
+      ],
+      "pet": "切线水平时曲率公式只剩二阶导数的绝对值。",
+      "check": "独立验算：顶点处 f′=0、f″=2a，所以 K=|2a|=6。"
+    },
+    {
+      "id": "3.7:M02:V04",
+      "parentId": "M02",
+      "slot": 4,
+      "params": {
+        "a": 1,
+        "b": -2,
+        "c": 2
+      },
+      "skill": "curvature-parabola-vertex",
+      "type": "number",
+      "stem": "设 f(x)=(1)x²+(-2)x+(2)。求曲线 y=f(x) 在顶点处的曲率。",
+      "options": [],
+      "answer": "2",
+      "hints": [
+        "先求顶点横坐标，并注意抛物线在该点切线水平。",
+        "顶点处 y′=0，因此曲率 K=|y″|。"
+      ],
+      "solution": [
+        "顶点横坐标 xv=−b/(2a)=1。",
+        "f″(x)=2a，故顶点处 K=|2a|=2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "3",
+          "why": "曲率应取二阶导数的绝对值，漏掉绝对值。"
+        },
+        {
+          "wrong": "1",
+          "why": "把顶点横坐标误当成曲率。"
+        }
+      ],
+      "pet": "切线水平时曲率公式只剩二阶导数的绝对值。",
+      "check": "独立验算：顶点处 f′=0、f″=2a，所以 K=|2a|=2。"
+    },
+    {
+      "id": "3.7:M02:V05",
+      "parentId": "M02",
+      "slot": 5,
+      "params": {
+        "a": -2,
+        "b": 4,
+        "c": -3
+      },
+      "skill": "curvature-parabola-vertex",
+      "type": "number",
+      "stem": "设 f(x)=(-2)x²+(4)x+(-3)。求曲线 y=f(x) 在顶点处的曲率。",
+      "options": [],
+      "answer": "4",
+      "hints": [
+        "先求顶点横坐标，并注意抛物线在该点切线水平。",
+        "顶点处 y′=0，因此曲率 K=|y″|。"
+      ],
+      "solution": [
+        "顶点横坐标 xv=−b/(2a)=1。",
+        "f″(x)=2a，故顶点处 K=|2a|=4。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-4",
+          "why": "曲率应取二阶导数的绝对值，漏掉绝对值。"
+        },
+        {
+          "wrong": "1",
+          "why": "把顶点横坐标误当成曲率。"
+        }
+      ],
+      "pet": "切线水平时曲率公式只剩二阶导数的绝对值。",
+      "check": "独立验算：顶点处 f′=0、f″=2a，所以 K=|2a|=4。"
+    },
+    {
+      "id": "3.7:M02:V06",
+      "parentId": "M02",
+      "slot": 6,
+      "params": {
+        "a": "1/2",
+        "b": -1,
+        "c": 1
+      },
+      "skill": "curvature-parabola-vertex",
+      "type": "number",
+      "stem": "设 f(x)=(1/2)x²+(-1)x+(1)。求曲线 y=f(x) 在顶点处的曲率。",
+      "options": [],
+      "answer": "1",
+      "hints": [
+        "先求顶点横坐标，并注意抛物线在该点切线水平。",
+        "顶点处 y′=0，因此曲率 K=|y″|。"
+      ],
+      "solution": [
+        "顶点横坐标 xv=−b/(2a)=1。",
+        "f″(x)=2a，故顶点处 K=|2a|=1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "2",
+          "why": "曲率应取二阶导数的绝对值，漏掉绝对值。"
+        },
+        {
+          "wrong": "2",
+          "why": "把顶点横坐标误当成曲率。"
+        }
+      ],
+      "pet": "切线水平时曲率公式只剩二阶导数的绝对值。",
+      "check": "独立验算：顶点处 f′=0、f″=2a，所以 K=|2a|=1。"
+    },
+    {
+      "id": "3.7:M03:V01",
+      "parentId": "M03",
+      "slot": 1,
+      "params": {
+        "a": 2,
+        "k": 1
+      },
+      "skill": "curvature-sine-peak",
+      "type": "number",
+      "stem": "设 f(x)=(2)sin((1)x)。求曲线 y=f(x) 在第一个波峰 x=π/(2(1)) 处的曲率。",
+      "options": [],
+      "answer": "2",
+      "hints": [
+        "波峰处切线水平，即一阶导数为 0。",
+        "此时曲率 K=|f″(x)|。"
+      ],
+      "solution": [
+        "f′(x)=(2)cos((1)x)，在 x=π/(2k) 处为 0。",
+        "f″(x)=−(2)sin((1)x)，故该点 K=|f″|=2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "3",
+          "why": "漏掉角频率 k 的平方。"
+        },
+        {
+          "wrong": "3",
+          "why": "只乘一次 k，没有使用二阶导数中的 k²。"
+        }
+      ],
+      "pet": "三角函数曲率先找切线方向，再算二阶导数绝对值。",
+      "check": "独立验算：波峰处 sin(kx)=1、cos(kx)=0，故 K=ak²=2。"
+    },
+    {
+      "id": "3.7:M03:V02",
+      "parentId": "M03",
+      "slot": 2,
+      "params": {
+        "a": 1,
+        "k": 2
+      },
+      "skill": "curvature-sine-peak",
+      "type": "number",
+      "stem": "设 f(x)=(1)sin((2)x)。求曲线 y=f(x) 在第一个波峰 x=π/(2(2)) 处的曲率。",
+      "options": [],
+      "answer": "4",
+      "hints": [
+        "波峰处切线水平，即一阶导数为 0。",
+        "此时曲率 K=|f″(x)|。"
+      ],
+      "solution": [
+        "f′(x)=(2)cos((2)x)，在 x=π/(2k) 处为 0。",
+        "f″(x)=−(4)sin((2)x)，故该点 K=|f″|=4。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1",
+          "why": "漏掉角频率 k 的平方。"
+        },
+        {
+          "wrong": "2",
+          "why": "只乘一次 k，没有使用二阶导数中的 k²。"
+        }
+      ],
+      "pet": "三角函数曲率先找切线方向，再算二阶导数绝对值。",
+      "check": "独立验算：波峰处 sin(kx)=1、cos(kx)=0，故 K=ak²=4。"
+    },
+    {
+      "id": "3.7:M03:V03",
+      "parentId": "M03",
+      "slot": 3,
+      "params": {
+        "a": 3,
+        "k": "1/2"
+      },
+      "skill": "curvature-sine-peak",
+      "type": "number",
+      "stem": "设 f(x)=(3)sin((1/2)x)。求曲线 y=f(x) 在第一个波峰 x=π/(2(1/2)) 处的曲率。",
+      "options": [],
+      "answer": "3/4",
+      "hints": [
+        "波峰处切线水平，即一阶导数为 0。",
+        "此时曲率 K=|f″(x)|。"
+      ],
+      "solution": [
+        "f′(x)=(3/2)cos((1/2)x)，在 x=π/(2k) 处为 0。",
+        "f″(x)=−(3/4)sin((1/2)x)，故该点 K=|f″|=3/4。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "3",
+          "why": "漏掉角频率 k 的平方。"
+        },
+        {
+          "wrong": "3/2",
+          "why": "只乘一次 k，没有使用二阶导数中的 k²。"
+        }
+      ],
+      "pet": "三角函数曲率先找切线方向，再算二阶导数绝对值。",
+      "check": "独立验算：波峰处 sin(kx)=1、cos(kx)=0，故 K=ak²=3/4。"
+    },
+    {
+      "id": "3.7:M03:V04",
+      "parentId": "M03",
+      "slot": 4,
+      "params": {
+        "a": "1/2",
+        "k": 3
+      },
+      "skill": "curvature-sine-peak",
+      "type": "number",
+      "stem": "设 f(x)=(1/2)sin((3)x)。求曲线 y=f(x) 在第一个波峰 x=π/(2(3)) 处的曲率。",
+      "options": [],
+      "answer": "9/2",
+      "hints": [
+        "波峰处切线水平，即一阶导数为 0。",
+        "此时曲率 K=|f″(x)|。"
+      ],
+      "solution": [
+        "f′(x)=(3/2)cos((3)x)，在 x=π/(2k) 处为 0。",
+        "f″(x)=−(9/2)sin((3)x)，故该点 K=|f″|=9/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/2",
+          "why": "漏掉角频率 k 的平方。"
+        },
+        {
+          "wrong": "3/2",
+          "why": "只乘一次 k，没有使用二阶导数中的 k²。"
+        }
+      ],
+      "pet": "三角函数曲率先找切线方向，再算二阶导数绝对值。",
+      "check": "独立验算：波峰处 sin(kx)=1、cos(kx)=0，故 K=ak²=9/2。"
+    },
+    {
+      "id": "3.7:M03:V05",
+      "parentId": "M03",
+      "slot": 5,
+      "params": {
+        "a": 4,
+        "k": "1/4"
+      },
+      "skill": "curvature-sine-peak",
+      "type": "number",
+      "stem": "设 f(x)=(4)sin((1/4)x)。求曲线 y=f(x) 在第一个波峰 x=π/(2(1/4)) 处的曲率。",
+      "options": [],
+      "answer": "1/4",
+      "hints": [
+        "波峰处切线水平，即一阶导数为 0。",
+        "此时曲率 K=|f″(x)|。"
+      ],
+      "solution": [
+        "f′(x)=(1)cos((1/4)x)，在 x=π/(2k) 处为 0。",
+        "f″(x)=−(1/4)sin((1/4)x)，故该点 K=|f″|=1/4。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "4",
+          "why": "漏掉角频率 k 的平方。"
+        },
+        {
+          "wrong": "1",
+          "why": "只乘一次 k，没有使用二阶导数中的 k²。"
+        }
+      ],
+      "pet": "三角函数曲率先找切线方向，再算二阶导数绝对值。",
+      "check": "独立验算：波峰处 sin(kx)=1、cos(kx)=0，故 K=ak²=1/4。"
+    },
+    {
+      "id": "3.7:M03:V06",
+      "parentId": "M03",
+      "slot": 6,
+      "params": {
+        "a": "3/2",
+        "k": 2
+      },
+      "skill": "curvature-sine-peak",
+      "type": "number",
+      "stem": "设 f(x)=(3/2)sin((2)x)。求曲线 y=f(x) 在第一个波峰 x=π/(2(2)) 处的曲率。",
+      "options": [],
+      "answer": "6",
+      "hints": [
+        "波峰处切线水平，即一阶导数为 0。",
+        "此时曲率 K=|f″(x)|。"
+      ],
+      "solution": [
+        "f′(x)=(3)cos((2)x)，在 x=π/(2k) 处为 0。",
+        "f″(x)=−(6)sin((2)x)，故该点 K=|f″|=6。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "3/2",
+          "why": "漏掉角频率 k 的平方。"
+        },
+        {
+          "wrong": "3",
+          "why": "只乘一次 k，没有使用二阶导数中的 k²。"
+        }
+      ],
+      "pet": "三角函数曲率先找切线方向，再算二阶导数绝对值。",
+      "check": "独立验算：波峰处 sin(kx)=1、cos(kx)=0，故 K=ak²=6。"
+    },
+    {
+      "id": "3.7:M04:V01",
+      "parentId": "M04",
+      "slot": 1,
+      "params": {
+        "a": 2,
+        "b": 1
+      },
+      "skill": "curvature-ellipse-parametric",
+      "type": "number",
+      "stem": "设曲线参数方程为 x=(2)cos t，y=(1)sin t。求该曲线在 t=0 对应点处的曲率。",
+      "options": [],
+      "answer": "2",
+      "hints": [
+        "参数方程曲率为 K=|x′y″−y′x″|/(x′²+y′²)^(3/2)。",
+        "在 t=0 处代入各阶导数并约去公共因子。"
+      ],
+      "solution": [
+        "x′=−a sin t，y′=b cos t，x″=−a cos t，y″=−b sin t。",
+        "t=0 时 K=|ab|/b³=a/b²=2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/4",
+          "why": "把椭圆端点曲率公式中的 a、b 位置写反。"
+        },
+        {
+          "wrong": "1",
+          "why": "只取纵坐标参数 b 的倒数，未使用曲率公式。"
+        }
+      ],
+      "pet": "参数曲率先算叉积，再除以速度的三次方。",
+      "check": "独立验算：t=0 时 x′=0、y′=b、x″=−a、y″=0，故 K=a/b²=2。"
+    },
+    {
+      "id": "3.7:M04:V02",
+      "parentId": "M04",
+      "slot": 2,
+      "params": {
+        "a": 1,
+        "b": 2
+      },
+      "skill": "curvature-ellipse-parametric",
+      "type": "number",
+      "stem": "设曲线参数方程为 x=(1)cos t，y=(2)sin t。求该曲线在 t=0 对应点处的曲率。",
+      "options": [],
+      "answer": "1/4",
+      "hints": [
+        "参数方程曲率为 K=|x′y″−y′x″|/(x′²+y′²)^(3/2)。",
+        "在 t=0 处代入各阶导数并约去公共因子。"
+      ],
+      "solution": [
+        "x′=−a sin t，y′=b cos t，x″=−a cos t，y″=−b sin t。",
+        "t=0 时 K=|ab|/b³=a/b²=1/4。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "2",
+          "why": "把椭圆端点曲率公式中的 a、b 位置写反。"
+        },
+        {
+          "wrong": "1/2",
+          "why": "只取纵坐标参数 b 的倒数，未使用曲率公式。"
+        }
+      ],
+      "pet": "参数曲率先算叉积，再除以速度的三次方。",
+      "check": "独立验算：t=0 时 x′=0、y′=b、x″=−a、y″=0，故 K=a/b²=1/4。"
+    },
+    {
+      "id": "3.7:M04:V03",
+      "parentId": "M04",
+      "slot": 3,
+      "params": {
+        "a": 3,
+        "b": 2
+      },
+      "skill": "curvature-ellipse-parametric",
+      "type": "number",
+      "stem": "设曲线参数方程为 x=(3)cos t，y=(2)sin t。求该曲线在 t=0 对应点处的曲率。",
+      "options": [],
+      "answer": "3/4",
+      "hints": [
+        "参数方程曲率为 K=|x′y″−y′x″|/(x′²+y′²)^(3/2)。",
+        "在 t=0 处代入各阶导数并约去公共因子。"
+      ],
+      "solution": [
+        "x′=−a sin t，y′=b cos t，x″=−a cos t，y″=−b sin t。",
+        "t=0 时 K=|ab|/b³=a/b²=3/4。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "2/9",
+          "why": "把椭圆端点曲率公式中的 a、b 位置写反。"
+        },
+        {
+          "wrong": "1/2",
+          "why": "只取纵坐标参数 b 的倒数，未使用曲率公式。"
+        }
+      ],
+      "pet": "参数曲率先算叉积，再除以速度的三次方。",
+      "check": "独立验算：t=0 时 x′=0、y′=b、x″=−a、y″=0，故 K=a/b²=3/4。"
+    },
+    {
+      "id": "3.7:M04:V04",
+      "parentId": "M04",
+      "slot": 4,
+      "params": {
+        "a": "1/2",
+        "b": 3
+      },
+      "skill": "curvature-ellipse-parametric",
+      "type": "number",
+      "stem": "设曲线参数方程为 x=(1/2)cos t，y=(3)sin t。求该曲线在 t=0 对应点处的曲率。",
+      "options": [],
+      "answer": "1/18",
+      "hints": [
+        "参数方程曲率为 K=|x′y″−y′x″|/(x′²+y′²)^(3/2)。",
+        "在 t=0 处代入各阶导数并约去公共因子。"
+      ],
+      "solution": [
+        "x′=−a sin t，y′=b cos t，x″=−a cos t，y″=−b sin t。",
+        "t=0 时 K=|ab|/b³=a/b²=1/18。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "12",
+          "why": "把椭圆端点曲率公式中的 a、b 位置写反。"
+        },
+        {
+          "wrong": "1/3",
+          "why": "只取纵坐标参数 b 的倒数，未使用曲率公式。"
+        }
+      ],
+      "pet": "参数曲率先算叉积，再除以速度的三次方。",
+      "check": "独立验算：t=0 时 x′=0、y′=b、x″=−a、y″=0，故 K=a/b²=1/18。"
+    },
+    {
+      "id": "3.7:M04:V05",
+      "parentId": "M04",
+      "slot": 5,
+      "params": {
+        "a": 4,
+        "b": "1/2"
+      },
+      "skill": "curvature-ellipse-parametric",
+      "type": "number",
+      "stem": "设曲线参数方程为 x=(4)cos t，y=(1/2)sin t。求该曲线在 t=0 对应点处的曲率。",
+      "options": [],
+      "answer": "16",
+      "hints": [
+        "参数方程曲率为 K=|x′y″−y′x″|/(x′²+y′²)^(3/2)。",
+        "在 t=0 处代入各阶导数并约去公共因子。"
+      ],
+      "solution": [
+        "x′=−a sin t，y′=b cos t，x″=−a cos t，y″=−b sin t。",
+        "t=0 时 K=|ab|/b³=a/b²=16。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/32",
+          "why": "把椭圆端点曲率公式中的 a、b 位置写反。"
+        },
+        {
+          "wrong": "2",
+          "why": "只取纵坐标参数 b 的倒数，未使用曲率公式。"
+        }
+      ],
+      "pet": "参数曲率先算叉积，再除以速度的三次方。",
+      "check": "独立验算：t=0 时 x′=0、y′=b、x″=−a、y″=0，故 K=a/b²=16。"
+    },
+    {
+      "id": "3.7:M04:V06",
+      "parentId": "M04",
+      "slot": 6,
+      "params": {
+        "a": "3/2",
+        "b": 2
+      },
+      "skill": "curvature-ellipse-parametric",
+      "type": "number",
+      "stem": "设曲线参数方程为 x=(3/2)cos t，y=(2)sin t。求该曲线在 t=0 对应点处的曲率。",
+      "options": [],
+      "answer": "3/8",
+      "hints": [
+        "参数方程曲率为 K=|x′y″−y′x″|/(x′²+y′²)^(3/2)。",
+        "在 t=0 处代入各阶导数并约去公共因子。"
+      ],
+      "solution": [
+        "x′=−a sin t，y′=b cos t，x″=−a cos t，y″=−b sin t。",
+        "t=0 时 K=|ab|/b³=a/b²=3/8。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "8/9",
+          "why": "把椭圆端点曲率公式中的 a、b 位置写反。"
+        },
+        {
+          "wrong": "1/2",
+          "why": "只取纵坐标参数 b 的倒数，未使用曲率公式。"
+        }
+      ],
+      "pet": "参数曲率先算叉积，再除以速度的三次方。",
+      "check": "独立验算：t=0 时 x′=0、y′=b、x″=−a、y″=0，故 K=a/b²=3/8。"
+    },
+    {
+      "id": "3.7:M05:V01",
+      "parentId": "M05",
+      "slot": 1,
+      "params": {
+        "a": "3/4",
+        "b": 2,
+        "c": "5/4"
+      },
+      "skill": "arc-differential-line-pythagorean",
+      "type": "number",
+      "stem": "设直线为 y=(3/4)x+(2)，x 增大时弧长 s 也增大。求弧微分 ds 与 dx 的比值 ds/dx。",
+      "options": [],
+      "answer": "5/4",
+      "hints": [
+        "直角坐标下 ds=√(1+(y′)²)|dx|。",
+        "参数满足 c²=1+a²，且 x 增大时 ds/dx 取正号。"
+      ],
+      "solution": [
+        "y′=3/4，故 ds/dx=√(1+a²)。",
+        "由 c²=1+a² 且 c>0，得 ds/dx=c=5/4。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "3/4",
+          "why": "把斜率 a 误当成弧微分系数。"
+        },
+        {
+          "wrong": "5/3",
+          "why": "对勾股数关系中的系数做了错误相除。"
+        }
+      ],
+      "pet": "弧微分先写根式，再检查方向与参数关系。",
+      "check": "独立验算：c²−a²=1，且 c>0，所以 √(1+a²)=c=5/4。"
+    },
+    {
+      "id": "3.7:M05:V02",
+      "parentId": "M05",
+      "slot": 2,
+      "params": {
+        "a": "5/12",
+        "b": -1,
+        "c": "13/12"
+      },
+      "skill": "arc-differential-line-pythagorean",
+      "type": "number",
+      "stem": "设直线为 y=(5/12)x+(-1)，x 增大时弧长 s 也增大。求弧微分 ds 与 dx 的比值 ds/dx。",
+      "options": [],
+      "answer": "13/12",
+      "hints": [
+        "直角坐标下 ds=√(1+(y′)²)|dx|。",
+        "参数满足 c²=1+a²，且 x 增大时 ds/dx 取正号。"
+      ],
+      "solution": [
+        "y′=5/12，故 ds/dx=√(1+a²)。",
+        "由 c²=1+a² 且 c>0，得 ds/dx=c=13/12。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "5/12",
+          "why": "把斜率 a 误当成弧微分系数。"
+        },
+        {
+          "wrong": "13/5",
+          "why": "对勾股数关系中的系数做了错误相除。"
+        }
+      ],
+      "pet": "弧微分先写根式，再检查方向与参数关系。",
+      "check": "独立验算：c²−a²=1，且 c>0，所以 √(1+a²)=c=13/12。"
+    },
+    {
+      "id": "3.7:M05:V03",
+      "parentId": "M05",
+      "slot": 3,
+      "params": {
+        "a": "8/15",
+        "b": 3,
+        "c": "17/15"
+      },
+      "skill": "arc-differential-line-pythagorean",
+      "type": "number",
+      "stem": "设直线为 y=(8/15)x+(3)，x 增大时弧长 s 也增大。求弧微分 ds 与 dx 的比值 ds/dx。",
+      "options": [],
+      "answer": "17/15",
+      "hints": [
+        "直角坐标下 ds=√(1+(y′)²)|dx|。",
+        "参数满足 c²=1+a²，且 x 增大时 ds/dx 取正号。"
+      ],
+      "solution": [
+        "y′=8/15，故 ds/dx=√(1+a²)。",
+        "由 c²=1+a² 且 c>0，得 ds/dx=c=17/15。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "8/15",
+          "why": "把斜率 a 误当成弧微分系数。"
+        },
+        {
+          "wrong": "17/8",
+          "why": "对勾股数关系中的系数做了错误相除。"
+        }
+      ],
+      "pet": "弧微分先写根式，再检查方向与参数关系。",
+      "check": "独立验算：c²−a²=1，且 c>0，所以 √(1+a²)=c=17/15。"
+    },
+    {
+      "id": "3.7:M05:V04",
+      "parentId": "M05",
+      "slot": 4,
+      "params": {
+        "a": "7/24",
+        "b": -2,
+        "c": "25/24"
+      },
+      "skill": "arc-differential-line-pythagorean",
+      "type": "number",
+      "stem": "设直线为 y=(7/24)x+(-2)，x 增大时弧长 s 也增大。求弧微分 ds 与 dx 的比值 ds/dx。",
+      "options": [],
+      "answer": "25/24",
+      "hints": [
+        "直角坐标下 ds=√(1+(y′)²)|dx|。",
+        "参数满足 c²=1+a²，且 x 增大时 ds/dx 取正号。"
+      ],
+      "solution": [
+        "y′=7/24，故 ds/dx=√(1+a²)。",
+        "由 c²=1+a² 且 c>0，得 ds/dx=c=25/24。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "7/24",
+          "why": "把斜率 a 误当成弧微分系数。"
+        },
+        {
+          "wrong": "25/7",
+          "why": "对勾股数关系中的系数做了错误相除。"
+        }
+      ],
+      "pet": "弧微分先写根式，再检查方向与参数关系。",
+      "check": "独立验算：c²−a²=1，且 c>0，所以 √(1+a²)=c=25/24。"
+    },
+    {
+      "id": "3.7:M05:V05",
+      "parentId": "M05",
+      "slot": 5,
+      "params": {
+        "a": "20/21",
+        "b": 4,
+        "c": "29/21"
+      },
+      "skill": "arc-differential-line-pythagorean",
+      "type": "number",
+      "stem": "设直线为 y=(20/21)x+(4)，x 增大时弧长 s 也增大。求弧微分 ds 与 dx 的比值 ds/dx。",
+      "options": [],
+      "answer": "29/21",
+      "hints": [
+        "直角坐标下 ds=√(1+(y′)²)|dx|。",
+        "参数满足 c²=1+a²，且 x 增大时 ds/dx 取正号。"
+      ],
+      "solution": [
+        "y′=20/21，故 ds/dx=√(1+a²)。",
+        "由 c²=1+a² 且 c>0，得 ds/dx=c=29/21。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "20/21",
+          "why": "把斜率 a 误当成弧微分系数。"
+        },
+        {
+          "wrong": "29/20",
+          "why": "对勾股数关系中的系数做了错误相除。"
+        }
+      ],
+      "pet": "弧微分先写根式，再检查方向与参数关系。",
+      "check": "独立验算：c²−a²=1，且 c>0，所以 √(1+a²)=c=29/21。"
+    },
+    {
+      "id": "3.7:M05:V06",
+      "parentId": "M05",
+      "slot": 6,
+      "params": {
+        "a": "9/40",
+        "b": -3,
+        "c": "41/40"
+      },
+      "skill": "arc-differential-line-pythagorean",
+      "type": "number",
+      "stem": "设直线为 y=(9/40)x+(-3)，x 增大时弧长 s 也增大。求弧微分 ds 与 dx 的比值 ds/dx。",
+      "options": [],
+      "answer": "41/40",
+      "hints": [
+        "直角坐标下 ds=√(1+(y′)²)|dx|。",
+        "参数满足 c²=1+a²，且 x 增大时 ds/dx 取正号。"
+      ],
+      "solution": [
+        "y′=9/40，故 ds/dx=√(1+a²)。",
+        "由 c²=1+a² 且 c>0，得 ds/dx=c=41/40。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "9/40",
+          "why": "把斜率 a 误当成弧微分系数。"
+        },
+        {
+          "wrong": "41/9",
+          "why": "对勾股数关系中的系数做了错误相除。"
+        }
+      ],
+      "pet": "弧微分先写根式，再检查方向与参数关系。",
+      "check": "独立验算：c²−a²=1，且 c>0，所以 √(1+a²)=c=41/40。"
+    },
+    {
+      "id": "3.7:M06:V01",
+      "parentId": "M06",
+      "slot": 1,
+      "params": {
+        "a": 1
+      },
+      "skill": "curvature-circle-center-parabola",
+      "type": "number",
+      "stem": "设抛物线为 y=(1)x²。求该曲线在顶点处的曲率圆圆心的纵坐标。",
+      "options": [],
+      "answer": "1/2",
+      "hints": [
+        "顶点处切线水平，曲率中心位于 y 轴上。",
+        "曲率半径为 1/|y″|，圆心在法线上且 a>0 时向上。"
+      ],
+      "solution": [
+        "顶点为 (0,0)，y′=0，y″=2a，曲率半径 R=1/(2a)。",
+        "曲率圆圆心为 (0,R)，故纵坐标为 1/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "2",
+          "why": "把二阶导数 2a 误当成曲率半径。"
+        },
+        {
+          "wrong": "1",
+          "why": "漏掉二阶导数中的系数 2。"
+        }
+      ],
+      "pet": "曲率圆圆心在法线上，先求半径再定方向。",
+      "check": "独立验算：顶点曲率 K=2a，半径 R=1/K=1/2，圆心纵坐标等于 R。"
+    },
+    {
+      "id": "3.7:M06:V02",
+      "parentId": "M06",
+      "slot": 2,
+      "params": {
+        "a": 2
+      },
+      "skill": "curvature-circle-center-parabola",
+      "type": "number",
+      "stem": "设抛物线为 y=(2)x²。求该曲线在顶点处的曲率圆圆心的纵坐标。",
+      "options": [],
+      "answer": "1/4",
+      "hints": [
+        "顶点处切线水平，曲率中心位于 y 轴上。",
+        "曲率半径为 1/|y″|，圆心在法线上且 a>0 时向上。"
+      ],
+      "solution": [
+        "顶点为 (0,0)，y′=0，y″=2a，曲率半径 R=1/(2a)。",
+        "曲率圆圆心为 (0,R)，故纵坐标为 1/4。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "4",
+          "why": "把二阶导数 2a 误当成曲率半径。"
+        },
+        {
+          "wrong": "1/2",
+          "why": "漏掉二阶导数中的系数 2。"
+        }
+      ],
+      "pet": "曲率圆圆心在法线上，先求半径再定方向。",
+      "check": "独立验算：顶点曲率 K=2a，半径 R=1/K=1/4，圆心纵坐标等于 R。"
+    },
+    {
+      "id": "3.7:M06:V03",
+      "parentId": "M06",
+      "slot": 3,
+      "params": {
+        "a": 3
+      },
+      "skill": "curvature-circle-center-parabola",
+      "type": "number",
+      "stem": "设抛物线为 y=(3)x²。求该曲线在顶点处的曲率圆圆心的纵坐标。",
+      "options": [],
+      "answer": "1/6",
+      "hints": [
+        "顶点处切线水平，曲率中心位于 y 轴上。",
+        "曲率半径为 1/|y″|，圆心在法线上且 a>0 时向上。"
+      ],
+      "solution": [
+        "顶点为 (0,0)，y′=0，y″=2a，曲率半径 R=1/(2a)。",
+        "曲率圆圆心为 (0,R)，故纵坐标为 1/6。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "6",
+          "why": "把二阶导数 2a 误当成曲率半径。"
+        },
+        {
+          "wrong": "1/3",
+          "why": "漏掉二阶导数中的系数 2。"
+        }
+      ],
+      "pet": "曲率圆圆心在法线上，先求半径再定方向。",
+      "check": "独立验算：顶点曲率 K=2a，半径 R=1/K=1/6，圆心纵坐标等于 R。"
+    },
+    {
+      "id": "3.7:M06:V04",
+      "parentId": "M06",
+      "slot": 4,
+      "params": {
+        "a": "1/2"
+      },
+      "skill": "curvature-circle-center-parabola",
+      "type": "number",
+      "stem": "设抛物线为 y=(1/2)x²。求该曲线在顶点处的曲率圆圆心的纵坐标。",
+      "options": [],
+      "answer": "1",
+      "hints": [
+        "顶点处切线水平，曲率中心位于 y 轴上。",
+        "曲率半径为 1/|y″|，圆心在法线上且 a>0 时向上。"
+      ],
+      "solution": [
+        "顶点为 (0,0)，y′=0，y″=2a，曲率半径 R=1/(2a)。",
+        "曲率圆圆心为 (0,R)，故纵坐标为 1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "2",
+          "why": "把二阶导数 2a 误当成曲率半径。"
+        },
+        {
+          "wrong": "2",
+          "why": "漏掉二阶导数中的系数 2。"
+        }
+      ],
+      "pet": "曲率圆圆心在法线上，先求半径再定方向。",
+      "check": "独立验算：顶点曲率 K=2a，半径 R=1/K=1，圆心纵坐标等于 R。"
+    },
+    {
+      "id": "3.7:M06:V05",
+      "parentId": "M06",
+      "slot": 5,
+      "params": {
+        "a": 4
+      },
+      "skill": "curvature-circle-center-parabola",
+      "type": "number",
+      "stem": "设抛物线为 y=(4)x²。求该曲线在顶点处的曲率圆圆心的纵坐标。",
+      "options": [],
+      "answer": "1/8",
+      "hints": [
+        "顶点处切线水平，曲率中心位于 y 轴上。",
+        "曲率半径为 1/|y″|，圆心在法线上且 a>0 时向上。"
+      ],
+      "solution": [
+        "顶点为 (0,0)，y′=0，y″=2a，曲率半径 R=1/(2a)。",
+        "曲率圆圆心为 (0,R)，故纵坐标为 1/8。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "8",
+          "why": "把二阶导数 2a 误当成曲率半径。"
+        },
+        {
+          "wrong": "1/4",
+          "why": "漏掉二阶导数中的系数 2。"
+        }
+      ],
+      "pet": "曲率圆圆心在法线上，先求半径再定方向。",
+      "check": "独立验算：顶点曲率 K=2a，半径 R=1/K=1/8，圆心纵坐标等于 R。"
+    },
+    {
+      "id": "3.7:M06:V06",
+      "parentId": "M06",
+      "slot": 6,
+      "params": {
+        "a": "3/2"
+      },
+      "skill": "curvature-circle-center-parabola",
+      "type": "number",
+      "stem": "设抛物线为 y=(3/2)x²。求该曲线在顶点处的曲率圆圆心的纵坐标。",
+      "options": [],
+      "answer": "1/3",
+      "hints": [
+        "顶点处切线水平，曲率中心位于 y 轴上。",
+        "曲率半径为 1/|y″|，圆心在法线上且 a>0 时向上。"
+      ],
+      "solution": [
+        "顶点为 (0,0)，y′=0，y″=2a，曲率半径 R=1/(2a)。",
+        "曲率圆圆心为 (0,R)，故纵坐标为 1/3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "3",
+          "why": "把二阶导数 2a 误当成曲率半径。"
+        },
+        {
+          "wrong": "2/3",
+          "why": "漏掉二阶导数中的系数 2。"
+        }
+      ],
+      "pet": "曲率圆圆心在法线上，先求半径再定方向。",
+      "check": "独立验算：顶点曲率 K=2a，半径 R=1/K=1/3，圆心纵坐标等于 R。"
+    }
+  ]
+}

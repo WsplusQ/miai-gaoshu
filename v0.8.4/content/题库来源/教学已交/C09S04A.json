@@ -1,0 +1,419 @@
+{
+  "sectionId": "9.4",
+  "questions": [
+    {
+      "id": "N01",
+      "category": "概念辨析",
+      "level": "L1",
+      "skill": "chain-one-variable-rule",
+      "requires": [],
+      "type": "choice",
+      "stem": "设z=f(u,v)可微，u=u(t)，v=v(t)可导，则全导数dz/dt的公式是哪一项？",
+      "options": [
+        {
+          "text": "dz/dt=(∂z/∂u)u′(t)+(∂z/∂v)v′(t)",
+          "why": "对：沿t的变化通过u,v两条路径传递，相加即可。"
+        },
+        {
+          "text": "dz/dt=(∂z/∂u)u′(t)(∂z/∂v)v′(t)",
+          "why": "错：两条路径贡献应相加，不是相乘。"
+        },
+        {
+          "text": "dz/dt=∂z/∂t",
+          "why": "错：z通过u,v依赖t，没有独立的t变量。"
+        },
+        {
+          "text": "dz/dt=u′(t)+v′(t)",
+          "why": "错：漏掉权重偏导数∂z/∂u和∂z/∂v。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "画树状图：z分叉到u,v，u,v再连到t。",
+        "每条路径的偏导相乘，再沿路径相加。"
+      ],
+      "solution": [
+        "z经u到t的贡献是(∂z/∂u)u′(t)。",
+        "z经v到t的贡献是(∂z/∂v)v′(t)。",
+        "相加得全导数公式，第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "把路径相乘",
+          "why": "不同路径之间是加。"
+        },
+        {
+          "wrong": "漏偏导权重",
+          "why": "u′前须乘z_u。"
+        }
+      ],
+      "pet": "树状图两条路：z_u·u′ + z_v·v′。",
+      "check": "独立验证：z=u+v，u=t,v=2t，公式给1+2=3；直接z=3t导3，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §9.4 全导数公式（PDF p.83–89 / 书页76–82）",
+        "solutionRef": "教材多元复合函数链式法则",
+        "solutionMode": "依据教材公式独立辨析并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N02",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "chain-uv-sum",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "设z=u²+v，u=2t，v=t²，求t=1时dz/dt的值。",
+      "options": [],
+      "answer": "10",
+      "hints": [
+        "z_u=2u，z_v=1，u′=2，v′=2t。",
+        "在t=1：u=2，v=1。"
+      ],
+      "solution": [
+        "dz/dt=z_u u′+z_v v′=2u×2+1×2t=4u+2t。",
+        "t=1时u=2，所以dz/dt=8+2=10。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "6",
+          "why": "只算了一项；4u=8加2t=2，共10。"
+        },
+        {
+          "wrong": "8",
+          "why": "漏掉v路径贡献2t=2；总10。"
+        }
+      ],
+      "pet": "两条路：2u×2=8，加1×2t=2，总10。",
+      "check": "独立验证：z=(2t)²+t²=5t²，dz/dt=10t，t=1为10，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §9.4 链式法则计算（PDF p.83–89 / 书页76–82）",
+        "solutionRef": "教材链式法则",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N03",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "chain-exp-trig-line",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "设z=e^u cos v，u=t，v=2t，求t=0时dz/dt的值。",
+      "options": [],
+      "answer": "1",
+      "hints": [
+        "z_u=e^u cos v，z_v=−e^u sin v。",
+        "t=0时u=0，v=0，u′=1，v′=2。"
+      ],
+      "solution": [
+        "dz/dt=e^u cos v×1+(−e^u sin v)×2。",
+        "t=0：e^0 cos0−2e^0 sin0=1−0=1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "0",
+          "why": "只算第二项；第一项为1。"
+        },
+        {
+          "wrong": "2",
+          "why": "漏z_u项；结果为1。"
+        }
+      ],
+      "pet": "t=0时z_u=1,z_v=0，u′=1,v′=2，dz/dt=1。",
+      "check": "独立验证：z=e^t cos2t，z′=e^t cos2t−2e^t sin2t，t=0得1，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §9.4 复合函数全导数（PDF p.83–89 / 书页76–82）",
+        "solutionRef": "教材链式法则",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N04",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "chain-xy-power",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "设z=x²y，x=t²，y=1/t（t>0），求t=1时dz/dt的值。",
+      "options": [],
+      "answer": "3",
+      "hints": [
+        "z_x=2xy，z_y=x²，x′=2t，y′=−1/t²。",
+        "t=1时x=1，y=1。"
+      ],
+      "solution": [
+        "dz/dt=2xy×2t+x²×(−1/t²)。",
+        "t=1：x=1,y=1，得2×1×1×2−1=3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "4",
+          "why": "漏掉y路径的−1；结果为3。"
+        },
+        {
+          "wrong": "5",
+          "why": "把y′的符号当正；y′=−1，结果4−1=3。"
+        }
+      ],
+      "pet": "x路径贡献4，y路径贡献−1，总3。",
+      "check": "独立验证：z=t⁴×(1/t)=t³，dz/dt=3t²，t=1为3，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §9.4 链式法则双路径（PDF p.83–89 / 书页76–82）",
+        "solutionRef": "教材链式法则",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N05",
+      "category": "概念辨析",
+      "level": "L1",
+      "skill": "chain-linear-substitution",
+      "requires": [
+        "N01"
+      ],
+      "type": "choice",
+      "stem": "设z=f(u,v)可微，u=x+2y，v=x−y，则∂z/∂x等于哪一项？",
+      "options": [
+        {
+          "text": "f_u+f_v",
+          "why": "对：u_x=1，v_x=1，所以z_x=f_u×1+f_v×1。"
+        },
+        {
+          "text": "f_u−f_v",
+          "why": "错：v_x=1不是−1；符号应为加。"
+        },
+        {
+          "text": "2f_u−f_v",
+          "why": "错：2是u_y的系数，不是u_x。"
+        },
+        {
+          "text": "f_u",
+          "why": "错：漏掉v这条路径的贡献f_v。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "画树状图：z→u,v→x,y。",
+        "求z_x走u_x=1和v_x=1两条路。"
+      ],
+      "solution": [
+        "u_x=1，v_x=1。",
+        "z_x=f_u u_x+f_v v_x=f_u+f_v。",
+        "第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "漏v路径",
+          "why": "v也依赖x。"
+        },
+        {
+          "wrong": "把u_x写成2",
+          "why": "∂u/∂x=1；∂u/∂y才是2。"
+        }
+      ],
+      "pet": "对x求导：u_x=1,v_x=1，故z_x=f_u+f_v。",
+      "check": "独立验证：取f(u,v)=u+2v，z=(x+2y)+2(x−y)=3x，z_x=3；f_u+f_v=1+2=3，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §9.4 一般链式法则（PDF p.83–89 / 书页76–82）",
+        "solutionRef": "教材链式法则",
+        "solutionMode": "依据教材公式独立辨析并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N06",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "chain-product-linear",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "设z=u²+v²，u=xy，v=x+y，求在点(1,1)处∂z/∂x的值。",
+      "options": [],
+      "answer": "6",
+      "hints": [
+        "z_u=2u，z_v=2v，u_x=y，v_x=1。",
+        "(1,1)时u=1，v=2。"
+      ],
+      "solution": [
+        "z_x=2u·y+2v·1。",
+        "在(1,1)：u=1，v=2，所以z_x=2×1×1+2×2×1=6。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "2",
+          "why": "只算u路径；v路径贡献4，总6。"
+        },
+        {
+          "wrong": "4",
+          "why": "漏u路径2；总6。"
+        }
+      ],
+      "pet": "两条路：2u×y=2，2v×1=4，总6。",
+      "check": "独立验证：展开z=x²y²+(x+y)²，对x得2xy²+2(x+y)，在(1,1)=2+4=6，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §9.4 链式法则计算（PDF p.83–89 / 书页76–82）",
+        "solutionRef": "教材链式法则",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N07",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "chain-log-exp",
+      "requires": [
+        "N02",
+        "N03"
+      ],
+      "type": "number",
+      "stem": "设z=u²ln v，u=t+1，v=e^t，求t=0时dz/dt的值。",
+      "options": [],
+      "answer": "1",
+      "hints": [
+        "z_u=2u ln v，z_v=u²/v。",
+        "t=0时u=1，v=1，u′=1，v′=1。"
+      ],
+      "solution": [
+        "dz/dt=2u ln v×1+(u²/v)×e^t。",
+        "t=0：u=1，v=1，得2×1×0+1/1×1=1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "0",
+          "why": "只算第一项；第二项贡献1。"
+        },
+        {
+          "wrong": "2",
+          "why": "把ln1误算成1；ln1=0，第二项为1。"
+        }
+      ],
+      "pet": "z_u项因ln1=0消失，z_v·v′=(1/1)×1=1。",
+      "check": "独立验证：u=t+1，v=e^t，ln v=t，z=(t+1)²·t，导数2(t+1)t+(t+1)²在t=0为1，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §9.4 链式法则计算（PDF p.83–89 / 书页76–82）",
+        "solutionRef": "教材链式法则",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N08",
+      "category": "概念辨析",
+      "level": "L1",
+      "skill": "chain-two-param-formula",
+      "requires": [
+        "N05"
+      ],
+      "type": "choice",
+      "stem": "设z=f(x,y)可微，x=φ(u,v)，y=ψ(u,v)可微，则∂z/∂u的正确公式是哪项？",
+      "options": [
+        {
+          "text": "z_u=f_x·φ_u+f_y·ψ_u",
+          "why": "对：沿u变化有经x和经y两条路径，分别相乘再相加。"
+        },
+        {
+          "text": "z_u=f_x·φ_v+f_y·ψ_v",
+          "why": "错：那是z_v的公式，自变量应为u。"
+        },
+        {
+          "text": "z_u=f_x+f_y",
+          "why": "错：漏乘x,y对u的偏导。"
+        },
+        {
+          "text": "z_u=f_x·φ_u·ψ_u",
+          "why": "错：两条路径是相加不是相乘。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "画树：z分到x,y，x,y再分到u,v。",
+        "往u走，x对应φ_u，y对应ψ_u。"
+      ],
+      "solution": [
+        "z经x到u：f_x φ_u。",
+        "z经y到u：f_y ψ_u。",
+        "相加得公式，第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "用v的偏导",
+          "why": "求u偏导要找u的下分支。"
+        },
+        {
+          "wrong": "漏乘内层偏导",
+          "why": "必须乘x_u和y_u。"
+        }
+      ],
+      "pet": "z_u=f_x x_u+f_y y_u=f_x φ_u+f_y ψ_u。",
+      "check": "独立验证：f=x+2y，x=2u+v，y=u−v，z=4u−v，z_u=4；f_xφ_u+f_yψ_u=1×2+2×1=4，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §9.4 两自变量链式法则（PDF p.83–89 / 书页76–82）",
+        "solutionRef": "教材一般链式法则",
+        "solutionMode": "依据教材公式独立辨析并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N09",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "chain-curve-circle",
+      "requires": [
+        "N01",
+        "N06"
+      ],
+      "type": "number",
+      "stem": "设z=x²+xy+y²，其中x=cos t，y=sin t，求t=0时dz/dt的值。",
+      "options": [],
+      "answer": "1",
+      "hints": [
+        "z_x=2x+y，z_y=x+2y，x′=−sin t，y′=cos t。",
+        "t=0时x=1,y=0。"
+      ],
+      "solution": [
+        "dz/dt=(2x+y)(−sin t)+(x+2y)cos t。",
+        "t=0：x=1，y=0，得2×0+1×1=1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "0",
+          "why": "第一项为0但第二项为1；结果1。"
+        },
+        {
+          "wrong": "2",
+          "why": "漏掉第二项或第一项系数算错；结果为1。"
+        }
+      ],
+      "pet": "t=0代：z_x=2乘x′=0，z_y=1乘y′=1，总1。",
+      "check": "独立验证：x²+y²=1，xy=sin t cos t，z=1+(1/2)sin2t，导数cos2t，t=0为1，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §9.4 曲线上的全导数（PDF p.83–89 / 书页76–82）",
+        "solutionRef": "教材链式法则",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    }
+  ]
+}

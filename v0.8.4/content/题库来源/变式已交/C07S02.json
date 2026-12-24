@@ -1,0 +1,1285 @@
+{
+  "sectionId": "7.2",
+  "methods": [
+    {
+      "id": "M01",
+      "skill": "separable-ivp-reciprocal-quadratic",
+      "source": "分离变量后积分 1/y，并由非零初值确定显式特解。",
+      "boundary": "a>0，k>0，1/a>k/2。"
+    },
+    {
+      "id": "M02",
+      "skill": "separable-ivp-square-variable",
+      "source": "分离变量后积分 y dy 与 x²dx，并求平方值。",
+      "boundary": "a>0，k>0。"
+    },
+    {
+      "id": "M03",
+      "skill": "separable-log-absolute-exponent",
+      "source": "分离变量后取对数绝对值，并确定指数中的常数。",
+      "boundary": "a>0，k>0。"
+    },
+    {
+      "id": "M04",
+      "skill": "separable-implicit-constant-cubic",
+      "source": "分离变量得到隐式通解，并由已知点确定积分常数。",
+      "boundary": "a>0，b>0，k>0。"
+    },
+    {
+      "id": "M05",
+      "skill": "separable-shifted-reciprocal-ivp",
+      "source": "平移变量后分离积分，并由非零初值确定显式特解。",
+      "boundary": "a+b>0，k>0，1/(a+b)>k。"
+    },
+    {
+      "id": "M06",
+      "skill": "separable-mixing-variable-volume",
+      "source": "由变容积混合问题建立可分离方程并求指定时刻盐量。",
+      "boundary": "V₀>0，S₀>0，T>0。"
+    }
+  ],
+  "variants": [
+    {
+      "id": "7.2:M01:V01",
+      "parentId": "M01",
+      "slot": 1,
+      "params": {
+        "a": 1,
+        "k": 1
+      },
+      "skill": "separable-ivp-reciprocal-quadratic",
+      "type": "number",
+      "stem": "微分方程 y′=(1)xy² 满足 y(0)=1，求 y(1)。",
+      "options": [],
+      "answer": "2",
+      "hints": [
+        "因初值非零，可在非零解分支上分离变量：dy/y²=kx dx。",
+        "积分得 −1/y=kx²/2+C，再用 y(0)=a 求 C。"
+      ],
+      "solution": [
+        "−1/y=kx²/2−1/a，所以 1/y=1/a−kx²/2。",
+        "y(1)=1/(1/a−k/2)=2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "2/3",
+          "why": "积分移项后把 −kx²/2 的符号写错。"
+        },
+        {
+          "wrong": "1/2",
+          "why": "只求出了 1/y，忘记再取倒数。"
+        }
+      ],
+      "pet": "分离变量除以 y² 会丢掉零解，但非零初值已选定非零分支。",
+      "check": "独立验算：1/y(1)=1/a−k/2，故 y(1)=2。"
+    },
+    {
+      "id": "7.2:M01:V02",
+      "parentId": "M01",
+      "slot": 2,
+      "params": {
+        "a": 2,
+        "k": "1/2"
+      },
+      "skill": "separable-ivp-reciprocal-quadratic",
+      "type": "number",
+      "stem": "微分方程 y′=(1/2)xy² 满足 y(0)=2，求 y(1)。",
+      "options": [],
+      "answer": "4",
+      "hints": [
+        "因初值非零，可在非零解分支上分离变量：dy/y²=kx dx。",
+        "积分得 −1/y=kx²/2+C，再用 y(0)=a 求 C。"
+      ],
+      "solution": [
+        "−1/y=kx²/2−1/a，所以 1/y=1/a−kx²/2。",
+        "y(1)=1/(1/a−k/2)=4。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "4/3",
+          "why": "积分移项后把 −kx²/2 的符号写错。"
+        },
+        {
+          "wrong": "1/4",
+          "why": "只求出了 1/y，忘记再取倒数。"
+        }
+      ],
+      "pet": "分离变量除以 y² 会丢掉零解，但非零初值已选定非零分支。",
+      "check": "独立验算：1/y(1)=1/a−k/2，故 y(1)=4。"
+    },
+    {
+      "id": "7.2:M01:V03",
+      "parentId": "M01",
+      "slot": 3,
+      "params": {
+        "a": 1,
+        "k": "1/2"
+      },
+      "skill": "separable-ivp-reciprocal-quadratic",
+      "type": "number",
+      "stem": "微分方程 y′=(1/2)xy² 满足 y(0)=1，求 y(1)。",
+      "options": [],
+      "answer": "4/3",
+      "hints": [
+        "因初值非零，可在非零解分支上分离变量：dy/y²=kx dx。",
+        "积分得 −1/y=kx²/2+C，再用 y(0)=a 求 C。"
+      ],
+      "solution": [
+        "−1/y=kx²/2−1/a，所以 1/y=1/a−kx²/2。",
+        "y(1)=1/(1/a−k/2)=4/3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "4/5",
+          "why": "积分移项后把 −kx²/2 的符号写错。"
+        },
+        {
+          "wrong": "3/4",
+          "why": "只求出了 1/y，忘记再取倒数。"
+        }
+      ],
+      "pet": "分离变量除以 y² 会丢掉零解，但非零初值已选定非零分支。",
+      "check": "独立验算：1/y(1)=1/a−k/2，故 y(1)=4/3。"
+    },
+    {
+      "id": "7.2:M01:V04",
+      "parentId": "M01",
+      "slot": 4,
+      "params": {
+        "a": 3,
+        "k": "1/3"
+      },
+      "skill": "separable-ivp-reciprocal-quadratic",
+      "type": "number",
+      "stem": "微分方程 y′=(1/3)xy² 满足 y(0)=3，求 y(1)。",
+      "options": [],
+      "answer": "6",
+      "hints": [
+        "因初值非零，可在非零解分支上分离变量：dy/y²=kx dx。",
+        "积分得 −1/y=kx²/2+C，再用 y(0)=a 求 C。"
+      ],
+      "solution": [
+        "−1/y=kx²/2−1/a，所以 1/y=1/a−kx²/2。",
+        "y(1)=1/(1/a−k/2)=6。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "2",
+          "why": "积分移项后把 −kx²/2 的符号写错。"
+        },
+        {
+          "wrong": "1/6",
+          "why": "只求出了 1/y，忘记再取倒数。"
+        }
+      ],
+      "pet": "分离变量除以 y² 会丢掉零解，但非零初值已选定非零分支。",
+      "check": "独立验算：1/y(1)=1/a−k/2，故 y(1)=6。"
+    },
+    {
+      "id": "7.2:M01:V05",
+      "parentId": "M01",
+      "slot": 5,
+      "params": {
+        "a": "3/2",
+        "k": "1/2"
+      },
+      "skill": "separable-ivp-reciprocal-quadratic",
+      "type": "number",
+      "stem": "微分方程 y′=(1/2)xy² 满足 y(0)=3/2，求 y(1)。",
+      "options": [],
+      "answer": "12/5",
+      "hints": [
+        "因初值非零，可在非零解分支上分离变量：dy/y²=kx dx。",
+        "积分得 −1/y=kx²/2+C，再用 y(0)=a 求 C。"
+      ],
+      "solution": [
+        "−1/y=kx²/2−1/a，所以 1/y=1/a−kx²/2。",
+        "y(1)=1/(1/a−k/2)=12/5。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "12/11",
+          "why": "积分移项后把 −kx²/2 的符号写错。"
+        },
+        {
+          "wrong": "5/12",
+          "why": "只求出了 1/y，忘记再取倒数。"
+        }
+      ],
+      "pet": "分离变量除以 y² 会丢掉零解，但非零初值已选定非零分支。",
+      "check": "独立验算：1/y(1)=1/a−k/2，故 y(1)=12/5。"
+    },
+    {
+      "id": "7.2:M01:V06",
+      "parentId": "M01",
+      "slot": 6,
+      "params": {
+        "a": 2,
+        "k": "1/4"
+      },
+      "skill": "separable-ivp-reciprocal-quadratic",
+      "type": "number",
+      "stem": "微分方程 y′=(1/4)xy² 满足 y(0)=2，求 y(1)。",
+      "options": [],
+      "answer": "8/3",
+      "hints": [
+        "因初值非零，可在非零解分支上分离变量：dy/y²=kx dx。",
+        "积分得 −1/y=kx²/2+C，再用 y(0)=a 求 C。"
+      ],
+      "solution": [
+        "−1/y=kx²/2−1/a，所以 1/y=1/a−kx²/2。",
+        "y(1)=1/(1/a−k/2)=8/3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "8/5",
+          "why": "积分移项后把 −kx²/2 的符号写错。"
+        },
+        {
+          "wrong": "3/8",
+          "why": "只求出了 1/y，忘记再取倒数。"
+        }
+      ],
+      "pet": "分离变量除以 y² 会丢掉零解，但非零初值已选定非零分支。",
+      "check": "独立验算：1/y(1)=1/a−k/2，故 y(1)=8/3。"
+    },
+    {
+      "id": "7.2:M02:V01",
+      "parentId": "M02",
+      "slot": 1,
+      "params": {
+        "a": 1,
+        "k": 3
+      },
+      "skill": "separable-ivp-square-variable",
+      "type": "number",
+      "stem": "微分方程 y′=(3)x²/y 满足 y(0)=1，求 y(1)²。",
+      "options": [],
+      "answer": "3",
+      "hints": [
+        "初值为正，可在正解分支上写成 y dy=kx²dx。",
+        "积分得 y²/2=kx³/3+C。"
+      ],
+      "solution": [
+        "由 y(0)=a 得 C=a²/2。",
+        "y(1)²=a²+2k/3=3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "2",
+          "why": "积分后漏掉 x² 积分产生的分母 3。"
+        },
+        {
+          "wrong": "7",
+          "why": "把 y²/2 移到右边时漏掉分母 2。"
+        }
+      ],
+      "pet": "题目要求 y² 时，直接积分 y dy 比先开平方更简洁。",
+      "check": "独立验算：y(1)²−a²=2k/3，所以 y(1)²=3。"
+    },
+    {
+      "id": "7.2:M02:V02",
+      "parentId": "M02",
+      "slot": 2,
+      "params": {
+        "a": 2,
+        "k": 3
+      },
+      "skill": "separable-ivp-square-variable",
+      "type": "number",
+      "stem": "微分方程 y′=(3)x²/y 满足 y(0)=2，求 y(1)²。",
+      "options": [],
+      "answer": "6",
+      "hints": [
+        "初值为正，可在正解分支上写成 y dy=kx²dx。",
+        "积分得 y²/2=kx³/3+C。"
+      ],
+      "solution": [
+        "由 y(0)=a 得 C=a²/2。",
+        "y(1)²=a²+2k/3=6。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "5",
+          "why": "积分后漏掉 x² 积分产生的分母 3。"
+        },
+        {
+          "wrong": "10",
+          "why": "把 y²/2 移到右边时漏掉分母 2。"
+        }
+      ],
+      "pet": "题目要求 y² 时，直接积分 y dy 比先开平方更简洁。",
+      "check": "独立验算：y(1)²−a²=2k/3，所以 y(1)²=6。"
+    },
+    {
+      "id": "7.2:M02:V03",
+      "parentId": "M02",
+      "slot": 3,
+      "params": {
+        "a": "1/2",
+        "k": "3/2"
+      },
+      "skill": "separable-ivp-square-variable",
+      "type": "number",
+      "stem": "微分方程 y′=(3/2)x²/y 满足 y(0)=1/2，求 y(1)²。",
+      "options": [],
+      "answer": "5/4",
+      "hints": [
+        "初值为正，可在正解分支上写成 y dy=kx²dx。",
+        "积分得 y²/2=kx³/3+C。"
+      ],
+      "solution": [
+        "由 y(0)=a 得 C=a²/2。",
+        "y(1)²=a²+2k/3=5/4。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "3/4",
+          "why": "积分后漏掉 x² 积分产生的分母 3。"
+        },
+        {
+          "wrong": "13/4",
+          "why": "把 y²/2 移到右边时漏掉分母 2。"
+        }
+      ],
+      "pet": "题目要求 y² 时，直接积分 y dy 比先开平方更简洁。",
+      "check": "独立验算：y(1)²−a²=2k/3，所以 y(1)²=5/4。"
+    },
+    {
+      "id": "7.2:M02:V04",
+      "parentId": "M02",
+      "slot": 4,
+      "params": {
+        "a": 3,
+        "k": 1
+      },
+      "skill": "separable-ivp-square-variable",
+      "type": "number",
+      "stem": "微分方程 y′=(1)x²/y 满足 y(0)=3，求 y(1)²。",
+      "options": [],
+      "answer": "29/3",
+      "hints": [
+        "初值为正，可在正解分支上写成 y dy=kx²dx。",
+        "积分得 y²/2=kx³/3+C。"
+      ],
+      "solution": [
+        "由 y(0)=a 得 C=a²/2。",
+        "y(1)²=a²+2k/3=29/3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "28/3",
+          "why": "积分后漏掉 x² 积分产生的分母 3。"
+        },
+        {
+          "wrong": "11",
+          "why": "把 y²/2 移到右边时漏掉分母 2。"
+        }
+      ],
+      "pet": "题目要求 y² 时，直接积分 y dy 比先开平方更简洁。",
+      "check": "独立验算：y(1)²−a²=2k/3，所以 y(1)²=29/3。"
+    },
+    {
+      "id": "7.2:M02:V05",
+      "parentId": "M02",
+      "slot": 5,
+      "params": {
+        "a": "3/2",
+        "k": 3
+      },
+      "skill": "separable-ivp-square-variable",
+      "type": "number",
+      "stem": "微分方程 y′=(3)x²/y 满足 y(0)=3/2，求 y(1)²。",
+      "options": [],
+      "answer": "17/4",
+      "hints": [
+        "初值为正，可在正解分支上写成 y dy=kx²dx。",
+        "积分得 y²/2=kx³/3+C。"
+      ],
+      "solution": [
+        "由 y(0)=a 得 C=a²/2。",
+        "y(1)²=a²+2k/3=17/4。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "13/4",
+          "why": "积分后漏掉 x² 积分产生的分母 3。"
+        },
+        {
+          "wrong": "33/4",
+          "why": "把 y²/2 移到右边时漏掉分母 2。"
+        }
+      ],
+      "pet": "题目要求 y² 时，直接积分 y dy 比先开平方更简洁。",
+      "check": "独立验算：y(1)²−a²=2k/3，所以 y(1)²=17/4。"
+    },
+    {
+      "id": "7.2:M02:V06",
+      "parentId": "M02",
+      "slot": 6,
+      "params": {
+        "a": 2,
+        "k": "3/2"
+      },
+      "skill": "separable-ivp-square-variable",
+      "type": "number",
+      "stem": "微分方程 y′=(3/2)x²/y 满足 y(0)=2，求 y(1)²。",
+      "options": [],
+      "answer": "5",
+      "hints": [
+        "初值为正，可在正解分支上写成 y dy=kx²dx。",
+        "积分得 y²/2=kx³/3+C。"
+      ],
+      "solution": [
+        "由 y(0)=a 得 C=a²/2。",
+        "y(1)²=a²+2k/3=5。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "9/2",
+          "why": "积分后漏掉 x² 积分产生的分母 3。"
+        },
+        {
+          "wrong": "7",
+          "why": "把 y²/2 移到右边时漏掉分母 2。"
+        }
+      ],
+      "pet": "题目要求 y² 时，直接积分 y dy 比先开平方更简洁。",
+      "check": "独立验算：y(1)²−a²=2k/3，所以 y(1)²=5。"
+    },
+    {
+      "id": "7.2:M03:V01",
+      "parentId": "M03",
+      "slot": 1,
+      "params": {
+        "k": 3,
+        "a": 1
+      },
+      "skill": "separable-log-absolute-exponent",
+      "type": "number",
+      "stem": "微分方程 y′=(3)x²y 满足 y(0)=1。若 y(1)=(1)e^A，求 A。",
+      "options": [],
+      "answer": "1",
+      "hints": [
+        "初值为正，分离变量得 dy/y=kx²dx。",
+        "积分时取对数绝对值：ln|y|=kx³/3+C。"
+      ],
+      "solution": [
+        "ln|y(1)|−ln|y(0)|=k/3。",
+        "由 y(1)=a e^A 得 A=k/3=1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "3/2",
+          "why": "把 x² 的积分误写成 x³/2。"
+        },
+        {
+          "wrong": "3",
+          "why": "忘记对 x² 积分要除以 3。"
+        }
+      ],
+      "pet": "分离变量后取对数要写 ln|y|，再由初值确定所在分支。",
+      "check": "独立验算：ln(y(1)/a)=k/3=A，所以 A=1。"
+    },
+    {
+      "id": "7.2:M03:V02",
+      "parentId": "M03",
+      "slot": 2,
+      "params": {
+        "k": 6,
+        "a": 2
+      },
+      "skill": "separable-log-absolute-exponent",
+      "type": "number",
+      "stem": "微分方程 y′=(6)x²y 满足 y(0)=2。若 y(1)=(2)e^A，求 A。",
+      "options": [],
+      "answer": "2",
+      "hints": [
+        "初值为正，分离变量得 dy/y=kx²dx。",
+        "积分时取对数绝对值：ln|y|=kx³/3+C。"
+      ],
+      "solution": [
+        "ln|y(1)|−ln|y(0)|=k/3。",
+        "由 y(1)=a e^A 得 A=k/3=2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "3",
+          "why": "把 x² 的积分误写成 x³/2。"
+        },
+        {
+          "wrong": "6",
+          "why": "忘记对 x² 积分要除以 3。"
+        }
+      ],
+      "pet": "分离变量后取对数要写 ln|y|，再由初值确定所在分支。",
+      "check": "独立验算：ln(y(1)/a)=k/3=A，所以 A=2。"
+    },
+    {
+      "id": "7.2:M03:V03",
+      "parentId": "M03",
+      "slot": 3,
+      "params": {
+        "k": "3/2",
+        "a": "1/2"
+      },
+      "skill": "separable-log-absolute-exponent",
+      "type": "number",
+      "stem": "微分方程 y′=(3/2)x²y 满足 y(0)=1/2。若 y(1)=(1/2)e^A，求 A。",
+      "options": [],
+      "answer": "1/2",
+      "hints": [
+        "初值为正，分离变量得 dy/y=kx²dx。",
+        "积分时取对数绝对值：ln|y|=kx³/3+C。"
+      ],
+      "solution": [
+        "ln|y(1)|−ln|y(0)|=k/3。",
+        "由 y(1)=a e^A 得 A=k/3=1/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "3/4",
+          "why": "把 x² 的积分误写成 x³/2。"
+        },
+        {
+          "wrong": "3/2",
+          "why": "忘记对 x² 积分要除以 3。"
+        }
+      ],
+      "pet": "分离变量后取对数要写 ln|y|，再由初值确定所在分支。",
+      "check": "独立验算：ln(y(1)/a)=k/3=A，所以 A=1/2。"
+    },
+    {
+      "id": "7.2:M03:V04",
+      "parentId": "M03",
+      "slot": 4,
+      "params": {
+        "k": 9,
+        "a": 3
+      },
+      "skill": "separable-log-absolute-exponent",
+      "type": "number",
+      "stem": "微分方程 y′=(9)x²y 满足 y(0)=3。若 y(1)=(3)e^A，求 A。",
+      "options": [],
+      "answer": "3",
+      "hints": [
+        "初值为正，分离变量得 dy/y=kx²dx。",
+        "积分时取对数绝对值：ln|y|=kx³/3+C。"
+      ],
+      "solution": [
+        "ln|y(1)|−ln|y(0)|=k/3。",
+        "由 y(1)=a e^A 得 A=k/3=3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "9/2",
+          "why": "把 x² 的积分误写成 x³/2。"
+        },
+        {
+          "wrong": "9",
+          "why": "忘记对 x² 积分要除以 3。"
+        }
+      ],
+      "pet": "分离变量后取对数要写 ln|y|，再由初值确定所在分支。",
+      "check": "独立验算：ln(y(1)/a)=k/3=A，所以 A=3。"
+    },
+    {
+      "id": "7.2:M03:V05",
+      "parentId": "M03",
+      "slot": 5,
+      "params": {
+        "k": "3/4",
+        "a": "3/2"
+      },
+      "skill": "separable-log-absolute-exponent",
+      "type": "number",
+      "stem": "微分方程 y′=(3/4)x²y 满足 y(0)=3/2。若 y(1)=(3/2)e^A，求 A。",
+      "options": [],
+      "answer": "1/4",
+      "hints": [
+        "初值为正，分离变量得 dy/y=kx²dx。",
+        "积分时取对数绝对值：ln|y|=kx³/3+C。"
+      ],
+      "solution": [
+        "ln|y(1)|−ln|y(0)|=k/3。",
+        "由 y(1)=a e^A 得 A=k/3=1/4。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "3/8",
+          "why": "把 x² 的积分误写成 x³/2。"
+        },
+        {
+          "wrong": "3/4",
+          "why": "忘记对 x² 积分要除以 3。"
+        }
+      ],
+      "pet": "分离变量后取对数要写 ln|y|，再由初值确定所在分支。",
+      "check": "独立验算：ln(y(1)/a)=k/3=A，所以 A=1/4。"
+    },
+    {
+      "id": "7.2:M03:V06",
+      "parentId": "M03",
+      "slot": 6,
+      "params": {
+        "k": 12,
+        "a": 2
+      },
+      "skill": "separable-log-absolute-exponent",
+      "type": "number",
+      "stem": "微分方程 y′=(12)x²y 满足 y(0)=2。若 y(1)=(2)e^A，求 A。",
+      "options": [],
+      "answer": "4",
+      "hints": [
+        "初值为正，分离变量得 dy/y=kx²dx。",
+        "积分时取对数绝对值：ln|y|=kx³/3+C。"
+      ],
+      "solution": [
+        "ln|y(1)|−ln|y(0)|=k/3。",
+        "由 y(1)=a e^A 得 A=k/3=4。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "6",
+          "why": "把 x² 的积分误写成 x³/2。"
+        },
+        {
+          "wrong": "12",
+          "why": "忘记对 x² 积分要除以 3。"
+        }
+      ],
+      "pet": "分离变量后取对数要写 ln|y|，再由初值确定所在分支。",
+      "check": "独立验算：ln(y(1)/a)=k/3=A，所以 A=4。"
+    },
+    {
+      "id": "7.2:M04:V01",
+      "parentId": "M04",
+      "slot": 1,
+      "params": {
+        "a": 1,
+        "b": 1,
+        "k": 1
+      },
+      "skill": "separable-implicit-constant-cubic",
+      "type": "number",
+      "stem": "微分方程 y′=(1)x/(1+y²) 的隐式通解为 y+y³/3−(1)x²/2=C。若一条解曲线经过点 (1,1)，求 C。",
+      "options": [],
+      "answer": "5/6",
+      "hints": [
+        "把已知点的横、纵坐标代入隐式通解。",
+        "分别计算 b+b³/3 与 ka²/2，再相减。"
+      ],
+      "solution": [
+        "C=b+b³/3−ka²/2。",
+        "代入得 C=5/6。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "3/2",
+          "why": "积分 1+y² 时漏掉 y³/3 的分母 3。"
+        },
+        {
+          "wrong": "1/3",
+          "why": "积分 kx dx 时漏掉 x²/2 的分母 2。"
+        }
+      ],
+      "pet": "隐式通解定常数时，要把点的两个坐标都代入，不能只代一个。",
+      "check": "独立验算：b+b³/3−ka²/2=5/6。"
+    },
+    {
+      "id": "7.2:M04:V02",
+      "parentId": "M04",
+      "slot": 2,
+      "params": {
+        "a": 2,
+        "b": 2,
+        "k": 1
+      },
+      "skill": "separable-implicit-constant-cubic",
+      "type": "number",
+      "stem": "微分方程 y′=(1)x/(1+y²) 的隐式通解为 y+y³/3−(1)x²/2=C。若一条解曲线经过点 (2,2)，求 C。",
+      "options": [],
+      "answer": "8/3",
+      "hints": [
+        "把已知点的横、纵坐标代入隐式通解。",
+        "分别计算 b+b³/3 与 ka²/2，再相减。"
+      ],
+      "solution": [
+        "C=b+b³/3−ka²/2。",
+        "代入得 C=8/3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "8",
+          "why": "积分 1+y² 时漏掉 y³/3 的分母 3。"
+        },
+        {
+          "wrong": "2/3",
+          "why": "积分 kx dx 时漏掉 x²/2 的分母 2。"
+        }
+      ],
+      "pet": "隐式通解定常数时，要把点的两个坐标都代入，不能只代一个。",
+      "check": "独立验算：b+b³/3−ka²/2=8/3。"
+    },
+    {
+      "id": "7.2:M04:V03",
+      "parentId": "M04",
+      "slot": 3,
+      "params": {
+        "a": "1/2",
+        "b": 1,
+        "k": 3
+      },
+      "skill": "separable-implicit-constant-cubic",
+      "type": "number",
+      "stem": "微分方程 y′=(3)x/(1+y²) 的隐式通解为 y+y³/3−(3)x²/2=C。若一条解曲线经过点 (1/2,1)，求 C。",
+      "options": [],
+      "answer": "23/24",
+      "hints": [
+        "把已知点的横、纵坐标代入隐式通解。",
+        "分别计算 b+b³/3 与 ka²/2，再相减。"
+      ],
+      "solution": [
+        "C=b+b³/3−ka²/2。",
+        "代入得 C=23/24。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "13/8",
+          "why": "积分 1+y² 时漏掉 y³/3 的分母 3。"
+        },
+        {
+          "wrong": "7/12",
+          "why": "积分 kx dx 时漏掉 x²/2 的分母 2。"
+        }
+      ],
+      "pet": "隐式通解定常数时，要把点的两个坐标都代入，不能只代一个。",
+      "check": "独立验算：b+b³/3−ka²/2=23/24。"
+    },
+    {
+      "id": "7.2:M04:V04",
+      "parentId": "M04",
+      "slot": 4,
+      "params": {
+        "a": 3,
+        "b": 1,
+        "k": 2
+      },
+      "skill": "separable-implicit-constant-cubic",
+      "type": "number",
+      "stem": "微分方程 y′=(2)x/(1+y²) 的隐式通解为 y+y³/3−(2)x²/2=C。若一条解曲线经过点 (3,1)，求 C。",
+      "options": [],
+      "answer": "-23/3",
+      "hints": [
+        "把已知点的横、纵坐标代入隐式通解。",
+        "分别计算 b+b³/3 与 ka²/2，再相减。"
+      ],
+      "solution": [
+        "C=b+b³/3−ka²/2。",
+        "代入得 C=-23/3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-7",
+          "why": "积分 1+y² 时漏掉 y³/3 的分母 3。"
+        },
+        {
+          "wrong": "-50/3",
+          "why": "积分 kx dx 时漏掉 x²/2 的分母 2。"
+        }
+      ],
+      "pet": "隐式通解定常数时，要把点的两个坐标都代入，不能只代一个。",
+      "check": "独立验算：b+b³/3−ka²/2=-23/3。"
+    },
+    {
+      "id": "7.2:M04:V05",
+      "parentId": "M04",
+      "slot": 5,
+      "params": {
+        "a": "3/2",
+        "b": 2,
+        "k": "1/2"
+      },
+      "skill": "separable-implicit-constant-cubic",
+      "type": "number",
+      "stem": "微分方程 y′=(1/2)x/(1+y²) 的隐式通解为 y+y³/3−(1/2)x²/2=C。若一条解曲线经过点 (3/2,2)，求 C。",
+      "options": [],
+      "answer": "197/48",
+      "hints": [
+        "把已知点的横、纵坐标代入隐式通解。",
+        "分别计算 b+b³/3 与 ka²/2，再相减。"
+      ],
+      "solution": [
+        "C=b+b³/3−ka²/2。",
+        "代入得 C=197/48。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "151/16",
+          "why": "积分 1+y² 时漏掉 y³/3 的分母 3。"
+        },
+        {
+          "wrong": "85/24",
+          "why": "积分 kx dx 时漏掉 x²/2 的分母 2。"
+        }
+      ],
+      "pet": "隐式通解定常数时，要把点的两个坐标都代入，不能只代一个。",
+      "check": "独立验算：b+b³/3−ka²/2=197/48。"
+    },
+    {
+      "id": "7.2:M04:V06",
+      "parentId": "M04",
+      "slot": 6,
+      "params": {
+        "a": 2,
+        "b": 3,
+        "k": 1
+      },
+      "skill": "separable-implicit-constant-cubic",
+      "type": "number",
+      "stem": "微分方程 y′=(1)x/(1+y²) 的隐式通解为 y+y³/3−(1)x²/2=C。若一条解曲线经过点 (2,3)，求 C。",
+      "options": [],
+      "answer": "10",
+      "hints": [
+        "把已知点的横、纵坐标代入隐式通解。",
+        "分别计算 b+b³/3 与 ka²/2，再相减。"
+      ],
+      "solution": [
+        "C=b+b³/3−ka²/2。",
+        "代入得 C=10。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "28",
+          "why": "积分 1+y² 时漏掉 y³/3 的分母 3。"
+        },
+        {
+          "wrong": "8",
+          "why": "积分 kx dx 时漏掉 x²/2 的分母 2。"
+        }
+      ],
+      "pet": "隐式通解定常数时，要把点的两个坐标都代入，不能只代一个。",
+      "check": "独立验算：b+b³/3−ka²/2=10。"
+    },
+    {
+      "id": "7.2:M05:V01",
+      "parentId": "M05",
+      "slot": 1,
+      "params": {
+        "a": 1,
+        "b": 1,
+        "k": "1/4"
+      },
+      "skill": "separable-shifted-reciprocal-ivp",
+      "type": "number",
+      "stem": "微分方程 y′=(1/4)(y+(1))² 满足 y(0)=1，求 y(1)。",
+      "options": [],
+      "answer": "3",
+      "hints": [
+        "令 u=y+a，则 u′=ku²，且 u(0)=a+b>0。",
+        "分离变量得 −1/u=kx+C，所以 1/u(1)=1/(a+b)−k。"
+      ],
+      "solution": [
+        "y(1)+a=1/(1/(a+b)−k)。",
+        "y(1)=1/(1/(a+b)−k)−a=3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "4",
+          "why": "求出 y+a 后忘记减去 a。"
+        },
+        {
+          "wrong": "1/3",
+          "why": "分离积分后把 −k 的符号写反。"
+        }
+      ],
+      "pet": "平移变量能简化分离；除以 u² 会丢掉 u=0，非零初值已排除该分支。",
+      "check": "独立验算：1/(y(1)+a)=1/(a+b)−k，故 y(1)=3。"
+    },
+    {
+      "id": "7.2:M05:V02",
+      "parentId": "M05",
+      "slot": 2,
+      "params": {
+        "a": 2,
+        "b": 1,
+        "k": "1/6"
+      },
+      "skill": "separable-shifted-reciprocal-ivp",
+      "type": "number",
+      "stem": "微分方程 y′=(1/6)(y+(2))² 满足 y(0)=1，求 y(1)。",
+      "options": [],
+      "answer": "4",
+      "hints": [
+        "令 u=y+a，则 u′=ku²，且 u(0)=a+b>0。",
+        "分离变量得 −1/u=kx+C，所以 1/u(1)=1/(a+b)−k。"
+      ],
+      "solution": [
+        "y(1)+a=1/(1/(a+b)−k)。",
+        "y(1)=1/(1/(a+b)−k)−a=4。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "6",
+          "why": "求出 y+a 后忘记减去 a。"
+        },
+        {
+          "wrong": "0",
+          "why": "分离积分后把 −k 的符号写反。"
+        }
+      ],
+      "pet": "平移变量能简化分离；除以 u² 会丢掉 u=0，非零初值已排除该分支。",
+      "check": "独立验算：1/(y(1)+a)=1/(a+b)−k，故 y(1)=4。"
+    },
+    {
+      "id": "7.2:M05:V03",
+      "parentId": "M05",
+      "slot": 3,
+      "params": {
+        "a": "1/2",
+        "b": "1/2",
+        "k": "1/3"
+      },
+      "skill": "separable-shifted-reciprocal-ivp",
+      "type": "number",
+      "stem": "微分方程 y′=(1/3)(y+(1/2))² 满足 y(0)=1/2，求 y(1)。",
+      "options": [],
+      "answer": "1",
+      "hints": [
+        "令 u=y+a，则 u′=ku²，且 u(0)=a+b>0。",
+        "分离变量得 −1/u=kx+C，所以 1/u(1)=1/(a+b)−k。"
+      ],
+      "solution": [
+        "y(1)+a=1/(1/(a+b)−k)。",
+        "y(1)=1/(1/(a+b)−k)−a=1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "3/2",
+          "why": "求出 y+a 后忘记减去 a。"
+        },
+        {
+          "wrong": "1/4",
+          "why": "分离积分后把 −k 的符号写反。"
+        }
+      ],
+      "pet": "平移变量能简化分离；除以 u² 会丢掉 u=0，非零初值已排除该分支。",
+      "check": "独立验算：1/(y(1)+a)=1/(a+b)−k，故 y(1)=1。"
+    },
+    {
+      "id": "7.2:M05:V04",
+      "parentId": "M05",
+      "slot": 4,
+      "params": {
+        "a": 3,
+        "b": 2,
+        "k": "1/10"
+      },
+      "skill": "separable-shifted-reciprocal-ivp",
+      "type": "number",
+      "stem": "微分方程 y′=(1/10)(y+(3))² 满足 y(0)=2，求 y(1)。",
+      "options": [],
+      "answer": "7",
+      "hints": [
+        "令 u=y+a，则 u′=ku²，且 u(0)=a+b>0。",
+        "分离变量得 −1/u=kx+C，所以 1/u(1)=1/(a+b)−k。"
+      ],
+      "solution": [
+        "y(1)+a=1/(1/(a+b)−k)。",
+        "y(1)=1/(1/(a+b)−k)−a=7。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "10",
+          "why": "求出 y+a 后忘记减去 a。"
+        },
+        {
+          "wrong": "1/3",
+          "why": "分离积分后把 −k 的符号写反。"
+        }
+      ],
+      "pet": "平移变量能简化分离；除以 u² 会丢掉 u=0，非零初值已排除该分支。",
+      "check": "独立验算：1/(y(1)+a)=1/(a+b)−k，故 y(1)=7。"
+    },
+    {
+      "id": "7.2:M05:V05",
+      "parentId": "M05",
+      "slot": 5,
+      "params": {
+        "a": "3/2",
+        "b": 1,
+        "k": "1/5"
+      },
+      "skill": "separable-shifted-reciprocal-ivp",
+      "type": "number",
+      "stem": "微分方程 y′=(1/5)(y+(3/2))² 满足 y(0)=1，求 y(1)。",
+      "options": [],
+      "answer": "7/2",
+      "hints": [
+        "令 u=y+a，则 u′=ku²，且 u(0)=a+b>0。",
+        "分离变量得 −1/u=kx+C，所以 1/u(1)=1/(a+b)−k。"
+      ],
+      "solution": [
+        "y(1)+a=1/(1/(a+b)−k)。",
+        "y(1)=1/(1/(a+b)−k)−a=7/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "5",
+          "why": "求出 y+a 后忘记减去 a。"
+        },
+        {
+          "wrong": "1/6",
+          "why": "分离积分后把 −k 的符号写反。"
+        }
+      ],
+      "pet": "平移变量能简化分离；除以 u² 会丢掉 u=0，非零初值已排除该分支。",
+      "check": "独立验算：1/(y(1)+a)=1/(a+b)−k，故 y(1)=7/2。"
+    },
+    {
+      "id": "7.2:M05:V06",
+      "parentId": "M05",
+      "slot": 6,
+      "params": {
+        "a": 2,
+        "b": 2,
+        "k": "1/8"
+      },
+      "skill": "separable-shifted-reciprocal-ivp",
+      "type": "number",
+      "stem": "微分方程 y′=(1/8)(y+(2))² 满足 y(0)=2，求 y(1)。",
+      "options": [],
+      "answer": "6",
+      "hints": [
+        "令 u=y+a，则 u′=ku²，且 u(0)=a+b>0。",
+        "分离变量得 −1/u=kx+C，所以 1/u(1)=1/(a+b)−k。"
+      ],
+      "solution": [
+        "y(1)+a=1/(1/(a+b)−k)。",
+        "y(1)=1/(1/(a+b)−k)−a=6。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "8",
+          "why": "求出 y+a 后忘记减去 a。"
+        },
+        {
+          "wrong": "2/3",
+          "why": "分离积分后把 −k 的符号写反。"
+        }
+      ],
+      "pet": "平移变量能简化分离；除以 u² 会丢掉 u=0，非零初值已排除该分支。",
+      "check": "独立验算：1/(y(1)+a)=1/(a+b)−k，故 y(1)=6。"
+    },
+    {
+      "id": "7.2:M06:V01",
+      "parentId": "M06",
+      "slot": 1,
+      "params": {
+        "V0": 10,
+        "S0": 5,
+        "T": 5
+      },
+      "skill": "separable-mixing-variable-volume",
+      "type": "number",
+      "stem": "一容器最初含 10 升盐水，其中含盐 5 千克。以 3 升/分钟注入净水，同时以 2 升/分钟抽出混合均匀的盐水。求 5 分钟后容器中的含盐量，单位千克。",
+      "options": [],
+      "answer": "20/9",
+      "hints": [
+        "时刻 t 的容积为 V(t)=V₀+t，盐量 S(t) 满足 S′=−2S/(V₀+t)。",
+        "分离变量得 dS/S=−2dt/(V₀+t)，积分并利用 S(0)=S₀。"
+      ],
+      "solution": [
+        "S(t)=S₀V₀²/(V₀+t)²。",
+        "S(T)=S₀V₀²/(V₀+T)²=20/9 千克。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "10/3",
+          "why": "把容积比的指数 2 误写成 1。"
+        },
+        {
+          "wrong": "15/2",
+          "why": "把容积比 V₀/(V₀+t) 写反。"
+        }
+      ],
+      "pet": "变容积混合问题先写净盐变化率，再分离变量，注意指数由进出流量差决定。",
+      "check": "独立验算：S(T)/S₀=[V₀/(V₀+T)]²，所以 S(T)=20/9 千克。"
+    },
+    {
+      "id": "7.2:M06:V02",
+      "parentId": "M06",
+      "slot": 2,
+      "params": {
+        "V0": 20,
+        "S0": 8,
+        "T": 10
+      },
+      "skill": "separable-mixing-variable-volume",
+      "type": "number",
+      "stem": "一容器最初含 20 升盐水，其中含盐 8 千克。以 3 升/分钟注入净水，同时以 2 升/分钟抽出混合均匀的盐水。求 10 分钟后容器中的含盐量，单位千克。",
+      "options": [],
+      "answer": "32/9",
+      "hints": [
+        "时刻 t 的容积为 V(t)=V₀+t，盐量 S(t) 满足 S′=−2S/(V₀+t)。",
+        "分离变量得 dS/S=−2dt/(V₀+t)，积分并利用 S(0)=S₀。"
+      ],
+      "solution": [
+        "S(t)=S₀V₀²/(V₀+t)²。",
+        "S(T)=S₀V₀²/(V₀+T)²=32/9 千克。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "16/3",
+          "why": "把容积比的指数 2 误写成 1。"
+        },
+        {
+          "wrong": "12",
+          "why": "把容积比 V₀/(V₀+t) 写反。"
+        }
+      ],
+      "pet": "变容积混合问题先写净盐变化率，再分离变量，注意指数由进出流量差决定。",
+      "check": "独立验算：S(T)/S₀=[V₀/(V₀+T)]²，所以 S(T)=32/9 千克。"
+    },
+    {
+      "id": "7.2:M06:V03",
+      "parentId": "M06",
+      "slot": 3,
+      "params": {
+        "V0": 5,
+        "S0": 3,
+        "T": 5
+      },
+      "skill": "separable-mixing-variable-volume",
+      "type": "number",
+      "stem": "一容器最初含 5 升盐水，其中含盐 3 千克。以 3 升/分钟注入净水，同时以 2 升/分钟抽出混合均匀的盐水。求 5 分钟后容器中的含盐量，单位千克。",
+      "options": [],
+      "answer": "3/4",
+      "hints": [
+        "时刻 t 的容积为 V(t)=V₀+t，盐量 S(t) 满足 S′=−2S/(V₀+t)。",
+        "分离变量得 dS/S=−2dt/(V₀+t)，积分并利用 S(0)=S₀。"
+      ],
+      "solution": [
+        "S(t)=S₀V₀²/(V₀+t)²。",
+        "S(T)=S₀V₀²/(V₀+T)²=3/4 千克。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "3/2",
+          "why": "把容积比的指数 2 误写成 1。"
+        },
+        {
+          "wrong": "6",
+          "why": "把容积比 V₀/(V₀+t) 写反。"
+        }
+      ],
+      "pet": "变容积混合问题先写净盐变化率，再分离变量，注意指数由进出流量差决定。",
+      "check": "独立验算：S(T)/S₀=[V₀/(V₀+T)]²，所以 S(T)=3/4 千克。"
+    },
+    {
+      "id": "7.2:M06:V04",
+      "parentId": "M06",
+      "slot": 4,
+      "params": {
+        "V0": 15,
+        "S0": 6,
+        "T": 5
+      },
+      "skill": "separable-mixing-variable-volume",
+      "type": "number",
+      "stem": "一容器最初含 15 升盐水，其中含盐 6 千克。以 3 升/分钟注入净水，同时以 2 升/分钟抽出混合均匀的盐水。求 5 分钟后容器中的含盐量，单位千克。",
+      "options": [],
+      "answer": "27/8",
+      "hints": [
+        "时刻 t 的容积为 V(t)=V₀+t，盐量 S(t) 满足 S′=−2S/(V₀+t)。",
+        "分离变量得 dS/S=−2dt/(V₀+t)，积分并利用 S(0)=S₀。"
+      ],
+      "solution": [
+        "S(t)=S₀V₀²/(V₀+t)²。",
+        "S(T)=S₀V₀²/(V₀+T)²=27/8 千克。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "9/2",
+          "why": "把容积比的指数 2 误写成 1。"
+        },
+        {
+          "wrong": "8",
+          "why": "把容积比 V₀/(V₀+t) 写反。"
+        }
+      ],
+      "pet": "变容积混合问题先写净盐变化率，再分离变量，注意指数由进出流量差决定。",
+      "check": "独立验算：S(T)/S₀=[V₀/(V₀+T)]²，所以 S(T)=27/8 千克。"
+    },
+    {
+      "id": "7.2:M06:V05",
+      "parentId": "M06",
+      "slot": 5,
+      "params": {
+        "V0": 10,
+        "S0": 9,
+        "T": 10
+      },
+      "skill": "separable-mixing-variable-volume",
+      "type": "number",
+      "stem": "一容器最初含 10 升盐水，其中含盐 9 千克。以 3 升/分钟注入净水，同时以 2 升/分钟抽出混合均匀的盐水。求 10 分钟后容器中的含盐量，单位千克。",
+      "options": [],
+      "answer": "9/4",
+      "hints": [
+        "时刻 t 的容积为 V(t)=V₀+t，盐量 S(t) 满足 S′=−2S/(V₀+t)。",
+        "分离变量得 dS/S=−2dt/(V₀+t)，积分并利用 S(0)=S₀。"
+      ],
+      "solution": [
+        "S(t)=S₀V₀²/(V₀+t)²。",
+        "S(T)=S₀V₀²/(V₀+T)²=9/4 千克。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "9/2",
+          "why": "把容积比的指数 2 误写成 1。"
+        },
+        {
+          "wrong": "18",
+          "why": "把容积比 V₀/(V₀+t) 写反。"
+        }
+      ],
+      "pet": "变容积混合问题先写净盐变化率，再分离变量，注意指数由进出流量差决定。",
+      "check": "独立验算：S(T)/S₀=[V₀/(V₀+T)]²，所以 S(T)=9/4 千克。"
+    },
+    {
+      "id": "7.2:M06:V06",
+      "parentId": "M06",
+      "slot": 6,
+      "params": {
+        "V0": 20,
+        "S0": 5,
+        "T": 20
+      },
+      "skill": "separable-mixing-variable-volume",
+      "type": "number",
+      "stem": "一容器最初含 20 升盐水，其中含盐 5 千克。以 3 升/分钟注入净水，同时以 2 升/分钟抽出混合均匀的盐水。求 20 分钟后容器中的含盐量，单位千克。",
+      "options": [],
+      "answer": "5/4",
+      "hints": [
+        "时刻 t 的容积为 V(t)=V₀+t，盐量 S(t) 满足 S′=−2S/(V₀+t)。",
+        "分离变量得 dS/S=−2dt/(V₀+t)，积分并利用 S(0)=S₀。"
+      ],
+      "solution": [
+        "S(t)=S₀V₀²/(V₀+t)²。",
+        "S(T)=S₀V₀²/(V₀+T)²=5/4 千克。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "5/2",
+          "why": "把容积比的指数 2 误写成 1。"
+        },
+        {
+          "wrong": "10",
+          "why": "把容积比 V₀/(V₀+t) 写反。"
+        }
+      ],
+      "pet": "变容积混合问题先写净盐变化率，再分离变量，注意指数由进出流量差决定。",
+      "check": "独立验算：S(T)/S₀=[V₀/(V₀+T)]²，所以 S(T)=5/4 千克。"
+    }
+  ]
+}

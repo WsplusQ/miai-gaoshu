@@ -1,0 +1,444 @@
+{
+  "sectionId": "9.4",
+  "questions": [
+    {
+      "id": "N10",
+      "category": "概念辨析",
+      "level": "L2",
+      "skill": "chain-single-abstract-square",
+      "requires": [
+        "N01"
+      ],
+      "type": "choice",
+      "stem": "设z=f(x²−y²)，其中f可微，则∂z/∂x等于哪一项？",
+      "options": [
+        {
+          "text": "2x f′(x²−y²)",
+          "why": "对：令u=x²−y²，z_x=f′(u)u_x=2x f′(u)。"
+        },
+        {
+          "text": "−2y f′(x²−y²)",
+          "why": "错：那是∂z/∂y。"
+        },
+        {
+          "text": "2x f′(2x)",
+          "why": "错：f′里的自变量应是整个u=x²−y²。"
+        },
+        {
+          "text": "f′(x²−y²)",
+          "why": "错：漏掉内层对x的导数2x。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "令u=x²−y²，z=f(u)。",
+        "z_x=f′(u)·u_x，u_x=2x。"
+      ],
+      "solution": [
+        "u=x²−y²，u_x=2x。",
+        "z_x=f′(u)×2x=2x f′(x²−y²)。",
+        "第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "漏内层导数",
+          "why": "必须乘2x。"
+        },
+        {
+          "wrong": "与z_y混淆",
+          "why": "z_y=f′·(−2y)。"
+        }
+      ],
+      "pet": "u=x²−y²，u_x=2x，所以z_x=2x f′(u)。",
+      "check": "独立验证：取f(u)=u，z=x²−y²，z_x=2x；公式2x×1=2x，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §9.4 抽象单变量复合函数（PDF p.83–89 / 书页76–82）",
+        "solutionRef": "教材链式法则",
+        "solutionMode": "依据教材方法独立辨析并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N11",
+      "category": "概念辨析",
+      "level": "L2",
+      "skill": "chain-abstract-two-slots",
+      "requires": [
+        "N05",
+        "N08"
+      ],
+      "type": "choice",
+      "stem": "设z=f(u,v)，u=x+y，v=xy，f具有连续偏导，则∂z/∂x等于哪一项？",
+      "options": [
+        {
+          "text": "f_1(x+y,xy)+y f_2(x+y,xy)",
+          "why": "对：z_x=f_u u_x+f_v v_x=f_1×1+f_2×y。"
+        },
+        {
+          "text": "f_1+f_2",
+          "why": "错：漏掉v_x=y这个内侧因子。"
+        },
+        {
+          "text": "f_1+y f_2+xy",
+          "why": "错：多加了xy，公式里没有额外项。"
+        },
+        {
+          "text": "x f_1+y f_2",
+          "why": "错：u_x=1不是x；v_x=y。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "u_x=1，v_x=y。",
+        "写f_1表示对第一个位置u的偏导，f_2表示对第二个位置v的偏导。"
+      ],
+      "solution": [
+        "z_x=f_1·u_x+f_2·v_x。",
+        "u_x=1，v_x=y。",
+        "z_x=f_1+y f_2，第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "漏y",
+          "why": "v=xy对x的偏导是y。"
+        },
+        {
+          "wrong": "漏u路径",
+          "why": "f_1项不可少。"
+        }
+      ],
+      "pet": "两条路：f_1×1 + f_2×y = f_1+y f_2。",
+      "check": "独立验证：取f(u,v)=u+2v，z=x+y+2xy，z_x=1+2y；f_1+y f_2=1+2y，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §9.4 抽象复合函数一阶偏导（PDF p.83–89 / 书页76–82）",
+        "solutionRef": "教材抽象函数链式法则",
+        "solutionMode": "依据教材方法独立辨析并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N12",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "chain-abstract-values-linear",
+      "requires": [
+        "N08"
+      ],
+      "type": "number",
+      "stem": "设z=f(u,v)，u=x+y，v=x−y，已知f_1(1,0)=2，f_2(1,0)=3。求在u=1，v=0对应点处∂z/∂x的值。",
+      "options": [],
+      "answer": "5",
+      "hints": [
+        "u_x=1，v_x=1。",
+        "z_x=f_1×1+f_2×1。"
+      ],
+      "solution": [
+        "z_x=f_1(u,v)·1+f_2(u,v)·1。",
+        "在u=1，v=0：z_x=2+3=5。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "−1",
+          "why": "把v_x当作−1；v_x=1，结果5。"
+        },
+        {
+          "wrong": "2",
+          "why": "漏f_2项；总和5。"
+        }
+      ],
+      "pet": "z_x=f_1+f_2=2+3=5。",
+      "check": "独立验证：u_x=1,v_x=1，故z_x=2×1+3×1=5，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §9.4 抽象复合函数偏导（PDF p.83–89 / 书页76–82）",
+        "solutionRef": "教材链式法则",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N13",
+      "category": "基础题",
+      "level": "L3",
+      "skill": "chain-abstract-second-mixed",
+      "requires": [
+        "N11"
+      ],
+      "type": "number",
+      "stem": "设z=f(xy)，其中f二阶可导，且f′(1)=3，f″(1)=6。求z_xy(1,1)（先对x再对y）。",
+      "options": [],
+      "answer": "9",
+      "hints": [
+        "z_x=y f′(xy)。",
+        "再对y求导：z_xy=f′(xy)+xy f″(xy)。"
+      ],
+      "solution": [
+        "z_x=y f′(xy)。",
+        "z_xy=f′(xy)+y·f″(xy)·x=f′(xy)+xy f″(xy)。",
+        "在(1,1)：3+1×1×6=9。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "6",
+          "why": "漏掉前项f′(xy)=3；结果为9。"
+        },
+        {
+          "wrong": "15",
+          "why": "把两项相加符号或乘积算错；3+6=9。"
+        }
+      ],
+      "pet": "z_x=y f′(xy)，再对y得f′+xy f″，代值得3+6=9。",
+      "check": "独立验证：z_x=y f′(xy)，对y用乘积法则得f′(xy)+xy f″(xy)，在(1,1)=3+1×6=9，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §9.4 抽象复合函数二阶混合偏导（PDF p.83–89 / 书页76–82）",
+        "solutionRef": "教材抽象函数求导",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N14",
+      "category": "概念辨析",
+      "level": "L2",
+      "skill": "chain-abstract-shift-second",
+      "requires": [
+        "N10"
+      ],
+      "type": "choice",
+      "stem": "设z=f(x+y)，f二阶可导，则∂²z/∂x²等于哪一项？",
+      "options": [
+        {
+          "text": "f″(x+y)",
+          "why": "对：z_x=f′(x+y)，再对x求导得f″(x+y)。"
+        },
+        {
+          "text": "2f″(x+y)",
+          "why": "错：内层x+y对x导数1，不产生因子2。"
+        },
+        {
+          "text": "f″(x+y)+f′(x+y)",
+          "why": "错：没有额外f′项。"
+        },
+        {
+          "text": "f′(x+y)",
+          "why": "错：那是一阶偏导z_x。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "先求z_x=f′(x+y)。",
+        "再对x求导一次。"
+      ],
+      "solution": [
+        "z_x=f′(x+y)×1=f′(x+y)。",
+        "z_xx=f″(x+y)×1=f″(x+y)。",
+        "第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "多乘2",
+          "why": "内层导数为1。"
+        },
+        {
+          "wrong": "停在f′",
+          "why": "那是z_x不是z_xx。"
+        }
+      ],
+      "pet": "每求一次x都只多一个f′阶数：z_xx=f″(x+y)。",
+      "check": "独立验证：取f(t)=t³，z=(x+y)³，z_xx=6(x+y)；f″=6(x+y)，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §9.4 抽象复合函数二阶偏导（PDF p.83–89 / 书页76–82）",
+        "solutionRef": "教材链式法则",
+        "solutionMode": "依据教材方法独立辨析并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N15",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "chain-cube-shift-mixed",
+      "requires": [
+        "N14"
+      ],
+      "type": "number",
+      "stem": "设z=(x+2y)³，求z_xy(0,1)。",
+      "options": [],
+      "answer": "24",
+      "hints": [
+        "令u=x+2y，z_x=3u²，z_y=6u²。",
+        "z_x=3u²，再对y：3×2u×2=12u。"
+      ],
+      "solution": [
+        "z_x=3(x+2y)²。",
+        "z_xy=3×2(x+2y)×2=12(x+2y)。",
+        "在(0,1)：12×2=24。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "12",
+          "why": "漏乘内层y导数2；12u在u=2为24。"
+        },
+        {
+          "wrong": "6",
+          "why": "只求一层或系数错；结果24。"
+        }
+      ],
+      "pet": "z_x=3u²，对y求导乘2u_y=4u，得12u，u=2时24。",
+      "check": "独立验证：展开后混合偏导与公式z_xy=12(x+2y)一致，代(0,1)=24，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §9.4 复合函数混合偏导（PDF p.83–89 / 书页76–82）",
+        "solutionRef": "教材链式法则",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N16",
+      "category": "概念辨析",
+      "level": "L2",
+      "skill": "chain-same-variable-two-slots",
+      "requires": [
+        "N08",
+        "N11"
+      ],
+      "type": "choice",
+      "stem": "设z=f(x²,x³)，f具有连续偏导，则dz/dx正确的是哪一项？",
+      "options": [
+        {
+          "text": "2x f_1(x²,x³)+3x² f_2(x²,x³)",
+          "why": "对：两条路径分别求偏导乘内层导数后相加。"
+        },
+        {
+          "text": "f′(x²)3x²",
+          "why": "错：这是把两个位置误当一个变量，漏掉第一位置贡献。"
+        },
+        {
+          "text": "2x f_1+3x² f_2+f",
+          "why": "错：多加了f本身。"
+        },
+        {
+          "text": "3x² f_1+2x f_2",
+          "why": "错：f_1与f_2配错了导数，第一位置导数2x，第二位置3x²。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "两个插槽都依赖x，必须分别求导相加。",
+        "第一位置x²导数2x，第二位置x³导数3x²。"
+      ],
+      "solution": [
+        "z_x=f_1·(x²)′+f_2·(x³)′。",
+        "=2x f_1(x²,x³)+3x² f_2(x²,x³)。",
+        "第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "只写一个f′",
+          "why": "两个位置是不同变量。"
+        },
+        {
+          "wrong": "系数配错",
+          "why": "f_1配2x，f_2配3x²。"
+        }
+      ],
+      "pet": "两个插槽都依赖x：f_1·2x + f_2·3x²。",
+      "check": "独立验证：取f(u,v)=u+v，z=x²+x³，dz/dx=2x+3x²；公式f_1=f_2=1得2x+3x²，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §9.4 同变量双插槽抽象函数求导（PDF p.83–89 / 书页76–82）",
+        "solutionRef": "教材链式法则",
+        "solutionMode": "依据教材方法独立辨析并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N17",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "chain-differential-invariance-linear",
+      "requires": [
+        "N08"
+      ],
+      "type": "number",
+      "stem": "设z=u³+v，u=x−y，v=xy。在点(1,1)处的全微分为dz=A dx+B dy，求A+B。",
+      "options": [],
+      "answer": "2",
+      "hints": [
+        "z_u=3u²，z_v=1；u_x=1，u_y=−1；v_x=y，v_y=x。",
+        "在(1,1)：u=0，v=1。"
+      ],
+      "solution": [
+        "z_x=3u²·1+1·y，在(1,1)u=0,y=1得A=1。",
+        "z_y=3u²·(−1)+1·x，在(1,1)得B=1。",
+        "A+B=2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "0",
+          "why": "误以为u=0使全部为0；v路径贡献各1。"
+        },
+        {
+          "wrong": "1",
+          "why": "只算一个方向；A=B=1，和2。"
+        }
+      ],
+      "pet": "u=0使第一项消失，剩v_x=y=1、v_y=x=1，和2。",
+      "check": "独立验证：展开z=(x−y)³+xy，z_x=3(x−y)²+y在(1,1)=1，z_y=−3(x−y)²+x=1，和2，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §9.4 全微分形式不变性（PDF p.83–89 / 书页76–82）",
+        "solutionRef": "教材全微分形式不变性",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N18",
+      "category": "综合应用",
+      "level": "L3",
+      "skill": "chain-radial-laplacian-values",
+      "requires": [
+        "N10",
+        "N14"
+      ],
+      "type": "number",
+      "stem": "设z=f(x²+y²)，f二阶可导，且f′(1)=2，f″(1)=3。在点(1,0)处求z_xx+z_yy。",
+      "options": [],
+      "answer": "20",
+      "hints": [
+        "令u=x²+y²，z_x=2x f′，z_xx=2f′+4x² f″。",
+        "同理z_yy=2f′+4y² f″，相加得4f′+4(x²+y²)f″。"
+      ],
+      "solution": [
+        "z_xx=2f′(u)+4x² f″(u)，z_yy=2f′(u)+4y² f″(u)。",
+        "相加：4f′(u)+4(x²+y²)f″(u)。",
+        "在(1,0)：u=1，得4×2+4×1×3=8+12=20。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "8",
+          "why": "漏掉二阶项12；总和20。"
+        },
+        {
+          "wrong": "12",
+          "why": "漏掉一阶项8；总和20。"
+        }
+      ],
+      "pet": "拉普拉斯型：4f′(u)+4u f″(u)，代u=1得8+12=20。",
+      "check": "独立验证：对f(t)=t²，z=(x²+y²)²，z_xx=12x²+4y²，z_yy=4x²+12y²，和16(x²+y²)=16u；公式4f′+4u f″在f′=2u,f″=2时为8u+8u=16u，两者一致，方法吻合。本题条件代值20。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §9.4 抽象复合函数二阶偏导（PDF p.83–89 / 书页76–82）",
+        "solutionRef": "教材链式法则与二阶偏导",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    }
+  ]
+}

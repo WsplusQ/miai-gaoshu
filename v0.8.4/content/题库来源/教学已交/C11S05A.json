@@ -1,0 +1,551 @@
+{
+  "sectionId": "11.5",
+  "questions": [
+    {
+      "id": "N01",
+      "category": "概念辨析",
+      "level": "L1",
+      "skill": "surface-second-kind-orientation",
+      "requires": [],
+      "type": "choice",
+      "stem": "对坐标的曲面积分∬_Σ P dydz+Q dzdx+R dxdy与曲面的侧有什么关系？",
+      "options": [
+        {
+          "text": "改变曲面的侧，积分变号",
+          "why": "对：第二类曲面积分有方向性，反向取负。"
+        },
+        {
+          "text": "与侧无关",
+          "why": "错：与侧无关的是第一类对面积积分。"
+        },
+        {
+          "text": "只看面积大小，不看方向",
+          "why": "错：投影有正负，方向决定符号。"
+        },
+        {
+          "text": "上侧总为0",
+          "why": "错：上侧积分一般不为0。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "第二类曲面积分对应向量穿过曲面的通量。",
+        "法向反向，通量变号。"
+      ],
+      "solution": [
+        "对坐标曲面积分与侧有关，换侧变号。",
+        "第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "与侧无关",
+          "why": "混淆第一类与第二类。"
+        },
+        {
+          "wrong": "始终为正",
+          "why": "符号由方向与向量共同决定。"
+        }
+      ],
+      "pet": "第二类曲面积分有方向，换侧变号。",
+      "check": "独立验证：平面z=2上侧∬z dxdy=2，下侧为−2，第一项吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §11.5 对坐标的曲面积分概念（PDF p.220–229 / 书页213–222）",
+        "solutionRef": "教材第二类曲面积分定义",
+        "solutionMode": "依据教材定义独立辨析并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N02",
+      "category": "概念辨析",
+      "level": "L1",
+      "skill": "surface-second-kind-up-down-sign",
+      "requires": [
+        "N01"
+      ],
+      "type": "choice",
+      "stem": "设Σ为曲面z=z(x,y)上投影到D_xy的部分，把∬_Σ R(x,y,z)dxdy化为二重积分时，符号应如何确定？",
+      "options": [
+        {
+          "text": "取上侧时为正，取下侧时为负",
+          "why": "对：上侧法向z分量为正，下侧为负。"
+        },
+        {
+          "text": "取上侧时为负，取下侧时为正",
+          "why": "错：符号说反了。"
+        },
+        {
+          "text": "无论哪侧都取正",
+          "why": "错：第二类积分有方向性。"
+        },
+        {
+          "text": "符号只由R的正负决定",
+          "why": "错：侧的取向也决定符号。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "上侧法向朝上，与z轴正向夹角余弦为正。",
+        "换侧积分变号。"
+      ],
+      "solution": [
+        "z=z(x,y)时dxdy=R dxdy，上侧取+，下侧取−。",
+        "第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "上下都正",
+          "why": "忽略侧的方向性。"
+        },
+        {
+          "wrong": "符号说反",
+          "why": "上侧法向z分量正。"
+        }
+      ],
+      "pet": "dxdy在上侧取正，下侧取负。",
+      "check": "独立验证：z=2上侧积分2，下侧−2，第一项吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §11.5 第二类曲面积分计算（PDF p.220–229 / 书页213–222）",
+        "solutionRef": "教材投影符号规则",
+        "solutionMode": "依据教材方法独立辨析并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N03",
+      "category": "基础题",
+      "level": "L1",
+      "skill": "surface-second-kind-flat-up",
+      "requires": [
+        "N02"
+      ],
+      "type": "number",
+      "stem": "设Σ为平面z=2在正方形0≤x≤1,0≤y≤1上的上侧，求∬_Σ z dxdy。",
+      "options": [],
+      "answer": "2",
+      "hints": [
+        "上侧取正号。",
+        "z在曲面上恒为2，投影是单位正方形。"
+      ],
+      "solution": [
+        "∬_Σ z dxdy=+∬_D2dxdy。",
+        "=2×1=2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-2",
+          "why": "上侧应取正，负号是下侧。"
+        },
+        {
+          "wrong": "1",
+          "why": "被积函数z=2不能替换成1。"
+        }
+      ],
+      "pet": "上侧正，z=2，面积1，积2。",
+      "check": "独立验证：2×1=2，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §11.5 第二类曲面积分计算（PDF p.220–229 / 书页213–222）",
+        "solutionRef": "教材投影计算法",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N04",
+      "category": "基础题",
+      "level": "L1",
+      "skill": "surface-second-kind-flat-down",
+      "requires": [
+        "N03"
+      ],
+      "type": "number",
+      "stem": "设Σ为平面z=2在正方形0≤x≤1,0≤y≤1上的下侧，求∬_Σ z dxdy。",
+      "options": [],
+      "answer": "-2",
+      "hints": [
+        "下侧取负号。",
+        "投影积分大小为z×面积=2。"
+      ],
+      "solution": [
+        "∬_Σ z dxdy=−∬_D2dxdy。",
+        "=−2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "2",
+          "why": "漏下侧负号；下侧为−2。"
+        },
+        {
+          "wrong": "0",
+          "why": "下侧只是变号，不为0。"
+        }
+      ],
+      "pet": "下侧负，−2×1=−2。",
+      "check": "独立验证：与上侧反号，−2，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §11.5 第二类曲面积分计算（PDF p.220–229 / 书页213–222）",
+        "solutionRef": "教材投影计算法",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N05",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "surface-second-kind-slope-up",
+      "requires": [
+        "N02"
+      ],
+      "type": "number",
+      "stem": "设Σ为平面z=x在正方形0≤x≤1,0≤y≤1上的上侧，求∬_Σ z dxdy。",
+      "options": [],
+      "answer": "1/2",
+      "hints": [
+        "上侧取正。",
+        "把z换成x，积分区域为单位正方形。"
+      ],
+      "solution": [
+        "∬_Σ z dxdy=∬_D x dxdy。",
+        "=∫0¹x dx=1/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1",
+          "why": "误把z=x在方形上平均成1；平均为1/2。"
+        },
+        {
+          "wrong": "-1/2",
+          "why": "上侧取正；负号是下侧。"
+        }
+      ],
+      "pet": "上侧正，z=x，积出1/2。",
+      "check": "独立验证：∫0¹x dx=1/2，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §11.5 第二类曲面积分计算（PDF p.220–229 / 书页213–222）",
+        "solutionRef": "教材投影计算法",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N06",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "surface-second-kind-slope-down",
+      "requires": [
+        "N05"
+      ],
+      "type": "number",
+      "stem": "设Σ为平面z=x在正方形0≤x≤1,0≤y≤1上的下侧，求∬_Σ z dxdy。",
+      "options": [],
+      "answer": "-1/2",
+      "hints": [
+        "下侧取负。",
+        "投影积分大小仍为∬x=1/2。"
+      ],
+      "solution": [
+        "∬_Σ z dxdy=−∬_D x dxdy。",
+        "=−1/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/2",
+          "why": "漏下侧负号；应为−1/2。"
+        },
+        {
+          "wrong": "-1",
+          "why": "把z=x在方形上误当常数1；积分为1/2。"
+        }
+      ],
+      "pet": "下侧负，大小1/2，得−1/2。",
+      "check": "独立验证：与上侧反号，−1/2，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §11.5 第二类曲面积分计算（PDF p.220–229 / 书页213–222）",
+        "solutionRef": "教材投影计算法",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N07",
+      "category": "基础题",
+      "level": "L1",
+      "skill": "surface-second-kind-x-front",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "设Σ为平面x=1介于0≤y≤1,0≤z≤2的部分，取右侧（法向指向x轴正向），求∬_Σ x dydz。",
+      "options": [],
+      "answer": "2",
+      "hints": [
+        "右侧取正，投影到yOz平面。",
+        "x在Σ上恒为1，矩形面积1×2=2。"
+      ],
+      "solution": [
+        "∬_Σ x dydz=+∬_DyOz1 dydz。",
+        "=矩形面积2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-2",
+          "why": "右侧法向与x轴同向，取正。"
+        },
+        {
+          "wrong": "1",
+          "why": "漏乘yOz矩形面积2。"
+        }
+      ],
+      "pet": "右侧正，x=1，矩形面积2，积2。",
+      "check": "独立验证：1×1×2=2，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §11.5 对dydz的曲面积分（PDF p.220–229 / 书页213–222）",
+        "solutionRef": "教材投影计算法",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N08",
+      "category": "基础题",
+      "level": "L1",
+      "skill": "surface-second-kind-x-back",
+      "requires": [
+        "N07"
+      ],
+      "type": "number",
+      "stem": "设Σ为平面x=1介于0≤y≤1,0≤z≤2的部分，取左侧（法向指向x轴负向），求∬_Σ x dydz。",
+      "options": [],
+      "answer": "-2",
+      "hints": [
+        "左侧投影取负。",
+        "积分大小为1×2=2。"
+      ],
+      "solution": [
+        "∬_Σ x dydz=−∬_DyOz1 dydz。",
+        "=−2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "2",
+          "why": "忽略左侧负号；结果−2。"
+        },
+        {
+          "wrong": "0",
+          "why": "换侧变号而非归零。"
+        }
+      ],
+      "pet": "左侧负，大小2，得−2。",
+      "check": "独立验证：与右侧反号，−2，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §11.5 对dydz的曲面积分（PDF p.220–229 / 书页213–222）",
+        "solutionRef": "教材投影计算法",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N09",
+      "category": "概念辨析",
+      "level": "L1",
+      "skill": "surface-two-kinds-relation",
+      "requires": [
+        "N01"
+      ],
+      "type": "choice",
+      "stem": "两类曲面积分之间的联系式是哪项？设cosα,cosβ,cosγ为曲面指定侧法向的方向余弦。",
+      "options": [
+        {
+          "text": "∬P dydz+Q dzdx+R dxdy=∬(P cosα+Q cosβ+R cosγ)dS",
+          "why": "对：dydz=cosα dS等，合并得到。"
+        },
+        {
+          "text": "∬P dydz+Q dzdx+R dxdy=∬(P+Q+R)dS",
+          "why": "错：漏方向余弦。"
+        },
+        {
+          "text": "∬P dydz+Q dzdx+R dxdy=∬(P²+Q²+R²)dS",
+          "why": "错：不是平方和。"
+        },
+        {
+          "text": "∬P dydz+Q dzdx+R dxdy=∬(P cosα−Q cosβ+R cosγ)dS",
+          "why": "错：Q项不应带负号。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "投影元素dydz=cosα dS。",
+        "三项都加。"
+      ],
+      "solution": [
+        "由dydz=cosα dS,dzdx=cosβ dS,dxdy=cosγ dS。",
+        "代入得第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "漏方向余弦",
+          "why": "第二类与方向有关。"
+        },
+        {
+          "wrong": "Q前加负",
+          "why": "三项同加。"
+        }
+      ],
+      "pet": "两类联系：∬P dydz+Q dzdx+R dxdy=∬(Pcosα+Qcosβ+Rcosγ)dS。",
+      "check": "独立验证：平面z=常数上侧cosγ=1，公式化为∬Rdxdy，第一项吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §11.5 两类曲面积分的联系（PDF p.220–229 / 书页213–222）",
+        "solutionRef": "教材两类曲面积分联系公式",
+        "solutionMode": "依据教材公式独立辨析并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N10",
+      "category": "概念辨析",
+      "level": "L2",
+      "skill": "surface-upward-cos-gamma",
+      "requires": [
+        "N09"
+      ],
+      "type": "choice",
+      "stem": "曲面z=z(x,y)取上侧时，其法向与z轴正向夹角余弦cosγ等于哪项？",
+      "options": [
+        {
+          "text": "1/√(1+z_x²+z_y²)",
+          "why": "对：上侧法向可取(−z_x,−z_y,1)，归一化得cosγ。"
+        },
+        {
+          "text": "−1/√(1+z_x²+z_y²)",
+          "why": "错：这是下侧的cosγ。"
+        },
+        {
+          "text": "z_x/√(1+z_x²+z_y²)",
+          "why": "错：上侧法向分量(−z_x,−z_y,1)。"
+        },
+        {
+          "text": "√(1+z_x²+z_y²)",
+          "why": "错：方向余弦绝对值不超过1。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "上侧法向量可取(−z_x,−z_y,1)。",
+        "用向量长度归一化。"
+      ],
+      "solution": [
+        "n=(−z_x,−z_y,1)，长度√(1+z_x²+z_y²)。",
+        "cosγ=1/长度，第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "取负",
+          "why": "那是下侧。"
+        },
+        {
+          "wrong": "不归一化",
+          "why": "方向余弦必须在−1到1之间。"
+        }
+      ],
+      "pet": "上侧法向(−z_x,−z_y,1)，cosγ=1/√(1+z_x²+z_y²)。",
+      "check": "独立验证：z=2时z_x=z_y=0，cosγ=1，第一项吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §11.5 两类曲面积分联系（PDF p.220–229 / 书页213–222）",
+        "solutionRef": "教材方向余弦公式",
+        "solutionMode": "依据教材公式独立辨析并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N11",
+      "category": "基础题",
+      "level": "L1",
+      "skill": "surface-second-kind-constant-flux",
+      "requires": [
+        "N03"
+      ],
+      "type": "number",
+      "stem": "设Σ为平面z=1在正方形0≤x≤1,0≤y≤1上的上侧，求通量∬_Σ 3 dxdy。",
+      "options": [],
+      "answer": "3",
+      "hints": [
+        "上侧取正。",
+        "常数3乘投影面积1。"
+      ],
+      "solution": [
+        "上侧取正号，原积分=3×投影面积。",
+        "投影是单位正方形，面积1，所以结果3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-3",
+          "why": "上侧取正；负号是下侧。"
+        },
+        {
+          "wrong": "0",
+          "why": "垂直穿过平面的通量不为0。"
+        }
+      ],
+      "pet": "上侧正，3×1=3。",
+      "check": "独立验证：通量3，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §11.5 通量概念（PDF p.220–229 / 书页213–222）",
+        "solutionRef": "教材通量定义",
+        "solutionMode": "依据教材定义独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N12",
+      "category": "基础题",
+      "level": "L1",
+      "skill": "surface-second-kind-y-flux",
+      "requires": [
+        "N07"
+      ],
+      "type": "number",
+      "stem": "设Σ为平面y=0在0≤x≤1,0≤z≤1的部分，取前侧（法向指向y轴正向），求∬_Σ 2 dzdx。",
+      "options": [],
+      "answer": "2",
+      "hints": [
+        "法向指向y轴正向，dzdx取正。",
+        "投影xOz区域为边长1正方形，面积1。"
+      ],
+      "solution": [
+        "∬_Σ2dzdx=+2×1=2。",
+        "结果2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-2",
+          "why": "前侧与y轴正向一致，取正。"
+        },
+        {
+          "wrong": "0",
+          "why": "被积函数沿法向，通量不为0。"
+        }
+      ],
+      "pet": "前侧正，2×面积1=2。",
+      "check": "独立验证：2×1×1=2，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §11.5 对dzdx的曲面积分（PDF p.220–229 / 书页213–222）",
+        "solutionRef": "教材投影计算法",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    }
+  ]
+}

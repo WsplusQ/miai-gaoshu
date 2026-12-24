@@ -1,0 +1,441 @@
+{
+  "sectionId": "4.1",
+  "questions": [
+    {
+      "id": "N01",
+      "category": "概念辨析",
+      "level": "L1",
+      "skill": "primitive-indefinite-definition",
+      "requires": [],
+      "type": "choice",
+      "stem": "关于原函数与不定积分，下列说法正确的是哪一项？",
+      "options": [
+        {
+          "text": "若在区间 I 上 F′(x)=f(x)，则称 F 为 f 的一个原函数；f 的不定积分 ∫f(x)dx=F(x)+C（C 为任意常数）",
+          "why": "对：这是原函数与不定积分的定义；不定积分表示 f 的全部原函数，不是单个函数。"
+        },
+        {
+          "text": "一个函数在区间上的原函数是唯一的",
+          "why": "错：若F是原函数，F+C（C任意常数）仍是原函数，不唯一。"
+        },
+        {
+          "text": "∫f(x)dx 表示一个确定的函数值",
+          "why": "错：不定积分是一族函数F(x)+C，不是单个函数值。"
+        },
+        {
+          "text": "F 是 f 的一个原函数，则 f 的所有原函数只能是 F+1",
+          "why": "错：常数C可以取任意实数，不只1。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "原函数：F′(x)=f(x)；不定积分是所有原函数的全体。",
+        "若F是原函数，则F+C（C为任意常数）都是原函数。"
+      ],
+      "solution": [
+        "定义：在区间I上若F′(x)=f(x)，称F为f的一个原函数。",
+        "f的全体原函数形如F(x)+C，记作∫f(x)dx=F(x)+C（C为任意常数）。",
+        "所以第一项正确；其余各项分别错在唯一性、函数值、常数固定。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "原函数唯一",
+          "why": "漏掉常数C；原函数相差常数，不唯一。"
+        },
+        {
+          "wrong": "不定积分是单个函数",
+          "why": "不定积分是一族函数，含任意常数C。"
+        }
+      ],
+      "pet": "原函数F：F′=f；不定积分∫f dx=F+C，C任意，是一族函数。",
+      "check": "独立验证：f(x)=2x，F(x)=x²满足F′=2x；F+1、F+5都是原函数，故不唯一；∫2x dx=x²+C，与第一项一致。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §4.1 原函数与不定积分的定义（PDF p.197–205 / 书页180–188）",
+        "solutionRef": "教材原函数与不定积分定义",
+        "solutionMode": "依据教材定义独立改写并特例验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N02",
+      "category": "基础题",
+      "level": "L1",
+      "skill": "primitive-read-derivative",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "已知 x³ 是 f(x) 的一个原函数，求 f(1)。",
+      "options": [],
+      "answer": "3",
+      "hints": [
+        "原函数定义：若F是f的原函数，则f(x)=F′(x)。",
+        "F(x)=x³，所以 f(x)=3x²。"
+      ],
+      "solution": [
+        "x³是f的原函数，所以 f(x)=(x³)′=3x²。",
+        "f(1)=3×1²=3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1",
+          "why": "把F(1)=1当f(1)；题目求导后的f(1)=3。"
+        },
+        {
+          "wrong": "1/4",
+          "why": "误以为原函数就是积分升次；已知F求f应求导，f=3x²。"
+        }
+      ],
+      "pet": "原函数反求导：F=x³⇒f=F′=3x²，f(1)=3，别求积分。",
+      "check": "独立验证：(x³)′=3x²，在x=1得3，且∫3x²dx=x³+C，吻合。",
+      "source": {
+        "type": "original",
+        "ref": "《高等数学》第八版上册 §4.1 原函数定义（PDF p.197–205 / 书页180–188）；原创题",
+        "solutionRef": "依据教材原函数定义独立推导",
+        "solutionMode": "原创：由原函数求导求函数值并积分复核",
+        "verified": true
+      }
+    },
+    {
+      "id": "N03",
+      "category": "基础题",
+      "level": "L1",
+      "skill": "integral-power-rule",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "已知 ∫x⁵ dx=a x⁶+C，求 a。",
+      "options": [],
+      "answer": "1/6",
+      "hints": [
+        "幂函数积分公式：∫xⁿ dx=x^{n+1}/(n+1)+C（n≠−1）。",
+        "n=5 时 ∫x⁵ dx=x⁶/6+C。"
+      ],
+      "solution": [
+        "幂函数积分公式 ∫xⁿ dx=x^{n+1}/(n+1)+C。",
+        "n=5：∫x⁵dx=x⁶/6+C，所以 a=1/6。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "6",
+          "why": "把除以6写成了乘6；正确系数1/6。"
+        },
+        {
+          "wrong": "5",
+          "why": "可能用n当系数；积分升幂除以6。"
+        }
+      ],
+      "pet": "∫x⁵dx=x⁶/6+C；升幂除6，a=1/6；求导验算得6×1/6=1。",
+      "check": "独立验证：d(x⁶/6)/dx=6/6 x⁵=x⁵，所以a=1/6，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §4.1 基本积分表（PDF p.197–205 / 书页180–188）",
+        "solutionRef": "教材幂函数积分公式",
+        "solutionMode": "依据教材公式独立改写并求导验算",
+        "verified": true
+      }
+    },
+    {
+      "id": "N04",
+      "category": "基础题",
+      "level": "L1",
+      "skill": "integral-negative-power",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "已知 ∫(1/x²) dx=a/x+C，求 a。",
+      "options": [],
+      "answer": "-1",
+      "hints": [
+        "1/x²=x^{−2}；用公式 ∫xⁿdx=x^{n+1}/(n+1)+C。",
+        "n=−2：x^{−1}/(−1)=−1/x。"
+      ],
+      "solution": [
+        "1/x²=x^{−2}，积分得 x^{−2+1}/(−2+1)+C=−x^{−1}+C=−1/x+C。",
+        "所以 a=−1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1",
+          "why": "符号错；∫x^{−2}dx=−1/x+C，a=−1。"
+        },
+        {
+          "wrong": "1/2",
+          "why": "可能误当√公式；幂升次除−1。"
+        }
+      ],
+      "pet": "∫1/x² dx=∫x^{−2}dx=−x^{−1}+C=−1/x+C，a=−1。",
+      "check": "独立验证：(−1/x)′=+1/x²（因(−1/x)=−x^{−1}导数=x^{−2}），故a=−1吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §4.1 基本积分表（PDF p.197–205 / 书页180–188）",
+        "solutionRef": "教材幂函数积分公式",
+        "solutionMode": "依据教材公式独立改写并求导验算",
+        "verified": true
+      }
+    },
+    {
+      "id": "N05",
+      "category": "基础题",
+      "level": "L1",
+      "skill": "integral-square-root",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "已知 ∫√x dx=a x^{3/2}+C（x>0），求 a。",
+      "options": [],
+      "answer": "2/3",
+      "hints": [
+        "√x=x^{1/2}；∫x^{1/2}dx=x^{3/2}/(3/2)+C。",
+        "1/(3/2)=2/3。"
+      ],
+      "solution": [
+        "√x=x^{1/2}，积分得 x^{3/2}/(3/2)+C=(2/3)x^{3/2}+C。",
+        "所以 a=2/3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "3/2",
+          "why": "把除以3/2写成乘3/2；系数应为2/3。"
+        },
+        {
+          "wrong": "1/2",
+          "why": "把指数当系数；应为2/3。"
+        }
+      ],
+      "pet": "∫√x dx=∫x^{1/2}dx=(2/3)x^{3/2}+C，升幂除3/2等于乘2/3。",
+      "check": "独立验证：d[(2/3)x^{3/2}]/dx=(2/3)(3/2)x^{1/2}=√x，a=2/3吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §4.1 基本积分表（PDF p.197–205 / 书页180–188）",
+        "solutionRef": "教材幂函数积分公式",
+        "solutionMode": "依据教材公式独立改写并求导验算",
+        "verified": true
+      }
+    },
+    {
+      "id": "N06",
+      "category": "基础题",
+      "level": "L1",
+      "skill": "indefinite-derivative-recover",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "已知 ∫f(x)dx=x²+C，求 f(2)。",
+      "options": [],
+      "answer": "4",
+      "hints": [
+        "不定积分与求导互逆：f(x)=d/dx(x²+C)。",
+        "f(x)=2x；再代入x=2。"
+      ],
+      "solution": [
+        "由 ∫f(x)dx=x²+C 两边求导：f(x)=2x。",
+        "f(2)=2×2=4。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "2",
+          "why": "2是x值；f(2)=2×2=4。"
+        },
+        {
+          "wrong": "1/3",
+          "why": "可能又去积分x²；已知不定积分求被积函数应求导。"
+        }
+      ],
+      "pet": "不定积分求导回被积函数：f(x)=(x²)′=2x，f(2)=4。",
+      "check": "独立验证：∫2x dx=x²+C，f(x)=2x，x=2得4，吻合。",
+      "source": {
+        "type": "original",
+        "ref": "《高等数学》第八版上册 §4.1 不定积分与求导关系（PDF p.197–205 / 书页180–188）；原创题",
+        "solutionRef": "依据教材不定积分求导性质独立推导",
+        "solutionMode": "原创：由不定积分反求被积函数并验算",
+        "verified": true
+      }
+    },
+    {
+      "id": "N07",
+      "category": "概念辨析",
+      "level": "L1",
+      "skill": "integral-linearity-property",
+      "requires": [
+        "N01"
+      ],
+      "type": "choice",
+      "stem": "关于不定积分的运算性质，下列等式一定成立的是哪一项？",
+      "options": [
+        {
+          "text": "∫[a f(x)+b g(x)]dx=a∫f(x)dx+b∫g(x)dx（a、b 为常数）",
+          "why": "对：这是不定积分的线性性质；逐项积分，常数可提出积分号外。"
+        },
+        {
+          "text": "∫f(x)g(x)dx=∫f(x)dx·∫g(x)dx",
+          "why": "错：乘积的积分不能拆成积分的乘积；例如∫x·1 dx与∫x dx·∫1 dx不等。"
+        },
+        {
+          "text": "∫[f(x)/g(x)]dx=∫f(x)dx/∫g(x)dx",
+          "why": "错：商的积分不能按商拆分；没有这种性质。"
+        },
+        {
+          "text": "∫[f(x)]²dx=(∫f(x)dx)²",
+          "why": "错：平方不能直接提到积分号外；如∫(1)²dx=∫1dx=x+C，而(∫1dx)²=(x+C)²。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "不定积分对加减和常数倍满足线性性质。",
+        "乘、除、平方都不能拆开积分；可举简单函数反例验证。"
+      ],
+      "solution": [
+        "线性性质：∫[af(x)+bg(x)]dx=a∫f(x)dx+b∫g(x)dx（a,b常数）。",
+        "积分没有乘法分配、除法分配或平方直接提出来的性质；可用f=g=1验证后三项均不恒等。",
+        "所以第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "乘积可拆",
+          "why": "积分不是这样分配；如∫x dx=x²/2+C，而∫x dx·∫1dx=(x²/2+C)x，不恒等。"
+        },
+        {
+          "wrong": "平方可提",
+          "why": "积分与平方不可交换。"
+        }
+      ],
+      "pet": "积分只对加减、常数倍线性；乘、除、平方都不能拆开。",
+      "check": "独立验证：取f=x,g=1：左边∫x dx=x²/2+C；若拆乘积右边为(x²/2+C)·(x+C)不恒等；第一项为线性性质，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §4.1 不定积分的线性性质（PDF p.197–205 / 书页180–188）",
+        "solutionRef": "教材不定积分线性性质",
+        "solutionMode": "依据教材性质独立改写并反例检验",
+        "verified": true
+      }
+    },
+    {
+      "id": "N08",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "integral-polynomial-terms",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "求不定积分 ∫(4x³−1)dx=x⁴+b x+C，求 b。",
+      "options": [],
+      "answer": "-1",
+      "hints": [
+        "逐项积分：∫4x³dx 与 ∫(−1)dx。",
+        "∫4x³dx=x⁴；∫(−1)dx=−x。"
+      ],
+      "solution": [
+        "∫(4x³−1)dx=∫4x³dx−∫1dx。",
+        "∫4x³dx=x⁴，∫1dx=x，所以原式=x⁴−x+C。",
+        "对照 x⁴+b x+C 得 b=−1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1",
+          "why": "符号错；−∫1dx=−x，b=−1。"
+        },
+        {
+          "wrong": "4",
+          "why": "把系数4当b；x项来自−1的积分。"
+        }
+      ],
+      "pet": "∫(4x³−1)dx=x⁴−x+C，对照得b=−1，注意负号。",
+      "check": "独立验证：(x⁴−x)′=4x³−1，积分正确；b=−1吻合。",
+      "source": {
+        "type": "original",
+        "ref": "《高等数学》第八版上册 §4.1 逐项积分（PDF p.197–205 / 书页180–188）；原创题",
+        "solutionRef": "依据教材基本积分表与线性性质独立推导",
+        "solutionMode": "原创：多项式逐项积分并求导验算",
+        "verified": true
+      }
+    },
+    {
+      "id": "N09",
+      "category": "综合应用",
+      "level": "L2",
+      "skill": "primitive-initial-quadratic",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "已知 F′(x)=3x²−1，且 F(1)=2，求 F(2)。",
+      "options": [],
+      "answer": "8",
+      "hints": [
+        "先求不定积分：F(x)=∫(3x²−1)dx=x³−x+C。",
+        "用 F(1)=2 定常数：F(1)=1−1+C=2 ⇒C=2。"
+      ],
+      "solution": [
+        "F(x)=∫(3x²−1)dx=x³−x+C。",
+        "F(1)=1−1+C=C=2，所以 C=2，F(x)=x³−x+2。",
+        "F(2)=8−2+2=8。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "6",
+          "why": "忘加积分常数C或算错；C=2，F(2)=8−2+2=8。"
+        },
+        {
+          "wrong": "7",
+          "why": "可能F(2)=8−1=7漏了常数2；应为8。"
+        }
+      ],
+      "pet": "先积出 x³−x+C，再用F(1)=0+C=2定C=2，F(2)=8−2+2=8。",
+      "check": "独立验证：F=x³−x+2，F′=3x²−1；F(1)=1−1+2=2；F(2)=8−2+2=8，吻合。",
+      "source": {
+        "type": "original",
+        "ref": "《高等数学》第八版上册 §4.1 初始条件定常数（PDF p.197–205 / 书页180–188）；原创题",
+        "solutionRef": "依据教材不定积分与初始条件独立推导",
+        "solutionMode": "原创：二次导函数初值问题并回代验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N10",
+      "category": "基础题",
+      "level": "L1",
+      "skill": "integral-cosine-constant",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "已知 ∫2cos x dx=a sin x+C，求 a。",
+      "options": [],
+      "answer": "2",
+      "hints": [
+        "基本积分表：∫cos x dx=sin x+C。",
+        "常数2可提到积分号外：∫2cosx dx=2∫cosx dx。"
+      ],
+      "solution": [
+        "∫2cosx dx=2∫cosx dx=2sinx+C。",
+        "所以 a=2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "−2",
+          "why": "把sin和cos积分混淆；∫cos=sin，∫sin=−cos。"
+        },
+        {
+          "wrong": "1/2",
+          "why": "把常数当分母；系数可提出，得2。"
+        }
+      ],
+      "pet": "∫cosx dx=sinx+C；∫2cosx dx=2sinx+C，a=2。",
+      "check": "独立验证：(2sinx)′=2cosx，a=2吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §4.1 基本积分表（PDF p.197–205 / 书页180–188）",
+        "solutionRef": "教材基本积分表与线性性质",
+        "solutionMode": "依据教材公式独立改写并求导验算",
+        "verified": true
+      }
+    }
+  ]
+}

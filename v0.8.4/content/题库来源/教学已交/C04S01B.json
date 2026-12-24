@@ -1,0 +1,476 @@
+{
+  "sectionId": "4.1",
+  "questions": [
+    {
+      "id": "N11",
+      "category": "基础题",
+      "level": "L1",
+      "skill": "integral-exp-constant",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "已知 ∫3e^x dx=a e^x+C，求 a。",
+      "options": [],
+      "answer": "3",
+      "hints": [
+        "基本积分表：∫e^x dx=e^x+C。",
+        "常数3可提到积分号外：∫3e^x dx=3∫e^x dx。"
+      ],
+      "solution": [
+        "∫3e^x dx=3∫e^x dx=3e^x+C。",
+        "所以 a=3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/3",
+          "why": "把常数3误当分母；积分常数倍可直接提出，是3。"
+        },
+        {
+          "wrong": "−3",
+          "why": "符号错；e^x积分仍为e^x，正系数3。"
+        }
+      ],
+      "pet": "∫e^x dx=e^x+C；∫3e^x dx=3e^x+C，a=3。",
+      "check": "独立验证：(3e^x)′=3e^x，a=3吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §4.1 基本积分表（PDF p.197–205 / 书页180–188）",
+        "solutionRef": "教材指数函数积分公式",
+        "solutionMode": "依据教材公式独立改写并求导验算",
+        "verified": true
+      }
+    },
+    {
+      "id": "N12",
+      "category": "概念辨析",
+      "level": "L1",
+      "skill": "basic-integral-arctan",
+      "requires": [
+        "N01"
+      ],
+      "type": "choice",
+      "stem": "下列不定积分公式正确的是哪一项？",
+      "options": [
+        {
+          "text": "∫1/(1+x²)dx=arctan x+C",
+          "why": "对：基本积分表公式；(arctanx)′=1/(1+x²)。"
+        },
+        {
+          "text": "∫1/(1+x²)dx=ln(1+x²)+C",
+          "why": "错：[ln(1+x²)]′=2x/(1+x²)，不是1/(1+x²)。"
+        },
+        {
+          "text": "∫1/(1+x²)dx=arcsin x+C",
+          "why": "错：(arcsinx)′=1/√(1−x²)，不是1/(1+x²)。"
+        },
+        {
+          "text": "∫1/(1+x²)dx=1/(1+x²)+C",
+          "why": "错：导数不是1/(1+x²)，且右边不是原函数形式。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "基本积分表中 1/(1+x²) 的原函数是 arctan x。",
+        "求导逆验算：(arctanx)′=1/(1+x²)。"
+      ],
+      "solution": [
+        "因为 (arctanx)′=1/(1+x²)，所以 ∫1/(1+x²)dx=arctanx+C。",
+        "其余选项求导后都不等于1/(1+x²)，故第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "ln(1+x²)",
+          "why": "混淆了对数求导公式；导数多出因子2x。"
+        },
+        {
+          "wrong": "arcsin",
+          "why": "arcsin对应根号下1−x²，不是1+x²。"
+        }
+      ],
+      "pet": "记牢∫1/(1+x²)dx=arctanx+C；arcsin配√(1−x²)。",
+      "check": "独立验证：(arctanx)′=1/(1+x²)，故第一项正确；其余项求导均不等，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §4.1 基本积分表（PDF p.197–205 / 书页180–188）",
+        "solutionRef": "教材基本积分表",
+        "solutionMode": "依据教材公式独立改写并逐项求导检验",
+        "verified": true
+      }
+    },
+    {
+      "id": "N13",
+      "category": "基础题",
+      "level": "L1",
+      "skill": "integral-sec-square",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "已知 ∫2sec²x dx=a tan x+C，求 a。",
+      "options": [],
+      "answer": "2",
+      "hints": [
+        "基本积分表：∫sec²x dx=tan x+C。",
+        "∫2sec²x dx=2∫sec²x dx。"
+      ],
+      "solution": [
+        "∫2sec²x dx=2∫sec²x dx=2tanx+C。",
+        "所以 a=2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1",
+          "why": "漏掉系数2；应为2tanx+C。"
+        },
+        {
+          "wrong": "−2",
+          "why": "符号错；sec²积分为tan，系数正2。"
+        }
+      ],
+      "pet": "∫sec²x dx=tanx+C；∫2sec²x dx=2tanx+C，a=2。",
+      "check": "独立验证：(2tanx)′=2sec²x，a=2吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §4.1 基本积分表（PDF p.197–205 / 书页180–188）",
+        "solutionRef": "教材正割平方积分公式",
+        "solutionMode": "依据教材公式独立改写并求导验算",
+        "verified": true
+      }
+    },
+    {
+      "id": "N14",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "integral-polynomial-coeff",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "已知 ∫(6x²−4x+1)dx=2x³−2x²+b x+C，求 b。",
+      "options": [],
+      "answer": "1",
+      "hints": [
+        "逐项积分：∫6x²dx=2x³，∫(−4x)dx=−2x²，∫1dx=x。",
+        "对照x项系数即可。"
+      ],
+      "solution": [
+        "∫(6x²−4x+1)dx=6·x³/3−4·x²/2+x+C=2x³−2x²+x+C。",
+        "对照 2x³−2x²+b x+C 得 b=1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "0",
+          "why": "漏了对常数1的积分；∫1dx=x，b=1。"
+        },
+        {
+          "wrong": "−4",
+          "why": "把被积函数x系数当b；积分后应为1。"
+        }
+      ],
+      "pet": "逐项积：6x²→2x³，−4x→−2x²，1→x；b=1。",
+      "check": "独立验证：(2x³−2x²+x)′=6x²−4x+1，b=1吻合。",
+      "source": {
+        "type": "original",
+        "ref": "《高等数学》第八版上册 §4.1 逐项积分（PDF p.197–205 / 书页180–188）；原创题",
+        "solutionRef": "依据教材基本积分表与线性性质独立推导",
+        "solutionMode": "原创：二次多项式逐项积分并求导复核",
+        "verified": true
+      }
+    },
+    {
+      "id": "N15",
+      "category": "易错辨析",
+      "level": "L1",
+      "skill": "missing-constant-diagnosis",
+      "requires": [
+        "N01"
+      ],
+      "type": "choice",
+      "stem": "小苏计算 ∫2x dx，直接写“=x²”。最规范的修改是哪一项？",
+      "options": [
+        {
+          "text": "改为 x²+C（C 为任意常数）",
+          "why": "对：不定积分表示全体原函数，必须加任意常数C；∫2x dx=x²+C。"
+        },
+        {
+          "text": "改为 2x²+C",
+          "why": "错：(2x²)′=4x≠2x；积分结果是x²+C。"
+        },
+        {
+          "text": "不用改，因为不定积分就是一个确定的函数",
+          "why": "错：不定积分是一族函数，漏写C会丢掉其他原函数。"
+        },
+        {
+          "text": "改为 x²+0",
+          "why": "错：只取C=0一个特例，没有表示任意常数C。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "不定积分的结果是 F(x)+C，C 为任意常数。",
+        "x²求导确实是2x，但还有x²+1、x²+5等无穷多个原函数。"
+      ],
+      "solution": [
+        "∫2x dx=x²+C，其中C为任意常数。",
+        "小苏漏了+C；规范写法为第一项。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "不加C",
+          "why": "漏掉任意常数，只给了一个原函数，不是不定积分。"
+        },
+        {
+          "wrong": "x²+0",
+          "why": "写死常数0仍只代表一个原函数。"
+        }
+      ],
+      "pet": "不定积分最后必须写“+C”；∫2x dx=x²+C。",
+      "check": "独立验证：x²和x²+5导数都为2x，都属同一不定积分；故必须用+C表示全体，第一项正确。",
+      "source": {
+        "type": "original",
+        "ref": "《高等数学》第八版上册 §4.1 不定积分常数C（PDF p.197–205 / 书页180–188）；原创题",
+        "solutionRef": "依据教材不定积分定义独立辨析",
+        "solutionMode": "原创：漏写积分常数诊断并多原函数验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N16",
+      "category": "易错辨析",
+      "level": "L2",
+      "skill": "integral-check-by-derivative",
+      "requires": [
+        "N01"
+      ],
+      "type": "choice",
+      "stem": "要检验不定积分结果 ∫f(x)dx=F(x)+C 是否正确，最直接的方法是哪一项？",
+      "options": [
+        {
+          "text": "对 F(x)+C 求导，看是否等于 f(x)",
+          "why": "对：不定积分是求原函数的逆运算，F′(x)=f(x)即验证正确。"
+        },
+        {
+          "text": "再对 F(x)+C 求一次不定积分",
+          "why": "错：再积分不是互逆检验，且会增加次数，不能直接验证。"
+        },
+        {
+          "text": "只比较 F 在某个点的值与 f 的值是否相等",
+          "why": "错：原函数与原函数值不是同一个量，单点数值相等既非充分也非必要。"
+        },
+        {
+          "text": "只要 f 连续就一定正确，不用验算",
+          "why": "错：连续只保证原函数存在，不保证给出的F算对；仍需求导检验。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "原函数定义：F′(x)=f(x)。",
+        "检验积分结果，把结果求导看能否回到被积函数。"
+      ],
+      "solution": [
+        "若 F(x)+C 是 f(x) 的不定积分，则必有 [F(x)+C]′=f(x)。",
+        "所以求导检验是最直接的方法，第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "比较函数值",
+          "why": "原函数与 f 不相等，比点值无意义。"
+        },
+        {
+          "wrong": "连续就无需验算",
+          "why": "存在性≠计算正确。"
+        }
+      ],
+      "pet": "积分结果拿不准就求导：F′应等于被积函数f，一步验真伪。",
+      "check": "独立验证：如F=x²，F′=2x等于被积函数，说明∫2x dx=x²+C正确；方法有效，第一项吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §4.1 不定积分的验算方法（PDF p.197–205 / 书页180–188）",
+        "solutionRef": "教材不定积分与原函数定义",
+        "solutionMode": "依据教材验算方法独立改写并实例复核",
+        "verified": true
+      }
+    },
+    {
+      "id": "N17",
+      "category": "基础题",
+      "level": "L1",
+      "skill": "integral-inverse-sqrt",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "已知 ∫(1/√x)dx=a√x+C（x>0），求 a。",
+      "options": [],
+      "answer": "2",
+      "hints": [
+        "1/√x=x^{−1/2}；用幂函数积分公式。",
+        "∫x^{−1/2}dx=x^{1/2}/(1/2)+C=2√x+C。"
+      ],
+      "solution": [
+        "1/√x=x^{−1/2}，所以 ∫x^{−1/2}dx=x^{1/2}/(1/2)+C=2√x+C。",
+        "所以 a=2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/2",
+          "why": "把除以1/2写成乘1/2；应为2。"
+        },
+        {
+          "wrong": "−2",
+          "why": "符号错；指数−1/2升为1/2，系数正2。"
+        }
+      ],
+      "pet": "∫x^{−1/2}dx=x^{1/2}/(1/2)=2√x+C；a=2。",
+      "check": "独立验证：(2√x)′=2·1/(2√x)=1/√x，a=2吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §4.1 基本积分表（PDF p.197–205 / 书页180–188）",
+        "solutionRef": "教材幂函数积分公式",
+        "solutionMode": "依据教材公式独立改写并求导验算",
+        "verified": true
+      }
+    },
+    {
+      "id": "N18",
+      "category": "综合应用",
+      "level": "L2",
+      "skill": "primitive-trig-initial",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "已知 F′(x)=2cos x，且 F(0)=1，求 F(π/2)。",
+      "options": [],
+      "answer": "3",
+      "hints": [
+        "先求 F(x)=∫2cosx dx=2sinx+C。",
+        "由 F(0)=1 得 C=1；再算 F(π/2)=2sin(π/2)+1。"
+      ],
+      "solution": [
+        "F(x)=2sinx+C。",
+        "F(0)=2·0+C=C=1，所以 C=1，F(x)=2sinx+1。",
+        "F(π/2)=2·1+1=3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "2",
+          "why": "漏加常数C=1；F(π/2)=2+1=3。"
+        },
+        {
+          "wrong": "−1",
+          "why": "把cos积分成−sin或sin(π/2)取错；sin(π/2)=1，结果3。"
+        }
+      ],
+      "pet": "F=2sinx+C；F(0)=C=1；F(π/2)=2+1=3。",
+      "check": "独立验证：F=2sinx+1，F′=2cosx，F(0)=1，F(π/2)=3，吻合。",
+      "source": {
+        "type": "original",
+        "ref": "《高等数学》第八版上册 §4.1 原函数与初始条件（PDF p.197–205 / 书页180–188）；原创题",
+        "solutionRef": "依据教材不定积分与初始条件独立推导",
+        "solutionMode": "原创：三角函数初值问题并回代验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N19",
+      "category": "综合应用",
+      "level": "L2",
+      "skill": "primitive-quadratic-initial",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "已知 F′(x)=x²+1，且 F(0)=2，求 F(1)。",
+      "options": [],
+      "answer": "10/3",
+      "hints": [
+        "积分：F(x)=x³/3+x+C。",
+        "F(0)=C=2；代入x=1得 1/3+1+2。"
+      ],
+      "solution": [
+        "F(x)=∫(x²+1)dx=x³/3+x+C。",
+        "F(0)=C=2，所以 F(x)=x³/3+x+2。",
+        "F(1)=1/3+1+2=1/3+3=10/3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "4/3",
+          "why": "漏了常数C=2；应为10/3。"
+        },
+        {
+          "wrong": "3",
+          "why": "可能把x²积分成x²/2；应为x³/3。"
+        }
+      ],
+      "pet": "F=x³/3+x+C；F(0)=2定C=2；F(1)=1/3+1+2=10/3。",
+      "check": "独立验证：F=x³/3+x+2，F′=x²+1，F(0)=2；F(1)=10/3，吻合。",
+      "source": {
+        "type": "original",
+        "ref": "《高等数学》第八版上册 §4.1 原函数与初始条件（PDF p.197–205 / 书页180–188）；原创题",
+        "solutionRef": "依据教材不定积分与初始条件独立推导",
+        "solutionMode": "原创：二次多项式初值问题并回代验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N20",
+      "category": "易错辨析",
+      "level": "L2",
+      "skill": "integral-reciprocal-log",
+      "requires": [
+        "N01"
+      ],
+      "type": "choice",
+      "stem": "小苏计算 ∫(1/x)dx，写成 x⁰/0+C。主要问题是什么？",
+      "options": [
+        {
+          "text": "幂函数积分公式要求 n≠−1，1/x=x^{−1} 不能套公式；正确结果是 ln|x|+C",
+          "why": "对：∫xⁿdx=x^{n+1}/(n+1)只对n≠−1成立；n=−1时分母0无意义，应记基本公式∫1/x dx=ln|x|+C。"
+        },
+        {
+          "text": "应该写成 x⁰+C=1+C",
+          "why": "错：把−1升次算成0；且1的导数0不是1/x。"
+        },
+        {
+          "text": "1/x 在定义区间内没有原函数",
+          "why": "错：在x>0或x<0的连续区间上，ln|x|就是其原函数。"
+        },
+        {
+          "text": "应该写成 −1/x+C",
+          "why": "错：(−1/x)′=1/x²，不是1/x。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "幂函数积分 ∫xⁿdx=x^{n+1}/(n+1)+C 要求 n≠−1。",
+        "1/x=x^{−1}，套公式会出现分母 n+1=0；要用基本公式 ln|x|。"
+      ],
+      "solution": [
+        "n=−1时幂函数积分公式分母n+1=0，失效。",
+        "1/x的原函数是ln|x|（在x≠0的连续区间上），所以 ∫(1/x)dx=ln|x|+C。",
+        "小苏写出x⁰/0是分母0且公式误用，第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "x⁰/0",
+          "why": "忽略n≠−1条件，导致除以0。"
+        },
+        {
+          "wrong": "−1/x",
+          "why": "混淆∫x^{−2}=−1/x与∫x^{−1}=ln|x|。"
+        }
+      ],
+      "pet": "∫1/x dx=ln|x|+C是独立公式；n=−1不能套升幂除以n+1，会除以0。",
+      "check": "独立验证：x>0时(lnx)′=1/x；x<0时(ln(−x))′=1/x；故∫1/x dx=ln|x|+C，第一项吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §4.1 基本积分表与幂公式条件（PDF p.197–205 / 书页180–188）",
+        "solutionRef": "教材幂函数积分公式n≠−1及倒数积分公式",
+        "solutionMode": "依据教材公式独立辨析并分段求导复核",
+        "verified": true
+      }
+    }
+  ]
+}

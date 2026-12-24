@@ -1,0 +1,49 @@
+{
+  "sectionId": "9.4",
+  "questions": [
+    {
+      "id": "mx-c09-s04-01",
+      "type": "number",
+      "stem": "设 z=uv，u=t²+8，v=3t+1。求 t=1 时 dz/dt。",
+      "options": [],
+      "answer": "35",
+      "origin": "练习场同 ID，采用在用版本",
+      "details": {
+        "id": "mx-c09-s04-01",
+        "sectionId": "9.4",
+        "skillId": "chain-branches",
+        "role": "基础题",
+        "level": 1,
+        "kind": "numeric",
+        "prompt": "设 z=uv，u=t²+8，v=3t+1。求 t=1 时 dz/dt。",
+        "answer": {
+          "type": "number",
+          "value": "35"
+        },
+        "hints": [
+          "两个中间变量都随 t 变化。",
+          "展开为 u′v+uv′。"
+        ],
+        "solution": [
+          "在 t=1 时 u=9，v=4，u′=2，v′=3。",
+          "故 dz/dt=2×4+9×3=35。",
+          "自查：把乘积展开为 3t³+t²+24t+8，对每一项求导也可复核。"
+        ],
+        "commonErrors": [
+          {
+            "wrong": "只对一个变量求导",
+            "why": "把乘积展开为 3t³+t²+24t+8，对每一项求导也可复核。"
+          }
+        ],
+        "source": {
+          "type": "original",
+          "ref": "咪爱高数 · 离线规则 v1 · B10 · chain-branches · k=8",
+          "url": "",
+          "verified": false
+        },
+        "work": "\\frac{dz}{dt}=\\frac{\\partial z}{\\partial u}u'+\\frac{\\partial z}{\\partial v}v'=u'(t)v(t)+u(t)v'(t)=2t(3t+1)+3(t^2+8);\\quad t=1:\\ 2\\cdot1\\cdot4+3(1+8)=35",
+        "key": "9.4:arena-mx-c09-s04-01"
+      }
+    }
+  ]
+}

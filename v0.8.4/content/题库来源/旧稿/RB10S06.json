@@ -1,0 +1,49 @@
+{
+  "sectionId": "9.6",
+  "questions": [
+    {
+      "id": "mx-c09-s06-01",
+      "type": "number",
+      "stem": "曲面 z=2xy 在 (1,1,2) 处的切平面上，当 x=2，y=2 时 z 为多少？",
+      "options": [],
+      "answer": "6",
+      "origin": "练习场同 ID，采用在用版本",
+      "details": {
+        "id": "mx-c09-s06-01",
+        "sectionId": "9.6",
+        "skillId": "tangent-height",
+        "role": "基础题",
+        "level": 1,
+        "kind": "numeric",
+        "prompt": "曲面 z=2xy 在 (1,1,2) 处的切平面上，当 x=2，y=2 时 z 为多少？",
+        "answer": {
+          "type": "number",
+          "value": "6"
+        },
+        "hints": [
+          "切平面给出一阶线性近似。",
+          "先在切点计算两个偏导数。"
+        ],
+        "solution": [
+          "两偏导分别为 2y、2x，在切点都等于 2。故切平面满足 z−2=2(x−1)+2(y−1)。",
+          "代入 (2,2) 得 z=2+2+2=6。",
+          "自查：原曲面还含有增量的乘积项，切平面只保留一次项。"
+        ],
+        "commonErrors": [
+          {
+            "wrong": "把新坐标代进原曲面",
+            "why": "原曲面还含有增量的乘积项，切平面只保留一次项。"
+          }
+        ],
+        "source": {
+          "type": "original",
+          "ref": "咪爱高数 · 离线规则 v1 · B10 · tangent-height · k=2",
+          "url": "",
+          "verified": false
+        },
+        "work": "z_x=2y,\\ z_y=2x;\\quad z_x(1,1)=z_y(1,1)=2;\\quad \\text{切平面 }z-2=2(x-1)+2(y-1);\\quad (2,2):\\ z=2+2+2=6",
+        "key": "9.6:arena-mx-c09-s06-01"
+      }
+    }
+  ]
+}

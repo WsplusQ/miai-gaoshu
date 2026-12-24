@@ -1,0 +1,392 @@
+{
+  "sectionId": "9.4",
+  "questions": [
+    {
+      "id": "N19",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "chain-sin-cos-uv",
+      "requires": [
+        "N01",
+        "N02"
+      ],
+      "type": "number",
+      "stem": "设z=u²+uv，u=sin x，v=cos x，求x=0时dz/dx的值。",
+      "options": [],
+      "answer": "1",
+      "hints": [
+        "z_u=2u+v，z_v=u，u′=cos x，v′=−sin x。",
+        "x=0时u=0，v=1。"
+      ],
+      "solution": [
+        "dz/dx=(2u+v)cos x+u(−sin x)。",
+        "x=0：u=0，v=1，得(0+1)×1+0=1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "0",
+          "why": "漏掉z_u u′第一项；结果为1。"
+        },
+        {
+          "wrong": "−1",
+          "why": "v′符号错；v′=−sin0=0，结果仍1。"
+        }
+      ],
+      "pet": "z_u=1,z_v=0，u′=1,v′=0，dz=1。",
+      "check": "独立验证：z=sin²x+sin x cos x，导数sin2x+cos2x，x=0为1，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §9.4 全导数计算（PDF p.83–89 / 书页76–82）",
+        "solutionRef": "教材链式法则",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N20",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "chain-three-intermediate",
+      "requires": [
+        "N05",
+        "N08"
+      ],
+      "type": "number",
+      "stem": "设w=uv+z，u=x²，v=y，z=x+y，求在(1,1)处w_x+w_y的值。",
+      "options": [],
+      "answer": "5",
+      "hints": [
+        "w_x=w_u u_x+w_z z_x=v·2x+1。",
+        "w_y=w_u u_y+w_v v_y+w_z z_y=u·1+1。"
+      ],
+      "solution": [
+        "w_x=v·2x+1，在(1,1)：1×2+1=3。",
+        "w_y=u·1+1，在(1,1)：1+1=2。",
+        "w_x+w_y=5。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "4",
+          "why": "w_y漏掉z路径的1；w_y=2，w_x=3，总和5。"
+        },
+        {
+          "wrong": "3",
+          "why": "漏算w_y；总和5。"
+        }
+      ],
+      "pet": "三条路径逐条算：w_x=2x·1+1=3，w_y=1+1=2，和5。",
+      "check": "独立验证：w=x²y+x+y，w_x=2xy+1=3，w_y=x²+1=2，和5，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §9.4 多中间变量链式法则（PDF p.83–89 / 书页76–82）",
+        "solutionRef": "教材链式法则",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N21",
+      "category": "概念辨析",
+      "level": "L1",
+      "skill": "differential-invariance-condition",
+      "requires": [
+        "N17"
+      ],
+      "type": "choice",
+      "stem": "关于全微分形式不变性dz=z_u du+z_v dv，下列说法正确的是哪项？",
+      "options": [
+        {
+          "text": "只要f可微，无论u,v是自变量还是中间变量，形式都成立",
+          "why": "对：可微时一阶全微分形式不变。"
+        },
+        {
+          "text": "只有当u,v是自变量时成立",
+          "why": "错：u,v作为中间变量时形式也成立。"
+        },
+        {
+          "text": "只有f是线性函数时成立",
+          "why": "错：任何可微f都成立。"
+        },
+        {
+          "text": "f不可微时也一定成立",
+          "why": "错：前提是f可微。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "全微分形式不变性的内容。",
+        "关键看f是否可微。"
+      ],
+      "solution": [
+        "若f可微，dz=f_u du+f_v dv。",
+        "把u,v换成复合变量，微分形式保持不变。",
+        "第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "只适用于自变量",
+          "why": "中间变量同样成立。"
+        },
+        {
+          "wrong": "无需可微",
+          "why": "可微是前提。"
+        }
+      ],
+      "pet": "可微就有dz=f_u du+f_v dv，不管u,v是自变量还是中间变量。",
+      "check": "独立验证：z=u²v，u=x+y,v=x−y时用u,v微分再代du,dv与直接对x,y求微分结果相同，第一项吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §9.4 全微分形式不变性（PDF p.83–89 / 书页76–82）",
+        "solutionRef": "教材全微分形式不变性",
+        "solutionMode": "依据教材定理独立辨析并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N22",
+      "category": "综合应用",
+      "level": "L3",
+      "skill": "chain-abstract-second-two-slots",
+      "requires": [
+        "N11",
+        "N14"
+      ],
+      "type": "number",
+      "stem": "设z=f(xy,x+y)，f具有连续二阶偏导，且f_11(1,2)=2，f_12(1,2)=3，f_22(1,2)=4。求z_xx(1,1)。",
+      "options": [],
+      "answer": "12",
+      "hints": [
+        "z_x=y f_1+f_2。",
+        "再对x求导：y(y f_11+f_12)+(y f_21+f_22)，用f_12=f_21。"
+      ],
+      "solution": [
+        "u=xy，v=x+y，u_x=y，v_x=1。",
+        "z_x=y f_1+f_2。",
+        "z_xx=y(y f_11+f_12)+y f_21+f_22=y²f_11+2y f_12+f_22。",
+        "在(1,1)：u=1,v=2，z_xx=2+2×3+4=12。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "6",
+          "why": "漏掉y²f_11和f_22项；总和12。"
+        },
+        {
+          "wrong": "9",
+          "why": "交叉项系数漏成1；应为2f_12=6，总12。"
+        }
+      ],
+      "pet": "z_x=y f_1+f_2，再求x得y²f_11+2y f_12+f_22，代值2+6+4=12。",
+      "check": "独立验证：对f(u,v)=u+v，z=xy+x+y，z_xx=0；公式f_11=f_12=f_22=0，吻合。对f=u²+v²，z=x²y²+(x+y)²，z_xx=2y²+2，在(1,1)=4；公式f_11=2,f_12=0,f_22=2给2+0+2=4，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §9.4 抽象复合函数二阶偏导（PDF p.83–89 / 书页76–82）",
+        "solutionRef": "教材链式法则与二阶偏导",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N23",
+      "category": "易错辨析",
+      "level": "L1",
+      "skill": "chain-missing-inner-factor",
+      "requires": [
+        "N10"
+      ],
+      "type": "choice",
+      "stem": "设z=f(x²y)，f可微，则∂z/∂x的正确结果是哪项？",
+      "options": [
+        {
+          "text": "2xy f′(x²y)",
+          "why": "对：内层u=x²y对x的偏导是2xy，必须乘上。"
+        },
+        {
+          "text": "f′(x²y)",
+          "why": "错：漏掉内层偏导2xy。"
+        },
+        {
+          "text": "2x f′(x²y)",
+          "why": "错：漏了y，u_x=2xy。"
+        },
+        {
+          "text": "x² f′(x²y)",
+          "why": "错：x²是u对y的偏导，不是对x。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "令u=x²y，z=f(u)。",
+        "u_x=2xy。"
+      ],
+      "solution": [
+        "z_x=f′(u)u_x。",
+        "u_x=2xy，所以z_x=2xy f′(x²y)。",
+        "第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "漏内层导数",
+          "why": "需要乘u_x。"
+        },
+        {
+          "wrong": "u_x算成2x",
+          "why": "x²y对x导数是2xy。"
+        }
+      ],
+      "pet": "u=x²y，u_x=2xy，z_x=2xy f′(u)。",
+      "check": "独立验证：取f(u)=u，z=x²y，z_x=2xy；公式2xy×1=2xy，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §9.4 复合函数偏导易错点（PDF p.83–89 / 书页76–82）",
+        "solutionRef": "教材链式法则",
+        "solutionMode": "依据教材方法独立辨析并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N24",
+      "category": "基础题",
+      "level": "L3",
+      "skill": "chain-abstract-sum-diff-second",
+      "requires": [
+        "N12",
+        "N14"
+      ],
+      "type": "number",
+      "stem": "设z=f(x+y,x−y)，f具有连续二阶偏导，且在某点处f_11=3，f_12=−2，f_22=4。求该点处z_xx+z_yy的值。",
+      "options": [],
+      "answer": "14",
+      "hints": [
+        "z_xx=f_11+2f_12+f_22。",
+        "z_yy=f_11−2f_12+f_22，相加交叉项抵消。"
+      ],
+      "solution": [
+        "令u=x+y，v=x−y，u_x=1，v_x=1，u_y=1，v_y=−1。",
+        "z_xx=f_11+2f_12+f_22。",
+        "z_yy=f_11−2f_12+f_22。",
+        "相加得2f_11+2f_22=2×3+2×4=14。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "7",
+          "why": "忘记乘2；2×3+2×4=14。"
+        },
+        {
+          "wrong": "10",
+          "why": "把f_12项也加上；交叉项部分抵消为0，结果14。"
+        }
+      ],
+      "pet": "两类二阶项交叉系数±2f_12抵消，剩2(f_11+f_22)=2×7=14。",
+      "check": "独立验证：取f(u,v)=u²+v²，则z=2x²+2y²，z_xx+z_yy=8；公式f_11=f_22=2给2(2+2)=8，方法吻合。本题代值14。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §9.4 抽象复合函数二阶偏导（PDF p.83–89 / 书页76–82）",
+        "solutionRef": "教材链式法则",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N25",
+      "category": "概念辨析",
+      "level": "L1",
+      "skill": "chain-theorem-hypotheses",
+      "requires": [
+        "N08",
+        "N21"
+      ],
+      "type": "choice",
+      "stem": "使用多元复合函数链式法则求偏导时，前提条件应是哪项？",
+      "options": [
+        {
+          "text": "外层函数对中间变量可微，内层函数对自变量有相应偏导数",
+          "why": "对：这保证链式法则公式成立。"
+        },
+        {
+          "text": "只要外层函数连续即可",
+          "why": "错：连续不足以保证偏导存在或链式公式。"
+        },
+        {
+          "text": "只要内层函数存在即可",
+          "why": "错：太弱。"
+        },
+        {
+          "text": "外层函数和内层函数都只需有定义",
+          "why": "错：有定义远不足。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "链式法则的定理条件。",
+        "外层需可微，内层需可导/偏导存在。"
+      ],
+      "solution": [
+        "定理：z=f(u,v)可微，u=u(x,y),v=v(x,y)有偏导。",
+        "则z_x=f_u u_x+f_v v_x。",
+        "第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "仅连续即可",
+          "why": "连续不够。"
+        },
+        {
+          "wrong": "仅需有定义",
+          "why": "更不够。"
+        }
+      ],
+      "pet": "外层可微+内层偏导存在，链式法则才成立。",
+      "check": "独立验证：标准链式法则定理条件即外层可微、内层偏导存在，第一项吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §9.4 链式法则定理条件（PDF p.83–89 / 书页76–82）",
+        "solutionRef": "教材链式法则定理",
+        "solutionMode": "依据教材定理独立辨析并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N26",
+      "category": "综合应用",
+      "level": "L3",
+      "skill": "chain-power-two-vars-point",
+      "requires": [
+        "N20",
+        "N21"
+      ],
+      "type": "number",
+      "stem": "设z=u^v，u=x+y，v=x−y。在x=3/2，y=−1/2对应点处（此时u=1，v=2），求z_x+z_y的值。",
+      "options": [],
+      "answer": "4",
+      "hints": [
+        "z_u=v u^{v−1}，z_v=u^v ln u。",
+        "u=1时ln u=0；u_x=1,u_y=1，v_x=1,v_y=−1。"
+      ],
+      "solution": [
+        "在u=1,v=2：z_u=2×1=2，z_v=1²×ln1=0。",
+        "z_x=z_u u_x+z_v v_x=2×1+0×1=2。",
+        "z_y=z_u u_y+z_v v_y=2×1+0×(−1)=2。",
+        "z_x+z_y=4。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "2",
+          "why": "只算一个方向；z_x=z_y=2，和4。"
+        },
+        {
+          "wrong": "0",
+          "why": "误以为z_v项产生负值；ln1=0，结果4。"
+        }
+      ],
+      "pet": "u=1使ln u=0，只剩z_u=2，两方向各贡献2，和4。",
+      "check": "独立验证：z=(x+y)^{x−y}在对应点值1；z_x与z_y均等于z_u=2，和4，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §9.4 幂指型复合偏导（PDF p.83–89 / 书页76–82）",
+        "solutionRef": "教材链式法则",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    }
+  ]
+}

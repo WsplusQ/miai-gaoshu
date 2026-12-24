@@ -1,0 +1,93 @@
+{
+  "sectionId": "11.7",
+  "questions": [
+    {
+      "id": "mx-c11-s07-01",
+      "type": "number",
+      "stem": "矩形面 x=0，0≤y≤2，0≤z≤1，取正 x 法向。按右手定则沿边界正向走一圈，求 F=(0,0,3y) 的环流。",
+      "options": [],
+      "answer": "6",
+      "origin": "练习场同 ID，采用在用版本",
+      "details": {
+        "id": "mx-c11-s07-01",
+        "sectionId": "11.7",
+        "skillId": "stokes-vertical",
+        "role": "基础题",
+        "level": 1,
+        "kind": "numeric",
+        "prompt": "矩形面 x=0，0≤y≤2，0≤z≤1，取正 x 法向。按右手定则沿边界正向走一圈，求 F=(0,0,3y) 的环流。",
+        "answer": {
+          "type": "number",
+          "value": "6"
+        },
+        "hints": [
+          "斯托克斯公式将环流转成旋度的通量。",
+          "法向沿 x，只需求旋度的 x 分量。"
+        ],
+        "solution": [
+          "场光滑，旋度的 x 分量为 ∂Fz/∂y−∂Fy/∂z=3。",
+          "矩形面积为 2，故环流为 2×3=6。",
+          "自查：沿 y=2 的竖边向上走，贡献 6，其余三边贡献均为 0。"
+        ],
+        "commonErrors": [
+          {
+            "wrong": "直接求原场的通量",
+            "why": "沿 y=2 的竖边向上走，贡献 6，其余三边贡献均为 0。"
+          }
+        ],
+        "source": {
+          "type": "original",
+          "ref": "咪爱高数 · 离线规则 v1 · B12 · stokes-vertical · k=3",
+          "url": "",
+          "verified": false
+        },
+        "work": "\\nabla\\times\\mathbf F=(3,0,0),\\quad \\mathbf n=(1,0,0),\\quad S=2\\cdot1=2;\\quad \\oint=\\iint_S 3\\,dS=3\\cdot2=6",
+        "key": "11.7:arena-mx-c11-s07-01"
+      }
+    },
+    {
+      "id": "mx-c11-s07-02",
+      "type": "number",
+      "stem": "从正 z 轴向原点看，沿 z=0 上单位正方形 0≤x,y≤1 的边界顺时针一周。求 F=(0,8x,0) 的环流。",
+      "options": [],
+      "answer": "-8",
+      "origin": "练习场同 ID，采用在用版本",
+      "details": {
+        "id": "mx-c11-s07-02",
+        "sectionId": "11.7",
+        "skillId": "stokes-reverse",
+        "role": "变式题",
+        "level": 2,
+        "kind": "numeric",
+        "prompt": "从正 z 轴向原点看，沿 z=0 上单位正方形 0≤x,y≤1 的边界顺时针一周。求 F=(0,8x,0) 的环流。",
+        "answer": {
+          "type": "number",
+          "value": "-8"
+        },
+        "hints": [
+          "先用右手定则判断法向。",
+          "求旋度后与选定法向量点乘。"
+        ],
+        "solution": [
+          "顺时针对应朝下。场的旋度为 (0,0,8)，与向下单位法向量点积为 −8。",
+          "由斯托克斯公式乘以面积 1，得环流 -8。",
+          "自查：在 x=1 的边上 y 从 1 降到 0，直接算 ∫8 dy 也得到负数。"
+        ],
+        "commonErrors": [
+          {
+            "wrong": "忽略绕行方向",
+            "why": "在 x=1 的边上 y 从 1 降到 0，直接算 ∫8 dy 也得到负数。"
+          }
+        ],
+        "source": {
+          "type": "original",
+          "ref": "咪爱高数 · 离线规则 v1 · B12 · stokes-reverse · k=8",
+          "url": "",
+          "verified": false
+        },
+        "work": "\\text{从 }+z\\text{ 看向原点顺时针}\\Rightarrow \\mathbf n=(0,0,-1);\\quad \\nabla\\times\\mathbf F=(0,0,8);\\quad \\oint=\\iint_S(0,0,8)\\cdot(0,0,-1)\\,dS=-8",
+        "key": "11.7:arena-mx-c11-s07-02"
+      }
+    }
+  ]
+}

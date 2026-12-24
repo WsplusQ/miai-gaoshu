@@ -1,0 +1,1387 @@
+{
+  "sectionId": "1.7",
+  "methods": [
+    {
+      "id": "M01",
+      "skill": "infinitesimal-equivalent-exponential",
+      "source": "由指数无穷小等价代换独立构造。",
+      "boundary": "a≠0，乘除结构中可用 e^(ax)−1~ax。"
+    },
+    {
+      "id": "M02",
+      "skill": "infinitesimal-equivalent-cosine",
+      "source": "由余弦无穷小等价代换独立构造。",
+      "boundary": "a≠0，1−cos(ax)~(a²/2)x²。"
+    },
+    {
+      "id": "M03",
+      "skill": "infinitesimal-log-cancellation",
+      "source": "由对数展开的首项抵消独立构造。",
+      "boundary": "减去 ax 后只剩二阶项。"
+    },
+    {
+      "id": "M04",
+      "skill": "infinitesimal-exponential-cancellation",
+      "source": "由指数展开的首项抵消独立构造。",
+      "boundary": "减去 1 与 ax 后只剩二阶项。"
+    },
+    {
+      "id": "M05",
+      "skill": "infinitesimal-equivalent-parameter",
+      "source": "由等价无穷小的系数匹配求参数。",
+      "boundary": "a>0，比较二阶项系数。"
+    },
+    {
+      "id": "M06",
+      "skill": "infinitesimal-order-power-sine",
+      "source": "由幂函数与正弦无穷小的阶数比较独立构造。",
+      "boundary": "sin(bx)~bx，b≠0。"
+    }
+  ],
+  "variants": [
+    {
+      "id": "1.7:M01:V01",
+      "parentId": "M01",
+      "slot": 1,
+      "params": {
+        "a": 2,
+        "b": 3
+      },
+      "skill": "infinitesimal-equivalent-exponential",
+      "type": "number",
+      "stem": "求 x→0 时 (e^(2x)−1)/(3x) 的极限。",
+      "options": [],
+      "answer": "2/3",
+      "hints": [
+        "识别 e^(ax)−1 是 ax 的等价无穷小。",
+        "在乘除结构中整体代换，再约去 x。"
+      ],
+      "solution": [
+        "当 x→0 时，e^(2x)−1~2x。",
+        "故原式~(2x)/(3x)=2/3。",
+        "因此极限为 2/3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "3/2",
+          "why": "把分子分母的系数比写反。"
+        },
+        {
+          "wrong": "1",
+          "why": "只记住等价代换，漏看两个不同的系数。"
+        }
+      ],
+      "pet": "等价无穷小代换的是整个因子，系数也要一起带走。",
+      "check": "独立验算：e^(ax)−1 与 ax 的比值趋于 1，故原极限等于 a/b=2/3。"
+    },
+    {
+      "id": "1.7:M01:V02",
+      "parentId": "M01",
+      "slot": 2,
+      "params": {
+        "a": -4,
+        "b": 2
+      },
+      "skill": "infinitesimal-equivalent-exponential",
+      "type": "number",
+      "stem": "求 x→0 时 (e^(-4x)−1)/(2x) 的极限。",
+      "options": [],
+      "answer": "-2",
+      "hints": [
+        "识别 e^(ax)−1 是 ax 的等价无穷小。",
+        "在乘除结构中整体代换，再约去 x。"
+      ],
+      "solution": [
+        "当 x→0 时，e^(-4x)−1~-4x。",
+        "故原式~(-4x)/(2x)=-4/2。",
+        "因此极限为 -2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-1/2",
+          "why": "把分子分母的系数比写反。"
+        },
+        {
+          "wrong": "1",
+          "why": "只记住等价代换，漏看两个不同的系数。"
+        }
+      ],
+      "pet": "等价无穷小代换的是整个因子，系数也要一起带走。",
+      "check": "独立验算：e^(ax)−1 与 ax 的比值趋于 1，故原极限等于 a/b=-2。"
+    },
+    {
+      "id": "1.7:M01:V03",
+      "parentId": "M01",
+      "slot": 3,
+      "params": {
+        "a": 6,
+        "b": -3
+      },
+      "skill": "infinitesimal-equivalent-exponential",
+      "type": "number",
+      "stem": "求 x→0 时 (e^(6x)−1)/(-3x) 的极限。",
+      "options": [],
+      "answer": "-2",
+      "hints": [
+        "识别 e^(ax)−1 是 ax 的等价无穷小。",
+        "在乘除结构中整体代换，再约去 x。"
+      ],
+      "solution": [
+        "当 x→0 时，e^(6x)−1~6x。",
+        "故原式~(6x)/(-3x)=6/-3。",
+        "因此极限为 -2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-1/2",
+          "why": "把分子分母的系数比写反。"
+        },
+        {
+          "wrong": "1",
+          "why": "只记住等价代换，漏看两个不同的系数。"
+        }
+      ],
+      "pet": "等价无穷小代换的是整个因子，系数也要一起带走。",
+      "check": "独立验算：e^(ax)−1 与 ax 的比值趋于 1，故原极限等于 a/b=-2。"
+    },
+    {
+      "id": "1.7:M01:V04",
+      "parentId": "M01",
+      "slot": 4,
+      "params": {
+        "a": "1/2",
+        "b": 5
+      },
+      "skill": "infinitesimal-equivalent-exponential",
+      "type": "number",
+      "stem": "求 x→0 时 (e^(1/2x)−1)/(5x) 的极限。",
+      "options": [],
+      "answer": "1/10",
+      "hints": [
+        "识别 e^(ax)−1 是 ax 的等价无穷小。",
+        "在乘除结构中整体代换，再约去 x。"
+      ],
+      "solution": [
+        "当 x→0 时，e^(1/2x)−1~1/2x。",
+        "故原式~(1/2x)/(5x)=1/2/5。",
+        "因此极限为 1/10。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "10",
+          "why": "把分子分母的系数比写反。"
+        },
+        {
+          "wrong": "1",
+          "why": "只记住等价代换，漏看两个不同的系数。"
+        }
+      ],
+      "pet": "等价无穷小代换的是整个因子，系数也要一起带走。",
+      "check": "独立验算：e^(ax)−1 与 ax 的比值趋于 1，故原极限等于 a/b=1/10。"
+    },
+    {
+      "id": "1.7:M01:V05",
+      "parentId": "M01",
+      "slot": 5,
+      "params": {
+        "a": -3,
+        "b": "1/2"
+      },
+      "skill": "infinitesimal-equivalent-exponential",
+      "type": "number",
+      "stem": "求 x→0 时 (e^(-3x)−1)/(1/2x) 的极限。",
+      "options": [],
+      "answer": "-6",
+      "hints": [
+        "识别 e^(ax)−1 是 ax 的等价无穷小。",
+        "在乘除结构中整体代换，再约去 x。"
+      ],
+      "solution": [
+        "当 x→0 时，e^(-3x)−1~-3x。",
+        "故原式~(-3x)/(1/2x)=-3/1/2。",
+        "因此极限为 -6。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-1/6",
+          "why": "把分子分母的系数比写反。"
+        },
+        {
+          "wrong": "1",
+          "why": "只记住等价代换，漏看两个不同的系数。"
+        }
+      ],
+      "pet": "等价无穷小代换的是整个因子，系数也要一起带走。",
+      "check": "独立验算：e^(ax)−1 与 ax 的比值趋于 1，故原极限等于 a/b=-6。"
+    },
+    {
+      "id": "1.7:M01:V06",
+      "parentId": "M01",
+      "slot": 6,
+      "params": {
+        "a": 8,
+        "b": -2
+      },
+      "skill": "infinitesimal-equivalent-exponential",
+      "type": "number",
+      "stem": "求 x→0 时 (e^(8x)−1)/(-2x) 的极限。",
+      "options": [],
+      "answer": "-4",
+      "hints": [
+        "识别 e^(ax)−1 是 ax 的等价无穷小。",
+        "在乘除结构中整体代换，再约去 x。"
+      ],
+      "solution": [
+        "当 x→0 时，e^(8x)−1~8x。",
+        "故原式~(8x)/(-2x)=8/-2。",
+        "因此极限为 -4。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-1/4",
+          "why": "把分子分母的系数比写反。"
+        },
+        {
+          "wrong": "1",
+          "why": "只记住等价代换，漏看两个不同的系数。"
+        }
+      ],
+      "pet": "等价无穷小代换的是整个因子，系数也要一起带走。",
+      "check": "独立验算：e^(ax)−1 与 ax 的比值趋于 1，故原极限等于 a/b=-4。"
+    },
+    {
+      "id": "1.7:M02:V01",
+      "parentId": "M02",
+      "slot": 1,
+      "params": {
+        "a": 2,
+        "b": 3
+      },
+      "skill": "infinitesimal-equivalent-cosine",
+      "type": "number",
+      "stem": "求 x→0 时 (1−cos(2x))/(3x²) 的极限。",
+      "options": [],
+      "answer": "2/3",
+      "hints": [
+        "使用 1−cos(ax)~(a²/2)x²。",
+        "注意余弦里的系数要平方。"
+      ],
+      "solution": [
+        "1−cos(2x)~(4/2)x²。",
+        "因此原式→(4/2)/3=2/3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/3",
+          "why": "漏掉余弦系数的平方。"
+        },
+        {
+          "wrong": "4/3",
+          "why": "漏掉 1−cos(ax) 等价代换中的 1/2。"
+        }
+      ],
+      "pet": "余弦的二阶小，系数要平方，还要带上二分之一。",
+      "check": "独立验算：1−cos(ax)~a²x²/2，故比值为 a²/(2b)=2/3。"
+    },
+    {
+      "id": "1.7:M02:V02",
+      "parentId": "M02",
+      "slot": 2,
+      "params": {
+        "a": -3,
+        "b": 2
+      },
+      "skill": "infinitesimal-equivalent-cosine",
+      "type": "number",
+      "stem": "求 x→0 时 (1−cos(-3x))/(2x²) 的极限。",
+      "options": [],
+      "answer": "9/4",
+      "hints": [
+        "使用 1−cos(ax)~(a²/2)x²。",
+        "注意余弦里的系数要平方。"
+      ],
+      "solution": [
+        "1−cos(-3x)~(9/2)x²。",
+        "因此原式→(9/2)/2=9/4。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-3/4",
+          "why": "漏掉余弦系数的平方。"
+        },
+        {
+          "wrong": "9/2",
+          "why": "漏掉 1−cos(ax) 等价代换中的 1/2。"
+        }
+      ],
+      "pet": "余弦的二阶小，系数要平方，还要带上二分之一。",
+      "check": "独立验算：1−cos(ax)~a²x²/2，故比值为 a²/(2b)=9/4。"
+    },
+    {
+      "id": "1.7:M02:V03",
+      "parentId": "M02",
+      "slot": 3,
+      "params": {
+        "a": 4,
+        "b": -2
+      },
+      "skill": "infinitesimal-equivalent-cosine",
+      "type": "number",
+      "stem": "求 x→0 时 (1−cos(4x))/(-2x²) 的极限。",
+      "options": [],
+      "answer": "-4",
+      "hints": [
+        "使用 1−cos(ax)~(a²/2)x²。",
+        "注意余弦里的系数要平方。"
+      ],
+      "solution": [
+        "1−cos(4x)~(16/2)x²。",
+        "因此原式→(16/2)/-2=-4。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-1",
+          "why": "漏掉余弦系数的平方。"
+        },
+        {
+          "wrong": "-8",
+          "why": "漏掉 1−cos(ax) 等价代换中的 1/2。"
+        }
+      ],
+      "pet": "余弦的二阶小，系数要平方，还要带上二分之一。",
+      "check": "独立验算：1−cos(ax)~a²x²/2，故比值为 a²/(2b)=-4。"
+    },
+    {
+      "id": "1.7:M02:V04",
+      "parentId": "M02",
+      "slot": 4,
+      "params": {
+        "a": "1/2",
+        "b": 4
+      },
+      "skill": "infinitesimal-equivalent-cosine",
+      "type": "number",
+      "stem": "求 x→0 时 (1−cos(1/2x))/(4x²) 的极限。",
+      "options": [],
+      "answer": "1/32",
+      "hints": [
+        "使用 1−cos(ax)~(a²/2)x²。",
+        "注意余弦里的系数要平方。"
+      ],
+      "solution": [
+        "1−cos(1/2x)~(1/4/2)x²。",
+        "因此原式→(1/4/2)/4=1/32。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/16",
+          "why": "漏掉余弦系数的平方。"
+        },
+        {
+          "wrong": "1/16",
+          "why": "漏掉 1−cos(ax) 等价代换中的 1/2。"
+        }
+      ],
+      "pet": "余弦的二阶小，系数要平方，还要带上二分之一。",
+      "check": "独立验算：1−cos(ax)~a²x²/2，故比值为 a²/(2b)=1/32。"
+    },
+    {
+      "id": "1.7:M02:V05",
+      "parentId": "M02",
+      "slot": 5,
+      "params": {
+        "a": -2,
+        "b": "1/2"
+      },
+      "skill": "infinitesimal-equivalent-cosine",
+      "type": "number",
+      "stem": "求 x→0 时 (1−cos(-2x))/(1/2x²) 的极限。",
+      "options": [],
+      "answer": "4",
+      "hints": [
+        "使用 1−cos(ax)~(a²/2)x²。",
+        "注意余弦里的系数要平方。"
+      ],
+      "solution": [
+        "1−cos(-2x)~(4/2)x²。",
+        "因此原式→(4/2)/1/2=4。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-2",
+          "why": "漏掉余弦系数的平方。"
+        },
+        {
+          "wrong": "8",
+          "why": "漏掉 1−cos(ax) 等价代换中的 1/2。"
+        }
+      ],
+      "pet": "余弦的二阶小，系数要平方，还要带上二分之一。",
+      "check": "独立验算：1−cos(ax)~a²x²/2，故比值为 a²/(2b)=4。"
+    },
+    {
+      "id": "1.7:M02:V06",
+      "parentId": "M02",
+      "slot": 6,
+      "params": {
+        "a": 6,
+        "b": 5
+      },
+      "skill": "infinitesimal-equivalent-cosine",
+      "type": "number",
+      "stem": "求 x→0 时 (1−cos(6x))/(5x²) 的极限。",
+      "options": [],
+      "answer": "18/5",
+      "hints": [
+        "使用 1−cos(ax)~(a²/2)x²。",
+        "注意余弦里的系数要平方。"
+      ],
+      "solution": [
+        "1−cos(6x)~(36/2)x²。",
+        "因此原式→(36/2)/5=18/5。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "3/5",
+          "why": "漏掉余弦系数的平方。"
+        },
+        {
+          "wrong": "36/5",
+          "why": "漏掉 1−cos(ax) 等价代换中的 1/2。"
+        }
+      ],
+      "pet": "余弦的二阶小，系数要平方，还要带上二分之一。",
+      "check": "独立验算：1−cos(ax)~a²x²/2，故比值为 a²/(2b)=18/5。"
+    },
+    {
+      "id": "1.7:M03:V01",
+      "parentId": "M03",
+      "slot": 1,
+      "params": {
+        "a": 2
+      },
+      "skill": "infinitesimal-log-cancellation",
+      "type": "number",
+      "stem": "求 x→0 时 [ln(1+2x)−(2x)]/x² 的极限。",
+      "options": [],
+      "answer": "-2",
+      "hints": [
+        "不能把 ln(1+ax) 直接换成 ax，否则首项会抵消成零。",
+        "使用二阶展开 ln(1+ax)=ax−a²x²/2+o(x²)。"
+      ],
+      "solution": [
+        "ln(1+2x)=2x−(4/2)x²+o(x²)。",
+        "减去 2x 后，首项抵消，只剩二阶项。",
+        "因此极限为 −4/2=-2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "2",
+          "why": "对数二阶项系数为负，符号写反。"
+        },
+        {
+          "wrong": "-1",
+          "why": "二阶展开系数记错。"
+        }
+      ],
+      "pet": "加减结构里首项会抵消时，等价代换要看到下一阶，不能只换第一项。",
+      "check": "独立验算：泰勒余项为 o(x²)，除以 x² 后消失，二阶系数为 −a²/2=-2。"
+    },
+    {
+      "id": "1.7:M03:V02",
+      "parentId": "M03",
+      "slot": 2,
+      "params": {
+        "a": -3
+      },
+      "skill": "infinitesimal-log-cancellation",
+      "type": "number",
+      "stem": "求 x→0 时 [ln(1−3x)−(-3x)]/x² 的极限。",
+      "options": [],
+      "answer": "-9/2",
+      "hints": [
+        "不能把 ln(1+ax) 直接换成 ax，否则首项会抵消成零。",
+        "使用二阶展开 ln(1+ax)=ax−a²x²/2+o(x²)。"
+      ],
+      "solution": [
+        "ln(1−3x)=-3x−(9/2)x²+o(x²)。",
+        "减去 -3x 后，首项抵消，只剩二阶项。",
+        "因此极限为 −9/2=-9/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "9/2",
+          "why": "对数二阶项系数为负，符号写反。"
+        },
+        {
+          "wrong": "-9/4",
+          "why": "二阶展开系数记错。"
+        }
+      ],
+      "pet": "加减结构里首项会抵消时，等价代换要看到下一阶，不能只换第一项。",
+      "check": "独立验算：泰勒余项为 o(x²)，除以 x² 后消失，二阶系数为 −a²/2=-9/2。"
+    },
+    {
+      "id": "1.7:M03:V03",
+      "parentId": "M03",
+      "slot": 3,
+      "params": {
+        "a": 4
+      },
+      "skill": "infinitesimal-log-cancellation",
+      "type": "number",
+      "stem": "求 x→0 时 [ln(1+4x)−(4x)]/x² 的极限。",
+      "options": [],
+      "answer": "-8",
+      "hints": [
+        "不能把 ln(1+ax) 直接换成 ax，否则首项会抵消成零。",
+        "使用二阶展开 ln(1+ax)=ax−a²x²/2+o(x²)。"
+      ],
+      "solution": [
+        "ln(1+4x)=4x−(16/2)x²+o(x²)。",
+        "减去 4x 后，首项抵消，只剩二阶项。",
+        "因此极限为 −16/2=-8。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "8",
+          "why": "对数二阶项系数为负，符号写反。"
+        },
+        {
+          "wrong": "-4",
+          "why": "二阶展开系数记错。"
+        }
+      ],
+      "pet": "加减结构里首项会抵消时，等价代换要看到下一阶，不能只换第一项。",
+      "check": "独立验算：泰勒余项为 o(x²)，除以 x² 后消失，二阶系数为 −a²/2=-8。"
+    },
+    {
+      "id": "1.7:M03:V04",
+      "parentId": "M03",
+      "slot": 4,
+      "params": {
+        "a": "1/2"
+      },
+      "skill": "infinitesimal-log-cancellation",
+      "type": "number",
+      "stem": "求 x→0 时 [ln(1+1/2x)−(1/2x)]/x² 的极限。",
+      "options": [],
+      "answer": "-1/8",
+      "hints": [
+        "不能把 ln(1+ax) 直接换成 ax，否则首项会抵消成零。",
+        "使用二阶展开 ln(1+ax)=ax−a²x²/2+o(x²)。"
+      ],
+      "solution": [
+        "ln(1+1/2x)=1/2x−(1/4/2)x²+o(x²)。",
+        "减去 1/2x 后，首项抵消，只剩二阶项。",
+        "因此极限为 −1/4/2=-1/8。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/8",
+          "why": "对数二阶项系数为负，符号写反。"
+        },
+        {
+          "wrong": "-1/16",
+          "why": "二阶展开系数记错。"
+        }
+      ],
+      "pet": "加减结构里首项会抵消时，等价代换要看到下一阶，不能只换第一项。",
+      "check": "独立验算：泰勒余项为 o(x²)，除以 x² 后消失，二阶系数为 −a²/2=-1/8。"
+    },
+    {
+      "id": "1.7:M03:V05",
+      "parentId": "M03",
+      "slot": 5,
+      "params": {
+        "a": "-1/2"
+      },
+      "skill": "infinitesimal-log-cancellation",
+      "type": "number",
+      "stem": "求 x→0 时 [ln(1−1/2x)−(-1/2x)]/x² 的极限。",
+      "options": [],
+      "answer": "-1/8",
+      "hints": [
+        "不能把 ln(1+ax) 直接换成 ax，否则首项会抵消成零。",
+        "使用二阶展开 ln(1+ax)=ax−a²x²/2+o(x²)。"
+      ],
+      "solution": [
+        "ln(1−1/2x)=-1/2x−(1/4/2)x²+o(x²)。",
+        "减去 -1/2x 后，首项抵消，只剩二阶项。",
+        "因此极限为 −1/4/2=-1/8。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/8",
+          "why": "对数二阶项系数为负，符号写反。"
+        },
+        {
+          "wrong": "-1/16",
+          "why": "二阶展开系数记错。"
+        }
+      ],
+      "pet": "加减结构里首项会抵消时，等价代换要看到下一阶，不能只换第一项。",
+      "check": "独立验算：泰勒余项为 o(x²)，除以 x² 后消失，二阶系数为 −a²/2=-1/8。"
+    },
+    {
+      "id": "1.7:M03:V06",
+      "parentId": "M03",
+      "slot": 6,
+      "params": {
+        "a": 5
+      },
+      "skill": "infinitesimal-log-cancellation",
+      "type": "number",
+      "stem": "求 x→0 时 [ln(1+5x)−(5x)]/x² 的极限。",
+      "options": [],
+      "answer": "-25/2",
+      "hints": [
+        "不能把 ln(1+ax) 直接换成 ax，否则首项会抵消成零。",
+        "使用二阶展开 ln(1+ax)=ax−a²x²/2+o(x²)。"
+      ],
+      "solution": [
+        "ln(1+5x)=5x−(25/2)x²+o(x²)。",
+        "减去 5x 后，首项抵消，只剩二阶项。",
+        "因此极限为 −25/2=-25/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "25/2",
+          "why": "对数二阶项系数为负，符号写反。"
+        },
+        {
+          "wrong": "-25/4",
+          "why": "二阶展开系数记错。"
+        }
+      ],
+      "pet": "加减结构里首项会抵消时，等价代换要看到下一阶，不能只换第一项。",
+      "check": "独立验算：泰勒余项为 o(x²)，除以 x² 后消失，二阶系数为 −a²/2=-25/2。"
+    },
+    {
+      "id": "1.7:M04:V01",
+      "parentId": "M04",
+      "slot": 1,
+      "params": {
+        "a": 2
+      },
+      "skill": "infinitesimal-exponential-cancellation",
+      "type": "number",
+      "stem": "求 x→0 时 [e^(2x)−1−(2x)]/x² 的极限。",
+      "options": [],
+      "answer": "2",
+      "hints": [
+        "直接分别等价代换会把分子算成零，必须保留二阶项。",
+        "使用 e^(ax)=1+ax+a²x²/2+o(x²)。"
+      ],
+      "solution": [
+        "e^(2x)=1+2x+(4/2)x²+o(x²)。",
+        "减去 1 与 2x 后，只剩二阶项。",
+        "因此极限为 4/2=2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-2",
+          "why": "指数二阶项系数为正，符号写反。"
+        },
+        {
+          "wrong": "1",
+          "why": "二阶展开系数记错。"
+        }
+      ],
+      "pet": "首项抵消不是零结论，而是提醒你往下一阶找主角。",
+      "check": "独立验算：泰勒余项为 o(x²)，除以 x² 后消失，二阶系数为 a²/2=2。"
+    },
+    {
+      "id": "1.7:M04:V02",
+      "parentId": "M04",
+      "slot": 2,
+      "params": {
+        "a": -3
+      },
+      "skill": "infinitesimal-exponential-cancellation",
+      "type": "number",
+      "stem": "求 x→0 时 [e^(-3x)−1−(-3x)]/x² 的极限。",
+      "options": [],
+      "answer": "9/2",
+      "hints": [
+        "直接分别等价代换会把分子算成零，必须保留二阶项。",
+        "使用 e^(ax)=1+ax+a²x²/2+o(x²)。"
+      ],
+      "solution": [
+        "e^(-3x)=1+-3x+(9/2)x²+o(x²)。",
+        "减去 1 与 -3x 后，只剩二阶项。",
+        "因此极限为 9/2=9/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-9/2",
+          "why": "指数二阶项系数为正，符号写反。"
+        },
+        {
+          "wrong": "9/4",
+          "why": "二阶展开系数记错。"
+        }
+      ],
+      "pet": "首项抵消不是零结论，而是提醒你往下一阶找主角。",
+      "check": "独立验算：泰勒余项为 o(x²)，除以 x² 后消失，二阶系数为 a²/2=9/2。"
+    },
+    {
+      "id": "1.7:M04:V03",
+      "parentId": "M04",
+      "slot": 3,
+      "params": {
+        "a": 4
+      },
+      "skill": "infinitesimal-exponential-cancellation",
+      "type": "number",
+      "stem": "求 x→0 时 [e^(4x)−1−(4x)]/x² 的极限。",
+      "options": [],
+      "answer": "8",
+      "hints": [
+        "直接分别等价代换会把分子算成零，必须保留二阶项。",
+        "使用 e^(ax)=1+ax+a²x²/2+o(x²)。"
+      ],
+      "solution": [
+        "e^(4x)=1+4x+(16/2)x²+o(x²)。",
+        "减去 1 与 4x 后，只剩二阶项。",
+        "因此极限为 16/2=8。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-8",
+          "why": "指数二阶项系数为正，符号写反。"
+        },
+        {
+          "wrong": "4",
+          "why": "二阶展开系数记错。"
+        }
+      ],
+      "pet": "首项抵消不是零结论，而是提醒你往下一阶找主角。",
+      "check": "独立验算：泰勒余项为 o(x²)，除以 x² 后消失，二阶系数为 a²/2=8。"
+    },
+    {
+      "id": "1.7:M04:V04",
+      "parentId": "M04",
+      "slot": 4,
+      "params": {
+        "a": "1/2"
+      },
+      "skill": "infinitesimal-exponential-cancellation",
+      "type": "number",
+      "stem": "求 x→0 时 [e^(1/2x)−1−(1/2x)]/x² 的极限。",
+      "options": [],
+      "answer": "1/8",
+      "hints": [
+        "直接分别等价代换会把分子算成零，必须保留二阶项。",
+        "使用 e^(ax)=1+ax+a²x²/2+o(x²)。"
+      ],
+      "solution": [
+        "e^(1/2x)=1+1/2x+(1/4/2)x²+o(x²)。",
+        "减去 1 与 1/2x 后，只剩二阶项。",
+        "因此极限为 1/4/2=1/8。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-1/8",
+          "why": "指数二阶项系数为正，符号写反。"
+        },
+        {
+          "wrong": "1/16",
+          "why": "二阶展开系数记错。"
+        }
+      ],
+      "pet": "首项抵消不是零结论，而是提醒你往下一阶找主角。",
+      "check": "独立验算：泰勒余项为 o(x²)，除以 x² 后消失，二阶系数为 a²/2=1/8。"
+    },
+    {
+      "id": "1.7:M04:V05",
+      "parentId": "M04",
+      "slot": 5,
+      "params": {
+        "a": "-1/2"
+      },
+      "skill": "infinitesimal-exponential-cancellation",
+      "type": "number",
+      "stem": "求 x→0 时 [e^(-1/2x)−1−(-1/2x)]/x² 的极限。",
+      "options": [],
+      "answer": "1/8",
+      "hints": [
+        "直接分别等价代换会把分子算成零，必须保留二阶项。",
+        "使用 e^(ax)=1+ax+a²x²/2+o(x²)。"
+      ],
+      "solution": [
+        "e^(-1/2x)=1+-1/2x+(1/4/2)x²+o(x²)。",
+        "减去 1 与 -1/2x 后，只剩二阶项。",
+        "因此极限为 1/4/2=1/8。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-1/8",
+          "why": "指数二阶项系数为正，符号写反。"
+        },
+        {
+          "wrong": "1/16",
+          "why": "二阶展开系数记错。"
+        }
+      ],
+      "pet": "首项抵消不是零结论，而是提醒你往下一阶找主角。",
+      "check": "独立验算：泰勒余项为 o(x²)，除以 x² 后消失，二阶系数为 a²/2=1/8。"
+    },
+    {
+      "id": "1.7:M04:V06",
+      "parentId": "M04",
+      "slot": 6,
+      "params": {
+        "a": 5
+      },
+      "skill": "infinitesimal-exponential-cancellation",
+      "type": "number",
+      "stem": "求 x→0 时 [e^(5x)−1−(5x)]/x² 的极限。",
+      "options": [],
+      "answer": "25/2",
+      "hints": [
+        "直接分别等价代换会把分子算成零，必须保留二阶项。",
+        "使用 e^(ax)=1+ax+a²x²/2+o(x²)。"
+      ],
+      "solution": [
+        "e^(5x)=1+5x+(25/2)x²+o(x²)。",
+        "减去 1 与 5x 后，只剩二阶项。",
+        "因此极限为 25/2=25/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-25/2",
+          "why": "指数二阶项系数为正，符号写反。"
+        },
+        {
+          "wrong": "25/4",
+          "why": "二阶展开系数记错。"
+        }
+      ],
+      "pet": "首项抵消不是零结论，而是提醒你往下一阶找主角。",
+      "check": "独立验算：泰勒余项为 o(x²)，除以 x² 后消失，二阶系数为 a²/2=25/2。"
+    },
+    {
+      "id": "1.7:M05:V01",
+      "parentId": "M05",
+      "slot": 1,
+      "params": {
+        "b": 2
+      },
+      "skill": "infinitesimal-equivalent-parameter",
+      "type": "number",
+      "stem": "设 a>0。若 x→0 时 1−cos(ax) 与 2x² 是等价无穷小，求 a。",
+      "options": [],
+      "answer": "2",
+      "hints": [
+        "写出 1−cos(ax) 的等价无穷小。",
+        "令二阶项系数相等，解正数方程。"
+      ],
+      "solution": [
+        "1−cos(ax)~(a²/2)x²。",
+        "由等价条件得 a²/2=2，即 a²=4。",
+        "因为 a>0，所以 a=2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "4",
+          "why": "把 a² 的值误当成 a。"
+        },
+        {
+          "wrong": "3",
+          "why": "没有正确匹配二阶项系数。"
+        }
+      ],
+      "pet": "等价条件就是系数相等；先得到 a²，再按正负条件开方。",
+      "check": "独立验算：a=2 时 a²/2=2=2，与给定系数一致。"
+    },
+    {
+      "id": "1.7:M05:V02",
+      "parentId": "M05",
+      "slot": 2,
+      "params": {
+        "b": 8
+      },
+      "skill": "infinitesimal-equivalent-parameter",
+      "type": "number",
+      "stem": "设 a>0。若 x→0 时 1−cos(ax) 与 8x² 是等价无穷小，求 a。",
+      "options": [],
+      "answer": "4",
+      "hints": [
+        "写出 1−cos(ax) 的等价无穷小。",
+        "令二阶项系数相等，解正数方程。"
+      ],
+      "solution": [
+        "1−cos(ax)~(a²/2)x²。",
+        "由等价条件得 a²/2=8，即 a²=16。",
+        "因为 a>0，所以 a=4。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "16",
+          "why": "把 a² 的值误当成 a。"
+        },
+        {
+          "wrong": "9",
+          "why": "没有正确匹配二阶项系数。"
+        }
+      ],
+      "pet": "等价条件就是系数相等；先得到 a²，再按正负条件开方。",
+      "check": "独立验算：a=4 时 a²/2=8=8，与给定系数一致。"
+    },
+    {
+      "id": "1.7:M05:V03",
+      "parentId": "M05",
+      "slot": 3,
+      "params": {
+        "b": 18
+      },
+      "skill": "infinitesimal-equivalent-parameter",
+      "type": "number",
+      "stem": "设 a>0。若 x→0 时 1−cos(ax) 与 18x² 是等价无穷小，求 a。",
+      "options": [],
+      "answer": "6",
+      "hints": [
+        "写出 1−cos(ax) 的等价无穷小。",
+        "令二阶项系数相等，解正数方程。"
+      ],
+      "solution": [
+        "1−cos(ax)~(a²/2)x²。",
+        "由等价条件得 a²/2=18，即 a²=36。",
+        "因为 a>0，所以 a=6。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "36",
+          "why": "把 a² 的值误当成 a。"
+        },
+        {
+          "wrong": "19",
+          "why": "没有正确匹配二阶项系数。"
+        }
+      ],
+      "pet": "等价条件就是系数相等；先得到 a²，再按正负条件开方。",
+      "check": "独立验算：a=6 时 a²/2=18=18，与给定系数一致。"
+    },
+    {
+      "id": "1.7:M05:V04",
+      "parentId": "M05",
+      "slot": 4,
+      "params": {
+        "b": 32
+      },
+      "skill": "infinitesimal-equivalent-parameter",
+      "type": "number",
+      "stem": "设 a>0。若 x→0 时 1−cos(ax) 与 32x² 是等价无穷小，求 a。",
+      "options": [],
+      "answer": "8",
+      "hints": [
+        "写出 1−cos(ax) 的等价无穷小。",
+        "令二阶项系数相等，解正数方程。"
+      ],
+      "solution": [
+        "1−cos(ax)~(a²/2)x²。",
+        "由等价条件得 a²/2=32，即 a²=64。",
+        "因为 a>0，所以 a=8。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "64",
+          "why": "把 a² 的值误当成 a。"
+        },
+        {
+          "wrong": "33",
+          "why": "没有正确匹配二阶项系数。"
+        }
+      ],
+      "pet": "等价条件就是系数相等；先得到 a²，再按正负条件开方。",
+      "check": "独立验算：a=8 时 a²/2=32=32，与给定系数一致。"
+    },
+    {
+      "id": "1.7:M05:V05",
+      "parentId": "M05",
+      "slot": 5,
+      "params": {
+        "b": 50
+      },
+      "skill": "infinitesimal-equivalent-parameter",
+      "type": "number",
+      "stem": "设 a>0。若 x→0 时 1−cos(ax) 与 50x² 是等价无穷小，求 a。",
+      "options": [],
+      "answer": "10",
+      "hints": [
+        "写出 1−cos(ax) 的等价无穷小。",
+        "令二阶项系数相等，解正数方程。"
+      ],
+      "solution": [
+        "1−cos(ax)~(a²/2)x²。",
+        "由等价条件得 a²/2=50，即 a²=100。",
+        "因为 a>0，所以 a=10。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "100",
+          "why": "把 a² 的值误当成 a。"
+        },
+        {
+          "wrong": "51",
+          "why": "没有正确匹配二阶项系数。"
+        }
+      ],
+      "pet": "等价条件就是系数相等；先得到 a²，再按正负条件开方。",
+      "check": "独立验算：a=10 时 a²/2=50=50，与给定系数一致。"
+    },
+    {
+      "id": "1.7:M05:V06",
+      "parentId": "M05",
+      "slot": 6,
+      "params": {
+        "b": 72
+      },
+      "skill": "infinitesimal-equivalent-parameter",
+      "type": "number",
+      "stem": "设 a>0。若 x→0 时 1−cos(ax) 与 72x² 是等价无穷小，求 a。",
+      "options": [],
+      "answer": "12",
+      "hints": [
+        "写出 1−cos(ax) 的等价无穷小。",
+        "令二阶项系数相等，解正数方程。"
+      ],
+      "solution": [
+        "1−cos(ax)~(a²/2)x²。",
+        "由等价条件得 a²/2=72，即 a²=144。",
+        "因为 a>0，所以 a=12。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "144",
+          "why": "把 a² 的值误当成 a。"
+        },
+        {
+          "wrong": "73",
+          "why": "没有正确匹配二阶项系数。"
+        }
+      ],
+      "pet": "等价条件就是系数相等；先得到 a²，再按正负条件开方。",
+      "check": "独立验算：a=12 时 a²/2=72=72，与给定系数一致。"
+    },
+    {
+      "id": "1.7:M06:V01",
+      "parentId": "M06",
+      "slot": 1,
+      "params": {
+        "a": 2,
+        "b": 2,
+        "correct": 0
+      },
+      "skill": "infinitesimal-order-power-sine",
+      "type": "choice",
+      "stem": "当 x→0⁺ 时，比较 x^2 与 sin(2x)，下列结论正确的是（ ）。",
+      "options": [
+        {
+          "text": "x^a 是比 sin(bx) 更高阶的无穷小",
+          "why": "对：由 sin(bx)~bx 比较幂次即可。"
+        },
+        {
+          "text": "x^a 与 sin(bx) 同阶但不等价",
+          "why": "错：应先考察 x^a/sin(bx) 的极限或趋势。"
+        },
+        {
+          "text": "sin(bx) 是比 x^a 更高阶的无穷小",
+          "why": "错：应先考察 x^a/sin(bx) 的极限或趋势。"
+        },
+        {
+          "text": "二者不能比较阶数",
+          "why": "错：应先考察 x^a/sin(bx) 的极限或趋势。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "先用 sin(bx)~bx 化为一阶无穷小。",
+        "考察 x^a/(bx) 的幂次，判断比值趋于零、常数或无穷。"
+      ],
+      "solution": [
+        "sin(2x)~2x。",
+        "因此 x^2/sin(2x) 与 x^(1)/2 同阶。",
+        "按指数 1 的正负或为零，得到x^a 是比 sin(bx) 更高阶的无穷小。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "x^a 与 sin(bx) 同阶但不等价",
+          "why": "没有比较幂函数与一阶正弦无穷小的实际阶数。"
+        },
+        {
+          "wrong": "二者不能比较阶数",
+          "why": "同向趋于零的无穷小可以比较阶数。"
+        }
+      ],
+      "pet": "先让正弦回到 bx，再比幂次；零、常数、无穷分别对应三种关系。",
+      "check": "独立验算：比值的阶由 x^(1) 决定，且 b=2≠0，结论为x^a 是比 sin(bx) 更高阶的无穷小。"
+    },
+    {
+      "id": "1.7:M06:V02",
+      "parentId": "M06",
+      "slot": 2,
+      "params": {
+        "a": 1,
+        "b": -3,
+        "correct": 1
+      },
+      "skill": "infinitesimal-order-power-sine",
+      "type": "choice",
+      "stem": "当 x→0⁺ 时，比较 x^1 与 sin(-3x)，下列结论正确的是（ ）。",
+      "options": [
+        {
+          "text": "x^a 是比 sin(bx) 更高阶的无穷小",
+          "why": "错：应先考察 x^a/sin(bx) 的极限或趋势。"
+        },
+        {
+          "text": "x^a 与 sin(bx) 同阶但不等价",
+          "why": "对：由 sin(bx)~bx 比较幂次即可。"
+        },
+        {
+          "text": "sin(bx) 是比 x^a 更高阶的无穷小",
+          "why": "错：应先考察 x^a/sin(bx) 的极限或趋势。"
+        },
+        {
+          "text": "二者不能比较阶数",
+          "why": "错：应先考察 x^a/sin(bx) 的极限或趋势。"
+        }
+      ],
+      "answer": 1,
+      "hints": [
+        "先用 sin(bx)~bx 化为一阶无穷小。",
+        "考察 x^a/(bx) 的幂次，判断比值趋于零、常数或无穷。"
+      ],
+      "solution": [
+        "sin(-3x)~-3x。",
+        "因此 x^1/sin(-3x) 与 x^(0)/-3 同阶。",
+        "按指数 0 的正负或为零，得到x^a 与 sin(bx) 同阶但不等价。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "x^a 是比 sin(bx) 更高阶的无穷小",
+          "why": "没有比较幂函数与一阶正弦无穷小的实际阶数。"
+        },
+        {
+          "wrong": "二者不能比较阶数",
+          "why": "同向趋于零的无穷小可以比较阶数。"
+        }
+      ],
+      "pet": "先让正弦回到 bx，再比幂次；零、常数、无穷分别对应三种关系。",
+      "check": "独立验算：比值的阶由 x^(0) 决定，且 b=-3≠0，结论为x^a 与 sin(bx) 同阶但不等价。"
+    },
+    {
+      "id": "1.7:M06:V03",
+      "parentId": "M06",
+      "slot": 3,
+      "params": {
+        "a": 3,
+        "b": 4,
+        "correct": 2
+      },
+      "skill": "infinitesimal-order-power-sine",
+      "type": "choice",
+      "stem": "当 x→0⁺ 时，比较 x^3 与 sin(4x)，下列结论正确的是（ ）。",
+      "options": [
+        {
+          "text": "x^a 与 sin(bx) 同阶但不等价",
+          "why": "错：应先考察 x^a/sin(bx) 的极限或趋势。"
+        },
+        {
+          "text": "sin(bx) 是比 x^a 更高阶的无穷小",
+          "why": "错：应先考察 x^a/sin(bx) 的极限或趋势。"
+        },
+        {
+          "text": "x^a 是比 sin(bx) 更高阶的无穷小",
+          "why": "对：由 sin(bx)~bx 比较幂次即可。"
+        },
+        {
+          "text": "二者不能比较阶数",
+          "why": "错：应先考察 x^a/sin(bx) 的极限或趋势。"
+        }
+      ],
+      "answer": 2,
+      "hints": [
+        "先用 sin(bx)~bx 化为一阶无穷小。",
+        "考察 x^a/(bx) 的幂次，判断比值趋于零、常数或无穷。"
+      ],
+      "solution": [
+        "sin(4x)~4x。",
+        "因此 x^3/sin(4x) 与 x^(2)/4 同阶。",
+        "按指数 2 的正负或为零，得到x^a 是比 sin(bx) 更高阶的无穷小。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "x^a 与 sin(bx) 同阶但不等价",
+          "why": "没有比较幂函数与一阶正弦无穷小的实际阶数。"
+        },
+        {
+          "wrong": "二者不能比较阶数",
+          "why": "同向趋于零的无穷小可以比较阶数。"
+        }
+      ],
+      "pet": "先让正弦回到 bx，再比幂次；零、常数、无穷分别对应三种关系。",
+      "check": "独立验算：比值的阶由 x^(2) 决定，且 b=4≠0，结论为x^a 是比 sin(bx) 更高阶的无穷小。"
+    },
+    {
+      "id": "1.7:M06:V04",
+      "parentId": "M06",
+      "slot": 4,
+      "params": {
+        "a": "1/2",
+        "b": 5,
+        "correct": 3
+      },
+      "skill": "infinitesimal-order-power-sine",
+      "type": "choice",
+      "stem": "当 x→0⁺ 时，比较 x^1/2 与 sin(5x)，下列结论正确的是（ ）。",
+      "options": [
+        {
+          "text": "x^a 是比 sin(bx) 更高阶的无穷小",
+          "why": "错：应先考察 x^a/sin(bx) 的极限或趋势。"
+        },
+        {
+          "text": "x^a 与 sin(bx) 同阶但不等价",
+          "why": "错：应先考察 x^a/sin(bx) 的极限或趋势。"
+        },
+        {
+          "text": "二者不能比较阶数",
+          "why": "错：应先考察 x^a/sin(bx) 的极限或趋势。"
+        },
+        {
+          "text": "sin(bx) 是比 x^a 更高阶的无穷小",
+          "why": "对：由 sin(bx)~bx 比较幂次即可。"
+        }
+      ],
+      "answer": 3,
+      "hints": [
+        "先用 sin(bx)~bx 化为一阶无穷小。",
+        "考察 x^a/(bx) 的幂次，判断比值趋于零、常数或无穷。"
+      ],
+      "solution": [
+        "sin(5x)~5x。",
+        "因此 x^1/2/sin(5x) 与 x^(-1/2)/5 同阶。",
+        "按指数 -1/2 的正负或为零，得到sin(bx) 是比 x^a 更高阶的无穷小。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "x^a 与 sin(bx) 同阶但不等价",
+          "why": "没有比较幂函数与一阶正弦无穷小的实际阶数。"
+        },
+        {
+          "wrong": "二者不能比较阶数",
+          "why": "同向趋于零的无穷小可以比较阶数。"
+        }
+      ],
+      "pet": "先让正弦回到 bx，再比幂次；零、常数、无穷分别对应三种关系。",
+      "check": "独立验算：比值的阶由 x^(-1/2) 决定，且 b=5≠0，结论为sin(bx) 是比 x^a 更高阶的无穷小。"
+    },
+    {
+      "id": "1.7:M06:V05",
+      "parentId": "M06",
+      "slot": 5,
+      "params": {
+        "a": 4,
+        "b": -2,
+        "correct": 1
+      },
+      "skill": "infinitesimal-order-power-sine",
+      "type": "choice",
+      "stem": "当 x→0⁺ 时，比较 x^4 与 sin(-2x)，下列结论正确的是（ ）。",
+      "options": [
+        {
+          "text": "x^a 与 sin(bx) 同阶但不等价",
+          "why": "错：应先考察 x^a/sin(bx) 的极限或趋势。"
+        },
+        {
+          "text": "x^a 是比 sin(bx) 更高阶的无穷小",
+          "why": "对：由 sin(bx)~bx 比较幂次即可。"
+        },
+        {
+          "text": "sin(bx) 是比 x^a 更高阶的无穷小",
+          "why": "错：应先考察 x^a/sin(bx) 的极限或趋势。"
+        },
+        {
+          "text": "二者不能比较阶数",
+          "why": "错：应先考察 x^a/sin(bx) 的极限或趋势。"
+        }
+      ],
+      "answer": 1,
+      "hints": [
+        "先用 sin(bx)~bx 化为一阶无穷小。",
+        "考察 x^a/(bx) 的幂次，判断比值趋于零、常数或无穷。"
+      ],
+      "solution": [
+        "sin(-2x)~-2x。",
+        "因此 x^4/sin(-2x) 与 x^(3)/-2 同阶。",
+        "按指数 3 的正负或为零，得到x^a 是比 sin(bx) 更高阶的无穷小。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "x^a 与 sin(bx) 同阶但不等价",
+          "why": "没有比较幂函数与一阶正弦无穷小的实际阶数。"
+        },
+        {
+          "wrong": "二者不能比较阶数",
+          "why": "同向趋于零的无穷小可以比较阶数。"
+        }
+      ],
+      "pet": "先让正弦回到 bx，再比幂次；零、常数、无穷分别对应三种关系。",
+      "check": "独立验算：比值的阶由 x^(3) 决定，且 b=-2≠0，结论为x^a 是比 sin(bx) 更高阶的无穷小。"
+    },
+    {
+      "id": "1.7:M06:V06",
+      "parentId": "M06",
+      "slot": 6,
+      "params": {
+        "a": "1/3",
+        "b": 6,
+        "correct": 2
+      },
+      "skill": "infinitesimal-order-power-sine",
+      "type": "choice",
+      "stem": "当 x→0⁺ 时，比较 x^1/3 与 sin(6x)，下列结论正确的是（ ）。",
+      "options": [
+        {
+          "text": "x^a 是比 sin(bx) 更高阶的无穷小",
+          "why": "错：应先考察 x^a/sin(bx) 的极限或趋势。"
+        },
+        {
+          "text": "x^a 与 sin(bx) 同阶但不等价",
+          "why": "错：应先考察 x^a/sin(bx) 的极限或趋势。"
+        },
+        {
+          "text": "sin(bx) 是比 x^a 更高阶的无穷小",
+          "why": "对：由 sin(bx)~bx 比较幂次即可。"
+        },
+        {
+          "text": "二者不能比较阶数",
+          "why": "错：应先考察 x^a/sin(bx) 的极限或趋势。"
+        }
+      ],
+      "answer": 2,
+      "hints": [
+        "先用 sin(bx)~bx 化为一阶无穷小。",
+        "考察 x^a/(bx) 的幂次，判断比值趋于零、常数或无穷。"
+      ],
+      "solution": [
+        "sin(6x)~6x。",
+        "因此 x^1/3/sin(6x) 与 x^(-2/3)/6 同阶。",
+        "按指数 -2/3 的正负或为零，得到sin(bx) 是比 x^a 更高阶的无穷小。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "x^a 与 sin(bx) 同阶但不等价",
+          "why": "没有比较幂函数与一阶正弦无穷小的实际阶数。"
+        },
+        {
+          "wrong": "二者不能比较阶数",
+          "why": "同向趋于零的无穷小可以比较阶数。"
+        }
+      ],
+      "pet": "先让正弦回到 bx，再比幂次；零、常数、无穷分别对应三种关系。",
+      "check": "独立验算：比值的阶由 x^(-2/3) 决定，且 b=6≠0，结论为sin(bx) 是比 x^a 更高阶的无穷小。"
+    }
+  ]
+}

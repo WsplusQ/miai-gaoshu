@@ -1,0 +1,443 @@
+{
+  "sectionId": "11.4",
+  "questions": [
+    {
+      "id": "N11",
+      "category": "综合应用",
+      "level": "L2",
+      "skill": "surface-plane-constant-sum",
+      "requires": [
+        "N05"
+      ],
+      "type": "number",
+      "stem": "设Σ为平面x+y+z=1在第一卦限的部分，若∬_Σ (x+y+z)dS=k√3，求k。",
+      "options": [],
+      "answer": "1/2",
+      "hints": [
+        "在Σ上x+y+z=1。",
+        "投影三角形面积1/2，dS=√3dxdy。"
+      ],
+      "solution": [
+        "被积函数在Σ上恒为1，积分=Σ面积。",
+        "投影为x+y≤1第一象限三角形，面积1/2，dS=√3dxdy。",
+        "面积=√3/2，k=1/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1",
+          "why": "把投影面积当曲面面积再漏乘√3；结果k=1/2。"
+        },
+        {
+          "wrong": "3/2",
+          "why": "把dS系数误当3；√3保持。"
+        }
+      ],
+      "pet": "曲面上x+y+z=1，积1的面积=√3×1/2，k=1/2。",
+      "check": "独立验证：三角面积1/2，dS系数√3，结果√3/2，k=1/2，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §11.4 平面曲面积分（PDF p.216–219 / 书页209–212）",
+        "solutionRef": "教材面积元素公式",
+        "solutionMode": "依据教材公式独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N12",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "surface-cone-x-zero",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "设Σ为锥面z=√(x²+y²)被z=1截下的部分，求∬_Σ x dS。",
+      "options": [],
+      "answer": "0",
+      "hints": [
+        "Σ关于yOz平面对称，dS为正标量。",
+        "x是奇函数。"
+      ],
+      "solution": [
+        "曲面及面积元素关于x变号保持不变。",
+        "x在对称两侧取相反数，积分为0。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "2π/3",
+          "why": "误算成∬x²dS；x是一奇函数。"
+        },
+        {
+          "wrong": "π/3",
+          "why": "把绝对值或平方混入；积分为0。"
+        }
+      ],
+      "pet": "对称曲面x是奇函数，积分为0。",
+      "check": "独立验证：左右锥面对应点被积x相消积0，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §11.4 对称性（PDF p.216–219 / 书页209–212）",
+        "solutionRef": "教材第一类曲面积分性质",
+        "solutionMode": "依据教材对称性独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N13",
+      "category": "综合应用",
+      "level": "L2",
+      "skill": "surface-cone-z-ds",
+      "requires": [
+        "N12"
+      ],
+      "type": "number",
+      "stem": "设Σ为锥面z=√(x²+y²)被z=1截下的部分，若∬_Σ z dS=kπ√2，求k。",
+      "options": [],
+      "answer": "2/3",
+      "hints": [
+        "z_x=x/z,z_y=y/z，dS=√2 dxdy。",
+        "投影为单位圆盘，z=√(x²+y²)=r。"
+      ],
+      "solution": [
+        "∬z dS=√2∬_D r dxdy。",
+        "极坐标∫0^{2π}∫0¹r² drdθ=2π/3。",
+        "乘√2得2π√2/3，k=2/3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/3",
+          "why": "漏掉极坐标面积元中的r；被积r还要乘r。"
+        },
+        {
+          "wrong": "2/3乘√2前",
+          "why": "若忘记dS的√2系数会少√2；k仍为2/3。"
+        }
+      ],
+      "pet": "dS=√2dxdy，积r得2π/3，k=2/3。",
+      "check": "独立验证：√2×2π/3，k=2/3，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §11.4 锥面曲面积分（PDF p.216–219 / 书页209–212）",
+        "solutionRef": "教材面积元素公式",
+        "solutionMode": "依据教材公式独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N14",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "surface-plane-disk",
+      "requires": [
+        "N02"
+      ],
+      "type": "number",
+      "stem": "设Σ为平面z=2x在单位圆盘x²+y²≤1上方的部分，若∬_Σ 1 dS=kπ√5，求k。",
+      "options": [],
+      "answer": "1",
+      "hints": [
+        "z=2x，z_x=2,z_y=0，dS=√5dxdy。",
+        "投影单位圆盘面积π。"
+      ],
+      "solution": [
+        "∬1dS=√5×面积π=π√5。",
+        "k=1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "2",
+          "why": "漏根号内1得√4；正确√5。"
+        },
+        {
+          "wrong": "1/2",
+          "why": "漏圆的面积是π；不是半圆。"
+        }
+      ],
+      "pet": "dS=√5dxdy，圆盘面积π，k=1。",
+      "check": "独立验证：π√5，k=1，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §11.4 平面曲面积分（PDF p.216–219 / 书页209–212）",
+        "solutionRef": "教材面积元素公式",
+        "solutionMode": "依据教材公式独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N15",
+      "category": "综合应用",
+      "level": "L2",
+      "skill": "surface-hemisphere-radius2-z",
+      "requires": [
+        "N10"
+      ],
+      "type": "number",
+      "stem": "设Σ为上半球面z=√(4−x²−y²)，若∬_Σ z dS=kπ，求k。",
+      "options": [],
+      "answer": "8",
+      "hints": [
+        "z_x=−x/z,z_y=−y/z。",
+        "dS=2dxdy/z，故z dS=2dxdy。"
+      ],
+      "solution": [
+        "∬z dS=2∬_{x²+y²≤4}dxdy。",
+        "投影圆盘面积4π，结果8π。",
+        "k=8。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "4",
+          "why": "漏半径缩放因子2；上半球dS=R dxdy/z。"
+        },
+        {
+          "wrong": "16",
+          "why": "把投影面积算成8π；半径2圆盘面积4π。"
+        }
+      ],
+      "pet": "半径2：dS=2dxdy/z，z dS=2dxdy，积出8π，k=8。",
+      "check": "独立验证：2×4π=8π，k=8，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §11.4 球面曲面积分（PDF p.216–219 / 书页209–212）",
+        "solutionRef": "教材面积元素公式",
+        "solutionMode": "依据教材公式独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N16",
+      "category": "综合应用",
+      "level": "L2",
+      "skill": "surface-cylinder-mass",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "设Σ为圆柱面x²+y²=1介于0≤z≤2的部分，面密度ρ(x,y,z)=1+z，若质量M=kπ，求k。",
+      "options": [],
+      "answer": "8",
+      "hints": [
+        "圆柱侧面参数化x=cosθ,y=sinθ,z=z。",
+        "侧面积元素dS=dθ dz。"
+      ],
+      "solution": [
+        "M=∫0²∫0^{2π}(1+z)dθ dz。",
+        "=2π[(z+z²/2)_0²]=2π×(2+2)=8π。",
+        "k=8。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "4",
+          "why": "漏掉ρ中的z项；∫z dz=2也贡献4π。"
+        },
+        {
+          "wrong": "6",
+          "why": "漏乘2π或高度算错；M=8π。"
+        }
+      ],
+      "pet": "侧面dS=dθdz，M=2π(2+2)=8π，k=8。",
+      "check": "独立验证：∫0²(1+z)dz=4，乘2π=8π，k=8，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §11.4 曲面积分的物理应用（PDF p.216–219 / 书页209–212）",
+        "solutionRef": "教材质量公式",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N17",
+      "category": "概念辨析",
+      "level": "L2",
+      "skill": "surface-yz-projection",
+      "requires": [
+        "N02"
+      ],
+      "type": "choice",
+      "stem": "若曲面Σ由x=g(y,z)给出并投影到yOz平面区域D_yz，则dS应换成哪项？",
+      "options": [
+        {
+          "text": "√(1+g_y²+g_z²)dydz",
+          "why": "对：把x看作y,z的函数，面积元素公式变量对应互换。"
+        },
+        {
+          "text": "√(1+g_x²+g_y²)dydz",
+          "why": "错：g并不含x，且变量不匹配。"
+        },
+        {
+          "text": "√(1+g_y+g_z)dydz",
+          "why": "错：应先平方再求和。"
+        },
+        {
+          "text": "dydz",
+          "why": "错：只有x为常数的平面才有dS=dydz。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "把z=z(x,y)公式中的x、y换成y、z。",
+        "g的偏导对应g_y和g_z。"
+      ],
+      "solution": [
+        "x=g(y,z)时dS=√(1+g_y²+g_z²)dydz。",
+        "第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "漏1",
+          "why": "平面x=常数时需退化为dydz。"
+        },
+        {
+          "wrong": "不平方",
+          "why": "面积元素来自平方和。"
+        }
+      ],
+      "pet": "x=g(y,z)：dS=√(1+g_y²+g_z²)dydz。",
+      "check": "独立验证：g=0时公式给dydz，第一项吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §11.4 曲面积分计算法（PDF p.216–219 / 书页209–212）",
+        "solutionRef": "教材面积元素公式",
+        "solutionMode": "依据教材公式独立辨析并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N18",
+      "category": "错因诊断",
+      "level": "L2",
+      "skill": "surface-missing-ds-error",
+      "requires": [
+        "N02"
+      ],
+      "type": "choice",
+      "stem": "有同学计算∬_Σ f(x,y,z)dS时写成了∬_D f(x,y,z(x,y))dxdy，主要漏了什么？",
+      "options": [
+        {
+          "text": "漏乘面积伸缩因子√(1+z_x²+z_y²)",
+          "why": "对：化成二重积分时dxdy是投影面积元素，要乘伸缩因子才是dS。"
+        },
+        {
+          "text": "漏了给被积函数取绝对值",
+          "why": "错：第一类曲面积分不需要对f取绝对值。"
+        },
+        {
+          "text": "漏了给二重积分加负号",
+          "why": "错：dS为正，不因侧变号。"
+        },
+        {
+          "text": "漏了把z换成0",
+          "why": "错：z(x,y)已经代入。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "dxdy是投影面积，不是曲面面积。",
+        "回顾dS公式。"
+      ],
+      "solution": [
+        "正确写法是∬_D f(x,y,z(x,y))√(1+z_x²+z_y²)dxdy。",
+        "漏的是伸缩因子，第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "取绝对值",
+          "why": "与第一类积分定义不符。"
+        },
+        {
+          "wrong": "加负号",
+          "why": "不存在方向变号。"
+        }
+      ],
+      "pet": "投影dxdy要乘√(1+z_x²+z_y²)才是dS。",
+      "check": "独立验证：z=2x时伸缩因子√5，第一项给出正确放大，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §11.4 计算易错点（PDF p.216–219 / 书页209–212）",
+        "solutionRef": "教材面积元素公式",
+        "solutionMode": "依据教材方法独立辨析并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N19",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "surface-sphere-x-zero",
+      "requires": [
+        "N09"
+      ],
+      "type": "number",
+      "stem": "设Σ为单位球面x²+y²+z²=1，求∬_Σ x dS。",
+      "options": [],
+      "answer": "0",
+      "hints": [
+        "球面关于yOz平面对称。",
+        "x在对称点为奇函数，dS为正。"
+      ],
+      "solution": [
+        "左右对称点x符号相反，dS相同。",
+        "积分相消为0。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "4π/3",
+          "why": "把曲面积分当球体体积；且x三重积分为0。"
+        },
+        {
+          "wrong": "4π",
+          "why": "算成∬1dS；x为奇函数应相消。"
+        }
+      ],
+      "pet": "球面左右对称，x为奇函数，积0。",
+      "check": "独立验证：对称相消，结果0，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §11.4 对称性（PDF p.216–219 / 书页209–212）",
+        "solutionRef": "教材第一类曲面积分性质",
+        "solutionMode": "依据教材对称性独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N20",
+      "category": "迁移练习",
+      "level": "L2",
+      "skill": "surface-cylinder-z2",
+      "requires": [
+        "N16"
+      ],
+      "type": "number",
+      "stem": "设Σ为圆柱面x²+y²=1介于0≤z≤1的部分，若∬_Σ z² dS=kπ，求k。",
+      "options": [],
+      "answer": "2/3",
+      "hints": [
+        "侧面dS=dθdz。",
+        "∫0¹z²dz=1/3，θ范围2π。"
+      ],
+      "solution": [
+        "∬z²dS=∫0¹z²dz∫0^{2π}dθ。",
+        "=(1/3)×2π=2π/3，k=2/3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/3",
+          "why": "漏θ的2π；结果2π/3。"
+        },
+        {
+          "wrong": "1/2",
+          "why": "把∫z²当∫z；应为1/3。"
+        }
+      ],
+      "pet": "2π×1/3=2π/3，k=2/3。",
+      "check": "独立验证：2π/3，k=2/3，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §11.4 柱面曲面积分（PDF p.216–219 / 书页209–212）",
+        "solutionRef": "教材参数化方法",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    }
+  ]
+}

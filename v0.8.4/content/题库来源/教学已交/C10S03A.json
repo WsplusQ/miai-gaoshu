@@ -1,0 +1,441 @@
+{
+  "sectionId": "10.3",
+  "questions": [
+    {
+      "id": "N01",
+      "category": "概念辨析",
+      "level": "L1",
+      "skill": "triple-integral-volume-meaning",
+      "requires": [],
+      "type": "choice",
+      "stem": "设Ω是空间有界闭区域，则∭_Ω 1 dV的几何意义是什么？",
+      "options": [
+        {
+          "text": "Ω的体积",
+          "why": "对：被积函数为1时三重积分等于区域体积。"
+        },
+        {
+          "text": "Ω的表面积",
+          "why": "错：三重积分给体积，不是边界曲面面积。"
+        },
+        {
+          "text": "Ω的质量",
+          "why": "错：只有密度为1时质量数值等于体积，几何意义是体积。"
+        },
+        {
+          "text": "Ω的形心坐标",
+          "why": "错：形心是坐标比值，不是一个体积数值。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "三重积分是体积元素dV累加。",
+        "∭_Ω 1 dV=体积。"
+      ],
+      "solution": [
+        "把Ω分成小块ΔV_i，作和Σ1·ΔV_i。",
+        "取极限得∭_Ω 1 dV=Ω的体积。",
+        "第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "表面积",
+          "why": "表面积是曲面面积，不是体积。"
+        },
+        {
+          "wrong": "质量",
+          "why": "密度为1时质量数值等于体积。"
+        }
+      ],
+      "pet": "被积函数是1，三重积分就是Ω的体积。",
+      "check": "独立验证：长方体[0,1]×[0,1]×[0,2]体积2，∭1=1×1×2=2，第一项吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §10.3 三重积分概念（PDF p.161–167 / 书页154–160）",
+        "solutionRef": "教材三重积分定义",
+        "solutionMode": "依据教材定义独立辨析并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N02",
+      "category": "基础题",
+      "level": "L1",
+      "skill": "triple-integral-box-volume",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "设Ω为长方体1≤x≤3,0≤y≤2,0≤z≤4，求∭_Ω 1 dV。",
+      "options": [],
+      "answer": "16",
+      "hints": [
+        "∭1 dV等于长方体体积。",
+        "三边长分别为2、2、4。"
+      ],
+      "solution": [
+        "体积=(3−1)×(2−0)×(4−0)=2×2×4。",
+        "结果16。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "8",
+          "why": "漏乘一个边长；2×2×4=16。"
+        },
+        {
+          "wrong": "12",
+          "why": "把边长当成1、2、4或漏项；正确16。"
+        }
+      ],
+      "pet": "体积2×2×4=16。",
+      "check": "独立验证：三边2,2,4，乘积16，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §10.3 长方体区域三重积分（PDF p.161–167 / 书页154–160）",
+        "solutionRef": "教材三重积分定义",
+        "solutionMode": "依据教材定义独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N03",
+      "category": "基础题",
+      "level": "L1",
+      "skill": "triple-integral-box-x",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "设Ω为长方体0≤x≤2,0≤y≤1,0≤z≤3，求∭_Ω x dV。",
+      "options": [],
+      "answer": "6",
+      "hints": [
+        "被积函数只含x，可分离为三个一元积分。",
+        "∭x dV=(∫0²x dx)(∫0¹dy)(∫0³dz)。"
+      ],
+      "solution": [
+        "∫0²x dx=2，∫0¹dy=1，∫0³dz=3。",
+        "乘积=2×1×3=6。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "2",
+          "why": "只算了x积分，漏乘y、z方向长度3。"
+        },
+        {
+          "wrong": "3",
+          "why": "把x积分当1；实际∫0²x=2。"
+        }
+      ],
+      "pet": "三个积分相乘：2×1×3=6。",
+      "check": "独立验证：2×1×3=6，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §10.3 直角坐标计算三重积分（PDF p.161–167 / 书页154–160）",
+        "solutionRef": "教材累次积分",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N04",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "triple-integral-box-xyz",
+      "requires": [
+        "N03"
+      ],
+      "type": "number",
+      "stem": "设Ω为长方体0≤x≤1,0≤y≤2,0≤z≤3，求∭_Ω xyz dV。",
+      "options": [],
+      "answer": "9/2",
+      "hints": [
+        "被积函数可分离。",
+        "三个一元积分分别为1/2、2、9/2。"
+      ],
+      "solution": [
+        "∭xyz dV=(∫0¹x dx)(∫0²y dy)(∫0³z dz)。",
+        "=1/2×2×9/2=9/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "9",
+          "why": "漏乘第一个1/2；结果9/2。"
+        },
+        {
+          "wrong": "3",
+          "why": "把∫y dy当1；∫0²y=2。"
+        }
+      ],
+      "pet": "分离变量：(1/2)×2×(9/2)=9/2。",
+      "check": "独立验证：1/2×2×9/2=9/2，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §10.3 长方体三重积分（PDF p.161–167 / 书页154–160）",
+        "solutionRef": "教材累次积分",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N05",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "triple-integral-tetra-z",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "设Ω是由平面x+y+z=1与三个坐标面围成的四面体，求∭_Ω z dV。",
+      "options": [],
+      "answer": "1/24",
+      "hints": [
+        "积分限：0≤x≤1，0≤y≤1−x，0≤z≤1−x−y。",
+        "内层∫z dz=(1−x−y)²/2。"
+      ],
+      "solution": [
+        "∭z dV=∫0¹dx∫0^{1−x}dy∫0^{1−x−y}z dz。",
+        "内层=(1−x−y)²/2。",
+        "由对称性三个坐标积分相同，结果1/24。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/6",
+          "why": "得到的是四面体体积，不是z的积分；应为1/24。"
+        },
+        {
+          "wrong": "1/4",
+          "why": "把形心z坐标1/4当积分；还要乘体积1/6。"
+        }
+      ],
+      "pet": "体积1/6×形心z坐标1/4=1/24。",
+      "check": "独立验证：对称性下∭x=∭y=∭z，且∭(x+y+z)=∭1=1/6，三倍得∭z=1/24，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §10.3 四面体三重积分（PDF p.161–167 / 书页154–160）",
+        "solutionRef": "教材直角坐标计算",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N06",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "triple-integral-cylinder-z",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "设Ω为圆柱体x²+y²≤1,0≤z≤2，且∭_Ω z dV=kπ，求k。",
+      "options": [],
+      "answer": "2",
+      "hints": [
+        "柱坐标：0≤r≤1，0≤θ≤2π，0≤z≤2，dV=r dr dθ dz。",
+        "∭z dV=(底面积π)×∫0²z dz。"
+      ],
+      "solution": [
+        "底面积为π。",
+        "∫0²z dz=2。",
+        "∭z dV=π×2=2π，所以k=2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "4",
+          "why": "把z积分算成4；∫0²z=2。"
+        },
+        {
+          "wrong": "1",
+          "why": "漏高度积分或误用半径；k=2。"
+        }
+      ],
+      "pet": "底面积π×∫0²z dz=2π，k=2。",
+      "check": "独立验证：π×2=2π，k=2，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §10.3 柱坐标三重积分（PDF p.161–167 / 书页154–160）",
+        "solutionRef": "教材柱坐标公式",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N07",
+      "category": "基础题",
+      "level": "L1",
+      "skill": "triple-integral-cylinder-volume",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "设Ω为圆柱体x²+y²≤4,0≤z≤3，且∭_Ω 1 dV=kπ，求k。",
+      "options": [],
+      "answer": "12",
+      "hints": [
+        "圆柱体积=底面积×高。",
+        "底面半径2，高3。"
+      ],
+      "solution": [
+        "底面积=π×2²=4π。",
+        "体积=4π×3=12π，所以k=12。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "4",
+          "why": "只算底面积；还要乘高3。"
+        },
+        {
+          "wrong": "6",
+          "why": "把半径平方当2；半径2平方为4。"
+        }
+      ],
+      "pet": "底面积4π×高3=12π，k=12。",
+      "check": "独立验证：体积12π，k=12，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §10.3 柱体体积（PDF p.161–167 / 书页154–160）",
+        "solutionRef": "教材三重积分几何意义",
+        "solutionMode": "依据教材定义独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N08",
+      "category": "概念辨析",
+      "level": "L1",
+      "skill": "triple-integral-cylindrical-element",
+      "requires": [
+        "N01"
+      ],
+      "type": "choice",
+      "stem": "柱面坐标x=r cosθ,y=r sinθ,z=z下，体积元素dV等于哪项？",
+      "options": [
+        {
+          "text": "r dr dθ dz",
+          "why": "对：柱坐标变换的雅可比绝对值为r。"
+        },
+        {
+          "text": "dr dθ dz",
+          "why": "错：漏掉雅可比因子r。"
+        },
+        {
+          "text": "r² dr dθ dz",
+          "why": "错：应是r而不是r²。"
+        },
+        {
+          "text": "r dr dθ",
+          "why": "错：漏掉dz。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "柱坐标是在极坐标基础上加z。",
+        "面积元素为r dr dθ，再乘dz。"
+      ],
+      "solution": [
+        "极坐标面积元素r dr dθ，再加高度方向dz。",
+        "dV=r dr dθ dz。",
+        "第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "dr dθ dz",
+          "why": "漏r。"
+        },
+        {
+          "wrong": "r²",
+          "why": "柱坐标只有一次r。"
+        }
+      ],
+      "pet": "柱坐标dV=r dr dθ dz。",
+      "check": "独立验证：单位圆柱体积∭r dr dθ dz=2π×1/2=π，第一项吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §10.3 柱面坐标（PDF p.161–167 / 书页154–160）",
+        "solutionRef": "教材柱坐标公式",
+        "solutionMode": "依据教材公式独立辨析并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N09",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "triple-integral-cylinder-z2",
+      "requires": [
+        "N08"
+      ],
+      "type": "number",
+      "stem": "设Ω为圆柱体x²+y²≤1,0≤z≤1，且∭_Ω z²dV=kπ，求k。",
+      "options": [],
+      "answer": "1/3",
+      "hints": [
+        "柱坐标dV=r dr dθ dz。",
+        "分离为底面积π与∫0¹z²dz。"
+      ],
+      "solution": [
+        "∭z²dV=π∫0¹z²dz。",
+        "=π×1/3=π/3，所以k=1/3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/2",
+          "why": "把z²积分当1/2；应为1/3。"
+        },
+        {
+          "wrong": "1",
+          "why": "漏积分或把底面积当1；k=1/3。"
+        }
+      ],
+      "pet": "底面积π×∫0¹z²dz=π/3，k=1/3。",
+      "check": "独立验证：π×1/3=π/3，k=1/3，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §10.3 柱坐标计算（PDF p.161–167 / 书页154–160）",
+        "solutionRef": "教材柱坐标公式",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N10",
+      "category": "基础题",
+      "level": "L1",
+      "skill": "triple-integral-half-ball-volume",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "设Ω为上半单位球x²+y²+z²≤1,z≥0，且∭_Ω 1 dV=kπ，求k。",
+      "options": [],
+      "answer": "2/3",
+      "hints": [
+        "半球体积=球体积的一半。",
+        "球体积公式V=4πR³/3。"
+      ],
+      "solution": [
+        "单位球体积=4π/3。",
+        "上半球体积=2π/3，所以k=2/3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "4/3",
+          "why": "用了整球体积；上半球是2π/3。"
+        },
+        {
+          "wrong": "1/2",
+          "why": "只取了整球的一半系数，漏π关系；k=2/3。"
+        }
+      ],
+      "pet": "半球体积=4π/3÷2=2π/3，k=2/3。",
+      "check": "独立验证：4π/3的一半为2π/3，k=2/3，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §10.3 球体区域体积（PDF p.161–167 / 书页154–160）",
+        "solutionRef": "教材三重积分几何意义",
+        "solutionMode": "依据教材定义独立求解并验证",
+        "verified": true
+      }
+    }
+  ]
+}

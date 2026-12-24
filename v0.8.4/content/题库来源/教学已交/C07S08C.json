@@ -1,0 +1,360 @@
+{
+  "sectionId": "7.8",
+  "questions": [
+    {
+      "id": "N19",
+      "category": "综合应用",
+      "level": "L3",
+      "skill": "ode-nonhom-parameter-nonresonant",
+      "requires": [
+        "N01",
+        "N02"
+      ],
+      "type": "number",
+      "stem": "已知a≠±2且y*=A e^{ax}是微分方程 y″−4y=e^{ax} 的特解，且A=1/3，求a²。",
+      "options": [],
+      "answer": "7",
+      "hints": [
+        "y*=Ae^{ax}代入得(a²−4)Ae^{ax}=e^{ax}。",
+        "所以A=1/(a²−4)，令其等于1/3。"
+      ],
+      "solution": [
+        "代入：y*″−4y*=A(a²−4)e^{ax}=e^{ax}。",
+        "a≠±2时a²−4≠0，A=1/(a²−4)=1/3。",
+        "a²−4=3，a²=7。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "3",
+          "why": "漏加4；a²−4=3，a²=7。"
+        },
+        {
+          "wrong": "−7",
+          "why": "平方不可能为负；a²=7。"
+        }
+      ],
+      "pet": "y*=Ae^{ax}代入得A(a²−4)=1，A=1/3→a²−4=3→a²=7。",
+      "check": "独立验证：取a=√7，A=1/3，(a²−4)A=(7−4)/3=1，代入左边=A(a²−4)e^{ax}=e^{ax}，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §7.8 e^{λx}型待定系数（PDF p.356–362 / 书页339–345）",
+        "solutionRef": "教材待定系数法",
+        "solutionMode": "依据教材方法独立求解并代回验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N20",
+      "category": "综合应用",
+      "level": "L2",
+      "skill": "ode-nonhom-parameter-simple-root",
+      "requires": [
+        "N01",
+        "N10"
+      ],
+      "type": "number",
+      "stem": "若微分方程 y″−3y′+2y=e^{ax} 的待定特解必须设为 y*=A x e^{ax}，则实数a的所有可能值之和是多少？",
+      "options": [],
+      "answer": "3",
+      "hints": [
+        "试解为Axe^{ax}说明λ=a是特征方程的单根。",
+        "r²−3r+2=0的根为1和2，分别对应单根。"
+      ],
+      "solution": [
+        "特征方程r²−3r+2=(r−1)(r−2)=0，根r=1,2。",
+        "要使试解乘x且只乘一次，a必须是单根，a=1或a=2；若a非根不用乘x。",
+        "所有可能值之和1+2=3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "−3",
+          "why": "把根的和符号弄错；根为1,2，和为3。"
+        },
+        {
+          "wrong": "1",
+          "why": "只取了一个根；1+2=3。"
+        }
+      ],
+      "pet": "r²−3r+2=0根1,2；试解带x对应单特征根，a=1或2，和为3。",
+      "check": "独立验证：a=1时P′(1)=−1，L[Axe^x]=−Ae^x=e^x得A=−1；a=2时P′(2)=1，L[Axe^x]=Ae^x=e^x得A=1，均为单根带x，和3吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §7.8 特征根与共振试解形式（PDF p.356–362 / 书页339–345）",
+        "solutionRef": "教材待定系数法",
+        "solutionMode": "依据教材方法独立求解并代回验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N21",
+      "category": "综合应用",
+      "level": "L4",
+      "skill": "ode-nonhom-triple-root-resonance",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "微分方程 y‴−3y″+3y′−y=2e^x 有特解 y*=A x³ e^x，求 A。",
+      "options": [],
+      "answer": "1/3",
+      "hints": [
+        "特征方程(r−1)³=0，r=1是三重特征根，试解乘x³。",
+        "令y=e^x u，则y‴−3y″+3y′−y=e^x u‴；u=Ax³时u‴=6A。"
+      ],
+      "solution": [
+        "特征多项式为(r−1)³，r=1三重根，试解A x³ e^x。",
+        "令y=e^x u，左式=e^x d³u/dx³；u=Ax³，u‴=6A。",
+        "6A=2⇒A=1/3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/6",
+          "why": "漏了右边系数2；6A=2，A=1/3。"
+        },
+        {
+          "wrong": "2",
+          "why": "漏除6；A=2/6=1/3。"
+        }
+      ],
+      "pet": "三重根1对应试解x³e^x；令y=e^x u得u‴=2，u=Ax³→6A=2，A=1/3。",
+      "check": "独立验证：u=x³/3，u‴=6/3=2；y=(x³/3)e^x代入(D−1)³y=e^x u‴=2e^x，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §7.8 高阶重根共振特解（PDF p.356–362 / 书页339–345）",
+        "solutionRef": "教材指数代换与待定系数",
+        "solutionMode": "依据教材方法独立求解并代回验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N22",
+      "category": "综合应用",
+      "level": "L3",
+      "skill": "ode-trig-resonant-ivp-four-two",
+      "requires": [
+        "N01",
+        "N05",
+        "N12"
+      ],
+      "type": "number",
+      "stem": "微分方程 y″+4y=sin x 满足 y(0)=0，y′(0)=0 的特解为 y=C₂sin 2x+(1/3)sin x，求 C₂。",
+      "options": [],
+      "answer": "-1/6",
+      "hints": [
+        "λ=±i不是y″+4y的特征根，sinx项设y_p=1/3sinx，通解加C₁cos2x+C₂sin2x。",
+        "y(0)=0得C₁=0；y′(0)=2C₂+1/3=0。"
+      ],
+      "solution": [
+        "设y_p=(1/3)sinx，代入y″+4y=(1/3)(−1+4)sinx=sinx，满足。",
+        "通解y=C₁cos2x+C₂sin2x+(1/3)sinx。",
+        "y(0)=C₁=0；y′(0)=2C₂+1/3=0⇒C₂=−1/6。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/6",
+          "why": "符号错；2C₂=−1/3。"
+        },
+        {
+          "wrong": "−1/3",
+          "why": "漏了sin2x求导出来的系数2；C₂=−1/6。"
+        }
+      ],
+      "pet": "通解C₁cos2x+C₂sin2x+1/3sinx；y(0)给C₁=0，y′(0)给2C₂+1/3=0，C₂=−1/6。",
+      "check": "独立验证：y=−1/6sin2x+1/3sinx；y(0)=0，y′(0)=−1/3cos0+1/3cos0=0，y″+4y=(2/3sin2x−1/3sinx)+4(−1/6sin2x+1/3sinx)=sinx，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §7.8 非齐次方程初值问题（PDF p.356–362 / 书页339–345）",
+        "solutionRef": "教材待定系数法与初值定常数",
+        "solutionMode": "依据教材方法独立求解并代回验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N23",
+      "category": "综合应用",
+      "level": "L4",
+      "skill": "ode-trig-resonant-ivp-nine-three",
+      "requires": [
+        "N01",
+        "N18"
+      ],
+      "type": "number",
+      "stem": "微分方程 y″+9y=sin 3x 满足 y(0)=0，y′(0)=0 的特解为 y=C₂sin 3x−(1/6)x cos 3x，求 C₂。",
+      "options": [],
+      "answer": "1/18",
+      "hints": [
+        "共振特解设y_p=A x cos3x，代求得A=−1/6。",
+        "y(0)=0消去cos3x项；y′(0)=3C₂−1/6=0。"
+      ],
+      "solution": [
+        "设y_p=Axcos3x：y_p″+9y_p=−6A sin3x=sin3x⇒A=−1/6。",
+        "通解y=C₁cos3x+C₂sin3x−(1/6)xcos3x；y(0)=C₁=0。",
+        "y′=3C₂cos3x−(1/6)cos3x+(1/2)xsin3x；y′(0)=3C₂−1/6=0⇒C₂=1/18。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/6",
+          "why": "漏除以3；3C₂=1/6⇒C₂=1/18。"
+        },
+        {
+          "wrong": "−1/18",
+          "why": "符号错；C₂=1/18。"
+        }
+      ],
+      "pet": "共振特解−(1/6)xcos3x；y(0)去cos项，y′(0)=3C₂−1/6=0，C₂=1/18。",
+      "check": "独立验证：y=(1/18)sin3x−(1/6)xcos3x；y(0)=0；y′=1/6cos3x−1/6cos3x+1/2xsin3x，y′(0)=0；y″+9y代算得sin3x，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §7.8 三角共振与初值问题（PDF p.356–362 / 书页339–345）",
+        "solutionRef": "教材待定系数法与初值定常数",
+        "solutionMode": "依据教材方法独立求解并代回验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N24",
+      "category": "综合应用",
+      "level": "L3",
+      "skill": "ode-poly-root-zero-complete",
+      "requires": [
+        "N01",
+        "N13"
+      ],
+      "type": "number",
+      "stem": "微分方程 y″−y′=6x−2 有特解 y*=ax²+bx，求 y*(1)。",
+      "options": [],
+      "answer": "-7",
+      "hints": [
+        "r²−r=r(r−1)=0，λ=0是单根，设y*=ax²+bx。",
+        "代入得−2ax+(2a−b)=6x−2，解a,b再算y*(1)。"
+      ],
+      "solution": [
+        "y*′=2ax+b，y*″=2a；左边=−2ax+(2a−b)。",
+        "−2a=6⇒a=−3；2a−b=−2⇒−6−b=−2⇒b=−4。",
+        "y*=−3x²−4x，y*(1)=−3−4=−7。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "−3",
+          "why": "只算二次项；y*(1)=a+b=−7。"
+        },
+        {
+          "wrong": "7",
+          "why": "符号错；a=−3,b=−4。"
+        }
+      ],
+      "pet": "设ax²+bx，−2ax+(2a−b)=6x−2→a=−3,b=−4，y*(1)=−7。",
+      "check": "独立验证：y*=−3x²−4x，y*′=−6x−4，y*″=−6；y″−y′=−6+6x+4=6x−2，y*(1)=−7，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §7.8 多项式型待定系数（PDF p.356–362 / 书页339–345）",
+        "solutionRef": "教材待定系数法",
+        "solutionMode": "依据教材方法独立求解并代回验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N25",
+      "category": "综合应用",
+      "level": "L3",
+      "skill": "ode-exp-resonant-coefficient",
+      "requires": [
+        "N01",
+        "N10"
+      ],
+      "type": "number",
+      "stem": "微分方程 y″−4y=e^{2x} 有特解 y*=A x e^{2x}，求 A。",
+      "options": [],
+      "answer": "1/4",
+      "hints": [
+        "r=±2，λ=2是单特征根，必须设Axe^{2x}。",
+        "y=xe^{2x}时y″−4y=4e^{2x}，乘A比较系数。"
+      ],
+      "solution": [
+        "y*=Axe^{2x}；y*′=A(1+2x)e^{2x}，y*″=A(4+4x)e^{2x}。",
+        "y*″−4y*=A(4+4x−4x)e^{2x}=4Ae^{2x}。",
+        "4A=1⇒A=1/4。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/2",
+          "why": "漏了因子2；4A=1，A=1/4。"
+        },
+        {
+          "wrong": "1",
+          "why": "漏了系数4；A=1/4。"
+        }
+      ],
+      "pet": "设y*=Axe^{2x}，代入得4Ae^{2x}=e^{2x}，A=1/4。",
+      "check": "独立验证：y=(1/4)xe^{2x}，y′=(1/4)(1+2x)e^{2x}，y″=(1/4)(4+4x)e^{2x}；y″−4y=e^{2x}，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §7.8 e^{λx}型共振待定系数（PDF p.356–362 / 书页339–345）",
+        "solutionRef": "教材待定系数法",
+        "solutionMode": "依据教材方法独立求解并代回验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N26",
+      "category": "易错辨析",
+      "level": "L2",
+      "skill": "ode-exp-parameter-resonance-choice",
+      "requires": [
+        "N01",
+        "N02",
+        "N25"
+      ],
+      "type": "choice",
+      "stem": "关于微分方程 y″−4y=e^{ax} 的特解设法，下列说法错误的是哪一项？",
+      "options": [
+        {
+          "text": "当a≠±2时，可设y*=Ae^{ax}，且A=1/(a²−4)",
+          "why": "错：a非特征根，直接设Ae^{ax}，代入得(a²−4)A=1，此项本身正确但不符合“选错误项”。"
+        },
+        {
+          "text": "当a=2时，应设y*=Axe^{2x}，且A=1/4",
+          "why": "错：a=2是单根，乘x；代入得4A=1，A=1/4，此项本身正确但不符合“选错误项”。"
+        },
+        {
+          "text": "当a=−2时，应设y*=Axe^{−2x}，且A=−1/4",
+          "why": "错：a=−2是单根，乘x；P′(−2)=2r=−4，A=−1/4，此项本身正确但不符合“选错误项”。"
+        },
+        {
+          "text": "对任意实数a，都统一设y*=Ae^{ax}即可",
+          "why": "应选：a=±2时e^{ax}是齐次解，代入左边得0，解不出，必须乘x。"
+        }
+      ],
+      "answer": 3,
+      "hints": [
+        "先看r²−4=0的根±2与a的关系。",
+        "a=±2时要乘x，且系数分别是1/4和−1/4。"
+      ],
+      "solution": [
+        "r=±2。a≠±2：设Ae^{ax}，A=1/(a²−4)（选项一正确）。",
+        "a=2：设Axe^{2x}，得4A=1，A=1/4（选项二正确）。",
+        "a=−2：设Axe^{−2x}，左边系数−4A=1，A=−1/4（选项三正确）。",
+        "选项四忽略共振，错误，应选第四项。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "误选第二项",
+          "why": "a=2确实共振，A=1/4正确。"
+        },
+        {
+          "wrong": "误选第三项",
+          "why": "a=−2共振，A=−1/4正确。"
+        }
+      ],
+      "pet": "y″−4y：a=±2共振要乘x，A分别为1/4和−1/4；不能都设Ae^{ax}，第四项错。",
+      "check": "独立验证：a=−2时y=Axe^{−2x}，左边=−4Ae^{−2x}=e^{−2x}，A=−1/4，三项正确，第四项错误吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §7.8 待定系数法特解形式（PDF p.356–362 / 书页339–345）",
+        "solutionRef": "教材待定系数法",
+        "solutionMode": "依据教材方法独立辨析并代回验证",
+        "verified": true
+      }
+    }
+  ]
+}

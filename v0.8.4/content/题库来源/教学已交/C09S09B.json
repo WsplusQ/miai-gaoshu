@@ -1,0 +1,327 @@
+{
+  "sectionId": "9.9",
+  "questions": [
+    {
+      "id": "N09",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "taylor-mixed-coefficient-shifted",
+      "requires": [
+        "N02"
+      ],
+      "type": "number",
+      "stem": "求f(x,y)=x²+xy+y²在点(1,2)处的二阶泰勒多项式中ΔxΔy的系数（Δx=x−1，Δy=y−2）。",
+      "options": [],
+      "answer": "1",
+      "hints": [
+        "二次项为(1/2)[f_xxΔx²+2f_xyΔxΔy+f_yyΔy²]。",
+        "f_xy=1，所以ΔxΔy系数等于f_xy。"
+      ],
+      "solution": [
+        "f_xx=2，f_xy=1，f_yy=2。",
+        "二阶泰勒中ΔxΔy系数是(1/2)×2f_xy=1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "2",
+          "why": "忘记公式里二次型带1/2因子；交叉项系数为1。"
+        },
+        {
+          "wrong": "0",
+          "why": "以为在非原点展开就没有交叉项；二阶导常数1仍存在。"
+        }
+      ],
+      "pet": "交叉项系数=(1/2)×2f_xy=1。",
+      "check": "独立验证：按增量展开f(1+u,2+v)=7+4u+5v+u²+uv+v²，uv系数1，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §9.9 一般点处二阶泰勒多项式（PDF p.125–129 / 书页118–122）",
+        "solutionRef": "教材二元泰勒公式",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N10",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "taylor-exp-linear-mixed",
+      "requires": [
+        "N02"
+      ],
+      "type": "number",
+      "stem": "求f(x,y)=e^{2x+3y}在原点二阶泰勒多项式中xy的系数。",
+      "options": [],
+      "answer": "6",
+      "hints": [
+        "令u=2x+3y，e^u=1+u+u²/2+…。",
+        "u²/2中xy项为(2×2×3/2)xy。"
+      ],
+      "solution": [
+        "e^{2x+3y}=1+(2x+3y)+(2x+3y)²/2+…。",
+        "(2x+3y)²=4x²+12xy+9y²。",
+        "xy项为12/2=6。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "12",
+          "why": "漏掉u²/2的1/2因子；系数6。"
+        },
+        {
+          "wrong": "3",
+          "why": "漏乘2x的系数2；2×2×3/2=6。"
+        }
+      ],
+      "pet": "e^u中u=2x+3y，u²/2的xy系数=2×3=6。",
+      "check": "独立验证：f_xy(0,0)=2×3e^0=6；xy项系数等于f_xy(0,0)，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §9.9 线性指数型函数展开（PDF p.125–129 / 书页118–122）",
+        "solutionRef": "教材麦克劳林展开",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N11",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "taylor-cos-sum-mixed",
+      "requires": [
+        "N02"
+      ],
+      "type": "number",
+      "stem": "求f(x,y)=cos(x+y)在原点二阶泰勒多项式中xy的系数。",
+      "options": [],
+      "answer": "-1",
+      "hints": [
+        "cos u=1−u²/2+…，u=x+y。",
+        "−(x+y)²/2中xy项为−2xy/2。"
+      ],
+      "solution": [
+        "令u=x+y，cos u=1−u²/2+…。",
+        "u²=x²+2xy+y²。",
+        "xy项系数=−2/2=−1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1",
+          "why": "漏掉cos展开的负号；系数−1。"
+        },
+        {
+          "wrong": "-1/2",
+          "why": "漏掉u²交叉项的2；−2/2=−1。"
+        }
+      ],
+      "pet": "cos(x+y)≈1−(x+y)²/2，xy系数−1。",
+      "check": "独立验证：f_x=−sin(x+y)，f_xy=−cos(x+y)，在原点f_xy(0,0)=−1；xy系数等于f_xy(0,0)，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §9.9 复合函数麦克劳林展开（PDF p.125–129 / 书页118–122）",
+        "solutionRef": "教材泰勒展开",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N12",
+      "category": "概念辨析",
+      "level": "L2",
+      "skill": "taylor-peano-remainder-order",
+      "requires": [
+        "N02"
+      ],
+      "type": "choice",
+      "stem": "设f(x,y)在点P的某邻域内有二阶连续偏导，T₂为其在P处的二阶泰勒多项式，则带佩亚诺余项的泰勒公式是哪一项？",
+      "options": [
+        {
+          "text": "f(x,y)=T₂(x,y)+o(ρ²)，ρ=√(Δx²+Δy²)",
+          "why": "对：二阶泰勒多项式后的余项是比ρ²高阶的无穷小。"
+        },
+        {
+          "text": "f(x,y)=T₂(x,y)+o(ρ)",
+          "why": "错：二阶余项应为o(ρ²)，不是o(ρ)。"
+        },
+        {
+          "text": "f(x,y)=T₂(x,y)+o(ρ³)",
+          "why": "错：一般余项只保证到o(ρ²)。"
+        },
+        {
+          "text": "f(x,y)=T₂(x,y)+O(1)",
+          "why": "错：O(1)是有界量，不能表示趋于0。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "佩亚诺余项的阶数等于泰勒多项式的阶数。",
+        "二阶泰勒公式余项是o(ρ²)。"
+      ],
+      "solution": [
+        "带佩亚诺余项的n阶泰勒公式余项为o(ρ^n)。",
+        "本题n=2，所以余项o(ρ²)。",
+        "第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "o(ρ)",
+          "why": "那是仅用一阶泰勒时的余项阶数。"
+        },
+        {
+          "wrong": "o(ρ³)",
+          "why": "二阶多项式通常达不到o(ρ³)。"
+        }
+      ],
+      "pet": "二阶泰勒余项=o(ρ²)。",
+      "check": "独立验证：f=x²+y²在原点T₂=f精确成立，余项0=o(ρ²)，与第一项一致。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §9.9 泰勒公式及佩亚诺余项（PDF p.125–129 / 书页118–122）",
+        "solutionRef": "教材泰勒公式余项",
+        "solutionMode": "依据教材公式独立辨析并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N13",
+      "category": "综合应用",
+      "level": "L3",
+      "skill": "taylor-power-shifted-mixed",
+      "requires": [
+        "N09"
+      ],
+      "type": "number",
+      "stem": "求f(x,y)=x^y在点(1,1)处的二阶泰勒多项式中ΔxΔy的系数（Δx=x−1，Δy=y−1）。",
+      "options": [],
+      "answer": "1",
+      "hints": [
+        "f_x=y x^{y−1}，f_y=x^y ln x。",
+        "先求f_xy=e^{y ln x}型在(1,1)的值。"
+      ],
+      "solution": [
+        "f=x^y=e^{y ln x}。",
+        "f_x=y x^{y−1}，f_xy=x^{y−1}+y x^{y−1}ln x。",
+        "在(1,1)：f_xy=1+0=1。",
+        "ΔxΔy系数等于f_xy(1,1)=1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "0",
+          "why": "把x^y误当常数指数；f_xy(1,1)=1。"
+        },
+        {
+          "wrong": "2",
+          "why": "忘记交叉项公式里2与1/2抵消；系数就是f_xy=1。"
+        }
+      ],
+      "pet": "f_xy=x^{y−1}(1+y ln x)，在(1,1)为1。",
+      "check": "独立验证：f_xy(1,1)=1；二阶泰勒交叉系数=f_xy(1,1)=1，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §9.9 一般点处泰勒展开与混合偏导（PDF p.125–129 / 书页118–122）",
+        "solutionRef": "教材泰勒公式",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N14",
+      "category": "概念辨析",
+      "level": "L2",
+      "skill": "taylor-sufficient-condition",
+      "requires": [
+        "N02",
+        "N12"
+      ],
+      "type": "choice",
+      "stem": "下列哪项条件能保证f(x,y)在点P的某邻域内具有带佩亚诺余项的二阶泰勒公式？",
+      "options": [
+        {
+          "text": "f在P的某邻域内二阶偏导数都连续",
+          "why": "对：二阶偏导连续是教材保证二阶泰勒公式成立的常用充分条件。"
+        },
+        {
+          "text": "f在P处偏导数存在",
+          "why": "错：一阶偏导存在不足以保证二阶展开。"
+        },
+        {
+          "text": "f在P处连续",
+          "why": "错：连续太弱，连偏导都未必存在。"
+        },
+        {
+          "text": "f在P处两个二阶偏导数都存在",
+          "why": "错：仅在一点存在二阶偏导不足以支撑邻域内泰勒公式。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "二阶泰勒公式需要用到二阶偏导在邻域内的信息。",
+        "教材条件是二阶偏导在邻域内连续。"
+      ],
+      "solution": [
+        "二阶泰勒公式使用f_xx,f_xy,f_yy在邻域内的性态。",
+        "充分条件为二阶偏导数在P的某邻域内连续。",
+        "第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "一点处二阶偏导存在",
+          "why": "不能保证邻域内的展开。"
+        },
+        {
+          "wrong": "连续",
+          "why": "连续不足以保证偏导存在。"
+        }
+      ],
+      "pet": "二阶泰勒公式常用充分条件：二阶偏导在邻域内连续。",
+      "check": "独立验证：多项式函数二阶偏导连续处处成立且泰勒公式精确，第一项条件适用，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §9.9 二阶泰勒公式的条件（PDF p.125–129 / 书页118–122）",
+        "solutionRef": "教材泰勒定理条件",
+        "solutionMode": "依据教材条件独立辨析并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N15",
+      "category": "综合应用",
+      "level": "L3",
+      "skill": "taylor-quadratic-minimum",
+      "requires": [
+        "N02"
+      ],
+      "type": "number",
+      "stem": "利用二阶泰勒多项式判断f(x,y)=x²+xy+y²−3x的极小值，并求该极小值。",
+      "options": [],
+      "answer": "-3",
+      "hints": [
+        "由f_x=2x+y−3=0，f_y=x+2y=0得驻点(2,−1)。",
+        "二阶泰勒二次型系数正定，取极小；代入求值。"
+      ],
+      "solution": [
+        "解2x+y−3=0，x+2y=0得x=2,y=−1。",
+        "f_xx=2,f_xy=1,f_yy=2，AC−B²=3>0,A>0，极小。",
+        "f(2,−1)=4−2+1−6=−3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "3",
+          "why": "符号或代入算错；最小值为−3。"
+        },
+        {
+          "wrong": "−1",
+          "why": "漏算−3x项；f=4−2+1−6=−3。"
+        }
+      ],
+      "pet": "驻点(2,−1)，代入4−2+1−6=−3。",
+      "check": "独立验证：Hessian矩阵[[2,1],[1,2]]正定，驻点唯一且为全局极小点，f(2,−1)=−3，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §9.9 泰勒公式与极值（PDF p.125–129 / 书页118–122）",
+        "solutionRef": "教材泰勒公式应用",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    }
+  ]
+}

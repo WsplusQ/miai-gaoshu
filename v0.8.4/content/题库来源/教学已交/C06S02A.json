@@ -1,0 +1,500 @@
+{
+  "sectionId": "6.2",
+  "questions": [
+    {
+      "id": "N01",
+      "category": "概念辨析",
+      "level": "L1",
+      "skill": "geom-area-between-curves-rule",
+      "requires": [],
+      "type": "choice",
+      "stem": "求由两条曲线 y=f(x) 与 y=g(x) 在区间上围成的平面图形面积，最稳妥的做法是哪一项？",
+      "options": [
+        {
+          "text": "先解f(x)=g(x)找出交点并分段，在每段上取上方曲线减下方曲线，面积A=∫|f(x)−g(x)|dx",
+          "why": "对：交点处分上下关系可能翻转，分段取上减下并保证被积函数非负，面积才正确。"
+        },
+        {
+          "text": "不管交点，直接算∫(f(x)−g(x))dx，结果可能是面积",
+          "why": "错：若两曲线交叉，直接相减会出现正负抵消，得到有符号代数和而不是面积。"
+        },
+        {
+          "text": "只需求出f(a)和g(b)的差再乘区间长度",
+          "why": "错：那是近似矩形面积，曲线弯曲且上下关系变化时误差很大。"
+        },
+        {
+          "text": "面积一定是∫[f(x)+g(x)]dx",
+          "why": "错：面积是两曲线高度差的上减下，不是两者相加。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "先找交点，判断哪条曲线在上方。",
+        "面积微元是上减下，且要保证非负。"
+      ],
+      "solution": [
+        "解f(x)=g(x)得交点，将积分区间分段。",
+        "每段上方函数减下方函数，面积A=∫|f−g|dx。",
+        "所以第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "不加绝对值",
+          "why": "交叉段会出现负面积抵消。"
+        },
+        {
+          "wrong": "两曲线相加",
+          "why": "面积是高度差不是和。"
+        }
+      ],
+      "pet": "面积先求交点分段，上减下；交叉时取绝对值，别让正负抵消。",
+      "check": "独立验证：y=x与y=x²在[0,2]需在x=1分段，取绝对值后得面积1，第一项吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §6.2 平面图形面积（PDF p.286–298 / 书页269–281）",
+        "solutionRef": "教材面积元素法",
+        "solutionMode": "依据教材面积公式独立改写并交叉曲线实例验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N02",
+      "category": "基础题",
+      "level": "L1",
+      "skill": "geom-area-cubic",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "求曲线 y=x³、x轴以及直线 x=0、x=1 所围成的图形面积。",
+      "options": [],
+      "answer": "1/4",
+      "hints": [
+        "在[0,1]上x³≥0，面积微元dA=x³dx。",
+        "A=∫₀¹x³dx=[x⁴/4]₀¹。"
+      ],
+      "solution": [
+        "A=∫₀¹x³dx。",
+        "=[x⁴/4]₀¹=1/4−0=1/4。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/3",
+          "why": "把x³误当x²积分；∫x³=x⁴/4，结果1/4。"
+        },
+        {
+          "wrong": "1",
+          "why": "把区间长度当面积；需积分，结果1/4。"
+        }
+      ],
+      "pet": "dA=x³dx；∫₀¹x³dx=x⁴/4|₀¹=1/4。",
+      "check": "独立验证：原函数x⁴/4求导x³；代1得1/4，代0得0，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §6.2 平面图形面积（PDF p.286–298 / 书页269–281）",
+        "solutionRef": "教材面积积分公式",
+        "solutionMode": "依据教材公式独立推导并求导复核",
+        "verified": true
+      }
+    },
+    {
+      "id": "N03",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "geom-area-reciprocal",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "求曲线 y=1/x、x轴以及直线 x=1、x=e 所围成的图形面积。",
+      "options": [],
+      "answer": "1",
+      "hints": [
+        "在[1,e]上1/x>0，面积A=∫₁ᵉ(1/x)dx。",
+        "∫₁ᵉdx/x=[lnx]₁ᵉ。"
+      ],
+      "solution": [
+        "A=∫₁ᵉ(1/x)dx=[lnx]₁ᵉ。",
+        "=ln e−ln1=1−0=1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "e−1",
+          "why": "把1/x误积成x；∫1/x=lnx，结果1。"
+        },
+        {
+          "wrong": "e",
+          "why": "未减下限或积错；正确1。"
+        }
+      ],
+      "pet": "dA=dx/x；∫₁ᵉdx/x=ln e−ln1=1−0=1。",
+      "check": "独立验证：原函数lnx求导1/x；代e得1，代1得0，差1，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §6.2 平面图形面积（PDF p.286–298 / 书页269–281）",
+        "solutionRef": "教材面积积分公式",
+        "solutionMode": "依据教材公式独立推导并求导复核",
+        "verified": true
+      }
+    },
+    {
+      "id": "N04",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "geom-area-parabola-symmetric",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "求曲线 y=4−x² 与 x轴 所围成的平面图形面积。",
+      "options": [],
+      "answer": "32/3",
+      "hints": [
+        "令4−x²=0得交点x=±2，区间[−2,2]。",
+        "图形关于y轴对称，A=2∫₀²(4−x²)dx。"
+      ],
+      "solution": [
+        "与x轴交于x=±2；在[−2,2]上4−x²≥0。",
+        "A=∫₋₂²(4−x²)dx=2∫₀²(4−x²)dx=2[4x−x³/3]₀²。",
+        "=2(8−8/3)=2×16/3=32/3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "16/3",
+          "why": "只算右半区间[0,2]；对称应乘2得32/3。"
+        },
+        {
+          "wrong": "0",
+          "why": "可能误判为对称区间奇偶抵消；4−x²在(−2,2)为正且为偶函数，积分应为32/3。"
+        }
+      ],
+      "pet": "交点±2，偶函数乘2：2∫₀²(4−x²)=2×(8−8/3)=32/3。",
+      "check": "独立验证：原函数4x−x³/3，代2得16/3，代−2得−16/3，差32/3，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §6.2 平面图形面积（PDF p.286–298 / 书页269–281）",
+        "solutionRef": "教材面积积分与对称性",
+        "solutionMode": "依据教材公式独立推导并奇偶复核",
+        "verified": true
+      }
+    },
+    {
+      "id": "N05",
+      "category": "基础题",
+      "level": "L1",
+      "skill": "geom-volume-line-around-x",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "曲线 y=x（0≤x≤2）与x轴围成的图形绕x轴旋转一周，所得旋转体体积为 kπ，求 k。",
+      "options": [],
+      "answer": "8/3",
+      "hints": [
+        "圆盘半径r=y=x，体积微元dV=πy²dx=πx²dx。",
+        "V=π∫₀²x²dx，系数k=∫₀²x²dx。"
+      ],
+      "solution": [
+        "V=π∫₀²x²dx=π[x³/3]₀²=8π/3。",
+        "比较kπ得k=8/3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "2",
+          "why": "可能把系数误算成2；∫₀²x²dx=8/3，不是2。"
+        },
+        {
+          "wrong": "8",
+          "why": "漏除3；k=8/3。"
+        }
+      ],
+      "pet": "dV=πx²dx；V=π·x³/3|₀²=8π/3，k=8/3。",
+      "check": "独立验证：∫₀²x²dx=8/3，V=8π/3，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §6.2 旋转体体积（PDF p.286–298 / 书页269–281）",
+        "solutionRef": "教材绕x轴旋转体体积公式",
+        "solutionMode": "依据教材公式独立推导并积分复核",
+        "verified": true
+      }
+    },
+    {
+      "id": "N06",
+      "category": "基础题",
+      "level": "L1",
+      "skill": "geom-volume-sqrt-around-x",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "曲线 y=√x（0≤x≤1）与x轴围成的图形绕x轴旋转一周，所得旋转体体积为 kπ，求 k。",
+      "options": [],
+      "answer": "1/2",
+      "hints": [
+        "半径r=√x，r²=x。",
+        "V=π∫₀¹x dx。"
+      ],
+      "solution": [
+        "V=π∫₀¹(√x)²dx=π∫₀¹x dx。",
+        "=π[x²/2]₀¹=π/2，所以k=1/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "2/3",
+          "why": "把(√x)²误当√x再积分；应r²=x。"
+        },
+        {
+          "wrong": "1",
+          "why": "可能漏1/2系数；k=1/2。"
+        }
+      ],
+      "pet": "r²=(√x)²=x；V=π∫₀¹x dx=π/2，k=1/2。",
+      "check": "独立验证：∫₀¹x dx=1/2，V=π/2，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §6.2 旋转体体积（PDF p.286–298 / 书页269–281）",
+        "solutionRef": "教材绕x轴旋转体体积公式",
+        "solutionMode": "依据教材公式独立推导并积分复核",
+        "verified": true
+      }
+    },
+    {
+      "id": "N07",
+      "category": "基础题",
+      "level": "L1",
+      "skill": "geom-volume-linear-around-x",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "直线 y=1−x（0≤x≤1）与坐标轴围成的三角形绕x轴旋转一周，所得圆锥体积为 kπ，求 k。",
+      "options": [],
+      "answer": "1/3",
+      "hints": [
+        "半径r=1−x，体积微元dV=π(1−x)²dx。",
+        "k=∫₀¹(1−x)²dx。"
+      ],
+      "solution": [
+        "V=π∫₀¹(1−x)²dx=π[−(1−x)³/3]₀¹。",
+        "=π(0+1/3)=π/3，所以k=1/3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/2",
+          "why": "可能把半径当1−x的积分一次方；需平方，结果1/3。"
+        },
+        {
+          "wrong": "1",
+          "why": "漏积分系数或把底高当体积；k=1/3。"
+        }
+      ],
+      "pet": "dV=π(1−x)²dx；V=π∫₀¹(1−x)²dx=π/3，k=1/3。",
+      "check": "独立验证：圆锥底半径1高1，V=πr²h/3=π/3，与积分吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §6.2 旋转体体积（PDF p.286–298 / 书页269–281）",
+        "solutionRef": "教材绕x轴旋转体体积公式",
+        "solutionMode": "依据教材公式独立推导并圆锥体积公式复核",
+        "verified": true
+      }
+    },
+    {
+      "id": "N08",
+      "category": "基础题",
+      "level": "L1",
+      "skill": "geom-arc-line-pythagorean",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "求直线 y=(3/4)x 在 0≤x≤4 上的一段弧长。",
+      "options": [],
+      "answer": "5",
+      "hints": [
+        "y′=3/4，弧长微元ds=√(1+(3/4)²)dx。",
+        "L=∫₀⁴(5/4)dx。"
+      ],
+      "solution": [
+        "y′=3/4，1+(y′)²=1+9/16=25/16，√=5/4。",
+        "L=∫₀⁴(5/4)dx=(5/4)×4=5。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "4",
+          "why": "只算水平投影长度；斜线段长为5。"
+        },
+        {
+          "wrong": "3",
+          "why": "只算竖直升高3；弧长应为5。"
+        }
+      ],
+      "pet": "斜率3/4⇒√(1+y′²)=5/4；乘水平长度4得5，也等于3-4-5斜边。",
+      "check": "独立验证：两端点(0,0)与(4,3)距离√(16+9)=5，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §6.2 平面曲线弧长（PDF p.286–298 / 书页269–281）",
+        "solutionRef": "教材直角坐标弧长公式",
+        "solutionMode": "依据教材公式独立推导并勾股定理复核",
+        "verified": true
+      }
+    },
+    {
+      "id": "N09",
+      "category": "概念辨析",
+      "level": "L1",
+      "skill": "geom-arc-formula-choice",
+      "requires": [
+        "N01"
+      ],
+      "type": "choice",
+      "stem": "设曲线 y=f(x) 在[a,b]上光滑，其弧长公式是哪一项？",
+      "options": [
+        {
+          "text": "L=∫ₐᵇ√(1+[f′(x)]²)dx",
+          "why": "对：ds=√(dx²+dy²)=√(1+(y′)²)dx，积分即得。"
+        },
+        {
+          "text": "L=∫ₐᵇ(1+f′(x))dx",
+          "why": "错：应为√(1+(y′)²)，不能直接去掉根号和平方。"
+        },
+        {
+          "text": "L=∫ₐᵇ√(1+[f(x)]²)dx",
+          "why": "错：根号里用导数y′而不是函数值y；否则是别的量。"
+        },
+        {
+          "text": "L=∫ₐᵇ[f′(x)]²dx",
+          "why": "错：漏根号和常数1，不是弧长。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "ds=√(dx²+dy²)。",
+        "dy=y′dx，提出dx得ds=√(1+y′²)dx。"
+      ],
+      "solution": [
+        "弧长微元ds=√(dx²+dy²)=√(1+y′²)dx。",
+        "从a到b积分得L=∫ₐᵇ√(1+[f′(x)]²)dx。",
+        "第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "漏平方",
+          "why": "根号内是1+(y′)²。"
+        },
+        {
+          "wrong": "用f(x)而非f′(x)",
+          "why": "ds来自dy=f′dx。"
+        }
+      ],
+      "pet": "弧长微元ds=√(1+y′²)dx；积分L=∫ₐᵇ√(1+y′²)dx。",
+      "check": "独立验证：y=3x/4时√(1+y′²)=5/4，积分0..4得5，与距离公式吻合，第一项正确。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §6.2 平面曲线弧长公式（PDF p.286–298 / 书页269–281）",
+        "solutionRef": "教材直角坐标弧长公式",
+        "solutionMode": "依据教材公式独立改写并直线实例验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N10",
+      "category": "易错辨析",
+      "level": "L2",
+      "skill": "geom-volume-radius-square-diagnosis",
+      "requires": [
+        "N05"
+      ],
+      "type": "choice",
+      "stem": "小苏求 y=x+1（0≤x≤1）与x轴、x=1围成的图形绕x轴体积，写 V=π∫₀¹(x+1)dx=3π/2。这个做法错在哪里？",
+      "options": [
+        {
+          "text": "圆盘半径是y=x+1，应平方：V=π∫₀¹(x+1)²dx=[π(x+1)³/3]₀¹=7π/3",
+          "why": "对：旋转体薄圆盘面积为πr²=π(x+1)²，体积微元dV=πy²dx，不能只积一次方。"
+        },
+        {
+          "text": "公式应为V=2π∫₀¹(x+1)dx=3π",
+          "why": "错：绕x轴的圆盘法是π∫y²dx；2πr是绕y轴的柱壳公式的一部分，不适用。"
+        },
+        {
+          "text": "被积函数应取√(x+1)",
+          "why": "错：半径是y=x+1，平方后是(x+1)²，不是√。"
+        },
+        {
+          "text": "体积应为π∫₀¹(x+1)²dx=3π/2",
+          "why": "错：3π/2是未平方积分结果π×3/2；平方积分应为7π/3。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "绕x轴旋转，截面是半径r=y的圆盘。",
+        "圆盘面积πr²，所以被积函数是πy²。"
+      ],
+      "solution": [
+        "dV=πy²dx=π(x+1)²dx。",
+        "V=π∫₀¹(x+1)²dx=π[(x+1)³/3]₀¹=π(8/3−1/3)=7π/3。",
+        "小苏漏了平方；第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "漏平方",
+          "why": "圆盘面积πy²，不是πy。"
+        },
+        {
+          "wrong": "误用2π",
+          "why": "2π用于柱壳法，且要乘x；这里用圆盘法。"
+        }
+      ],
+      "pet": "绕x轴圆盘法dV=πy²dx；V=π∫₀¹(x+1)²dx=7π/3，别漏平方。",
+      "check": "独立验证：∫₀¹(x+1)²dx=[(x+1)³/3]₀¹=8/3−1/3=7/3，乘π得7π/3，第一项吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §6.2 旋转体体积圆盘法（PDF p.286–298 / 书页269–281）",
+        "solutionRef": "教材绕x轴旋转体体积公式",
+        "solutionMode": "依据教材公式独立辨析并积分复核",
+        "verified": true
+      }
+    },
+    {
+      "id": "N11",
+      "category": "综合应用",
+      "level": "L2",
+      "skill": "geom-area-parabolas-symmetric",
+      "requires": [
+        "N01",
+        "N04"
+      ],
+      "type": "number",
+      "stem": "求曲线 y=x² 与 y=2−x² 所围成的平面图形面积。",
+      "options": [],
+      "answer": "8/3",
+      "hints": [
+        "联立x²=2−x²得x=±1，区间[−1,1]。",
+        "在[−1,1]上2−x²≥x²，面积微元dA=(2−2x²)dx。"
+      ],
+      "solution": [
+        "交点：x²=2−x²⇒x²=1⇒x=±1。",
+        "A=∫₋₁¹[(2−x²)−x²]dx=∫₋₁¹(2−2x²)dx。",
+        "被积偶函数：=2∫₀¹(2−2x²)dx=2[2x−(2/3)x³]₀¹=2(2−2/3)=8/3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "4/3",
+          "why": "漏对称区间因子2；正确8/3。"
+        },
+        {
+          "wrong": "2",
+          "why": "只积常数项或漏减2x²；正确8/3。"
+        }
+      ],
+      "pet": "交点x=±1，上减下2−2x²；偶函数乘2得2×(4/3)=8/3。",
+      "check": "独立验证：2∫₀¹(2−2x²)dx=2(2−2/3)=2×4/3=8/3，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §6.2 平面图形面积（PDF p.286–298 / 书页269–281）",
+        "solutionRef": "教材两曲线面积公式",
+        "solutionMode": "依据教材公式独立推导并对称性复核",
+        "verified": true
+      }
+    }
+  ]
+}

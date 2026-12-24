@@ -1,0 +1,473 @@
+{
+  "sectionId": "9.3",
+  "questions": [
+    {
+      "id": "N12",
+      "category": "易错辨析",
+      "level": "L2",
+      "skill": "total-diff-delta-vs-dz",
+      "requires": [
+        "N01"
+      ],
+      "type": "choice",
+      "stem": "关于函数增量Δz与全微分dz的关系，下列说法正确的是哪项？",
+      "options": [
+        {
+          "text": "可微时Δz=dz+o(ρ)，其中dz=f_xΔx+f_yΔy是Δz的线性主部",
+          "why": "对：全微分定义正是Δz−dz为比ρ高阶的无穷小。"
+        },
+        {
+          "text": "对任意Δx,Δy都有Δz=dz",
+          "why": "错：一般只差高阶无穷小，并不严格相等。"
+        },
+        {
+          "text": "Δz是dz的高阶无穷小",
+          "why": "错：反过来，Δz−dz才是ρ的高阶无穷小。"
+        },
+        {
+          "text": "dz=Δz+o(ρ)",
+          "why": "错：符号反了，应为Δz=dz+o(ρ)。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "全微分定义：Δz−[f_xΔx+f_yΔy]=o(ρ)。",
+        "dz是线性主部。"
+      ],
+      "solution": [
+        "可微定义Δz=f_xΔx+f_yΔy+o(ρ)。",
+        "记dz=f_xΔx+f_yΔy，则Δz=dz+o(ρ)。",
+        "第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "认为Δz=dz恒成立",
+          "why": "仅差高阶无穷小。"
+        },
+        {
+          "wrong": "把高阶关系搞反",
+          "why": "Δz−dz=o(ρ)。"
+        }
+      ],
+      "pet": "Δz=dz+o(ρ)，dz是线性主部，近似时用dz代替Δz。",
+      "check": "独立验证：z=xy在(2,3)，Δx=Δy=0.1时Δz=(2.1)(3.1)−6=0.51，dz=3×0.1+2×0.1=0.5，差0.01；当Δx,Δy趋于0时差为o(ρ)，定义一致，第一项吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §9.3 全微分与函数增量（PDF p.76–82 / 书页69–75）",
+        "solutionRef": "教材全微分定义",
+        "solutionMode": "依据教材定义独立辨析并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N13",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "total-diff-log-point-sum",
+      "requires": [
+        "N02",
+        "N04"
+      ],
+      "type": "number",
+      "stem": "设z=ln(x²+y)，在点(2,1)处的全微分为dz=A dx+B dy，求A+B。",
+      "options": [],
+      "answer": "1",
+      "hints": [
+        "f_x=2x/(x²+y)，f_y=1/(x²+y)。",
+        "在(2,1)分母为5。"
+      ],
+      "solution": [
+        "f_x=2x/(x²+y)，f_y=1/(x²+y)。",
+        "在(2,1)：A=4/5，B=1/5。",
+        "A+B=1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/5",
+          "why": "漏A=4/5；总和1。"
+        },
+        {
+          "wrong": "4/5",
+          "why": "漏B=1/5；总和1。"
+        }
+      ],
+      "pet": "A=4/5，B=1/5，和1。",
+      "check": "独立验证：f_x=4/5，f_y=1/5，和1，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §9.3 全微分计算（PDF p.76–82 / 书页69–75）",
+        "solutionRef": "教材全微分公式",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N14",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "total-diff-increment-negative",
+      "requires": [
+        "N07"
+      ],
+      "type": "number",
+      "stem": "设z=x²+y³，在点(1,2)处取Δx=0.02，Δy=−0.01，求全微分dz的值。",
+      "options": [],
+      "answer": "-2/25",
+      "hints": [
+        "dz=2x Δx+3y² Δy。",
+        "2×1×0.02+3×4×(−0.01)。"
+      ],
+      "solution": [
+        "f_x=2x，f_y=3y²。",
+        "在(1,2)：dz=2×0.02+12×(−0.01)=0.04−0.12=−0.08。",
+        "−0.08=−2/25。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "2/25",
+          "why": "符号错；0.04−0.12=−0.08。"
+        },
+        {
+          "wrong": "-3/25",
+          "why": "把f_y误当3y=6；实际3y²=12，结果−2/25。"
+        }
+      ],
+      "pet": "dz=0.04−0.12=−0.08=−2/25。",
+      "check": "独立验证：2(0.02)+12(−0.01)=−0.08=−2/25，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §9.3 全微分增量计算（PDF p.76–82 / 书页69–75）",
+        "solutionRef": "教材全微分公式",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N15",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "total-diff-error-bound",
+      "requires": [
+        "N07"
+      ],
+      "type": "number",
+      "stem": "量得x=2，y=3，且|Δx|≤0.01，|Δy|≤0.02。对z=xy用全微分估计误差最大值：max|dz|=k，求k。",
+      "options": [],
+      "answer": "7/100",
+      "hints": [
+        "dz=yΔx+xΔy。",
+        "|dz|≤|y||Δx|+|x||Δy|=3×0.01+2×0.02。"
+      ],
+      "solution": [
+        "dz=yΔx+xΔy，在(2,3)为3Δx+2Δy。",
+        "|dz|≤3×0.01+2×0.02=0.03+0.04=0.07。",
+        "最大值k=0.07=7/100。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/20",
+          "why": "只算了一项；0.03+0.04=0.07=7/100。"
+        },
+        {
+          "wrong": "5/100",
+          "why": "把x,y代反；应为3×0.01+2×0.02=7/100。"
+        }
+      ],
+      "pet": "误差界=|y|Δx+|x|Δy=3×0.01+2×0.02=7/100。",
+      "check": "独立验证：系数分别3和2，乘误差界得0.03+0.04=0.07=7/100，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §9.3 全微分误差估计（PDF p.76–82 / 书页69–75）",
+        "solutionRef": "教材误差估计方法",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N16",
+      "category": "概念辨析",
+      "level": "L1",
+      "skill": "total-diff-tangent-plane",
+      "requires": [
+        "N01",
+        "N06"
+      ],
+      "type": "choice",
+      "stem": "若z=f(x,y)在点(x₀,y₀)可微，几何上可以肯定什么？",
+      "options": [
+        {
+          "text": "曲面z=f(x,y)在对应点存在切平面，且切平面法向量可取(f_x,f_y,−1)",
+          "why": "对：可微对应曲面有切平面，由两个偏导向量张成。"
+        },
+        {
+          "text": "曲面在该点一定没有切平面",
+          "why": "错：可微恰恰保证有切平面。"
+        },
+        {
+          "text": "切平面一定水平",
+          "why": "错：只有当f_x=f_y=0时切平面才水平。"
+        },
+        {
+          "text": "曲面在该点一定光滑到处处连续可导",
+          "why": "错：只在该点可微，不保证邻域内处处。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "切平面法向量可由两条偏导切线叉乘得到。",
+        "法向量对应(f_x,f_y,−1)。"
+      ],
+      "solution": [
+        "可微时曲面在点有切平面。",
+        "由z−z₀=f_x(x−x₀)+f_y(y−y₀)，法向量为(f_x,f_y,−1)。",
+        "第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "认为可微也没切平面",
+          "why": "可微是切平面存在的好条件。"
+        },
+        {
+          "wrong": "切平面必水平",
+          "why": "需f_x=f_y=0。"
+        }
+      ],
+      "pet": "可微⇒曲面有切平面，法向量(f_x,f_y,−1)。",
+      "check": "独立验证：z=x²+y²在原点可微，切平面z=0水平；在(1,1)法向量(2,2,−1)，符合，第一项吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §9.3 全微分的几何意义（PDF p.76–82 / 书页69–75）",
+        "solutionRef": "教材全微分几何意义",
+        "solutionMode": "依据教材定义独立辨析并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N17",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "total-diff-poly-trig-point",
+      "requires": [
+        "N03",
+        "N13"
+      ],
+      "type": "number",
+      "stem": "设z=x²sin y，在点(1,0)处的全微分为dz=A dx+B dy，求A+B。",
+      "options": [],
+      "answer": "1",
+      "hints": [
+        "f_x=2x sin y，f_y=x² cos y。",
+        "在(1,0)：sin0=0，cos0=1。"
+      ],
+      "solution": [
+        "f_x=2x sin y，f_y=x² cos y。",
+        "在(1,0)：A=0，B=1。",
+        "A+B=1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "0",
+          "why": "漏B=1；A=0，B=1，和1。"
+        },
+        {
+          "wrong": "2",
+          "why": "把sin0误算成1；A=0。"
+        }
+      ],
+      "pet": "A=2×1×0=0，B=1²×1=1，和1。",
+      "check": "独立验证：f_x(1,0)=0，f_y(1,0)=1，和1，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §9.3 全微分计算（PDF p.76–82 / 书页69–75）",
+        "solutionRef": "教材全微分公式",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N18",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "total-diff-log-radius",
+      "requires": [
+        "N13"
+      ],
+      "type": "number",
+      "stem": "设z=ln(x²+y²)，在点(1,0)处的全微分为dz=A dx+B dy，求A+B。",
+      "options": [],
+      "answer": "2",
+      "hints": [
+        "f_x=2x/(x²+y²)，f_y=2y/(x²+y²)。",
+        "在(1,0)分母为1。"
+      ],
+      "solution": [
+        "f_x=2x/(x²+y²)，f_y=2y/(x²+y²)。",
+        "在(1,0)：A=2，B=0。",
+        "A+B=2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "0",
+          "why": "漏A=2；总和2。"
+        },
+        {
+          "wrong": "1",
+          "why": "漏因子2；A=2/(1)=2。"
+        }
+      ],
+      "pet": "A=2，B=0，和2。",
+      "check": "独立验证：f_x=2，f_y=0在(1,0)，和2，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §9.3 全微分计算（PDF p.76–82 / 书页69–75）",
+        "solutionRef": "教材全微分公式",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N19",
+      "category": "综合应用",
+      "level": "L3",
+      "skill": "total-diff-power-approx",
+      "requires": [
+        "N08",
+        "N11"
+      ],
+      "type": "number",
+      "stem": "用全微分近似计算 (0.98)^{1.01}（写成小数结果）。",
+      "options": [],
+      "answer": "0.98",
+      "hints": [
+        "取f(x,y)=x^y，基准点(1,1)，Δx=−0.02，Δy=0.01。",
+        "f_x(1,1)=1，f_y(1,1)=0。"
+      ],
+      "solution": [
+        "f(1,1)=1，Δx=−0.02，Δy=0.01。",
+        "f_x=y x^{y−1}，f_x(1,1)=1；f_y=x^y ln x，f_y(1,1)=0。",
+        "dz≈1×(−0.02)+0×0.01=−0.02。",
+        "近似值≈1−0.02=0.98。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1.02",
+          "why": "把Δx符号当正；Δx=−0.02，结果0.98。"
+        },
+        {
+          "wrong": "0.97",
+          "why": "把f_y也当成1多减0.01；f_y=0，结果0.98。"
+        }
+      ],
+      "pet": "基准1，fx=1，fy=0，微分−0.02，近似0.98。",
+      "check": "独立验证：0.98^1.01=e^{1.01 ln0.98}≈e^{−0.020406}≈0.9798，近似0.98误差约0.0002，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §9.3 全微分近似计算（PDF p.76–82 / 书页69–75）",
+        "solutionRef": "教材全微分近似公式",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N20",
+      "category": "综合应用",
+      "level": "L3",
+      "skill": "total-diff-zero-increment",
+      "requires": [
+        "N14",
+        "N18"
+      ],
+      "type": "number",
+      "stem": "设z=x²+2y²，在点(1,1)处Δx=0.01。为使全微分dz=0，Δy应取多少？",
+      "options": [],
+      "answer": "-1/200",
+      "hints": [
+        "f_x=2x=2，f_y=4y=4。",
+        "dz=2×0.01+4Δy=0，解Δy。"
+      ],
+      "solution": [
+        "在(1,1)：f_x=2，f_y=4。",
+        "dz=2×0.01+4Δy=0.02+4Δy。",
+        "令其等于0：Δy=−0.02/4=−0.005=−1/200。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/200",
+          "why": "移项漏负号；Δy=−0.005=−1/200。"
+        },
+        {
+          "wrong": "-1/100",
+          "why": "把f_y误当2；f_y=4y=4，得−1/200。"
+        }
+      ],
+      "pet": "0.02+4Δy=0，Δy=−0.005=−1/200。",
+      "check": "独立验证：2(0.01)+4(−0.005)=0.02−0.02=0，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §9.3 全微分与增量关系（PDF p.76–82 / 书页69–75）",
+        "solutionRef": "教材全微分公式",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N21",
+      "category": "概念辨析",
+      "level": "L2",
+      "skill": "total-diff-approx-error-order",
+      "requires": [
+        "N12",
+        "N16"
+      ],
+      "type": "choice",
+      "stem": "用全微分dz近似函数增量Δz时，误差Δz−dz的性质是哪一项？",
+      "options": [
+        {
+          "text": "当ρ=√((Δx)²+(Δy)²)→0时，Δz−dz是比ρ高阶的无穷小",
+          "why": "对：这正是可微的定义，误差比距离ρ趋零更快。"
+        },
+        {
+          "text": "误差恒等于0",
+          "why": "错：一般Δz与dz并不严格相等。"
+        },
+        {
+          "text": "误差是比ρ低阶的无穷小",
+          "why": "错：误差阶比ρ高，不是低。"
+        },
+        {
+          "text": "误差与Δx成正比，与ρ无关",
+          "why": "错：误差由o(ρ)控制。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "全微分定义中余项是o(ρ)。",
+        "ρ是两点间距离。"
+      ],
+      "solution": [
+        "可微时Δz=dz+o(ρ)。",
+        "所以误差Δz−dz=o(ρ)，是ρ的高阶无穷小。",
+        "第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "误差为0",
+          "why": "只是近似相等。"
+        },
+        {
+          "wrong": "低阶",
+          "why": "高阶才是主部近似的意义。"
+        }
+      ],
+      "pet": "误差Δz−dz=o(ρ)，比ρ高阶，所以Δx,Δy很小时dz近似很准。",
+      "check": "独立验证：可微定义即Δz−dz=o(ρ)，第一项吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §9.3 全微分近似与误差阶（PDF p.76–82 / 书页69–75）",
+        "solutionRef": "教材全微分定义",
+        "solutionMode": "依据教材定义独立辨析并验证",
+        "verified": true
+      }
+    }
+  ]
+}

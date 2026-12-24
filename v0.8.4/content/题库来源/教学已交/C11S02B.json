@@ -1,0 +1,467 @@
+{
+  "sectionId": "11.2",
+  "questions": [
+    {
+      "id": "N12",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "line-integral2-cubic-xdy",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "设L为曲线y=x³上从(0,0)到(1,1)的一段，求∫_L x dy。",
+      "options": [],
+      "answer": "3/4",
+      "hints": [
+        "令x=t,y=t³，0≤t≤1。",
+        "dy=3t²dt，x dy=3t³dt。"
+      ],
+      "solution": [
+        "∫_L x dy=∫0¹t·3t²dt。",
+        "=3/4。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/2",
+          "why": "把曲线当y=x；y=x³时dy=3t²dt，结果3/4。"
+        },
+        {
+          "wrong": "1/4",
+          "why": "漏乘3；结果3/4。"
+        }
+      ],
+      "pet": "x=t,y=t³，dy=3t²dt，∫3t³=3/4。",
+      "check": "独立验证：3∫0¹t³dt=3/4，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §11.2 对坐标曲线积分计算（PDF p.193–202 / 书页186–195）",
+        "solutionRef": "教材参数化计算",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N13",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "line-integral2-parabola-xdy",
+      "requires": [
+        "N12"
+      ],
+      "type": "number",
+      "stem": "设L为抛物线y=x²上从(0,0)到(1,1)的一段，求∫_L x dy。",
+      "options": [],
+      "answer": "2/3",
+      "hints": [
+        "x=t,y=t²，dy=2t dt。",
+        "x dy=2t²dt。"
+      ],
+      "solution": [
+        "∫_L x dy=∫0¹t×2t dt。",
+        "=2/3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/2",
+          "why": "漏dy=2t dt中的2；结果2/3。"
+        },
+        {
+          "wrong": "1/3",
+          "why": "把2t²积分算成1/3；结果2/3。"
+        }
+      ],
+      "pet": "dy=2t dt，∫2t²dt=2/3。",
+      "check": "独立验证：∫0¹2t²dt=2/3，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §11.2 抛物线路径积分（PDF p.193–202 / 书页186–195）",
+        "solutionRef": "教材参数化计算",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N14",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "line-integral2-triangle-closed-area",
+      "requires": [
+        "N07"
+      ],
+      "type": "number",
+      "stem": "设L为三角形(0,0)→(1,0)→(0,1)→(0,0)的边界，求∮_L (x dy−y dx)。",
+      "options": [],
+      "answer": "1",
+      "hints": [
+        "分段计算：底边y=0贡献0；斜边x=1−t,y=t。",
+        "斜边xdy−ydx=(1−t)dt+t dt=dt。"
+      ],
+      "solution": [
+        "底边y=0,dy=0贡献0；左边x=0,dx=0贡献0。",
+        "斜边∫0¹[(1−t)+t]dt=1。",
+        "所以结果1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/2",
+          "why": "只算了三角形面积；xdy−ydx给2倍面积1。"
+        },
+        {
+          "wrong": "0",
+          "why": "误以为闭合积分抵消；方向一致绕行结果1。"
+        }
+      ],
+      "pet": "xdy−ydx闭合积分为2倍面积=1。",
+      "check": "独立验证：三角形面积1/2，2倍为1，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §11.2 闭合路径积分（PDF p.193–202 / 书页186–195）",
+        "solutionRef": "教材分段计算",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N15",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "line-integral2-ellipse-xdy",
+      "requires": [
+        "N07"
+      ],
+      "type": "number",
+      "stem": "设L为椭圆x=2cos t,y=3sin t（0≤t≤2π，逆时针），若∮_L x dy=kπ，求k。",
+      "options": [],
+      "answer": "6",
+      "hints": [
+        "dy=3cos t dt，x=2cos t。",
+        "x dy=6cos²t dt。"
+      ],
+      "solution": [
+        "∮_L x dy=∫0^{2π}6cos²t dt。",
+        "∫0^{2π}cos²t dt=π。",
+        "结果6π，所以k=6。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "3",
+          "why": "漏掉x的振幅2；结果6π。"
+        },
+        {
+          "wrong": "12",
+          "why": "把∫cos²算成2π；应为π，k=6。"
+        }
+      ],
+      "pet": "x dy=6cos²t dt，积分6π，k=6。",
+      "check": "独立验证：6×π=6π，k=6，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §11.2 椭圆路径积分（PDF p.193–202 / 书页186–195）",
+        "solutionRef": "教材参数化计算",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N16",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "line-integral2-space-line",
+      "requires": [
+        "N04"
+      ],
+      "type": "number",
+      "stem": "设L为从(0,0,0)到(1,2,2)的直线段，求∫_L (y dx+z dy)。",
+      "options": [],
+      "answer": "3",
+      "hints": [
+        "令x=t,y=2t,z=2t，0≤t≤1。",
+        "dx=dt，dy=2dt。"
+      ],
+      "solution": [
+        "y dx=2t dt，z dy=2t×2dt=4t dt。",
+        "积分∫0¹6t dt=3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "2",
+          "why": "漏算z dy项；两项共6t，积分3。"
+        },
+        {
+          "wrong": "6",
+          "why": "漏掉∫t dt=1/2；结果3。"
+        }
+      ],
+      "pet": "y dx=2t dt，z dy=4t dt，总∫6t=3。",
+      "check": "独立验证：∫0¹6t dt=3，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §11.2 空间对坐标曲线积分（PDF p.193–202 / 书页186–195）",
+        "solutionRef": "教材参数化计算",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N17",
+      "category": "基础题",
+      "level": "L1",
+      "skill": "line-integral2-space-diagonal-radial",
+      "requires": [
+        "N04"
+      ],
+      "type": "number",
+      "stem": "设L为从(0,0,0)到(1,1,1)的直线段，求∫_L (x dx+y dy+z dz)。",
+      "options": [],
+      "answer": "3/2",
+      "hints": [
+        "x=y=z=t，dx=dy=dz=dt。",
+        "被积式=(t+t+t)dt=3t dt。"
+      ],
+      "solution": [
+        "∫0¹3t dt。",
+        "=3/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "3",
+          "why": "漏乘1/2；结果3/2。"
+        },
+        {
+          "wrong": "1/2",
+          "why": "只算了一个坐标项；共有三项。"
+        }
+      ],
+      "pet": "3∫0¹t dt=3/2。",
+      "check": "独立验证：3/2，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §11.2 空间直线段积分（PDF p.193–202 / 书页186–195）",
+        "solutionRef": "教材参数化计算",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N18",
+      "category": "综合应用",
+      "level": "L3",
+      "skill": "line-integral2-parabola-mixed",
+      "requires": [
+        "N13"
+      ],
+      "type": "number",
+      "stem": "设L为抛物线y=x²上从(0,0)到(1,1)的一段，求∫_L [(x−y)dx+(x+y)dy]。",
+      "options": [],
+      "answer": "4/3",
+      "hints": [
+        "x=t,y=t²，dx=dt，dy=2t dt。",
+        "被积式化为(t−t²)+(t+t²)2t。"
+      ],
+      "solution": [
+        "被积式=(t−t²)+2t²+2t³=t+t²+2t³。",
+        "积分∫0¹(t+t²+2t³)dt=1/2+1/3+1/2=4/3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1",
+          "why": "漏算2t³或t²项；结果4/3。"
+        },
+        {
+          "wrong": "2/3",
+          "why": "漏掉2t³项；1/2+1/3+1/2=4/3。"
+        }
+      ],
+      "pet": "代参数后为t+t²+2t³，积分4/3。",
+      "check": "独立验证：1/2+1/3+1/2=4/3，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §11.2 对坐标曲线积分计算（PDF p.193–202 / 书页186–195）",
+        "solutionRef": "教材参数化计算",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N19",
+      "category": "综合应用",
+      "level": "L2",
+      "skill": "line-integral2-path-dependence-demo",
+      "requires": [
+        "N10"
+      ],
+      "type": "number",
+      "stem": "设L₁为直线y=x从(0,0)到(1,1)，L₂为抛物线y=x²从(0,0)到(1,1)，求∫_{L₁} y dx−∫_{L₂} y dx。",
+      "options": [],
+      "answer": "1/6",
+      "hints": [
+        "L₁上y=x，∫0¹x dx=1/2。",
+        "L₂上y=x²，∫0¹x² dx=1/3。"
+      ],
+      "solution": [
+        "∫_{L₁}y dx=∫0¹x dx=1/2。",
+        "∫_{L₂}y dx=∫0¹x² dx=1/3。",
+        "差值=1/2−1/3=1/6。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/3",
+          "why": "只算了第二条路径；还要相减得1/6。"
+        },
+        {
+          "wrong": "0",
+          "why": "误以为∫y dx与路径无关；本题显示路径不同值不同。"
+        }
+      ],
+      "pet": "两条路径分别1/2和1/3，差1/6。",
+      "check": "独立验证：1/2−1/3=1/6，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §11.2 对坐标曲线积分与路径（PDF p.193–202 / 书页186–195）",
+        "solutionRef": "教材路径积分计算",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N20",
+      "category": "综合应用",
+      "level": "L3",
+      "skill": "line-integral2-rectangle-closed",
+      "requires": [
+        "N11"
+      ],
+      "type": "number",
+      "stem": "设L为矩形[0,2]×[0,1]的边界，取逆时针方向，求∮_L (2x+y)dx。",
+      "options": [],
+      "answer": "-2",
+      "hints": [
+        "分四条边直接算：水平边有dx，竖直边dx=0。",
+        "下边y=0，∫0²2x dx=4；上边从(2,1)到(0,1)。"
+      ],
+      "solution": [
+        "下边∫0²2x dx=4。",
+        "上边∫_2^0(2x+1)dx=−[x²+x]_0²=−6。",
+        "左右边dx=0贡献0；总和−2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "2",
+          "why": "符号弄反；逆时针结果为−2。"
+        },
+        {
+          "wrong": "0",
+          "why": "误以为闭合积分必为0；Pdx+Qdy并非全微分。"
+        }
+      ],
+      "pet": "下边4，上边−6，左右0，总−2。",
+      "check": "独立验证：4−6=−2，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §11.2 闭合矩形路径积分（PDF p.193–202 / 书页186–195）",
+        "solutionRef": "教材分段计算",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N21",
+      "category": "概念辨析",
+      "level": "L1",
+      "skill": "line-integral2-parameter-limits",
+      "requires": [
+        "N01"
+      ],
+      "type": "choice",
+      "stem": "把对坐标曲线积分化为参数t的定积分时，参数上下限应如何取？",
+      "options": [
+        {
+          "text": "下限对应曲线起点参数，上限对应终点参数，不要求下限小于上限",
+          "why": "对：定积分方向由参数起点到终点决定，反向变号。"
+        },
+        {
+          "text": "必须下限小于上限，否则要加绝对值",
+          "why": "错：那是对弧长积分，第二类要保持方向。"
+        },
+        {
+          "text": "任意取两个参数值即可",
+          "why": "错：必须按路径起终点顺序。"
+        },
+        {
+          "text": "下限总为0",
+          "why": "错：取决于参数化方式。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "第二类积分有方向。",
+        "参数从起点变到终点，不强行小到大。"
+      ],
+      "solution": [
+        "参数化必须与曲线方向一致。",
+        "下限取起点参数，上限取终点参数，大小关系不限。",
+        "第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "强行小到大",
+          "why": "会丢掉方向符号。"
+        },
+        {
+          "wrong": "加绝对值",
+          "why": "那是第一类弧长积分做法。"
+        }
+      ],
+      "pet": "第二类积分参数限按起点到终点取，可上小下大。",
+      "check": "独立验证：从(1,0)到(0,0)取x=1−t,t从0到1，∫dx=−1，符合反向变号，第一项吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §11.2 参数化定限规则（PDF p.193–202 / 书页186–195）",
+        "solutionRef": "教材参数化计算",
+        "solutionMode": "依据教材方法独立辨析并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N22",
+      "category": "综合应用",
+      "level": "L2",
+      "skill": "line-integral2-space-general",
+      "requires": [
+        "N16"
+      ],
+      "type": "number",
+      "stem": "设L为从(0,0,0)到(2,1,3)的直线段，求∫_L (z dx+x dy)。",
+      "options": [],
+      "answer": "4",
+      "hints": [
+        "令x=2t,y=t,z=3t，0≤t≤1。",
+        "dx=2dt，dy=dt。"
+      ],
+      "solution": [
+        "z dx=3t×2dt=6t dt，x dy=2t dt。",
+        "总∫0¹8t dt=4。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "8",
+          "why": "漏乘∫t=1/2；结果4。"
+        },
+        {
+          "wrong": "2",
+          "why": "只算x dy项；z dx还有贡献。"
+        }
+      ],
+      "pet": "z dx=6t dt，x dy=2t dt，∫8t=4。",
+      "check": "独立验证：∫0¹8t dt=4，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §11.2 空间曲线积分（PDF p.193–202 / 书页186–195）",
+        "solutionRef": "教材参数化计算",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,1267 @@
+{
+  "sectionId": "9.9",
+  "methods": [
+    {
+      "id": "M01",
+      "skill": "exp-mixed",
+      "source": "指数函数混合项；独立构造参数族。",
+      "boundary": "原点邻域可展开，参数为正整数。"
+    },
+    {
+      "id": "M02",
+      "skill": "log-x-square",
+      "source": "对数函数 x² 项；独立构造参数族。",
+      "boundary": "原点邻域可展开，参数为正整数。"
+    },
+    {
+      "id": "M03",
+      "skill": "log-mixed",
+      "source": "对数函数 xy 项；独立构造参数族。",
+      "boundary": "原点邻域可展开，参数为正整数。"
+    },
+    {
+      "id": "M04",
+      "skill": "exp-y-square",
+      "source": "指数函数 y² 项；独立构造参数族。",
+      "boundary": "原点邻域可展开，参数为正整数。"
+    },
+    {
+      "id": "M05",
+      "skill": "quadratic-taylor",
+      "source": "二次函数泰勒项；独立构造参数族。",
+      "boundary": "原点邻域可展开，参数为正整数。"
+    },
+    {
+      "id": "M06",
+      "skill": "directional-second-order",
+      "source": "沿直线二阶系数；独立构造参数族。",
+      "boundary": "原点邻域可展开，参数为正整数。"
+    }
+  ],
+  "variants": [
+    {
+      "id": "9.9:M01:V01",
+      "parentId": "M01",
+      "slot": 1,
+      "params": {
+        "a": 1,
+        "b": 2
+      },
+      "skill": "exp-mixed",
+      "type": "number",
+      "stem": "求 exp(1x+2y) 在原点的二阶泰勒多项式中 xy 的系数。",
+      "options": [],
+      "answer": "2",
+      "hints": [
+        "混合项来自 (ax+by)²/2。",
+        "展开平方时 xy 的系数为2ab。"
+      ],
+      "solution": [
+        "e^t=1+t+t²/2+o(t²)，t=1x+2y。",
+        "xy 系数为 ab=2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "3",
+          "why": "把乘积系数误作两系数之和。"
+        },
+        {
+          "wrong": "1",
+          "why": "漏掉平方展开的2后又除以2。"
+        }
+      ],
+      "pet": "先写一元展开，再按 x²、xy、y² 收集系数。",
+      "check": "独立验算：对函数作两次偏导，f_xy(0,0)=ab。"
+    },
+    {
+      "id": "9.9:M01:V02",
+      "parentId": "M01",
+      "slot": 2,
+      "params": {
+        "a": 2,
+        "b": 3
+      },
+      "skill": "exp-mixed",
+      "type": "number",
+      "stem": "求 exp(2x+3y) 在原点的二阶泰勒多项式中 xy 的系数。",
+      "options": [],
+      "answer": "6",
+      "hints": [
+        "混合项来自 (ax+by)²/2。",
+        "展开平方时 xy 的系数为2ab。"
+      ],
+      "solution": [
+        "e^t=1+t+t²/2+o(t²)，t=2x+3y。",
+        "xy 系数为 ab=6。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "5",
+          "why": "把乘积系数误作两系数之和。"
+        },
+        {
+          "wrong": "3",
+          "why": "漏掉平方展开的2后又除以2。"
+        }
+      ],
+      "pet": "先写一元展开，再按 x²、xy、y² 收集系数。",
+      "check": "独立验算：对函数作两次偏导，f_xy(0,0)=ab。"
+    },
+    {
+      "id": "9.9:M01:V03",
+      "parentId": "M01",
+      "slot": 3,
+      "params": {
+        "a": 3,
+        "b": 1
+      },
+      "skill": "exp-mixed",
+      "type": "number",
+      "stem": "求 exp(3x+1y) 在原点的二阶泰勒多项式中 xy 的系数。",
+      "options": [],
+      "answer": "3",
+      "hints": [
+        "混合项来自 (ax+by)²/2。",
+        "展开平方时 xy 的系数为2ab。"
+      ],
+      "solution": [
+        "e^t=1+t+t²/2+o(t²)，t=3x+1y。",
+        "xy 系数为 ab=3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "4",
+          "why": "把乘积系数误作两系数之和。"
+        },
+        {
+          "wrong": "3/2",
+          "why": "漏掉平方展开的2后又除以2。"
+        }
+      ],
+      "pet": "先写一元展开，再按 x²、xy、y² 收集系数。",
+      "check": "独立验算：对函数作两次偏导，f_xy(0,0)=ab。"
+    },
+    {
+      "id": "9.9:M01:V04",
+      "parentId": "M01",
+      "slot": 4,
+      "params": {
+        "a": 4,
+        "b": 2
+      },
+      "skill": "exp-mixed",
+      "type": "number",
+      "stem": "求 exp(4x+2y) 在原点的二阶泰勒多项式中 xy 的系数。",
+      "options": [],
+      "answer": "8",
+      "hints": [
+        "混合项来自 (ax+by)²/2。",
+        "展开平方时 xy 的系数为2ab。"
+      ],
+      "solution": [
+        "e^t=1+t+t²/2+o(t²)，t=4x+2y。",
+        "xy 系数为 ab=8。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "6",
+          "why": "把乘积系数误作两系数之和。"
+        },
+        {
+          "wrong": "4",
+          "why": "漏掉平方展开的2后又除以2。"
+        }
+      ],
+      "pet": "先写一元展开，再按 x²、xy、y² 收集系数。",
+      "check": "独立验算：对函数作两次偏导，f_xy(0,0)=ab。"
+    },
+    {
+      "id": "9.9:M01:V05",
+      "parentId": "M01",
+      "slot": 5,
+      "params": {
+        "a": 5,
+        "b": 3
+      },
+      "skill": "exp-mixed",
+      "type": "number",
+      "stem": "求 exp(5x+3y) 在原点的二阶泰勒多项式中 xy 的系数。",
+      "options": [],
+      "answer": "15",
+      "hints": [
+        "混合项来自 (ax+by)²/2。",
+        "展开平方时 xy 的系数为2ab。"
+      ],
+      "solution": [
+        "e^t=1+t+t²/2+o(t²)，t=5x+3y。",
+        "xy 系数为 ab=15。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "8",
+          "why": "把乘积系数误作两系数之和。"
+        },
+        {
+          "wrong": "15/2",
+          "why": "漏掉平方展开的2后又除以2。"
+        }
+      ],
+      "pet": "先写一元展开，再按 x²、xy、y² 收集系数。",
+      "check": "独立验算：对函数作两次偏导，f_xy(0,0)=ab。"
+    },
+    {
+      "id": "9.9:M01:V06",
+      "parentId": "M01",
+      "slot": 6,
+      "params": {
+        "a": 6,
+        "b": 1
+      },
+      "skill": "exp-mixed",
+      "type": "number",
+      "stem": "求 exp(6x+1y) 在原点的二阶泰勒多项式中 xy 的系数。",
+      "options": [],
+      "answer": "6",
+      "hints": [
+        "混合项来自 (ax+by)²/2。",
+        "展开平方时 xy 的系数为2ab。"
+      ],
+      "solution": [
+        "e^t=1+t+t²/2+o(t²)，t=6x+1y。",
+        "xy 系数为 ab=6。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "7",
+          "why": "把乘积系数误作两系数之和。"
+        },
+        {
+          "wrong": "3",
+          "why": "漏掉平方展开的2后又除以2。"
+        }
+      ],
+      "pet": "先写一元展开，再按 x²、xy、y² 收集系数。",
+      "check": "独立验算：对函数作两次偏导，f_xy(0,0)=ab。"
+    },
+    {
+      "id": "9.9:M02:V01",
+      "parentId": "M02",
+      "slot": 1,
+      "params": {
+        "a": 1,
+        "b": 2
+      },
+      "skill": "log-x-square",
+      "type": "number",
+      "stem": "求 ln(1+1x+2y) 在原点的二阶泰勒多项式中 x² 的系数。",
+      "options": [],
+      "answer": "-1/2",
+      "hints": [
+        "使用 ln(1+t)=t−t²/2+o(t²)。",
+        "只保留 t² 中的 a²x²。"
+      ],
+      "solution": [
+        "令 t=1x+2y，二阶项为 −t²/2。",
+        "x² 系数为 −a²/2=-1/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/2",
+          "why": "忽略对数展开二次项的负号。"
+        },
+        {
+          "wrong": "-1",
+          "why": "忘记泰勒二次项的1/2。"
+        }
+      ],
+      "pet": "先写一元展开，再按 x²、xy、y² 收集系数。",
+      "check": "独立验算：f_xx(0,0)=−a²，二阶多项式系数为 f_xx/2。"
+    },
+    {
+      "id": "9.9:M02:V02",
+      "parentId": "M02",
+      "slot": 2,
+      "params": {
+        "a": 2,
+        "b": 3
+      },
+      "skill": "log-x-square",
+      "type": "number",
+      "stem": "求 ln(1+2x+3y) 在原点的二阶泰勒多项式中 x² 的系数。",
+      "options": [],
+      "answer": "-2",
+      "hints": [
+        "使用 ln(1+t)=t−t²/2+o(t²)。",
+        "只保留 t² 中的 a²x²。"
+      ],
+      "solution": [
+        "令 t=2x+3y，二阶项为 −t²/2。",
+        "x² 系数为 −a²/2=-2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "2",
+          "why": "忽略对数展开二次项的负号。"
+        },
+        {
+          "wrong": "-4",
+          "why": "忘记泰勒二次项的1/2。"
+        }
+      ],
+      "pet": "先写一元展开，再按 x²、xy、y² 收集系数。",
+      "check": "独立验算：f_xx(0,0)=−a²，二阶多项式系数为 f_xx/2。"
+    },
+    {
+      "id": "9.9:M02:V03",
+      "parentId": "M02",
+      "slot": 3,
+      "params": {
+        "a": 3,
+        "b": 1
+      },
+      "skill": "log-x-square",
+      "type": "number",
+      "stem": "求 ln(1+3x+1y) 在原点的二阶泰勒多项式中 x² 的系数。",
+      "options": [],
+      "answer": "-9/2",
+      "hints": [
+        "使用 ln(1+t)=t−t²/2+o(t²)。",
+        "只保留 t² 中的 a²x²。"
+      ],
+      "solution": [
+        "令 t=3x+1y，二阶项为 −t²/2。",
+        "x² 系数为 −a²/2=-9/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "9/2",
+          "why": "忽略对数展开二次项的负号。"
+        },
+        {
+          "wrong": "-9",
+          "why": "忘记泰勒二次项的1/2。"
+        }
+      ],
+      "pet": "先写一元展开，再按 x²、xy、y² 收集系数。",
+      "check": "独立验算：f_xx(0,0)=−a²，二阶多项式系数为 f_xx/2。"
+    },
+    {
+      "id": "9.9:M02:V04",
+      "parentId": "M02",
+      "slot": 4,
+      "params": {
+        "a": 4,
+        "b": 2
+      },
+      "skill": "log-x-square",
+      "type": "number",
+      "stem": "求 ln(1+4x+2y) 在原点的二阶泰勒多项式中 x² 的系数。",
+      "options": [],
+      "answer": "-8",
+      "hints": [
+        "使用 ln(1+t)=t−t²/2+o(t²)。",
+        "只保留 t² 中的 a²x²。"
+      ],
+      "solution": [
+        "令 t=4x+2y，二阶项为 −t²/2。",
+        "x² 系数为 −a²/2=-8。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "8",
+          "why": "忽略对数展开二次项的负号。"
+        },
+        {
+          "wrong": "-16",
+          "why": "忘记泰勒二次项的1/2。"
+        }
+      ],
+      "pet": "先写一元展开，再按 x²、xy、y² 收集系数。",
+      "check": "独立验算：f_xx(0,0)=−a²，二阶多项式系数为 f_xx/2。"
+    },
+    {
+      "id": "9.9:M02:V05",
+      "parentId": "M02",
+      "slot": 5,
+      "params": {
+        "a": 5,
+        "b": 3
+      },
+      "skill": "log-x-square",
+      "type": "number",
+      "stem": "求 ln(1+5x+3y) 在原点的二阶泰勒多项式中 x² 的系数。",
+      "options": [],
+      "answer": "-25/2",
+      "hints": [
+        "使用 ln(1+t)=t−t²/2+o(t²)。",
+        "只保留 t² 中的 a²x²。"
+      ],
+      "solution": [
+        "令 t=5x+3y，二阶项为 −t²/2。",
+        "x² 系数为 −a²/2=-25/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "25/2",
+          "why": "忽略对数展开二次项的负号。"
+        },
+        {
+          "wrong": "-25",
+          "why": "忘记泰勒二次项的1/2。"
+        }
+      ],
+      "pet": "先写一元展开，再按 x²、xy、y² 收集系数。",
+      "check": "独立验算：f_xx(0,0)=−a²，二阶多项式系数为 f_xx/2。"
+    },
+    {
+      "id": "9.9:M02:V06",
+      "parentId": "M02",
+      "slot": 6,
+      "params": {
+        "a": 6,
+        "b": 1
+      },
+      "skill": "log-x-square",
+      "type": "number",
+      "stem": "求 ln(1+6x+1y) 在原点的二阶泰勒多项式中 x² 的系数。",
+      "options": [],
+      "answer": "-18",
+      "hints": [
+        "使用 ln(1+t)=t−t²/2+o(t²)。",
+        "只保留 t² 中的 a²x²。"
+      ],
+      "solution": [
+        "令 t=6x+1y，二阶项为 −t²/2。",
+        "x² 系数为 −a²/2=-18。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "18",
+          "why": "忽略对数展开二次项的负号。"
+        },
+        {
+          "wrong": "-36",
+          "why": "忘记泰勒二次项的1/2。"
+        }
+      ],
+      "pet": "先写一元展开，再按 x²、xy、y² 收集系数。",
+      "check": "独立验算：f_xx(0,0)=−a²，二阶多项式系数为 f_xx/2。"
+    },
+    {
+      "id": "9.9:M03:V01",
+      "parentId": "M03",
+      "slot": 1,
+      "params": {
+        "a": 1,
+        "b": 2
+      },
+      "skill": "log-mixed",
+      "type": "number",
+      "stem": "求 ln(1+1x+2y) 在原点的二阶泰勒多项式中 xy 的系数。",
+      "options": [],
+      "answer": "-2",
+      "hints": [
+        "对 −(ax+by)²/2 展开。",
+        "xy 项来自平方展开中的2abxy。"
+      ],
+      "solution": [
+        "二阶项=−(1x+2y)²/2。",
+        "xy 系数为 −ab=-2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "2",
+          "why": "漏掉对数二阶项的负号。"
+        },
+        {
+          "wrong": "-1",
+          "why": "把 xy 展开系数2漏掉。"
+        }
+      ],
+      "pet": "先写一元展开，再按 x²、xy、y² 收集系数。",
+      "check": "独立验算：f_xy(0,0)=−ab，混合项系数就是 f_xy。"
+    },
+    {
+      "id": "9.9:M03:V02",
+      "parentId": "M03",
+      "slot": 2,
+      "params": {
+        "a": 2,
+        "b": 3
+      },
+      "skill": "log-mixed",
+      "type": "number",
+      "stem": "求 ln(1+2x+3y) 在原点的二阶泰勒多项式中 xy 的系数。",
+      "options": [],
+      "answer": "-6",
+      "hints": [
+        "对 −(ax+by)²/2 展开。",
+        "xy 项来自平方展开中的2abxy。"
+      ],
+      "solution": [
+        "二阶项=−(2x+3y)²/2。",
+        "xy 系数为 −ab=-6。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "6",
+          "why": "漏掉对数二阶项的负号。"
+        },
+        {
+          "wrong": "-3",
+          "why": "把 xy 展开系数2漏掉。"
+        }
+      ],
+      "pet": "先写一元展开，再按 x²、xy、y² 收集系数。",
+      "check": "独立验算：f_xy(0,0)=−ab，混合项系数就是 f_xy。"
+    },
+    {
+      "id": "9.9:M03:V03",
+      "parentId": "M03",
+      "slot": 3,
+      "params": {
+        "a": 3,
+        "b": 1
+      },
+      "skill": "log-mixed",
+      "type": "number",
+      "stem": "求 ln(1+3x+1y) 在原点的二阶泰勒多项式中 xy 的系数。",
+      "options": [],
+      "answer": "-3",
+      "hints": [
+        "对 −(ax+by)²/2 展开。",
+        "xy 项来自平方展开中的2abxy。"
+      ],
+      "solution": [
+        "二阶项=−(3x+1y)²/2。",
+        "xy 系数为 −ab=-3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "3",
+          "why": "漏掉对数二阶项的负号。"
+        },
+        {
+          "wrong": "-3/2",
+          "why": "把 xy 展开系数2漏掉。"
+        }
+      ],
+      "pet": "先写一元展开，再按 x²、xy、y² 收集系数。",
+      "check": "独立验算：f_xy(0,0)=−ab，混合项系数就是 f_xy。"
+    },
+    {
+      "id": "9.9:M03:V04",
+      "parentId": "M03",
+      "slot": 4,
+      "params": {
+        "a": 4,
+        "b": 2
+      },
+      "skill": "log-mixed",
+      "type": "number",
+      "stem": "求 ln(1+4x+2y) 在原点的二阶泰勒多项式中 xy 的系数。",
+      "options": [],
+      "answer": "-8",
+      "hints": [
+        "对 −(ax+by)²/2 展开。",
+        "xy 项来自平方展开中的2abxy。"
+      ],
+      "solution": [
+        "二阶项=−(4x+2y)²/2。",
+        "xy 系数为 −ab=-8。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "8",
+          "why": "漏掉对数二阶项的负号。"
+        },
+        {
+          "wrong": "-4",
+          "why": "把 xy 展开系数2漏掉。"
+        }
+      ],
+      "pet": "先写一元展开，再按 x²、xy、y² 收集系数。",
+      "check": "独立验算：f_xy(0,0)=−ab，混合项系数就是 f_xy。"
+    },
+    {
+      "id": "9.9:M03:V05",
+      "parentId": "M03",
+      "slot": 5,
+      "params": {
+        "a": 5,
+        "b": 3
+      },
+      "skill": "log-mixed",
+      "type": "number",
+      "stem": "求 ln(1+5x+3y) 在原点的二阶泰勒多项式中 xy 的系数。",
+      "options": [],
+      "answer": "-15",
+      "hints": [
+        "对 −(ax+by)²/2 展开。",
+        "xy 项来自平方展开中的2abxy。"
+      ],
+      "solution": [
+        "二阶项=−(5x+3y)²/2。",
+        "xy 系数为 −ab=-15。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "15",
+          "why": "漏掉对数二阶项的负号。"
+        },
+        {
+          "wrong": "-15/2",
+          "why": "把 xy 展开系数2漏掉。"
+        }
+      ],
+      "pet": "先写一元展开，再按 x²、xy、y² 收集系数。",
+      "check": "独立验算：f_xy(0,0)=−ab，混合项系数就是 f_xy。"
+    },
+    {
+      "id": "9.9:M03:V06",
+      "parentId": "M03",
+      "slot": 6,
+      "params": {
+        "a": 6,
+        "b": 1
+      },
+      "skill": "log-mixed",
+      "type": "number",
+      "stem": "求 ln(1+6x+1y) 在原点的二阶泰勒多项式中 xy 的系数。",
+      "options": [],
+      "answer": "-6",
+      "hints": [
+        "对 −(ax+by)²/2 展开。",
+        "xy 项来自平方展开中的2abxy。"
+      ],
+      "solution": [
+        "二阶项=−(6x+1y)²/2。",
+        "xy 系数为 −ab=-6。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "6",
+          "why": "漏掉对数二阶项的负号。"
+        },
+        {
+          "wrong": "-3",
+          "why": "把 xy 展开系数2漏掉。"
+        }
+      ],
+      "pet": "先写一元展开，再按 x²、xy、y² 收集系数。",
+      "check": "独立验算：f_xy(0,0)=−ab，混合项系数就是 f_xy。"
+    },
+    {
+      "id": "9.9:M04:V01",
+      "parentId": "M04",
+      "slot": 1,
+      "params": {
+        "a": 1,
+        "b": 2
+      },
+      "skill": "exp-y-square",
+      "type": "number",
+      "stem": "求 exp(1x+2y) 在原点的二阶泰勒多项式中 y² 的系数。",
+      "options": [],
+      "answer": "2",
+      "hints": [
+        "指数展开二阶项为 t²/2。",
+        "读取平方中的 b²y² 项。"
+      ],
+      "solution": [
+        "t=1x+2y，t²/2 中 y² 项为 b²y²/2。",
+        "系数=2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "4",
+          "why": "漏掉指数展开的1/2。"
+        },
+        {
+          "wrong": "3",
+          "why": "把 y² 系数误看成混合项系数。"
+        }
+      ],
+      "pet": "先写一元展开，再按 x²、xy、y² 收集系数。",
+      "check": "独立验算：f_yy(0,0)=b²，泰勒系数为 b²/2。"
+    },
+    {
+      "id": "9.9:M04:V02",
+      "parentId": "M04",
+      "slot": 2,
+      "params": {
+        "a": 2,
+        "b": 3
+      },
+      "skill": "exp-y-square",
+      "type": "number",
+      "stem": "求 exp(2x+3y) 在原点的二阶泰勒多项式中 y² 的系数。",
+      "options": [],
+      "answer": "9/2",
+      "hints": [
+        "指数展开二阶项为 t²/2。",
+        "读取平方中的 b²y² 项。"
+      ],
+      "solution": [
+        "t=2x+3y，t²/2 中 y² 项为 b²y²/2。",
+        "系数=9/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "9",
+          "why": "漏掉指数展开的1/2。"
+        },
+        {
+          "wrong": "7",
+          "why": "把 y² 系数误看成混合项系数。"
+        }
+      ],
+      "pet": "先写一元展开，再按 x²、xy、y² 收集系数。",
+      "check": "独立验算：f_yy(0,0)=b²，泰勒系数为 b²/2。"
+    },
+    {
+      "id": "9.9:M04:V03",
+      "parentId": "M04",
+      "slot": 3,
+      "params": {
+        "a": 3,
+        "b": 1
+      },
+      "skill": "exp-y-square",
+      "type": "number",
+      "stem": "求 exp(3x+1y) 在原点的二阶泰勒多项式中 y² 的系数。",
+      "options": [],
+      "answer": "1/2",
+      "hints": [
+        "指数展开二阶项为 t²/2。",
+        "读取平方中的 b²y² 项。"
+      ],
+      "solution": [
+        "t=3x+1y，t²/2 中 y² 项为 b²y²/2。",
+        "系数=1/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1",
+          "why": "漏掉指数展开的1/2。"
+        },
+        {
+          "wrong": "4",
+          "why": "把 y² 系数误看成混合项系数。"
+        }
+      ],
+      "pet": "先写一元展开，再按 x²、xy、y² 收集系数。",
+      "check": "独立验算：f_yy(0,0)=b²，泰勒系数为 b²/2。"
+    },
+    {
+      "id": "9.9:M04:V04",
+      "parentId": "M04",
+      "slot": 4,
+      "params": {
+        "a": 4,
+        "b": 2
+      },
+      "skill": "exp-y-square",
+      "type": "number",
+      "stem": "求 exp(4x+2y) 在原点的二阶泰勒多项式中 y² 的系数。",
+      "options": [],
+      "answer": "2",
+      "hints": [
+        "指数展开二阶项为 t²/2。",
+        "读取平方中的 b²y² 项。"
+      ],
+      "solution": [
+        "t=4x+2y，t²/2 中 y² 项为 b²y²/2。",
+        "系数=2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "4",
+          "why": "漏掉指数展开的1/2。"
+        },
+        {
+          "wrong": "9",
+          "why": "把 y² 系数误看成混合项系数。"
+        }
+      ],
+      "pet": "先写一元展开，再按 x²、xy、y² 收集系数。",
+      "check": "独立验算：f_yy(0,0)=b²，泰勒系数为 b²/2。"
+    },
+    {
+      "id": "9.9:M04:V05",
+      "parentId": "M04",
+      "slot": 5,
+      "params": {
+        "a": 5,
+        "b": 3
+      },
+      "skill": "exp-y-square",
+      "type": "number",
+      "stem": "求 exp(5x+3y) 在原点的二阶泰勒多项式中 y² 的系数。",
+      "options": [],
+      "answer": "9/2",
+      "hints": [
+        "指数展开二阶项为 t²/2。",
+        "读取平方中的 b²y² 项。"
+      ],
+      "solution": [
+        "t=5x+3y，t²/2 中 y² 项为 b²y²/2。",
+        "系数=9/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "9",
+          "why": "漏掉指数展开的1/2。"
+        },
+        {
+          "wrong": "16",
+          "why": "把 y² 系数误看成混合项系数。"
+        }
+      ],
+      "pet": "先写一元展开，再按 x²、xy、y² 收集系数。",
+      "check": "独立验算：f_yy(0,0)=b²，泰勒系数为 b²/2。"
+    },
+    {
+      "id": "9.9:M04:V06",
+      "parentId": "M04",
+      "slot": 6,
+      "params": {
+        "a": 6,
+        "b": 1
+      },
+      "skill": "exp-y-square",
+      "type": "number",
+      "stem": "求 exp(6x+1y) 在原点的二阶泰勒多项式中 y² 的系数。",
+      "options": [],
+      "answer": "1/2",
+      "hints": [
+        "指数展开二阶项为 t²/2。",
+        "读取平方中的 b²y² 项。"
+      ],
+      "solution": [
+        "t=6x+1y，t²/2 中 y² 项为 b²y²/2。",
+        "系数=1/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1",
+          "why": "漏掉指数展开的1/2。"
+        },
+        {
+          "wrong": "7",
+          "why": "把 y² 系数误看成混合项系数。"
+        }
+      ],
+      "pet": "先写一元展开，再按 x²、xy、y² 收集系数。",
+      "check": "独立验算：f_yy(0,0)=b²，泰勒系数为 b²/2。"
+    },
+    {
+      "id": "9.9:M05:V01",
+      "parentId": "M05",
+      "slot": 1,
+      "params": {
+        "a": 1,
+        "b": 2
+      },
+      "skill": "quadratic-taylor",
+      "type": "number",
+      "stem": "求 f(x,y)=1x²+4xy+2y² 在点 (0,0) 的二阶泰勒多项式中 xy 的系数。",
+      "options": [],
+      "answer": "4",
+      "hints": [
+        "二次多项式本身就是二阶泰勒多项式。",
+        "直接读取 xy 项的系数。"
+      ],
+      "solution": [
+        "f(0,0)=0，一阶项为0，二阶项完整保留。",
+        "xy 系数为 4。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "2",
+          "why": "把二次项系数误除以2。"
+        },
+        {
+          "wrong": "3",
+          "why": "把 x² 系数当成 xy 系数。"
+        }
+      ],
+      "pet": "先写一元展开，再按 x²、xy、y² 收集系数。",
+      "check": "独立验算：f_xy(0,0)=2b，混合项系数等于该偏导。"
+    },
+    {
+      "id": "9.9:M05:V02",
+      "parentId": "M05",
+      "slot": 2,
+      "params": {
+        "a": 2,
+        "b": 3
+      },
+      "skill": "quadratic-taylor",
+      "type": "number",
+      "stem": "求 f(x,y)=2x²+6xy+3y² 在点 (0,0) 的二阶泰勒多项式中 xy 的系数。",
+      "options": [],
+      "answer": "6",
+      "hints": [
+        "二次多项式本身就是二阶泰勒多项式。",
+        "直接读取 xy 项的系数。"
+      ],
+      "solution": [
+        "f(0,0)=0，一阶项为0，二阶项完整保留。",
+        "xy 系数为 6。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "3",
+          "why": "把二次项系数误除以2。"
+        },
+        {
+          "wrong": "5",
+          "why": "把 x² 系数当成 xy 系数。"
+        }
+      ],
+      "pet": "先写一元展开，再按 x²、xy、y² 收集系数。",
+      "check": "独立验算：f_xy(0,0)=2b，混合项系数等于该偏导。"
+    },
+    {
+      "id": "9.9:M05:V03",
+      "parentId": "M05",
+      "slot": 3,
+      "params": {
+        "a": 3,
+        "b": 1
+      },
+      "skill": "quadratic-taylor",
+      "type": "number",
+      "stem": "求 f(x,y)=3x²+2xy+1y² 在点 (0,0) 的二阶泰勒多项式中 xy 的系数。",
+      "options": [],
+      "answer": "2",
+      "hints": [
+        "二次多项式本身就是二阶泰勒多项式。",
+        "直接读取 xy 项的系数。"
+      ],
+      "solution": [
+        "f(0,0)=0，一阶项为0，二阶项完整保留。",
+        "xy 系数为 2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1",
+          "why": "把二次项系数误除以2。"
+        },
+        {
+          "wrong": "4",
+          "why": "把 x² 系数当成 xy 系数。"
+        }
+      ],
+      "pet": "先写一元展开，再按 x²、xy、y² 收集系数。",
+      "check": "独立验算：f_xy(0,0)=2b，混合项系数等于该偏导。"
+    },
+    {
+      "id": "9.9:M05:V04",
+      "parentId": "M05",
+      "slot": 4,
+      "params": {
+        "a": 4,
+        "b": 2
+      },
+      "skill": "quadratic-taylor",
+      "type": "number",
+      "stem": "求 f(x,y)=4x²+4xy+2y² 在点 (0,0) 的二阶泰勒多项式中 xy 的系数。",
+      "options": [],
+      "answer": "4",
+      "hints": [
+        "二次多项式本身就是二阶泰勒多项式。",
+        "直接读取 xy 项的系数。"
+      ],
+      "solution": [
+        "f(0,0)=0，一阶项为0，二阶项完整保留。",
+        "xy 系数为 4。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "2",
+          "why": "把二次项系数误除以2。"
+        },
+        {
+          "wrong": "6",
+          "why": "把 x² 系数当成 xy 系数。"
+        }
+      ],
+      "pet": "先写一元展开，再按 x²、xy、y² 收集系数。",
+      "check": "独立验算：f_xy(0,0)=2b，混合项系数等于该偏导。"
+    },
+    {
+      "id": "9.9:M05:V05",
+      "parentId": "M05",
+      "slot": 5,
+      "params": {
+        "a": 5,
+        "b": 3
+      },
+      "skill": "quadratic-taylor",
+      "type": "number",
+      "stem": "求 f(x,y)=5x²+6xy+3y² 在点 (0,0) 的二阶泰勒多项式中 xy 的系数。",
+      "options": [],
+      "answer": "6",
+      "hints": [
+        "二次多项式本身就是二阶泰勒多项式。",
+        "直接读取 xy 项的系数。"
+      ],
+      "solution": [
+        "f(0,0)=0，一阶项为0，二阶项完整保留。",
+        "xy 系数为 6。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "3",
+          "why": "把二次项系数误除以2。"
+        },
+        {
+          "wrong": "8",
+          "why": "把 x² 系数当成 xy 系数。"
+        }
+      ],
+      "pet": "先写一元展开，再按 x²、xy、y² 收集系数。",
+      "check": "独立验算：f_xy(0,0)=2b，混合项系数等于该偏导。"
+    },
+    {
+      "id": "9.9:M05:V06",
+      "parentId": "M05",
+      "slot": 6,
+      "params": {
+        "a": 6,
+        "b": 1
+      },
+      "skill": "quadratic-taylor",
+      "type": "number",
+      "stem": "求 f(x,y)=6x²+2xy+1y² 在点 (0,0) 的二阶泰勒多项式中 xy 的系数。",
+      "options": [],
+      "answer": "2",
+      "hints": [
+        "二次多项式本身就是二阶泰勒多项式。",
+        "直接读取 xy 项的系数。"
+      ],
+      "solution": [
+        "f(0,0)=0，一阶项为0，二阶项完整保留。",
+        "xy 系数为 2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1",
+          "why": "把二次项系数误除以2。"
+        },
+        {
+          "wrong": "7",
+          "why": "把 x² 系数当成 xy 系数。"
+        }
+      ],
+      "pet": "先写一元展开，再按 x²、xy、y² 收集系数。",
+      "check": "独立验算：f_xy(0,0)=2b，混合项系数等于该偏导。"
+    },
+    {
+      "id": "9.9:M06:V01",
+      "parentId": "M06",
+      "slot": 1,
+      "params": {
+        "a": 1,
+        "b": 2
+      },
+      "skill": "directional-second-order",
+      "type": "number",
+      "stem": "设 f(x,y)=1x²+2xy+y²，沿直线 (x,y)=(t,2t) 展开到二阶，求 t² 的系数。",
+      "options": [],
+      "answer": "9",
+      "hints": [
+        "将直线参数代入函数。",
+        "收集 t² 的全部三项贡献。"
+      ],
+      "solution": [
+        "f(t,2t)=1t²+4t²+4t²。",
+        "t² 系数为 9。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "7",
+          "why": "把 xy 项代入时漏乘直线斜率2。"
+        },
+        {
+          "wrong": "10",
+          "why": "把 x² 项误乘2。"
+        }
+      ],
+      "pet": "先写一元展开，再按 x²、xy、y² 收集系数。",
+      "check": "独立验算：二阶方向导数沿向量(1,2)给出系数 ${answer}."
+    },
+    {
+      "id": "9.9:M06:V02",
+      "parentId": "M06",
+      "slot": 2,
+      "params": {
+        "a": 2,
+        "b": 3
+      },
+      "skill": "directional-second-order",
+      "type": "number",
+      "stem": "设 f(x,y)=2x²+3xy+y²，沿直线 (x,y)=(t,2t) 展开到二阶，求 t² 的系数。",
+      "options": [],
+      "answer": "12",
+      "hints": [
+        "将直线参数代入函数。",
+        "收集 t² 的全部三项贡献。"
+      ],
+      "solution": [
+        "f(t,2t)=2t²+6t²+4t²。",
+        "t² 系数为 12。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "9",
+          "why": "把 xy 项代入时漏乘直线斜率2。"
+        },
+        {
+          "wrong": "14",
+          "why": "把 x² 项误乘2。"
+        }
+      ],
+      "pet": "先写一元展开，再按 x²、xy、y² 收集系数。",
+      "check": "独立验算：二阶方向导数沿向量(1,2)给出系数 ${answer}."
+    },
+    {
+      "id": "9.9:M06:V03",
+      "parentId": "M06",
+      "slot": 3,
+      "params": {
+        "a": 3,
+        "b": 1
+      },
+      "skill": "directional-second-order",
+      "type": "number",
+      "stem": "设 f(x,y)=3x²+1xy+y²，沿直线 (x,y)=(t,2t) 展开到二阶，求 t² 的系数。",
+      "options": [],
+      "answer": "9",
+      "hints": [
+        "将直线参数代入函数。",
+        "收集 t² 的全部三项贡献。"
+      ],
+      "solution": [
+        "f(t,2t)=3t²+2t²+4t²。",
+        "t² 系数为 9。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "8",
+          "why": "把 xy 项代入时漏乘直线斜率2。"
+        },
+        {
+          "wrong": "12",
+          "why": "把 x² 项误乘2。"
+        }
+      ],
+      "pet": "先写一元展开，再按 x²、xy、y² 收集系数。",
+      "check": "独立验算：二阶方向导数沿向量(1,2)给出系数 ${answer}."
+    },
+    {
+      "id": "9.9:M06:V04",
+      "parentId": "M06",
+      "slot": 4,
+      "params": {
+        "a": 4,
+        "b": 2
+      },
+      "skill": "directional-second-order",
+      "type": "number",
+      "stem": "设 f(x,y)=4x²+2xy+y²，沿直线 (x,y)=(t,2t) 展开到二阶，求 t² 的系数。",
+      "options": [],
+      "answer": "12",
+      "hints": [
+        "将直线参数代入函数。",
+        "收集 t² 的全部三项贡献。"
+      ],
+      "solution": [
+        "f(t,2t)=4t²+4t²+4t²。",
+        "t² 系数为 12。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "10",
+          "why": "把 xy 项代入时漏乘直线斜率2。"
+        },
+        {
+          "wrong": "16",
+          "why": "把 x² 项误乘2。"
+        }
+      ],
+      "pet": "先写一元展开，再按 x²、xy、y² 收集系数。",
+      "check": "独立验算：二阶方向导数沿向量(1,2)给出系数 ${answer}."
+    },
+    {
+      "id": "9.9:M06:V05",
+      "parentId": "M06",
+      "slot": 5,
+      "params": {
+        "a": 5,
+        "b": 3
+      },
+      "skill": "directional-second-order",
+      "type": "number",
+      "stem": "设 f(x,y)=5x²+3xy+y²，沿直线 (x,y)=(t,2t) 展开到二阶，求 t² 的系数。",
+      "options": [],
+      "answer": "15",
+      "hints": [
+        "将直线参数代入函数。",
+        "收集 t² 的全部三项贡献。"
+      ],
+      "solution": [
+        "f(t,2t)=5t²+6t²+4t²。",
+        "t² 系数为 15。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "12",
+          "why": "把 xy 项代入时漏乘直线斜率2。"
+        },
+        {
+          "wrong": "20",
+          "why": "把 x² 项误乘2。"
+        }
+      ],
+      "pet": "先写一元展开，再按 x²、xy、y² 收集系数。",
+      "check": "独立验算：二阶方向导数沿向量(1,2)给出系数 ${answer}."
+    },
+    {
+      "id": "9.9:M06:V06",
+      "parentId": "M06",
+      "slot": 6,
+      "params": {
+        "a": 6,
+        "b": 1
+      },
+      "skill": "directional-second-order",
+      "type": "number",
+      "stem": "设 f(x,y)=6x²+1xy+y²，沿直线 (x,y)=(t,2t) 展开到二阶，求 t² 的系数。",
+      "options": [],
+      "answer": "12",
+      "hints": [
+        "将直线参数代入函数。",
+        "收集 t² 的全部三项贡献。"
+      ],
+      "solution": [
+        "f(t,2t)=6t²+2t²+4t²。",
+        "t² 系数为 12。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "11",
+          "why": "把 xy 项代入时漏乘直线斜率2。"
+        },
+        {
+          "wrong": "18",
+          "why": "把 x² 项误乘2。"
+        }
+      ],
+      "pet": "先写一元展开，再按 x²、xy、y² 收集系数。",
+      "check": "独立验算：二阶方向导数沿向量(1,2)给出系数 ${answer}."
+    }
+  ]
+}

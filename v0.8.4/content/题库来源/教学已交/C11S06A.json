@@ -1,0 +1,494 @@
+{
+  "sectionId": "11.6",
+  "questions": [
+    {
+      "id": "N01",
+      "category": "概念辨析",
+      "level": "L1",
+      "skill": "gauss-formula-statement",
+      "requires": [],
+      "type": "choice",
+      "stem": "设Σ为空间闭区域Ω的整个边界曲面外侧，P、Q、R具有连续偏导数，高斯公式是哪项？",
+      "options": [
+        {
+          "text": "∯_Σ P dydz+Q dzdx+R dxdy=∭_Ω(∂P/∂x+∂Q/∂y+∂R/∂z)dV",
+          "why": "对：高斯公式把闭合曲面的外向通量化为散度三重积分。"
+        },
+        {
+          "text": "∯_Σ P dydz+Q dzdx+R dxdy=∭_Ω(∂P/∂x−∂Q/∂y+∂R/∂z)dV",
+          "why": "错：Q项不应为负。"
+        },
+        {
+          "text": "∯_Σ P dydz+Q dzdx+R dxdy=∭_Ω(P+Q+R)dV",
+          "why": "错：不是函数相加，而是偏导相加。"
+        },
+        {
+          "text": "∯_Σ P dydz+Q dzdx+R dxdy=∬_Σ(P+Q+R)dS",
+          "why": "错：右边是三重积分且不能用函数本身。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "高斯公式：曲面积分→三重积分。",
+        "被积式是P_x+Q_y+R_z。"
+      ],
+      "solution": [
+        "高斯公式为∯P dydz+Q dzdx+R dxdy=∭(P_x+Q_y+R_z)dV。",
+        "第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "函数相加",
+          "why": "应是偏导数相加。"
+        },
+        {
+          "wrong": "中间减号",
+          "why": "三项都是加。"
+        }
+      ],
+      "pet": "高斯公式：∯P dydz+Q dzdx+R dxdy=∭(P_x+Q_y+R_z)dV。",
+      "check": "独立验证：F=(x,y,z)通过单位球面得4π，右边∭3dV=3×4π/3=4π，第一项吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §11.6 高斯公式（PDF p.230–236 / 书页223–229）",
+        "solutionRef": "教材高斯公式",
+        "solutionMode": "依据教材公式独立辨析并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N02",
+      "category": "概念辨析",
+      "level": "L1",
+      "skill": "gauss-divergence-definition",
+      "requires": [
+        "N01"
+      ],
+      "type": "choice",
+      "stem": "向量场F=(P,Q,R)的散度div F等于哪项？",
+      "options": [
+        {
+          "text": "∂P/∂x+∂Q/∂y+∂R/∂z",
+          "why": "对：散度是各分量对相应自变量偏导之和。"
+        },
+        {
+          "text": "∂P/∂y+∂Q/∂z+∂R/∂x",
+          "why": "错：偏导变量与分量不对应。"
+        },
+        {
+          "text": "∂P/∂x·∂Q/∂y·∂R/∂z",
+          "why": "错：不是乘积。"
+        },
+        {
+          "text": "P²+Q²+R²",
+          "why": "错：散度是标量但用偏导定义。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "div F=P_x+Q_y+R_z。",
+        "每个分量对同名变量求偏导。"
+      ],
+      "solution": [
+        "div F=∂P/∂x+∂Q/∂y+∂R/∂z。",
+        "第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "乘起来",
+          "why": "应为相加。"
+        },
+        {
+          "wrong": "变量错位",
+          "why": "P对x，Q对y，R对z。"
+        }
+      ],
+      "pet": "div F=P_x+Q_y+R_z。",
+      "check": "独立验证：F=(x,y,z)散度为3，第一项给3，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §11.6 散度（PDF p.230–236 / 书页223–229）",
+        "solutionRef": "教材散度定义",
+        "solutionMode": "依据教材定义独立辨析并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N03",
+      "category": "基础题",
+      "level": "L1",
+      "skill": "gauss-constant-field-zero",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "设Σ为任意逐片光滑闭合曲面的外侧，求∯_Σ (dydz+2 dzdx+3 dxdy)。",
+      "options": [],
+      "answer": "0",
+      "hints": [
+        "P=1,Q=2,R=3，散度为0。",
+        "高斯公式化为∭0dV。"
+      ],
+      "solution": [
+        "因为P_x=Q_y=R_z=0。",
+        "由高斯公式通量=0。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "6",
+          "why": "把1+2+3当散度；散度是偏导之和为0。"
+        },
+        {
+          "wrong": "1",
+          "why": "常向量穿过闭合曲面净通量为0。"
+        }
+      ],
+      "pet": "常向量散度0，闭合通量0。",
+      "check": "独立验证：常向量进出相消，0，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §11.6 高斯公式应用（PDF p.230–236 / 书页223–229）",
+        "solutionRef": "教材高斯公式",
+        "solutionMode": "依据教材公式独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N04",
+      "category": "基础题",
+      "level": "L1",
+      "skill": "gauss-cube-radial",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "设Σ为单位正方体0≤x,y,z≤1的整个外表面，求∯_Σ (x dydz+y dzdx+z dxdy)。",
+      "options": [],
+      "answer": "3",
+      "hints": [
+        "P=x,Q=y,R=z。",
+        "散度=1+1+1=3，体积1。"
+      ],
+      "solution": [
+        "由高斯公式通量=∭_Ω3dV。",
+        "=3×1=3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1",
+          "why": "漏两个方向的散度贡献；散度3。"
+        },
+        {
+          "wrong": "0",
+          "why": "向外的场通量为正。"
+        }
+      ],
+      "pet": "散度3×体积1=3。",
+      "check": "独立验证：3×1=3，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §11.6 高斯公式应用（PDF p.230–236 / 书页223–229）",
+        "solutionRef": "教材高斯公式",
+        "solutionMode": "依据教材公式独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N05",
+      "category": "基础题",
+      "level": "L1",
+      "skill": "gauss-sphere-radius2-radial",
+      "requires": [
+        "N04"
+      ],
+      "type": "number",
+      "stem": "设Σ为球面x²+y²+z²=4的外侧，若∯_Σ (x dydz+y dzdx+z dxdy)=kπ，求k。",
+      "options": [],
+      "answer": "32/3",
+      "hints": [
+        "散度为3，用球体积公式。",
+        "半径2球体积4πR³/3。"
+      ],
+      "solution": [
+        "通量=3×球体体积。",
+        "=3×(32π/3)=32π，k=32/3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "4/3",
+          "why": "用半径1球体积；半径2体积32π/3。"
+        },
+        {
+          "wrong": "32",
+          "why": "漏除3或没乘3；结果32π。"
+        }
+      ],
+      "pet": "3×(4π·8/3)=32π，k=32/3。",
+      "check": "独立验证：32π，k=32/3，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §11.6 高斯公式与球体（PDF p.230–236 / 书页223–229）",
+        "solutionRef": "教材高斯公式",
+        "solutionMode": "依据教材公式独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N06",
+      "category": "基础题",
+      "level": "L1",
+      "skill": "gauss-cube-linear",
+      "requires": [
+        "N04"
+      ],
+      "type": "number",
+      "stem": "设Σ为单位正方体0≤x,y,z≤1的整个外表面，求∯_Σ (2x dydz+3y dzdx)。",
+      "options": [],
+      "answer": "5",
+      "hints": [
+        "P=2x,Q=3y,R=0。",
+        "散度2+3=5，体积1。"
+      ],
+      "solution": [
+        "由高斯公式，通量=∭_Ω(2+3+0)dV。",
+        "单位正方体体积为1，所以通量为5。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "6",
+          "why": "把2×3当贡献；散度是2+3=5。"
+        },
+        {
+          "wrong": "0",
+          "why": "缺少z分量不代表通量0。"
+        }
+      ],
+      "pet": "散度2+3=5，体积1，通量5。",
+      "check": "独立验证：5×1=5，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §11.6 高斯公式应用（PDF p.230–236 / 书页223–229）",
+        "solutionRef": "教材高斯公式",
+        "solutionMode": "依据教材公式独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N07",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "gauss-cube-x-square",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "设Σ为单位正方体0≤x,y,z≤1的整个外表面，求∯_Σ x² dydz。",
+      "options": [],
+      "answer": "1",
+      "hints": [
+        "P=x²，Q=R=0，散度2x。",
+        "∭2x dV在单位立方体上积分。"
+      ],
+      "solution": [
+        "原通量=∭_Ω2x dV。",
+        "=∫0¹2x dx×1×1=1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "2",
+          "why": "漏∫x=1/2；结果1。"
+        },
+        {
+          "wrong": "0",
+          "why": "x²在区域内非负且向外流为正。"
+        }
+      ],
+      "pet": "散度2x，立方体上∭2x=1。",
+      "check": "独立验证：∫0¹2x=1，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §11.6 散度的三重积分（PDF p.230–236 / 书页223–229）",
+        "solutionRef": "教材高斯公式",
+        "solutionMode": "依据教材公式独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N08",
+      "category": "基础题",
+      "level": "L1",
+      "skill": "gauss-divergence-point",
+      "requires": [
+        "N02"
+      ],
+      "type": "number",
+      "stem": "向量场F=(x²,y²,z²)在点(1,1,1)处的散度div F等于多少？",
+      "options": [],
+      "answer": "6",
+      "hints": [
+        "div F=2x+2y+2z。",
+        "代入x=y=z=1。"
+      ],
+      "solution": [
+        "P_x=2x,Q_y=2y,R_z=2z。",
+        "代入得6。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "3",
+          "why": "把平方导数写成1；应为2x=2。"
+        },
+        {
+          "wrong": "1",
+          "why": "算成函数值；散度为6。"
+        }
+      ],
+      "pet": "2x+2y+2z在(1,1,1)为6。",
+      "check": "独立验证：2+2+2=6，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §11.6 散度计算（PDF p.230–236 / 书页223–229）",
+        "solutionRef": "教材散度定义",
+        "solutionMode": "依据教材定义独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N09",
+      "category": "概念辨析",
+      "level": "L1",
+      "skill": "gauss-conditions",
+      "requires": [
+        "N01"
+      ],
+      "type": "choice",
+      "stem": "使用高斯公式计算闭合曲面积分时，对向量场的基本要求是什么？",
+      "options": [
+        {
+          "text": "P、Q、R在Ω及其边界上具有连续的一阶偏导数",
+          "why": "对：保证散度连续并可应用高斯公式。"
+        },
+        {
+          "text": "P、Q、R必须都是常数",
+          "why": "错：太强，且非常数场也可用。"
+        },
+        {
+          "text": "曲面必须关于坐标面对称",
+          "why": "错：对称性不是高斯公式前提。"
+        },
+        {
+          "text": "P、Q、R必须恒为正",
+          "why": "错：分量正负不影响公式。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "高斯公式条件对应散度存在且连续。",
+        "不需要对称或常向量。"
+      ],
+      "solution": [
+        "只要P、Q、R具有连续一阶偏导，高斯公式适用。",
+        "第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "必须常向量",
+          "why": "非常数向量场也可用。"
+        },
+        {
+          "wrong": "必须对称",
+          "why": "不是必备条件。"
+        }
+      ],
+      "pet": "高斯公式条件：偏导连续，曲面是闭区域外边界。",
+      "check": "独立验证：F=(x,0,0)与F=(x²,0,0)均可用，第一项吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §11.6 高斯公式条件（PDF p.230–236 / 书页223–229）",
+        "solutionRef": "教材高斯公式",
+        "solutionMode": "依据教材条件独立辨析并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N10",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "gauss-sphere-xy-field",
+      "requires": [
+        "N05"
+      ],
+      "type": "number",
+      "stem": "设Σ为单位球面x²+y²+z²=1的外侧，若∯_Σ (x dydz+y dzdx)=kπ，求k。",
+      "options": [],
+      "answer": "8/3",
+      "hints": [
+        "P=x,Q=y,R=0，散度2。",
+        "单位球体积4π/3。"
+      ],
+      "solution": [
+        "通量=∭_Ω2dV=2×4π/3。",
+        "=8π/3，k=8/3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "4/3",
+          "why": "漏散度2；结果8π/3。"
+        },
+        {
+          "wrong": "2",
+          "why": "把体积算成π；球体积4π/3。"
+        }
+      ],
+      "pet": "散度2×球体积4π/3=8π/3，k=8/3。",
+      "check": "独立验证：8π/3，k=8/3，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §11.6 高斯公式应用（PDF p.230–236 / 书页223–229）",
+        "solutionRef": "教材高斯公式",
+        "solutionMode": "依据教材公式独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N11",
+      "category": "综合应用",
+      "level": "L2",
+      "skill": "gauss-cylinder-closed-radial",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "设Σ为圆柱体x²+y²≤1,0≤z≤1的整个外表面，若∯_Σ (x dydz+y dzdx)=kπ，求k。",
+      "options": [],
+      "answer": "2",
+      "hints": [
+        "散度P_x+Q_y=1+1=2。",
+        "圆柱体底面积π，高1，体积π。"
+      ],
+      "solution": [
+        "通量=∭_Ω2dV。",
+        "=2×π×1=2π，k=2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1",
+          "why": "只算一个径向分量；散度2。"
+        },
+        {
+          "wrong": "4",
+          "why": "把体积当2π；圆柱体积π。"
+        }
+      ],
+      "pet": "散度2×体积π=2π，k=2。",
+      "check": "独立验证：2π，k=2，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §11.6 高斯公式应用（PDF p.230–236 / 书页223–229）",
+        "solutionRef": "教材高斯公式",
+        "solutionMode": "依据教材公式独立求解并验证",
+        "verified": true
+      }
+    }
+  ]
+}

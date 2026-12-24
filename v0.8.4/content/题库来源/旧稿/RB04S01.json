@@ -1,0 +1,49 @@
+{
+  "sectionId": "4.1",
+  "questions": [
+    {
+      "id": "mx-c04-s01-01",
+      "type": "number",
+      "stem": "已知 F′(x)=2x+2，F(0)=1，求 F(2)。",
+      "options": [],
+      "answer": "9",
+      "origin": "练习场同 ID，采用在用版本",
+      "details": {
+        "id": "mx-c04-s01-01",
+        "sectionId": "4.1",
+        "skillId": "primitive-initial",
+        "role": "基础题",
+        "level": 1,
+        "kind": "numeric",
+        "prompt": "已知 F′(x)=2x+2，F(0)=1，求 F(2)。",
+        "answer": {
+          "type": "number",
+          "value": "9"
+        },
+        "hints": [
+          "先写出所有原函数。",
+          "用初值确定积分常数。"
+        ],
+        "solution": [
+          "逐项积分得 F(x)=2x²/2+2x+C。代入 0 得 C=1。",
+          "代入 2 得 2×2+4+1=9。",
+          "自查：求导会把常数消去，只有再检查 F(0) 才能发现少了 1。"
+        ],
+        "commonErrors": [
+          {
+            "wrong": "漏掉常数项",
+            "why": "求导会把常数消去，只有再检查 F(0) 才能发现少了 1。"
+          }
+        ],
+        "source": {
+          "type": "original",
+          "ref": "咪爱高数 · 离线规则 v1 · B04 · primitive-initial · k=2",
+          "url": "",
+          "verified": false
+        },
+        "work": "F(x)=\\frac{2}{2}x^2+2x+C;\\quad F(0)=1\\Rightarrow C=1;\\quad F(2)=2\\cdot2+4+1=9",
+        "key": "4.1:arena-mx-c04-s01-01"
+      }
+    }
+  ]
+}

@@ -1,0 +1,115 @@
+// 用单独的临时目录验证打包后的客户端。同一份临时档验证界面非透明及多入口切换，保留默认图形加速。
+const fs = require('node:fs')
+const path = require('node:path')
+const os = require('node:os')
+const assert = require('node:assert/strict')
+const bundled = path.join(os.homedir(), '.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright-core')
+const { _electron } = require(process.env.PW_CORE || (fs.existsSync(bundled) ? bundled : 'playwright-core'))
+const exe = path.resolve(process.argv[2] || 'release/咪爱高数 0.8.0/咪爱高数.exe')
+assert.ok(fs.existsSync(exe), '请传入测试版 exe 的路径')
+const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'miai-math-test-'))
+const profile = path.join(tmp, 'profile')
+fs.mkdirSync(profile)
+console.log('测试目录', tmp)
+const key = f => fs.realpathSync.native(f).toLowerCase()
+
+async function run(label, fn) {
+  const app = await _electron.launch({ executablePath: exe,cwd:path.dirname(exe), args: ['--user-data-dir='+profile], timeout: 25000 })
+  let page
+  try {
+    const actual = await app.evaluate(({app}) => app.getPath('userData'))
+    assert.equal(key(actual), key(profile), '非测试档，停止操作')
+    for (let n=0; n<100 && !page; n++) {
+      page = app.windows().find(w => w.url().includes('renderer/index.html'))
+      if (!page) await new Promise(r => setTimeout(r, 150))
+    }
+    assert.ok(page, '未找到原壳版主窗口')
+    const errors = []
+    page.on('pageerror', e => errors.push(e.message))
+    page.on('console',m=>{if(['error','warning'].includes(m.type())) console.log('console',m.text().slice(0,260))})
+    page.on('requestfailed',r=>console.log('failed',r.url(),r.failure()))
+    page.setDefaultTimeout(3500)
+    await page.locator('.book h1').waitFor()
+    await page.locator('#learned:enabled').waitFor()
+    await fn(page)
+    assert.deepEqual(errors, [])
+    console.log(label, '通过')
+  } catch (e) {
+    if (page) await page.screenshot({path:path.join(tmp,label+'.png')}).catch(()=>{})
+    throw e
+  } finally {
+    await app.evaluate(({app}) => app.exit(0)).catch(()=>{})
+    await app.close().catch(()=>{})
+  }
+}
+
+const wait=(p,s,t)=>p.locator(s).filter({hasText:t}).first().waitFor()
+const rows=JSON.parse(fs.readFileSync('src/renderer/src/math/arena/bank.data','utf8')).questions
+
+async function main(){
+ await run('纸笔满分及批注',async p=>{
+   await p.selectOption('select[aria-label=切换章节]','12')
+   await p.click('[data-id="12.8"]')
+   await p.click('#walkstep')
+   await p.evaluate(()=>{const node=document.querySelector('#walk .step .katex-html');const range=document.createRange();range.selectNodeContents(node);const sel=getSelection();sel.removeAllRanges();sel.addRange(range)})
+   await p.click('.float-note')
+   console.log('摘录',await p.inputValue('.note-dialog textarea'))
+   await p.click('.note-dialog .primary')
+   await p.click('#notes')
+   await p.locator('.quote .katex').waitFor()
+   await p.getByText('编辑',{exact:true}).click()
+   await p.fill('[aria-label="批注内容"]','批注二')
+   await p.click('.note-dialog .primary')
+   await wait(p,'.memo-row','批注二')
+   await p.getByText('删除',{exact:true}).click()
+   await p.getByText('确认删除',{exact:true}).click()
+   assert.equal(await p.locator('.memo-row').count(),0)
+   await p.click('[data-id="12.8"]')
+   await p.click('#learned')
+   await p.click('[title="每日复习"]')
+   await p.click('#review')
+   await p.click('#reveal')
+   assert.ok(await p.locator('.quiz .katex').count()>0)
+   await p.click('#passed')
+   console.log(await p.innerText('#result'))
+   await p.click('#next')
+   await p.waitForTimeout(550)
+   console.log((await p.innerText('body')).slice(-185))
+   await p.screenshot({path:path.join(os.tmpdir(),'纸笔复习.png')})
+ })
+ await run('专题订正',async p=>{
+   await p.click('#arena-nav')
+   await p.selectOption('#arena-host #chapter','5')
+   await p.click('#arena-host #topic')
+   await p.click('[data-skill="polish-c05-s02-varupper"]')
+   await p.selectOption('#arena-host #count','1')
+   await p.click('#arena-host #go')
+   await p.click('#arena-host #keep')
+   await wait(p,'#wrong','1')
+   await p.click('#wrong')
+   await p.click('#arena-wrong')
+   await p.click('#arena-host #redo')
+   const a=await p.locator('[data-qid]').getAttribute('data-qid')
+   const correct=async id=>{
+    await p.fill('#arena-host #answer',rows.find(q=>q.id===id).answer.value)
+    await p.click('#arena-host #form .main')
+    await p.locator('#arena-host #next').waitFor()
+   }
+   await correct(a)
+   await p.click('#arena-host #next')
+   await p.click('#mastery')
+   await wait(p,'.followups','明天再来')
+   await p.clock.setFixedTime(new Date(Date.now()+86400000))
+   await p.click('[title="每日复习"]')
+   await p.click('.train')
+   const b=await p.locator('[data-qid]').getAttribute('data-qid')
+   console.log('原题和新题',a,b)
+   assert.notEqual(a,b)
+   assert.equal(rows.find(q=>q.id===a).skillId,rows.find(q=>q.id===b).skillId)
+   await correct(b)
+   await p.click('#arena-host #next')
+   await p.click('#mastery')
+   await wait(p,'[data-unit="5.2"]','已掌握')
+ })
+}
+main().catch(e=>{console.error(e.stack.slice(0,650));process.exitCode=1})

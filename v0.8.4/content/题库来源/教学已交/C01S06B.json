@@ -1,0 +1,389 @@
+{
+  "sectionId": "1.6",
+  "questions": [
+    {
+      "id": "N10",
+      "category": "概念辨析",
+      "level": "L2",
+      "skill": "first-important-limit-radians",
+      "requires": [],
+      "type": "choice",
+      "stem": "在微积分中，关于第一个重要极限 lim_{x→0} sin x/x=1，下列说法正确的是哪一项？",
+      "options": [
+        {
+          "text": "公式对角度制也直接成立，只要 x→0 就有 sin x/x→1",
+          "why": "错：该极限的推导依赖弧度制；若 x 表示角度数，sin x°=sin(πx/180)，此时极限是 π/180，不是 1。"
+        },
+        {
+          "text": "x 采用弧度制且 x→0（x≠0）时，sin x/x 的极限为 1",
+          "why": "对：这是第一个重要极限，x 可从正、负两侧趋于 0，极限都存在且等于 1。"
+        },
+        {
+          "text": "因为 |sin x|≤1 有界，所以 x→0 时 sin x/x→0",
+          "why": "错：有界量除以趋于 0 的量不能得出 0；x→0 时 sin x 与 x 是同阶无穷小，比值趋于 1。"
+        },
+        {
+          "text": "sin x/x 在 x=0 处有定义，所以直接代入 x=0 得极限 1",
+          "why": "错：sin x/x 在 x=0 处分母为 0，没有定义；极限 1 是通过夹逼准则求出的，不是直接代入。"
+        }
+      ],
+      "answer": 1,
+      "hints": [
+        "第一个重要极限研究的是 x→0（但 x≠0）时 sin x 与 x 的比，不是 x=0 这一点的函数值。",
+        "公式成立的前提是角用弧度制；有界性不能直接说明除以 x 后的极限。"
+      ],
+      "solution": [
+        "第一个重要极限 lim_{x→0} sin x/x=1 在弧度制下成立，x 可以沿任意方式从两侧趋于 0（只要 x≠0）。",
+        "x=0 处 sin x/x 无定义，所以不能靠代入求值；极限是通过单位圆面积/弧长不等式夹逼得到的。",
+        "若误用角度制，sin x°=sin(πx/180)，极限会变成 π/180；有界性也不能推出比值趋于 0，故选第二项。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "公式对角度制也直接成立",
+          "why": "忽略弧度制前提；角度制下需先换成弧度，极限变成 π/180。"
+        },
+        {
+          "wrong": "sin x 有界，所以 sin x/x→0",
+          "why": "把 x→∞ 时“有界除以无穷大”的经验错用到 x→0；x→0 时 x 是无穷小，比值趋于 1。"
+        }
+      ],
+      "pet": "第一个重要极限默认为弧度制：sin x/x→1 是 x→0 时的同阶小量比，不是直接代 x=0。",
+      "check": "独立验证：x=0.01（弧度）时 sin 0.01≈0.00999983，比值≈0.999983；x=−0.01 时≈0.999983；趋近 1。若 x=1° 按角度数算，sin(1°)/1≈0.01745≈π/180。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §1.6 第一个重要极限（PDF p.61–66 / 书页44–49；1-6 极限存在准则 PPT）",
+        "solutionRef": "教材第一个重要极限推导与弧度制说明",
+        "solutionMode": "依据教材第一个重要极限独立改写并补角度制反例",
+        "verified": true
+      }
+    },
+    {
+      "id": "N11",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "sin-limit-scale-change",
+      "requires": [
+        "N10"
+      ],
+      "type": "number",
+      "stem": "求 lim_{x→0} sin(5x)/(2x)。",
+      "options": [],
+      "answer": "5/2",
+      "hints": [
+        "把 sin(5x) 配成 sin(5x)/(5x)，利用 5x→0 时 sin(5x)/(5x)→1。",
+        "原式=[sin(5x)/(5x)]·(5/2)，再取极限。"
+      ],
+      "solution": [
+        "当 x→0 时 5x→0 且 5x≠0，所以 lim_{x→0} sin(5x)/(5x)=1。",
+        "原式=sin(5x)/(5x)·5x/(2x)=sin(5x)/(5x)·5/2。",
+        "取极限得 1·5/2=5/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "5",
+          "why": "只配了 sin(5x)/(5x) 的系数 5，漏掉分母的系数 2；应为 5/2。"
+        },
+        {
+          "wrong": "1",
+          "why": "只记得 sin u/u→1，却没有处理 5x 与 2x 的比例，把整个分式当成 1；实际为 5/2。"
+        }
+      ],
+      "pet": "sin(kx)/x 型先凑 sin(kx)/(kx)=1，再把多出来的 k 和分母系数算清楚。",
+      "check": "独立验算：x=0.001 时 sin(0.005)/(0.002)≈0.00499998/0.002≈2.49999；x=−0.001 时同样≈2.49999；趋近 5/2。",
+      "source": {
+        "type": "original",
+        "ref": "《高等数学》第八版上册 §1.6 第一个重要极限例解（PDF p.61–66 / 书页44–49）；原创题",
+        "solutionRef": "依据教材 sin u/u→1 换元方法独立推导",
+        "solutionMode": "原创：sin(kx)/(mx) 配凑换元并复算",
+        "verified": true
+      }
+    },
+    {
+      "id": "N12",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "tan-limit-sin-over-cos",
+      "requires": [
+        "N10"
+      ],
+      "type": "number",
+      "stem": "求 lim_{x→0} (tan x)/x。",
+      "options": [],
+      "answer": "1",
+      "hints": [
+        "先把 tan x 写成 sin x/cos x。",
+        "原式=(sin x/x)·(1/cos x)，分别求两因子的极限。"
+      ],
+      "solution": [
+        "当 x→0 时 cos x→1≠0，tan x/x=(sin x/x)·(1/cos x)。",
+        "由第一个重要极限 sin x/x→1，且 1/cos x→1。",
+        "由极限乘法法则得极限为 1·1=1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "0",
+          "why": "看到 tan 0=0、分母为 0 就当作 0；这是 0/0 型，用 sin x/x→1 可得极限 1。"
+        },
+        {
+          "wrong": "不存在",
+          "why": "误以为 tan x 在 0 附近振荡或趋于无穷；tan x 在 0 附近连续且趋于 0，比值极限存在为 1。"
+        }
+      ],
+      "pet": "tan x 没有独立的“重要极限”，把它拆成 sin x/cos x，再用 sin x/x→1 和 cos x→1。",
+      "check": "独立验算：x=0.001 时 tan 0.001≈0.0010000003，除以 0.001≈1.0000003；x=−0.001 时同样≈1.0000003；趋近 1。",
+      "source": {
+        "type": "original",
+        "ref": "《高等数学》第八版上册 §1.6 第一个重要极限应用（PDF p.61–66 / 书页44–49）；原创题",
+        "solutionRef": "依据教材 sin x/x→1 与极限四则运算独立推导",
+        "solutionMode": "原创：tan x/x 化 sin/cos 并复算",
+        "verified": true
+      }
+    },
+    {
+      "id": "N13",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "sin-ratio-scale-change",
+      "requires": [
+        "N11"
+      ],
+      "type": "number",
+      "stem": "求 lim_{x→0} sin(x/3)/sin(2x)。",
+      "options": [],
+      "answer": "1/6",
+      "hints": [
+        "分别把分子配成 sin(x/3)/(x/3)，分母配成 sin(2x)/(2x)。",
+        "原式=[sin(x/3)/(x/3)]/[sin(2x)/(2x)]·(x/3)/(2x)，最后一项等于 1/6。"
+      ],
+      "solution": [
+        "当 x→0 时 x/3→0，2x→0，两个比值 sin(x/3)/(x/3)→1、sin(2x)/(2x)→1。",
+        "原式=[sin(x/3)/(x/3)]/[sin(2x)/(2x)]·(x/3)/(2x)。",
+        "取极限得 1/1·(1/6)=1/6。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "3/2",
+          "why": "把分子和分母的系数比 3/2 倒过来或弄反；正确配凑后是 (x/3)/(2x)=1/6。"
+        },
+        {
+          "wrong": "1",
+          "why": "只看到两个 sin u/u 都趋于 1，就忽略了前面的 x 系数不同，漏掉比例为 1/6。"
+        }
+      ],
+      "pet": "两个 sin 相除，各自配成 sin u/u→1，剩下 (x/3)/(2x) 的系数比别算反。",
+      "check": "独立验算：x=0.001 时 sin(0.0003333)≈0.0003333，sin(0.002)≈0.002，比值≈0.16665≈1/6；x→0 两侧相同。",
+      "source": {
+        "type": "original",
+        "ref": "《高等数学》第八版上册 §1.6 第一个重要极限应用（PDF p.61–66 / 书页44–49）；原创题",
+        "solutionRef": "依据教材 sin u/u→1 与极限商法则独立推导",
+        "solutionMode": "原创：两个不同缩放正弦比换元并复算",
+        "verified": true
+      }
+    },
+    {
+      "id": "N14",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "one-minus-cos-double-angle",
+      "requires": [
+        "N10"
+      ],
+      "type": "number",
+      "stem": "求 lim_{x→0} (1−cos 2x)/(x sin x)。",
+      "options": [],
+      "answer": "2",
+      "hints": [
+        "利用倍角公式 1−cos 2x=2sin²x。",
+        "代入后分子分母同有 sin x，约去一个得 2sin x/x，再用第一个重要极限。"
+      ],
+      "solution": [
+        "由 1−cos 2x=2sin²x，原式=2sin²x/(x sin x)。",
+        "当 x→0 时 x≠0 且 sin x≠0，约去 sin x 得 2sin x/x。",
+        "由 sin x/x→1，原式极限为 2·1=2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/2",
+          "why": "误用等价 1−cos x~x²/2 处理 1−cos 2x；实际 1−cos 2x~2x²，与分母 x² 相比为 2。"
+        },
+        {
+          "wrong": "0",
+          "why": "看到分子分母都趋于 0 就判为 0；用倍角公式约分后极限为 2。"
+        }
+      ],
+      "pet": "1−cos 2x 先变 2sin²x，再和分母 x sin x 约掉一个 sin x，最后回到 sin x/x→1。",
+      "check": "独立验算：x=0.001 时 cos 0.002≈0.999998，1−cos≈0.000002；分母≈0.000001；比值≈2.000；x→0 趋近 2。",
+      "source": {
+        "type": "original",
+        "ref": "《高等数学》第八版上册 §1.6 第一个重要极限与倍角公式（PDF p.61–66 / 书页44–49）；原创题",
+        "solutionRef": "依据教材 sin x/x→1 与三角恒等式独立推导",
+        "solutionMode": "原创：1−cos 2x 与 x sin x 型化简并复算",
+        "verified": true
+      }
+    },
+    {
+      "id": "N15",
+      "category": "衔接题",
+      "level": "L3",
+      "skill": "radical-sin-rationalize",
+      "requires": [
+        "N10"
+      ],
+      "type": "number",
+      "stem": "求 lim_{x→0} (√(1+sin x)−1)/x。",
+      "options": [],
+      "answer": "1/2",
+      "hints": [
+        "这是 0/0 型，先分子有理化：上下同乘 √(1+sin x)+1。",
+        "分子变为 sin x，原式化为 sin x/[x(√(1+sin x)+1)]，再用 sin x/x→1。"
+      ],
+      "solution": [
+        "当 x→0 时 x≠0，分子分母同乘 √(1+sin x)+1。",
+        "分子变为 (1+sin x)−1=sin x，分母变为 x(√(1+sin x)+1)。",
+        "原式=[sin x/x]·[1/(√(1+sin x)+1)]，令 x→0 得 1·1/(1+1)=1/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1",
+          "why": "有理化后把分母的 √(1+sin x)+1 在 0 处误当成 1；应为 √1+1=2，所以结果是 1/2。"
+        },
+        {
+          "wrong": "0",
+          "why": "看到 0/0 型就直接判为 0；有理化后用到 sin x/x→1，极限为 1/2。"
+        }
+      ],
+      "pet": "根式加正弦先有理化，分子剩 sin x，再配 sin x/x→1；别忘了共轭式在 0 处是 2。",
+      "check": "独立验算：x=0.001 时 √(1.0009999998)≈1.000499875，分子≈0.000499875，除以 0.001≈0.4999；x→0 趋近 1/2。",
+      "source": {
+        "type": "original",
+        "ref": "《高等数学》第八版上册 §1.6 第一个重要极限与有理化综合（PDF p.61–66 / 书页44–49）；原创题",
+        "solutionRef": "依据教材 sin x/x→1 与分子有理化方法独立推导",
+        "solutionMode": "原创：根式正弦 0/0 型有理化并复算",
+        "verified": true
+      }
+    },
+    {
+      "id": "N16",
+      "category": "基础题",
+      "level": "L3",
+      "skill": "composite-sin-substitution",
+      "requires": [
+        "N10"
+      ],
+      "type": "number",
+      "stem": "求 lim_{x→0} sin(sin x)/x。",
+      "options": [],
+      "answer": "1",
+      "hints": [
+        "令 u=sin x，当 x→0 时 u→0；先把 sin(sin x) 写成 sin u。",
+        "把 sin(sin x)/x 拆成 [sin(sin x)/sin x]·[sin x/x]。"
+      ],
+      "solution": [
+        "当 x→0 时 sin x→0 且 x≠0；当 x 足够靠近 0 但 x≠0 时 sin x≠0。",
+        "原式=[sin(sin x)/sin x]·[sin x/x]。",
+        "由第一个重要极限（换元 u=sin x）得 sin(sin x)/sin x→1，又有 sin x/x→1，所以乘积极限为 1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "0",
+          "why": "把 sin(sin x) 当成比 x 更高阶的小量误判为 0；sin(sin x)~sin x~x，比值趋于 1。"
+        },
+        {
+          "wrong": "不存在",
+          "why": "看到复合 sin(sin x) 就以为可能振荡；x→0 时内层 sin x→0，复合后仍可用第一个重要极限，极限为 1。"
+        }
+      ],
+      "pet": "sin 套 sin 别怕：先拆成 sin(sin x)/sin x 乘 sin x/x，两个比值各自趋于 1。",
+      "check": "独立验算：x=0.001 时 sin 0.001≈0.001，sin(sin 0.001)≈0.001，比值≈0.9999998；x→0 趋近 1。",
+      "source": {
+        "type": "original",
+        "ref": "《高等数学》第八版上册 §1.6 第一个重要极限与换元（PDF p.61–66 / 书页44–49）；原创题",
+        "solutionRef": "依据教材 sin u/u→1 与复合换元独立推导",
+        "solutionMode": "原创：复合正弦换元拆项并复算",
+        "verified": true
+      }
+    },
+    {
+      "id": "N17",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "sin-limit-shift-pi",
+      "requires": [
+        "N10"
+      ],
+      "type": "number",
+      "stem": "求 lim_{x→π} (sin x)/(x−π)。",
+      "options": [],
+      "answer": "-1",
+      "hints": [
+        "令 t=x−π，则 x→π 时 t→0。",
+        "用诱导公式 sin x=sin(π+t)=−sin t，原式化为 −sin t/t。"
+      ],
+      "solution": [
+        "令 t=x−π，则 x=π+t，x→π 时 t→0 且 t≠0。",
+        "sin x=sin(π+t)=−sin t，原式=(−sin t)/t=−(sin t/t)。",
+        "由 sin t/t→1，得极限为 −1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1",
+          "why": "换元时漏掉 sin(π+t)=−sin t 的负号，误写成 sin t/t；符号应为负。"
+        },
+        {
+          "wrong": "0",
+          "why": "直接代入 x=π 得 0/0 就判为 0；换元后极限为 −1。"
+        }
+      ],
+      "pet": "x→π 的正弦极限先把 x 平移到 0：令 t=x−π，别忘 sin(π+t)=−sin t 的负号。",
+      "check": "独立验算：x=3.14（略小于π）时 sin 3.14≈0.001593，x−π≈−0.001593，比值≈−1.000；x=3.142 时 sin≈−0.000407，分母≈0.000407，比值≈−1.000；趋近 −1。",
+      "source": {
+        "type": "original",
+        "ref": "《高等数学》第八版上册 §1.6 第一个重要极限与换元（PDF p.61–66 / 书页44–49）；原创题",
+        "solutionRef": "依据教材 sin u/u→1 与诱导公式独立推导",
+        "solutionMode": "原创：x→π 平移换元并复算",
+        "verified": true
+      }
+    },
+    {
+      "id": "N18",
+      "category": "综合应用",
+      "level": "L3",
+      "skill": "substitution-infinity-sin",
+      "requires": [
+        "N10"
+      ],
+      "type": "number",
+      "stem": "求 lim_{x→∞} x sin(1/x)。",
+      "options": [],
+      "answer": "1",
+      "hints": [
+        "令 t=1/x，当 x→∞ 时 t→0⁺。",
+        "把 x sin(1/x) 改写为 sin t/t，再用第一个重要极限。"
+      ],
+      "solution": [
+        "令 t=1/x，则 x→∞ 时 t→0⁺，且 sin(1/x)=sin t。",
+        "原式=(1/t)sin t=sin t/t。",
+        "由 lim_{t→0} sin t/t=1，得极限为 1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "0",
+          "why": "看到 sin(1/x)→0 就判乘积为 0；x 同时趋于 ∞，这是 ∞·0 型，换元后为 sin t/t→1。"
+        },
+        {
+          "wrong": "∞",
+          "why": "只看到因子 x→∞ 就判为无穷大；sin(1/x)~1/x，两者抵消为常数 1。"
+        }
+      ],
+      "pet": "x→∞ 的 sin(1/x) 换元 t=1/x，立刻变成 t→0 的 sin t/t→1。",
+      "check": "独立验算：x=1000 时 sin(0.001)≈0.001，乘 1000≈0.99999983；x=10000 时≈0.999999998；趋近 1。",
+      "source": {
+        "type": "original",
+        "ref": "《高等数学》第八版上册 §1.6 第一个重要极限与倒数换元（PDF p.61–66 / 书页44–49）；原创题",
+        "solutionRef": "依据教材 sin u/u→1 与变量代换独立推导",
+        "solutionMode": "原创：无穷远正弦倒数换元并复算",
+        "verified": true
+      }
+    }
+  ]
+}

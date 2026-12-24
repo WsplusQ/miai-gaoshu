@@ -1,0 +1,93 @@
+{
+  "sectionId": "7.10",
+  "questions": [
+    {
+      "id": "mx-c07-s10-01",
+      "type": "number",
+      "stem": "设 x′=5y，y′=−2x。消去 y 后得到 x″=A x，求 A。",
+      "options": [],
+      "answer": "-10",
+      "origin": "练习场同 ID，采用在用版本",
+      "details": {
+        "id": "mx-c07-s10-01",
+        "sectionId": "7.10",
+        "skillId": "system-elimination",
+        "role": "基础题",
+        "level": 1,
+        "kind": "numeric",
+        "prompt": "设 x′=5y，y′=−2x。消去 y 后得到 x″=A x，求 A。",
+        "answer": {
+          "type": "number",
+          "value": "-10"
+        },
+        "hints": [
+          "对含 x′ 的方程再求导。",
+          "用另一条方程代替 y′。"
+        ],
+        "solution": [
+          "因 5 为常数，x″=5y′，这里要代入 y 的导数。",
+          "于是 x″=5×(−2x)，得 A=-10。",
+          "自查：当 x 为正时 y′ 为负，x″ 也应为负。"
+        ],
+        "commonErrors": [
+          {
+            "wrong": "遗漏负号",
+            "why": "当 x 为正时 y′ 为负，x″ 也应为负。"
+          }
+        ],
+        "source": {
+          "type": "original",
+          "ref": "咪爱高数 · 离线规则 v1 · B08 · system-elimination · k=5",
+          "url": "",
+          "verified": false
+        },
+        "work": "x''=5y'=5\\cdot(-2x)=-10x\\Rightarrow A=-10",
+        "key": "7.10:arena-mx-c07-s10-01"
+      }
+    },
+    {
+      "id": "mx-c07-s10-02",
+      "type": "number",
+      "stem": "方程组 x′=2y−x，y′=x−2y 满足 x(0)=2，y(0)=3。求 x(1)+y(1)。",
+      "options": [],
+      "answer": "5",
+      "origin": "练习场同 ID，采用在用版本",
+      "details": {
+        "id": "mx-c07-s10-02",
+        "sectionId": "7.10",
+        "skillId": "system-sum",
+        "role": "变式题",
+        "level": 2,
+        "kind": "numeric",
+        "prompt": "方程组 x′=2y−x，y′=x−2y 满足 x(0)=2，y(0)=3。求 x(1)+y(1)。",
+        "answer": {
+          "type": "number",
+          "value": "5"
+        },
+        "hints": [
+          "题目只要求两函数之和。",
+          "将两个微分方程相加。"
+        ],
+        "solution": [
+          "相加后 (x+y)′=2y−x+x−2y=0，因此和是常数。",
+          "代入初值得 x(1)+y(1)=2+3=5。",
+          "自查：导数为零只保证不变，常数具体是多少需要由初值决定。"
+        ],
+        "commonErrors": [
+          {
+            "wrong": "以为导数为零意味着函数值为零",
+            "why": "导数为零只保证不变，常数具体是多少需要由初值决定。"
+          }
+        ],
+        "source": {
+          "type": "original",
+          "ref": "咪爱高数 · 离线规则 v1 · B08 · system-sum · k=2",
+          "url": "",
+          "verified": false
+        },
+        "work": "(x+y)'=x'+y'=(2y-x)+(x-2y)=0\\Rightarrow x+y=\\text{常数}=x(0)+y(0)=2+3=5",
+        "key": "7.10:arena-mx-c07-s10-02"
+      }
+    }
+  ]
+}

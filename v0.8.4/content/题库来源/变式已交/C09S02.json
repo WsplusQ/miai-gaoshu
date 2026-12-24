@@ -1,0 +1,1285 @@
+{
+  "sectionId": "9.2",
+  "methods": [
+    {
+      "id": "M01",
+      "skill": "partial-derivative-product-factor",
+      "source": "对乘积型二元函数求一阶偏导数。",
+      "boundary": "多项式函数。"
+    },
+    {
+      "id": "M02",
+      "skill": "partial-derivative-log-quadratic",
+      "source": "对对数型二元函数求偏导数。",
+      "boundary": "对数真数为正。"
+    },
+    {
+      "id": "M03",
+      "skill": "pure-second-partial-power",
+      "source": "对幂函数型二元函数求二阶纯偏导数。",
+      "boundary": "x、y 均为正数。"
+    },
+    {
+      "id": "M04",
+      "skill": "mixed-partial-exponential-parameter",
+      "source": "由指数函数混合偏导数反求参数。",
+      "boundary": "用于求解的参数系数非零。"
+    },
+    {
+      "id": "M05",
+      "skill": "partial-derivative-definition-at-origin",
+      "source": "用偏导数定义求分段函数在原点的偏导数。",
+      "boundary": "函数在原点连续。"
+    },
+    {
+      "id": "M06",
+      "skill": "fourth-mixed-partial-power",
+      "source": "对幂函数型二元函数求四阶混合偏导数。",
+      "boundary": "x、y 均为正数。"
+    }
+  ],
+  "variants": [
+    {
+      "id": "9.2:M01:V01",
+      "parentId": "M01",
+      "slot": 1,
+      "params": {
+        "a": 1,
+        "b": 2,
+        "x0": 3,
+        "y0": -1
+      },
+      "skill": "partial-derivative-product-factor",
+      "type": "number",
+      "stem": "设 z=(x+)(y+2)，求 z_x 在点 (3,-1) 处的值。",
+      "options": [],
+      "answer": "1",
+      "hints": [
+        "对 x 求偏导时把 y 看作常数。",
+        "z_x=y+b，再代入点坐标。"
+      ],
+      "solution": [
+        "z_x=y+2。",
+        "所以 z_x(3,-1)=-1+2=1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "4",
+          "why": "对 x 求偏导时误把 x+a 当成了结果。"
+        },
+        {
+          "wrong": "-3",
+          "why": "求偏导后把常数 b 的符号写反。"
+        }
+      ],
+      "pet": "对某一个变量求偏导时，其余变量都应暂时看作常数。",
+      "check": "独立验算：z_x=y+b=-1+(2)=1。"
+    },
+    {
+      "id": "9.2:M01:V02",
+      "parentId": "M01",
+      "slot": 2,
+      "params": {
+        "a": -2,
+        "b": 3,
+        "x0": 1,
+        "y0": 4
+      },
+      "skill": "partial-derivative-product-factor",
+      "type": "number",
+      "stem": "设 z=(x−2)(y+3)，求 z_x 在点 (1,4) 处的值。",
+      "options": [],
+      "answer": "7",
+      "hints": [
+        "对 x 求偏导时把 y 看作常数。",
+        "z_x=y+b，再代入点坐标。"
+      ],
+      "solution": [
+        "z_x=y+3。",
+        "所以 z_x(1,4)=4+3=7。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-1",
+          "why": "对 x 求偏导时误把 x+a 当成了结果。"
+        },
+        {
+          "wrong": "1",
+          "why": "求偏导后把常数 b 的符号写反。"
+        }
+      ],
+      "pet": "对某一个变量求偏导时，其余变量都应暂时看作常数。",
+      "check": "独立验算：z_x=y+b=4+(3)=7。"
+    },
+    {
+      "id": "9.2:M01:V03",
+      "parentId": "M01",
+      "slot": 3,
+      "params": {
+        "a": 2,
+        "b": -1,
+        "x0": -3,
+        "y0": 2
+      },
+      "skill": "partial-derivative-product-factor",
+      "type": "number",
+      "stem": "设 z=(x+2)(y−)，求 z_x 在点 (-3,2) 处的值。",
+      "options": [],
+      "answer": "1",
+      "hints": [
+        "对 x 求偏导时把 y 看作常数。",
+        "z_x=y+b，再代入点坐标。"
+      ],
+      "solution": [
+        "z_x=y−。",
+        "所以 z_x(-3,2)=2−=1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-1",
+          "why": "对 x 求偏导时误把 x+a 当成了结果。"
+        },
+        {
+          "wrong": "3",
+          "why": "求偏导后把常数 b 的符号写反。"
+        }
+      ],
+      "pet": "对某一个变量求偏导时，其余变量都应暂时看作常数。",
+      "check": "独立验算：z_x=y+b=2+(-1)=1。"
+    },
+    {
+      "id": "9.2:M01:V04",
+      "parentId": "M01",
+      "slot": 4,
+      "params": {
+        "a": -1,
+        "b": -2,
+        "x0": 2,
+        "y0": -3
+      },
+      "skill": "partial-derivative-product-factor",
+      "type": "number",
+      "stem": "设 z=(x−)(y−2)，求 z_x 在点 (2,-3) 处的值。",
+      "options": [],
+      "answer": "-5",
+      "hints": [
+        "对 x 求偏导时把 y 看作常数。",
+        "z_x=y+b，再代入点坐标。"
+      ],
+      "solution": [
+        "z_x=y−2。",
+        "所以 z_x(2,-3)=-3−2=-5。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1",
+          "why": "对 x 求偏导时误把 x+a 当成了结果。"
+        },
+        {
+          "wrong": "-1",
+          "why": "求偏导后把常数 b 的符号写反。"
+        }
+      ],
+      "pet": "对某一个变量求偏导时，其余变量都应暂时看作常数。",
+      "check": "独立验算：z_x=y+b=-3+(-2)=-5。"
+    },
+    {
+      "id": "9.2:M01:V05",
+      "parentId": "M01",
+      "slot": 5,
+      "params": {
+        "a": 3,
+        "b": 1,
+        "x0": -2,
+        "y0": 5
+      },
+      "skill": "partial-derivative-product-factor",
+      "type": "number",
+      "stem": "设 z=(x+3)(y+)，求 z_x 在点 (-2,5) 处的值。",
+      "options": [],
+      "answer": "6",
+      "hints": [
+        "对 x 求偏导时把 y 看作常数。",
+        "z_x=y+b，再代入点坐标。"
+      ],
+      "solution": [
+        "z_x=y+。",
+        "所以 z_x(-2,5)=5+=6。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1",
+          "why": "对 x 求偏导时误把 x+a 当成了结果。"
+        },
+        {
+          "wrong": "4",
+          "why": "求偏导后把常数 b 的符号写反。"
+        }
+      ],
+      "pet": "对某一个变量求偏导时，其余变量都应暂时看作常数。",
+      "check": "独立验算：z_x=y+b=5+(1)=6。"
+    },
+    {
+      "id": "9.2:M01:V06",
+      "parentId": "M01",
+      "slot": 6,
+      "params": {
+        "a": -3,
+        "b": 2,
+        "x0": 4,
+        "y0": -4
+      },
+      "skill": "partial-derivative-product-factor",
+      "type": "number",
+      "stem": "设 z=(x−3)(y+2)，求 z_x 在点 (4,-4) 处的值。",
+      "options": [],
+      "answer": "-2",
+      "hints": [
+        "对 x 求偏导时把 y 看作常数。",
+        "z_x=y+b，再代入点坐标。"
+      ],
+      "solution": [
+        "z_x=y+2。",
+        "所以 z_x(4,-4)=-4+2=-2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1",
+          "why": "对 x 求偏导时误把 x+a 当成了结果。"
+        },
+        {
+          "wrong": "-6",
+          "why": "求偏导后把常数 b 的符号写反。"
+        }
+      ],
+      "pet": "对某一个变量求偏导时，其余变量都应暂时看作常数。",
+      "check": "独立验算：z_x=y+b=-4+(2)=-2。"
+    },
+    {
+      "id": "9.2:M02:V01",
+      "parentId": "M02",
+      "slot": 1,
+      "params": {
+        "a": 2,
+        "x0": 1,
+        "y0": 1
+      },
+      "skill": "partial-derivative-log-quadratic",
+      "type": "number",
+      "stem": "设 z=ln(x²+2y²)，求 z_y 在点 (1,1) 处的值。",
+      "options": [],
+      "answer": "4/3",
+      "hints": [
+        "对 y 求偏导，真数关于 y 的导数为 2ay。",
+        "z_y=2ay/(x²+ay²)。"
+      ],
+      "solution": [
+        "z_y=2·(2)·y/(x²+2y²)。",
+        "代入点坐标得 z_y=4/3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "2/3",
+          "why": "求对数真数关于 y 的导数时漏掉了系数 a。"
+        },
+        {
+          "wrong": "-4",
+          "why": "分母中 ay² 的符号写反。"
+        }
+      ],
+      "pet": "对数函数的偏导数等于真数偏导数除以真数。",
+      "check": "独立验算：2ay/(x²+ay²)=4/3=4/3。"
+    },
+    {
+      "id": "9.2:M02:V02",
+      "parentId": "M02",
+      "slot": 2,
+      "params": {
+        "a": 3,
+        "x0": 1,
+        "y0": 2
+      },
+      "skill": "partial-derivative-log-quadratic",
+      "type": "number",
+      "stem": "设 z=ln(x²+3y²)，求 z_y 在点 (1,2) 处的值。",
+      "options": [],
+      "answer": "12/13",
+      "hints": [
+        "对 y 求偏导，真数关于 y 的导数为 2ay。",
+        "z_y=2ay/(x²+ay²)。"
+      ],
+      "solution": [
+        "z_y=2·(3)·y/(x²+3y²)。",
+        "代入点坐标得 z_y=12/13。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "4/13",
+          "why": "求对数真数关于 y 的导数时漏掉了系数 a。"
+        },
+        {
+          "wrong": "-12/11",
+          "why": "分母中 ay² 的符号写反。"
+        }
+      ],
+      "pet": "对数函数的偏导数等于真数偏导数除以真数。",
+      "check": "独立验算：2ay/(x²+ay²)=12/13=12/13。"
+    },
+    {
+      "id": "9.2:M02:V03",
+      "parentId": "M02",
+      "slot": 3,
+      "params": {
+        "a": -1,
+        "x0": 2,
+        "y0": 1
+      },
+      "skill": "partial-derivative-log-quadratic",
+      "type": "number",
+      "stem": "设 z=ln(x²−y²)，求 z_y 在点 (2,1) 处的值。",
+      "options": [],
+      "answer": "-2/3",
+      "hints": [
+        "对 y 求偏导，真数关于 y 的导数为 2ay。",
+        "z_y=2ay/(x²+ay²)。"
+      ],
+      "solution": [
+        "z_y=2·(-1)·y/(x²−y²)。",
+        "代入点坐标得 z_y=-2/3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "2/3",
+          "why": "求对数真数关于 y 的导数时漏掉了系数 a。"
+        },
+        {
+          "wrong": "-2/5",
+          "why": "分母中 ay² 的符号写反。"
+        }
+      ],
+      "pet": "对数函数的偏导数等于真数偏导数除以真数。",
+      "check": "独立验算：2ay/(x²+ay²)=-2/3=-2/3。"
+    },
+    {
+      "id": "9.2:M02:V04",
+      "parentId": "M02",
+      "slot": 4,
+      "params": {
+        "a": 2,
+        "x0": 3,
+        "y0": -1
+      },
+      "skill": "partial-derivative-log-quadratic",
+      "type": "number",
+      "stem": "设 z=ln(x²+2y²)，求 z_y 在点 (3,-1) 处的值。",
+      "options": [],
+      "answer": "-4/11",
+      "hints": [
+        "对 y 求偏导，真数关于 y 的导数为 2ay。",
+        "z_y=2ay/(x²+ay²)。"
+      ],
+      "solution": [
+        "z_y=2·(2)·y/(x²+2y²)。",
+        "代入点坐标得 z_y=-4/11。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-2/11",
+          "why": "求对数真数关于 y 的导数时漏掉了系数 a。"
+        },
+        {
+          "wrong": "-4/7",
+          "why": "分母中 ay² 的符号写反。"
+        }
+      ],
+      "pet": "对数函数的偏导数等于真数偏导数除以真数。",
+      "check": "独立验算：2ay/(x²+ay²)=-4/11=-4/11。"
+    },
+    {
+      "id": "9.2:M02:V05",
+      "parentId": "M02",
+      "slot": 5,
+      "params": {
+        "a": -2,
+        "x0": 5,
+        "y0": 3
+      },
+      "skill": "partial-derivative-log-quadratic",
+      "type": "number",
+      "stem": "设 z=ln(x²−2y²)，求 z_y 在点 (5,3) 处的值。",
+      "options": [],
+      "answer": "-12/7",
+      "hints": [
+        "对 y 求偏导，真数关于 y 的导数为 2ay。",
+        "z_y=2ay/(x²+ay²)。"
+      ],
+      "solution": [
+        "z_y=2·(-2)·y/(x²−2y²)。",
+        "代入点坐标得 z_y=-12/7。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "6/7",
+          "why": "求对数真数关于 y 的导数时漏掉了系数 a。"
+        },
+        {
+          "wrong": "-12/43",
+          "why": "分母中 ay² 的符号写反。"
+        }
+      ],
+      "pet": "对数函数的偏导数等于真数偏导数除以真数。",
+      "check": "独立验算：2ay/(x²+ay²)=-12/7=-12/7。"
+    },
+    {
+      "id": "9.2:M02:V06",
+      "parentId": "M02",
+      "slot": 6,
+      "params": {
+        "a": 4,
+        "x0": 2,
+        "y0": -2
+      },
+      "skill": "partial-derivative-log-quadratic",
+      "type": "number",
+      "stem": "设 z=ln(x²+4y²)，求 z_y 在点 (2,-2) 处的值。",
+      "options": [],
+      "answer": "-4/5",
+      "hints": [
+        "对 y 求偏导，真数关于 y 的导数为 2ay。",
+        "z_y=2ay/(x²+ay²)。"
+      ],
+      "solution": [
+        "z_y=2·(4)·y/(x²+4y²)。",
+        "代入点坐标得 z_y=-4/5。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-1/5",
+          "why": "求对数真数关于 y 的导数时漏掉了系数 a。"
+        },
+        {
+          "wrong": "4/3",
+          "why": "分母中 ay² 的符号写反。"
+        }
+      ],
+      "pet": "对数函数的偏导数等于真数偏导数除以真数。",
+      "check": "独立验算：2ay/(x²+ay²)=-16/20=-4/5。"
+    },
+    {
+      "id": "9.2:M03:V01",
+      "parentId": "M03",
+      "slot": 1,
+      "params": {
+        "a": 2,
+        "b": 3
+      },
+      "skill": "pure-second-partial-power",
+      "type": "number",
+      "stem": "设 z=x^(2)y^(3)（x>0，y>0），求 z_xx 在点 (1,1) 处的值。",
+      "options": [],
+      "answer": "2",
+      "hints": [
+        "先求 z_x=a·x^(a−1)·y^b。",
+        "再对 x 求导，并在 (1,1) 处代入。"
+      ],
+      "solution": [
+        "z_xx=a(a−1)x^(a−2)y^b。",
+        "在 (1,1) 处得 z_xx=2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "4",
+          "why": "求二阶导时只把指数相乘，漏掉了指数减 1。"
+        },
+        {
+          "wrong": "6",
+          "why": "纯偏导计算中多乘了另一个变量的指数 b。"
+        }
+      ],
+      "pet": "对 x 求二阶偏导时，y 始终是常数，不应产生 y 的指数因子。",
+      "check": "独立验算：a(a−1)=2。"
+    },
+    {
+      "id": "9.2:M03:V02",
+      "parentId": "M03",
+      "slot": 2,
+      "params": {
+        "a": 3,
+        "b": 2
+      },
+      "skill": "pure-second-partial-power",
+      "type": "number",
+      "stem": "设 z=x^(3)y^(2)（x>0，y>0），求 z_xx 在点 (1,1) 处的值。",
+      "options": [],
+      "answer": "6",
+      "hints": [
+        "先求 z_x=a·x^(a−1)·y^b。",
+        "再对 x 求导，并在 (1,1) 处代入。"
+      ],
+      "solution": [
+        "z_xx=a(a−1)x^(a−2)y^b。",
+        "在 (1,1) 处得 z_xx=6。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "9",
+          "why": "求二阶导时只把指数相乘，漏掉了指数减 1。"
+        },
+        {
+          "wrong": "12",
+          "why": "纯偏导计算中多乘了另一个变量的指数 b。"
+        }
+      ],
+      "pet": "对 x 求二阶偏导时，y 始终是常数，不应产生 y 的指数因子。",
+      "check": "独立验算：a(a−1)=6。"
+    },
+    {
+      "id": "9.2:M03:V03",
+      "parentId": "M03",
+      "slot": 3,
+      "params": {
+        "a": 4,
+        "b": -1
+      },
+      "skill": "pure-second-partial-power",
+      "type": "number",
+      "stem": "设 z=x^(4)y^(-1)（x>0，y>0），求 z_xx 在点 (1,1) 处的值。",
+      "options": [],
+      "answer": "12",
+      "hints": [
+        "先求 z_x=a·x^(a−1)·y^b。",
+        "再对 x 求导，并在 (1,1) 处代入。"
+      ],
+      "solution": [
+        "z_xx=a(a−1)x^(a−2)y^b。",
+        "在 (1,1) 处得 z_xx=12。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "16",
+          "why": "求二阶导时只把指数相乘，漏掉了指数减 1。"
+        },
+        {
+          "wrong": "-12",
+          "why": "纯偏导计算中多乘了另一个变量的指数 b。"
+        }
+      ],
+      "pet": "对 x 求二阶偏导时，y 始终是常数，不应产生 y 的指数因子。",
+      "check": "独立验算：a(a−1)=12。"
+    },
+    {
+      "id": "9.2:M03:V04",
+      "parentId": "M03",
+      "slot": 4,
+      "params": {
+        "a": -1,
+        "b": 3
+      },
+      "skill": "pure-second-partial-power",
+      "type": "number",
+      "stem": "设 z=x^(-1)y^(3)（x>0，y>0），求 z_xx 在点 (1,1) 处的值。",
+      "options": [],
+      "answer": "2",
+      "hints": [
+        "先求 z_x=a·x^(a−1)·y^b。",
+        "再对 x 求导，并在 (1,1) 处代入。"
+      ],
+      "solution": [
+        "z_xx=a(a−1)x^(a−2)y^b。",
+        "在 (1,1) 处得 z_xx=2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1",
+          "why": "求二阶导时只把指数相乘，漏掉了指数减 1。"
+        },
+        {
+          "wrong": "6",
+          "why": "纯偏导计算中多乘了另一个变量的指数 b。"
+        }
+      ],
+      "pet": "对 x 求二阶偏导时，y 始终是常数，不应产生 y 的指数因子。",
+      "check": "独立验算：a(a−1)=2。"
+    },
+    {
+      "id": "9.2:M03:V05",
+      "parentId": "M03",
+      "slot": 5,
+      "params": {
+        "a": 5,
+        "b": -2
+      },
+      "skill": "pure-second-partial-power",
+      "type": "number",
+      "stem": "设 z=x^(5)y^(-2)（x>0，y>0），求 z_xx 在点 (1,1) 处的值。",
+      "options": [],
+      "answer": "20",
+      "hints": [
+        "先求 z_x=a·x^(a−1)·y^b。",
+        "再对 x 求导，并在 (1,1) 处代入。"
+      ],
+      "solution": [
+        "z_xx=a(a−1)x^(a−2)y^b。",
+        "在 (1,1) 处得 z_xx=20。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "25",
+          "why": "求二阶导时只把指数相乘，漏掉了指数减 1。"
+        },
+        {
+          "wrong": "-40",
+          "why": "纯偏导计算中多乘了另一个变量的指数 b。"
+        }
+      ],
+      "pet": "对 x 求二阶偏导时，y 始终是常数，不应产生 y 的指数因子。",
+      "check": "独立验算：a(a−1)=20。"
+    },
+    {
+      "id": "9.2:M03:V06",
+      "parentId": "M03",
+      "slot": 6,
+      "params": {
+        "a": -2,
+        "b": 2
+      },
+      "skill": "pure-second-partial-power",
+      "type": "number",
+      "stem": "设 z=x^(-2)y^(2)（x>0，y>0），求 z_xx 在点 (1,1) 处的值。",
+      "options": [],
+      "answer": "6",
+      "hints": [
+        "先求 z_x=a·x^(a−1)·y^b。",
+        "再对 x 求导，并在 (1,1) 处代入。"
+      ],
+      "solution": [
+        "z_xx=a(a−1)x^(a−2)y^b。",
+        "在 (1,1) 处得 z_xx=6。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "4",
+          "why": "求二阶导时只把指数相乘，漏掉了指数减 1。"
+        },
+        {
+          "wrong": "12",
+          "why": "纯偏导计算中多乘了另一个变量的指数 b。"
+        }
+      ],
+      "pet": "对 x 求二阶偏导时，y 始终是常数，不应产生 y 的指数因子。",
+      "check": "独立验算：a(a−1)=6。"
+    },
+    {
+      "id": "9.2:M04:V01",
+      "parentId": "M04",
+      "slot": 1,
+      "params": {
+        "b": 2,
+        "v": 6,
+        "a": 3
+      },
+      "skill": "mixed-partial-exponential-parameter",
+      "type": "number",
+      "stem": "设 z=e^(3x+2y)，且 z_xy(0,0)=6。求常数 a。",
+      "options": [],
+      "answer": "3",
+      "hints": [
+        "z_x=a·e^(ax+by)，z_xy=ab·e^(ax+by)。",
+        "在 (0,0) 处得 ab=v。"
+      ],
+      "solution": [
+        "z_xy(0,0)=a·(2)=6。",
+        "解得 a=6/(2)=3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-3",
+          "why": "解方程 ab=v 时把 a 的符号写反。"
+        },
+        {
+          "wrong": "6",
+          "why": "解方程时漏掉了除以 b。"
+        }
+      ],
+      "pet": "指数函数 e^(ax+by) 的混合偏导数为 ab·e^(ax+by)。",
+      "check": "独立验算：a·b=3·(2)=6。"
+    },
+    {
+      "id": "9.2:M04:V02",
+      "parentId": "M04",
+      "slot": 2,
+      "params": {
+        "b": 3,
+        "v": -12,
+        "a": -4
+      },
+      "skill": "mixed-partial-exponential-parameter",
+      "type": "number",
+      "stem": "设 z=e^(-4x+3y)，且 z_xy(0,0)=-12。求常数 a。",
+      "options": [],
+      "answer": "-4",
+      "hints": [
+        "z_x=a·e^(ax+by)，z_xy=ab·e^(ax+by)。",
+        "在 (0,0) 处得 ab=v。"
+      ],
+      "solution": [
+        "z_xy(0,0)=a·(3)=-12。",
+        "解得 a=-12/(3)=-4。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "4",
+          "why": "解方程 ab=v 时把 a 的符号写反。"
+        },
+        {
+          "wrong": "-12",
+          "why": "解方程时漏掉了除以 b。"
+        }
+      ],
+      "pet": "指数函数 e^(ax+by) 的混合偏导数为 ab·e^(ax+by)。",
+      "check": "独立验算：a·b=-4·(3)=-12。"
+    },
+    {
+      "id": "9.2:M04:V03",
+      "parentId": "M04",
+      "slot": 3,
+      "params": {
+        "b": -2,
+        "v": 10,
+        "a": -5
+      },
+      "skill": "mixed-partial-exponential-parameter",
+      "type": "number",
+      "stem": "设 z=e^(-5x−2y)，且 z_xy(0,0)=10。求常数 a。",
+      "options": [],
+      "answer": "-5",
+      "hints": [
+        "z_x=a·e^(ax+by)，z_xy=ab·e^(ax+by)。",
+        "在 (0,0) 处得 ab=v。"
+      ],
+      "solution": [
+        "z_xy(0,0)=a·(-2)=10。",
+        "解得 a=10/(-2)=-5。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "5",
+          "why": "解方程 ab=v 时把 a 的符号写反。"
+        },
+        {
+          "wrong": "10",
+          "why": "解方程时漏掉了除以 b。"
+        }
+      ],
+      "pet": "指数函数 e^(ax+by) 的混合偏导数为 ab·e^(ax+by)。",
+      "check": "独立验算：a·b=-5·(-2)=10。"
+    },
+    {
+      "id": "9.2:M04:V04",
+      "parentId": "M04",
+      "slot": 4,
+      "params": {
+        "b": 4,
+        "v": 2,
+        "a": "1/2"
+      },
+      "skill": "mixed-partial-exponential-parameter",
+      "type": "number",
+      "stem": "设 z=e^(1/2x+4y)，且 z_xy(0,0)=2。求常数 a。",
+      "options": [],
+      "answer": "1/2",
+      "hints": [
+        "z_x=a·e^(ax+by)，z_xy=ab·e^(ax+by)。",
+        "在 (0,0) 处得 ab=v。"
+      ],
+      "solution": [
+        "z_xy(0,0)=a·(4)=2。",
+        "解得 a=2/(4)=1/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-1/2",
+          "why": "解方程 ab=v 时把 a 的符号写反。"
+        },
+        {
+          "wrong": "2",
+          "why": "解方程时漏掉了除以 b。"
+        }
+      ],
+      "pet": "指数函数 e^(ax+by) 的混合偏导数为 ab·e^(ax+by)。",
+      "check": "独立验算：a·b=1/2·(4)=2。"
+    },
+    {
+      "id": "9.2:M04:V05",
+      "parentId": "M04",
+      "slot": 5,
+      "params": {
+        "b": -3,
+        "v": 9,
+        "a": -3
+      },
+      "skill": "mixed-partial-exponential-parameter",
+      "type": "number",
+      "stem": "设 z=e^(-3x−3y)，且 z_xy(0,0)=9。求常数 a。",
+      "options": [],
+      "answer": "-3",
+      "hints": [
+        "z_x=a·e^(ax+by)，z_xy=ab·e^(ax+by)。",
+        "在 (0,0) 处得 ab=v。"
+      ],
+      "solution": [
+        "z_xy(0,0)=a·(-3)=9。",
+        "解得 a=9/(-3)=-3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "3",
+          "why": "解方程 ab=v 时把 a 的符号写反。"
+        },
+        {
+          "wrong": "9",
+          "why": "解方程时漏掉了除以 b。"
+        }
+      ],
+      "pet": "指数函数 e^(ax+by) 的混合偏导数为 ab·e^(ax+by)。",
+      "check": "独立验算：a·b=-3·(-3)=9。"
+    },
+    {
+      "id": "9.2:M04:V06",
+      "parentId": "M04",
+      "slot": 6,
+      "params": {
+        "b": 5,
+        "v": -20,
+        "a": -4
+      },
+      "skill": "mixed-partial-exponential-parameter",
+      "type": "number",
+      "stem": "设 z=e^(-4x+5y)，且 z_xy(0,0)=-20。求常数 a。",
+      "options": [],
+      "answer": "-4",
+      "hints": [
+        "z_x=a·e^(ax+by)，z_xy=ab·e^(ax+by)。",
+        "在 (0,0) 处得 ab=v。"
+      ],
+      "solution": [
+        "z_xy(0,0)=a·(5)=-20。",
+        "解得 a=-20/(5)=-4。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "4",
+          "why": "解方程 ab=v 时把 a 的符号写反。"
+        },
+        {
+          "wrong": "-20",
+          "why": "解方程时漏掉了除以 b。"
+        }
+      ],
+      "pet": "指数函数 e^(ax+by) 的混合偏导数为 ab·e^(ax+by)。",
+      "check": "独立验算：a·b=-4·(5)=-20。"
+    },
+    {
+      "id": "9.2:M05:V01",
+      "parentId": "M05",
+      "slot": 1,
+      "params": {
+        "a": 1
+      },
+      "skill": "partial-derivative-definition-at-origin",
+      "type": "number",
+      "stem": "设 f(x,y)=x³/(x²+y²)（(x,y)≠(0,0)），且 f(0,0)=0。用偏导数定义求 f_x(0,0)。",
+      "options": [],
+      "answer": "1",
+      "hints": [
+        "f_x(0,0)=lim_(h→0)[f(h,0)−f(0,0)]/h。",
+        "代入 f(h,0)=a·h，化简后取极限。"
+      ],
+      "solution": [
+        "[f(h,0)−f(0,0)]/h=(a·h³/h²)/h=1。",
+        "所以 f_x(0,0)=1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "0",
+          "why": "误认为函数在原点连续就推出原点的偏导数为 0。"
+        },
+        {
+          "wrong": "2",
+          "why": "化简差商时把保留的系数误写成 2。"
+        }
+      ],
+      "pet": "原点处偏导数必须用定义计算，不能直接套用在原点可微的公式。",
+      "check": "独立验算：差商恒为 1，故 f_x(0,0)=1。"
+    },
+    {
+      "id": "9.2:M05:V02",
+      "parentId": "M05",
+      "slot": 2,
+      "params": {
+        "a": 2
+      },
+      "skill": "partial-derivative-definition-at-origin",
+      "type": "number",
+      "stem": "设 f(x,y)=2x³/(x²+y²)（(x,y)≠(0,0)），且 f(0,0)=0。用偏导数定义求 f_x(0,0)。",
+      "options": [],
+      "answer": "2",
+      "hints": [
+        "f_x(0,0)=lim_(h→0)[f(h,0)−f(0,0)]/h。",
+        "代入 f(h,0)=a·h，化简后取极限。"
+      ],
+      "solution": [
+        "[f(h,0)−f(0,0)]/h=(a·h³/h²)/h=2。",
+        "所以 f_x(0,0)=2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "0",
+          "why": "误认为函数在原点连续就推出原点的偏导数为 0。"
+        },
+        {
+          "wrong": "4",
+          "why": "化简差商时把保留的系数误写成 2。"
+        }
+      ],
+      "pet": "原点处偏导数必须用定义计算，不能直接套用在原点可微的公式。",
+      "check": "独立验算：差商恒为 2，故 f_x(0,0)=2。"
+    },
+    {
+      "id": "9.2:M05:V03",
+      "parentId": "M05",
+      "slot": 3,
+      "params": {
+        "a": -1
+      },
+      "skill": "partial-derivative-definition-at-origin",
+      "type": "number",
+      "stem": "设 f(x,y)=−x³/(x²+y²)（(x,y)≠(0,0)），且 f(0,0)=0。用偏导数定义求 f_x(0,0)。",
+      "options": [],
+      "answer": "-1",
+      "hints": [
+        "f_x(0,0)=lim_(h→0)[f(h,0)−f(0,0)]/h。",
+        "代入 f(h,0)=a·h，化简后取极限。"
+      ],
+      "solution": [
+        "[f(h,0)−f(0,0)]/h=(a·h³/h²)/h=-1。",
+        "所以 f_x(0,0)=-1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "0",
+          "why": "误认为函数在原点连续就推出原点的偏导数为 0。"
+        },
+        {
+          "wrong": "-2",
+          "why": "化简差商时把保留的系数误写成 2。"
+        }
+      ],
+      "pet": "原点处偏导数必须用定义计算，不能直接套用在原点可微的公式。",
+      "check": "独立验算：差商恒为 -1，故 f_x(0,0)=-1。"
+    },
+    {
+      "id": "9.2:M05:V04",
+      "parentId": "M05",
+      "slot": 4,
+      "params": {
+        "a": 3
+      },
+      "skill": "partial-derivative-definition-at-origin",
+      "type": "number",
+      "stem": "设 f(x,y)=3x³/(x²+y²)（(x,y)≠(0,0)），且 f(0,0)=0。用偏导数定义求 f_x(0,0)。",
+      "options": [],
+      "answer": "3",
+      "hints": [
+        "f_x(0,0)=lim_(h→0)[f(h,0)−f(0,0)]/h。",
+        "代入 f(h,0)=a·h，化简后取极限。"
+      ],
+      "solution": [
+        "[f(h,0)−f(0,0)]/h=(a·h³/h²)/h=3。",
+        "所以 f_x(0,0)=3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "0",
+          "why": "误认为函数在原点连续就推出原点的偏导数为 0。"
+        },
+        {
+          "wrong": "6",
+          "why": "化简差商时把保留的系数误写成 2。"
+        }
+      ],
+      "pet": "原点处偏导数必须用定义计算，不能直接套用在原点可微的公式。",
+      "check": "独立验算：差商恒为 3，故 f_x(0,0)=3。"
+    },
+    {
+      "id": "9.2:M05:V05",
+      "parentId": "M05",
+      "slot": 5,
+      "params": {
+        "a": -2
+      },
+      "skill": "partial-derivative-definition-at-origin",
+      "type": "number",
+      "stem": "设 f(x,y)=−2x³/(x²+y²)（(x,y)≠(0,0)），且 f(0,0)=0。用偏导数定义求 f_x(0,0)。",
+      "options": [],
+      "answer": "-2",
+      "hints": [
+        "f_x(0,0)=lim_(h→0)[f(h,0)−f(0,0)]/h。",
+        "代入 f(h,0)=a·h，化简后取极限。"
+      ],
+      "solution": [
+        "[f(h,0)−f(0,0)]/h=(a·h³/h²)/h=-2。",
+        "所以 f_x(0,0)=-2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "0",
+          "why": "误认为函数在原点连续就推出原点的偏导数为 0。"
+        },
+        {
+          "wrong": "-4",
+          "why": "化简差商时把保留的系数误写成 2。"
+        }
+      ],
+      "pet": "原点处偏导数必须用定义计算，不能直接套用在原点可微的公式。",
+      "check": "独立验算：差商恒为 -2，故 f_x(0,0)=-2。"
+    },
+    {
+      "id": "9.2:M05:V06",
+      "parentId": "M05",
+      "slot": 6,
+      "params": {
+        "a": 4
+      },
+      "skill": "partial-derivative-definition-at-origin",
+      "type": "number",
+      "stem": "设 f(x,y)=4x³/(x²+y²)（(x,y)≠(0,0)），且 f(0,0)=0。用偏导数定义求 f_x(0,0)。",
+      "options": [],
+      "answer": "4",
+      "hints": [
+        "f_x(0,0)=lim_(h→0)[f(h,0)−f(0,0)]/h。",
+        "代入 f(h,0)=a·h，化简后取极限。"
+      ],
+      "solution": [
+        "[f(h,0)−f(0,0)]/h=(a·h³/h²)/h=4。",
+        "所以 f_x(0,0)=4。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "0",
+          "why": "误认为函数在原点连续就推出原点的偏导数为 0。"
+        },
+        {
+          "wrong": "8",
+          "why": "化简差商时把保留的系数误写成 2。"
+        }
+      ],
+      "pet": "原点处偏导数必须用定义计算，不能直接套用在原点可微的公式。",
+      "check": "独立验算：差商恒为 4，故 f_x(0,0)=4。"
+    },
+    {
+      "id": "9.2:M06:V01",
+      "parentId": "M06",
+      "slot": 1,
+      "params": {
+        "a": 2,
+        "b": 3
+      },
+      "skill": "fourth-mixed-partial-power",
+      "type": "number",
+      "stem": "设 z=x^(2)y^(3)（x>0，y>0），求 z_xxyy 在点 (1,1) 处的值。",
+      "options": [],
+      "answer": "12",
+      "hints": [
+        "先后对 x 求二阶导，得到 a(a−1)x^(a−2)y^b。",
+        "再对 y 求二阶导，得到 a(a−1)b(b−1)x^(a−2)y^(b−2)。"
+      ],
+      "solution": [
+        "z_xxyy=a(a−1)b(b−1)x^(a−2)y^(b−2)。",
+        "在 (1,1) 处得 z_xxyy=12。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "36",
+          "why": "高阶求导时只把指数平方相乘，漏掉了指数逐次减 1。"
+        },
+        {
+          "wrong": "6",
+          "why": "对 y 只求了一阶导，漏掉了 b−1 因子。"
+        }
+      ],
+      "pet": "四阶混合偏导可分解为对 x 的二阶因子与对 y 的二阶因子之积。",
+      "check": "独立验算：a(a−1)b(b−1)=12。"
+    },
+    {
+      "id": "9.2:M06:V02",
+      "parentId": "M06",
+      "slot": 2,
+      "params": {
+        "a": 3,
+        "b": 3
+      },
+      "skill": "fourth-mixed-partial-power",
+      "type": "number",
+      "stem": "设 z=x^(3)y^(3)（x>0，y>0），求 z_xxyy 在点 (1,1) 处的值。",
+      "options": [],
+      "answer": "36",
+      "hints": [
+        "先后对 x 求二阶导，得到 a(a−1)x^(a−2)y^b。",
+        "再对 y 求二阶导，得到 a(a−1)b(b−1)x^(a−2)y^(b−2)。"
+      ],
+      "solution": [
+        "z_xxyy=a(a−1)b(b−1)x^(a−2)y^(b−2)。",
+        "在 (1,1) 处得 z_xxyy=36。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "81",
+          "why": "高阶求导时只把指数平方相乘，漏掉了指数逐次减 1。"
+        },
+        {
+          "wrong": "18",
+          "why": "对 y 只求了一阶导，漏掉了 b−1 因子。"
+        }
+      ],
+      "pet": "四阶混合偏导可分解为对 x 的二阶因子与对 y 的二阶因子之积。",
+      "check": "独立验算：a(a−1)b(b−1)=36。"
+    },
+    {
+      "id": "9.2:M06:V03",
+      "parentId": "M06",
+      "slot": 3,
+      "params": {
+        "a": 4,
+        "b": 3
+      },
+      "skill": "fourth-mixed-partial-power",
+      "type": "number",
+      "stem": "设 z=x^(4)y^(3)（x>0，y>0），求 z_xxyy 在点 (1,1) 处的值。",
+      "options": [],
+      "answer": "72",
+      "hints": [
+        "先后对 x 求二阶导，得到 a(a−1)x^(a−2)y^b。",
+        "再对 y 求二阶导，得到 a(a−1)b(b−1)x^(a−2)y^(b−2)。"
+      ],
+      "solution": [
+        "z_xxyy=a(a−1)b(b−1)x^(a−2)y^(b−2)。",
+        "在 (1,1) 处得 z_xxyy=72。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "144",
+          "why": "高阶求导时只把指数平方相乘，漏掉了指数逐次减 1。"
+        },
+        {
+          "wrong": "36",
+          "why": "对 y 只求了一阶导，漏掉了 b−1 因子。"
+        }
+      ],
+      "pet": "四阶混合偏导可分解为对 x 的二阶因子与对 y 的二阶因子之积。",
+      "check": "独立验算：a(a−1)b(b−1)=72。"
+    },
+    {
+      "id": "9.2:M06:V04",
+      "parentId": "M06",
+      "slot": 4,
+      "params": {
+        "a": -1,
+        "b": 3
+      },
+      "skill": "fourth-mixed-partial-power",
+      "type": "number",
+      "stem": "设 z=x^(-1)y^(3)（x>0，y>0），求 z_xxyy 在点 (1,1) 处的值。",
+      "options": [],
+      "answer": "12",
+      "hints": [
+        "先后对 x 求二阶导，得到 a(a−1)x^(a−2)y^b。",
+        "再对 y 求二阶导，得到 a(a−1)b(b−1)x^(a−2)y^(b−2)。"
+      ],
+      "solution": [
+        "z_xxyy=a(a−1)b(b−1)x^(a−2)y^(b−2)。",
+        "在 (1,1) 处得 z_xxyy=12。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "9",
+          "why": "高阶求导时只把指数平方相乘，漏掉了指数逐次减 1。"
+        },
+        {
+          "wrong": "6",
+          "why": "对 y 只求了一阶导，漏掉了 b−1 因子。"
+        }
+      ],
+      "pet": "四阶混合偏导可分解为对 x 的二阶因子与对 y 的二阶因子之积。",
+      "check": "独立验算：a(a−1)b(b−1)=12。"
+    },
+    {
+      "id": "9.2:M06:V05",
+      "parentId": "M06",
+      "slot": 5,
+      "params": {
+        "a": 5,
+        "b": 4
+      },
+      "skill": "fourth-mixed-partial-power",
+      "type": "number",
+      "stem": "设 z=x^(5)y^(4)（x>0，y>0），求 z_xxyy 在点 (1,1) 处的值。",
+      "options": [],
+      "answer": "240",
+      "hints": [
+        "先后对 x 求二阶导，得到 a(a−1)x^(a−2)y^b。",
+        "再对 y 求二阶导，得到 a(a−1)b(b−1)x^(a−2)y^(b−2)。"
+      ],
+      "solution": [
+        "z_xxyy=a(a−1)b(b−1)x^(a−2)y^(b−2)。",
+        "在 (1,1) 处得 z_xxyy=240。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "400",
+          "why": "高阶求导时只把指数平方相乘，漏掉了指数逐次减 1。"
+        },
+        {
+          "wrong": "80",
+          "why": "对 y 只求了一阶导，漏掉了 b−1 因子。"
+        }
+      ],
+      "pet": "四阶混合偏导可分解为对 x 的二阶因子与对 y 的二阶因子之积。",
+      "check": "独立验算：a(a−1)b(b−1)=240。"
+    },
+    {
+      "id": "9.2:M06:V06",
+      "parentId": "M06",
+      "slot": 6,
+      "params": {
+        "a": -2,
+        "b": 4
+      },
+      "skill": "fourth-mixed-partial-power",
+      "type": "number",
+      "stem": "设 z=x^(-2)y^(4)（x>0，y>0），求 z_xxyy 在点 (1,1) 处的值。",
+      "options": [],
+      "answer": "72",
+      "hints": [
+        "先后对 x 求二阶导，得到 a(a−1)x^(a−2)y^b。",
+        "再对 y 求二阶导，得到 a(a−1)b(b−1)x^(a−2)y^(b−2)。"
+      ],
+      "solution": [
+        "z_xxyy=a(a−1)b(b−1)x^(a−2)y^(b−2)。",
+        "在 (1,1) 处得 z_xxyy=72。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "64",
+          "why": "高阶求导时只把指数平方相乘，漏掉了指数逐次减 1。"
+        },
+        {
+          "wrong": "24",
+          "why": "对 y 只求了一阶导，漏掉了 b−1 因子。"
+        }
+      ],
+      "pet": "四阶混合偏导可分解为对 x 的二阶因子与对 y 的二阶因子之积。",
+      "check": "独立验算：a(a−1)b(b−1)=72。"
+    }
+  ]
+}

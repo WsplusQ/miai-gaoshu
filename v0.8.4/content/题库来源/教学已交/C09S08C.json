@@ -1,0 +1,400 @@
+{
+  "sectionId": "9.8",
+  "questions": [
+    {
+      "id": "N19",
+      "category": "综合应用",
+      "level": "L2",
+      "skill": "discriminant-parameter-zero",
+      "requires": [
+        "N04"
+      ],
+      "type": "number",
+      "stem": "设f(x,y)=x²+axy+y²（a>0）。若其驻点处二阶判别式AC−B²=0，求a的值。",
+      "options": [],
+      "answer": "2",
+      "hints": [
+        "A=f_xx=2，B=f_xy=a，C=f_yy=2。",
+        "AC−B²=4−a²=0且a>0。"
+      ],
+      "solution": [
+        "f_xx=2，f_xy=a，f_yy=2。",
+        "AC−B²=2×2−a²=4−a²。",
+        "令4−a²=0且a>0，得a=2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "4",
+          "why": "忘记开方；a²=4得a=2。"
+        },
+        {
+          "wrong": "−2",
+          "why": "题目限定a>0，取a=2。"
+        }
+      ],
+      "pet": "判别式4−a²=0，a>0取a=2。",
+      "check": "独立验证：a=2时AC−B²=4−4=0，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §9.8 二阶判别式含参数（PDF p.115–124 / 书页108–117）",
+        "solutionRef": "教材二阶判别法",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N20",
+      "category": "综合应用",
+      "level": "L2",
+      "skill": "closed-disk-product-max",
+      "requires": [
+        "N12",
+        "N17"
+      ],
+      "type": "number",
+      "stem": "求f(x,y)=xy在闭圆盘x²+y²≤1上的最大值。",
+      "options": [],
+      "answer": "1/2",
+      "hints": [
+        "内部驻点(0,0)，f=0。",
+        "边界x²+y²=1上，2xy≤x²+y²=1。"
+      ],
+      "solution": [
+        "内部驻点(0,0)，f=0。",
+        "边界上2|xy|≤x²+y²=1，所以xy≤1/2。",
+        "在x=y=1/√2处取到1/2。",
+        "最大值为1/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1",
+          "why": "把x²+y²上界1误当xy；xy最大1/2。"
+        },
+        {
+          "wrong": "0",
+          "why": "只算内部驻点；边界有更大值1/2。"
+        }
+      ],
+      "pet": "边界2xy≤1，最大1/2。",
+      "check": "独立验证：在(1/√2,1/√2)xy=1/2且x²+y²=1；边界不等式给出上界1/2，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §9.8 闭区域最值（PDF p.115–124 / 书页108–117）",
+        "solutionRef": "教材闭区域最值求法",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N21",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "lagrange-distance-line",
+      "requires": [
+        "N15"
+      ],
+      "type": "number",
+      "stem": "求f(x,y)=x²+y²在约束x+y=2下的最小值。",
+      "options": [],
+      "answer": "2",
+      "hints": [
+        "由约束y=2−x代入，f=x²+(2−x)²。",
+        "或拉格朗日：2x=2y=λ，得x=y=1。"
+      ],
+      "solution": [
+        "y=2−x代入：f=x²+(2−x)²=2x²−4x+4=2(x−1)²+2。",
+        "当x=1,y=1时取最小值2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1",
+          "why": "求成单个坐标平方；总和2。"
+        },
+        {
+          "wrong": "4",
+          "why": "用了x=2,y=2(不满足约束)；最小2。"
+        }
+      ],
+      "pet": "x=y=1，平方和2最小。",
+      "check": "独立验证：配方2(x−1)²+2≥2，在(1,1)取2，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §9.8 拉格朗日乘数法（PDF p.115–124 / 书页108–117）",
+        "solutionRef": "教材条件极值",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N22",
+      "category": "综合应用",
+      "level": "L2",
+      "skill": "cubic-extrema-value",
+      "requires": [
+        "N04",
+        "N11"
+      ],
+      "type": "number",
+      "stem": "求函数f(x,y)=x³+y³−3xy的极小值。",
+      "options": [],
+      "answer": "-1",
+      "hints": [
+        "f_x=3x²−3y=0，f_y=3y²−3x=0，驻点(0,0)与(1,1)。",
+        "在(1,1)：A=6,B=−3,C=6，判别式27>0,A>0，取极小。"
+      ],
+      "solution": [
+        "由f_x=3x²−3y=0，f_y=3y²−3x=0得驻点(0,0)和(1,1)。",
+        "在(1,1)：A=6,B=−3,C=6，AC−B²=36−9=27>0,A>0，极小。",
+        "f(1,1)=1+1−3=−1。",
+        "(0,0)处二阶判别式0且为鞍点。所以极小值−1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1",
+          "why": "符号算错；1+1−3=−1。"
+        },
+        {
+          "wrong": "0",
+          "why": "取了鞍点(0,0)的函数值；极小在(1,1)为−1。"
+        }
+      ],
+      "pet": "驻点(0,0)鞍点，(1,1)极小，值1+1−3=−1。",
+      "check": "独立验证：在(1,1)判别式27>0,A=6>0取极小；附近f(1+h,1+k)展开为−1+3h²−3hk+3k²+...二次型正定，确为极小，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §9.8 二元函数极值计算（PDF p.115–124 / 书页108–117）",
+        "solutionRef": "教材二阶判别法",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N23",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "lagrange-linear-circle-unit",
+      "requires": [
+        "N13"
+      ],
+      "type": "number",
+      "stem": "求函数f(x,y)=3x+4y在约束x²+y²=1下的最大值。",
+      "options": [],
+      "answer": "5",
+      "hints": [
+        "柯西：(3x+4y)²≤(3²+4²)(x²+y²)。",
+        "最大值为√(9+16)×1。"
+      ],
+      "solution": [
+        "(3x+4y)²≤(9+16)(x²+y²)=25。",
+        "所以3x+4y≤5。",
+        "在(3/5,4/5)取到5，最大值5。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "√5",
+          "why": "漏了系数模；√(9+16)=5。"
+        },
+        {
+          "wrong": "25",
+          "why": "忘记开方；最大5。"
+        }
+      ],
+      "pet": "最大=|(3,4)|×1=5。",
+      "check": "独立验证：柯西上界5，在(3/5,4/5)满足约束且f=9/5+16/5=5，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §9.8 条件极值（PDF p.115–124 / 书页108–117）",
+        "solutionRef": "教材拉格朗日乘数法",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N24",
+      "category": "概念辨析",
+      "level": "L2",
+      "skill": "closed-region-extrema-method",
+      "requires": [
+        "N12",
+        "N18"
+      ],
+      "type": "choice",
+      "stem": "求连续函数f在有界闭区域D上的最大值和最小值时，正确做法是哪项？",
+      "options": [
+        {
+          "text": "求出D内部所有驻点处的函数值，再求边界上的最大值和最小值，最后比较这些值",
+          "why": "对：闭区域最值只可能出现在内部驻点或边界极值点。"
+        },
+        {
+          "text": "只需比较内部驻点的函数值",
+          "why": "错：边界上也可能取到最值。"
+        },
+        {
+          "text": "只需看边界",
+          "why": "错：内部驻点可能更大或更小。"
+        },
+        {
+          "text": "只需随便找几个点比较",
+          "why": "错：不能保证找到真正最值。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "闭区域的最值分内部和边界两部分。",
+        "全部候选值比较取最大最小。"
+      ],
+      "solution": [
+        "有界闭区域上连续函数必取最值。",
+        "候选点包括内部驻点以及边界上的最值点。",
+        "逐一比较，第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "只算内部驻点",
+          "why": "漏边界。"
+        },
+        {
+          "wrong": "只算边界",
+          "why": "漏内部。"
+        }
+      ],
+      "pet": "闭区域最值=内部驻点值+边界最值，全部比较。",
+      "check": "独立验证：如f=x²+y²−2x在圆盘上内部驻点−1，边界最大8，必须比较两类，第一项吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §9.8 闭区域上最值的求法（PDF p.115–124 / 书页108–117）",
+        "solutionRef": "教材最值求法",
+        "solutionMode": "依据教材方法独立辨析并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N25",
+      "category": "综合应用",
+      "level": "L3",
+      "skill": "closed-disk-nonhomogeneous-max",
+      "requires": [
+        "N12",
+        "N20"
+      ],
+      "type": "number",
+      "stem": "求f(x,y)=x²+y在闭圆盘x²+y²≤1上的最大值。",
+      "options": [],
+      "answer": "5/4",
+      "hints": [
+        "内部f_x=2x=0,f_y=1，无驻点。",
+        "边界x²+y²=1：f=(1−y²)+y，y∈[−1,1]。"
+      ],
+      "solution": [
+        "内部f_x=2x=0，f_y=1无解，内部无驻点。",
+        "边界x²=1−y²，f=1−y²+y。",
+        "这是关于y的开口向下二次函数，顶点y=1/2，f=1−1/4+1/2=5/4。",
+        "对应x=±√3/2在边界上，最大值为5/4。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1",
+          "why": "取了y=0的边界值；y=1/2更大，为5/4。"
+        },
+        {
+          "wrong": "2",
+          "why": "把x²上界1和y上界1直接相加；实际要同一点同时满足约束，最大5/4。"
+        }
+      ],
+      "pet": "边界代x²=1−y²：f=1+y−y²，顶点y=1/2值5/4。",
+      "check": "独立验证：f=1−y²+y在y=1/2取5/4，对应x=±√3/2满足约束，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §9.8 有界闭区域上的最值（PDF p.115–124 / 书页108–117）",
+        "solutionRef": "教材闭区域最值求法",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N26",
+      "category": "综合应用",
+      "level": "L3",
+      "skill": "lagrange-ellipse-product",
+      "requires": [
+        "N14",
+        "N17"
+      ],
+      "type": "number",
+      "stem": "在约束x²+4y²=4下，求f(x,y)=xy的最大值。",
+      "options": [],
+      "answer": "1",
+      "hints": [
+        "令x=2cosθ，y=sinθ，则xy=sin2θ。",
+        "或令u=x，v=2y，则u²+v²=4，2xy=uv。"
+      ],
+      "solution": [
+        "令x=2cosθ，y=sinθ，约束自动满足。",
+        "xy=2sinθcosθ=sin2θ。",
+        "sin2θ最大为1，所以xy最大值为1。",
+        "当θ=π/4即x=√2，y=√2/2时取到。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "2",
+          "why": "误按x²+y²=4处理；椭圆约束4y²使最大值1。"
+        },
+        {
+          "wrong": "1/2",
+          "why": "漏掉参数化系数2；sin2θ最大1。"
+        }
+      ],
+      "pet": "参数化x=2cosθ,y=sinθ，xy=sin2θ最大1。",
+      "check": "独立验证：u=x,v=2y满足u²+v²=4；uv最大2，而uv=2xy，所以xy最大1，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §9.8 拉格朗日乘数法与椭圆约束（PDF p.115–124 / 书页108–117）",
+        "solutionRef": "教材条件极值",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N27",
+      "category": "综合应用",
+      "level": "L3",
+      "skill": "region-distance-origin",
+      "requires": [
+        "N21"
+      ],
+      "type": "number",
+      "stem": "在区域x+y≥1中，求f(x,y)=x²+y²的最小值。",
+      "options": [],
+      "answer": "1/2",
+      "hints": [
+        "最优点在边界x+y=1上（原点不满足约束）。",
+        "用N21方法求x+y=1时x²+y²的最小值。"
+      ],
+      "solution": [
+        "区域边界为x+y=1，原点一侧不满足。",
+        "在边界上y=1−x，f=x²+(1−x)²=2(x−1/2)²+1/2。",
+        "最小在x=y=1/2，f=1/2。",
+        "区域内其他点离原点更远，所以最小值为1/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1",
+          "why": "忘记除以2；x²+y²=1/4+1/4=1/2。"
+        },
+        {
+          "wrong": "0",
+          "why": "原点(0,0)不满足x+y≥1；最小1/2。"
+        }
+      ],
+      "pet": "边界x+y=1上最近点是(1/2,1/2)，平方和1/2。",
+      "check": "独立验证：由(x+y)²≤2(x²+y²)，且x+y≥1，得x²+y²≥1/2，在(1/2,1/2)取到，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §9.8 区域上的最值（PDF p.115–124 / 书页108–117）",
+        "solutionRef": "教材条件极值与最值",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    }
+  ]
+}

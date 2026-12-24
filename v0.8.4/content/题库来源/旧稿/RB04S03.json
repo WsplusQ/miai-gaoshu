@@ -1,0 +1,49 @@
+{
+  "sectionId": "4.3",
+  "questions": [
+    {
+      "id": "mx-c04-s03-01",
+      "type": "number",
+      "stem": "在 x>0 上，∫x^4 ln x dx=x^5(A ln x+B)+C，求 B。",
+      "options": [],
+      "answer": "-1/25",
+      "origin": "练习场同 ID，采用在用版本",
+      "details": {
+        "id": "mx-c04-s03-01",
+        "sectionId": "4.3",
+        "skillId": "parts-log",
+        "role": "基础题",
+        "level": 1,
+        "kind": "numeric",
+        "prompt": "在 x>0 上，∫x^4 ln x dx=x^5(A ln x+B)+C，求 B。",
+        "answer": {
+          "type": "number",
+          "value": "-1/25"
+        },
+        "hints": [
+          "哪个因子求导后会变简单？",
+          "令 u=ln x，dv=x^4 dx。"
+        ],
+        "solution": [
+          "此时 du=dx/x，v=x^5/5。分部积分给出 x^5 ln x/5 减去 ∫x^4 dx/5。",
+          "余下的积分是 x^5/25，所以 B=-1/25。",
+          "自查：对结果求导，不含 ln x 的两项必须抵消，故 B 应为负。"
+        ],
+        "commonErrors": [
+          {
+            "wrong": "把减号丢掉",
+            "why": "对结果求导，不含 ln x 的两项必须抵消，故 B 应为负。"
+          }
+        ],
+        "source": {
+          "type": "original",
+          "ref": "咪爱高数 · 离线规则 v1 · B04 · parts-log · k=4",
+          "url": "",
+          "verified": false
+        },
+        "work": "u=\\ln x,\\ dv=x^{4}dx\\Rightarrow v=\\frac{x^{5}}{5};\\quad \\int x^{4}\\ln x\\,dx=\\frac{x^{5}}{5}\\ln x-\\frac{1}{5}\\int x^{4}\\,dx=\\frac{x^{5}}{5}\\ln x-\\frac{x^{5}}{25}+C;\\quad B=-\\frac{1}{25}=-\\frac{1}{25}",
+        "key": "4.3:arena-mx-c04-s03-01"
+      }
+    }
+  ]
+}

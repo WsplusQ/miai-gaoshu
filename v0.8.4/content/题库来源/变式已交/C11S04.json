@@ -1,0 +1,1267 @@
+{
+  "sectionId": "11.4",
+  "methods": [
+    {
+      "id": "M01",
+      "skill": "plane-area",
+      "source": "平面片面积；正投影计算及面积元。",
+      "boundary": "第一类曲面积分不依赖定向；图形曲面面积元含√(1+z_x²+z_y²)。"
+    },
+    {
+      "id": "M02",
+      "skill": "cone-area",
+      "source": "圆锥面曲面积分；正投影计算及面积元。",
+      "boundary": "第一类曲面积分不依赖定向；图形曲面面积元含√(1+z_x²+z_y²)。"
+    },
+    {
+      "id": "M03",
+      "skill": "graph-density",
+      "source": "图形曲面密度积分；正投影计算及面积元。",
+      "boundary": "第一类曲面积分不依赖定向；图形曲面面积元含√(1+z_x²+z_y²)。"
+    },
+    {
+      "id": "M04",
+      "skill": "cylinder-area",
+      "source": "圆柱侧面积；正投影计算及面积元。",
+      "boundary": "第一类曲面积分不依赖定向；图形曲面面积元含√(1+z_x²+z_y²)。"
+    },
+    {
+      "id": "M05",
+      "skill": "sphere-cap",
+      "source": "球冠面积；正投影计算及面积元。",
+      "boundary": "第一类曲面积分不依赖定向；图形曲面面积元含√(1+z_x²+z_y²)。"
+    },
+    {
+      "id": "M06",
+      "skill": "plane-moment",
+      "source": "平面片线性密度；正投影计算及面积元。",
+      "boundary": "第一类曲面积分不依赖定向；图形曲面面积元含√(1+z_x²+z_y²)。"
+    }
+  ],
+  "variants": [
+    {
+      "id": "11.4:M01:V01",
+      "parentId": "M01",
+      "slot": 1,
+      "params": {
+        "a": 1,
+        "b": 2
+      },
+      "skill": "plane-area",
+      "type": "number",
+      "stem": "平面 z=1x+2y 在[0,1]×[0,1]上的面积为S，求S²。",
+      "options": [],
+      "answer": "6",
+      "hints": [
+        "面积元为√(1+a²+b²)dxdy。",
+        "投影正方形面积为1，故先求S再平方。"
+      ],
+      "solution": [
+        "S=√(1+a²+b²)。",
+        "S²=6。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "5",
+          "why": "漏掉面积元中的常数1。"
+        },
+        {
+          "wrong": "12",
+          "why": "将面积平方后又多乘2。"
+        }
+      ],
+      "pet": "第一类曲面积分用面积元，不受曲面定向影响。",
+      "check": "独立复算：平面法向量长度平方为1+a²+b²，投影面积为1。"
+    },
+    {
+      "id": "11.4:M01:V02",
+      "parentId": "M01",
+      "slot": 2,
+      "params": {
+        "a": 2,
+        "b": 3
+      },
+      "skill": "plane-area",
+      "type": "number",
+      "stem": "平面 z=2x+3y 在[0,1]×[0,1]上的面积为S，求S²。",
+      "options": [],
+      "answer": "14",
+      "hints": [
+        "面积元为√(1+a²+b²)dxdy。",
+        "投影正方形面积为1，故先求S再平方。"
+      ],
+      "solution": [
+        "S=√(1+a²+b²)。",
+        "S²=14。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "13",
+          "why": "漏掉面积元中的常数1。"
+        },
+        {
+          "wrong": "28",
+          "why": "将面积平方后又多乘2。"
+        }
+      ],
+      "pet": "第一类曲面积分用面积元，不受曲面定向影响。",
+      "check": "独立复算：平面法向量长度平方为1+a²+b²，投影面积为1。"
+    },
+    {
+      "id": "11.4:M01:V03",
+      "parentId": "M01",
+      "slot": 3,
+      "params": {
+        "a": 3,
+        "b": 1
+      },
+      "skill": "plane-area",
+      "type": "number",
+      "stem": "平面 z=3x+1y 在[0,1]×[0,1]上的面积为S，求S²。",
+      "options": [],
+      "answer": "11",
+      "hints": [
+        "面积元为√(1+a²+b²)dxdy。",
+        "投影正方形面积为1，故先求S再平方。"
+      ],
+      "solution": [
+        "S=√(1+a²+b²)。",
+        "S²=11。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "10",
+          "why": "漏掉面积元中的常数1。"
+        },
+        {
+          "wrong": "22",
+          "why": "将面积平方后又多乘2。"
+        }
+      ],
+      "pet": "第一类曲面积分用面积元，不受曲面定向影响。",
+      "check": "独立复算：平面法向量长度平方为1+a²+b²，投影面积为1。"
+    },
+    {
+      "id": "11.4:M01:V04",
+      "parentId": "M01",
+      "slot": 4,
+      "params": {
+        "a": 4,
+        "b": 2
+      },
+      "skill": "plane-area",
+      "type": "number",
+      "stem": "平面 z=4x+2y 在[0,1]×[0,1]上的面积为S，求S²。",
+      "options": [],
+      "answer": "21",
+      "hints": [
+        "面积元为√(1+a²+b²)dxdy。",
+        "投影正方形面积为1，故先求S再平方。"
+      ],
+      "solution": [
+        "S=√(1+a²+b²)。",
+        "S²=21。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "20",
+          "why": "漏掉面积元中的常数1。"
+        },
+        {
+          "wrong": "42",
+          "why": "将面积平方后又多乘2。"
+        }
+      ],
+      "pet": "第一类曲面积分用面积元，不受曲面定向影响。",
+      "check": "独立复算：平面法向量长度平方为1+a²+b²，投影面积为1。"
+    },
+    {
+      "id": "11.4:M01:V05",
+      "parentId": "M01",
+      "slot": 5,
+      "params": {
+        "a": 5,
+        "b": 3
+      },
+      "skill": "plane-area",
+      "type": "number",
+      "stem": "平面 z=5x+3y 在[0,1]×[0,1]上的面积为S，求S²。",
+      "options": [],
+      "answer": "35",
+      "hints": [
+        "面积元为√(1+a²+b²)dxdy。",
+        "投影正方形面积为1，故先求S再平方。"
+      ],
+      "solution": [
+        "S=√(1+a²+b²)。",
+        "S²=35。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "34",
+          "why": "漏掉面积元中的常数1。"
+        },
+        {
+          "wrong": "70",
+          "why": "将面积平方后又多乘2。"
+        }
+      ],
+      "pet": "第一类曲面积分用面积元，不受曲面定向影响。",
+      "check": "独立复算：平面法向量长度平方为1+a²+b²，投影面积为1。"
+    },
+    {
+      "id": "11.4:M01:V06",
+      "parentId": "M01",
+      "slot": 6,
+      "params": {
+        "a": 6,
+        "b": 1
+      },
+      "skill": "plane-area",
+      "type": "number",
+      "stem": "平面 z=6x+1y 在[0,1]×[0,1]上的面积为S，求S²。",
+      "options": [],
+      "answer": "38",
+      "hints": [
+        "面积元为√(1+a²+b²)dxdy。",
+        "投影正方形面积为1，故先求S再平方。"
+      ],
+      "solution": [
+        "S=√(1+a²+b²)。",
+        "S²=38。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "37",
+          "why": "漏掉面积元中的常数1。"
+        },
+        {
+          "wrong": "76",
+          "why": "将面积平方后又多乘2。"
+        }
+      ],
+      "pet": "第一类曲面积分用面积元，不受曲面定向影响。",
+      "check": "独立复算：平面法向量长度平方为1+a²+b²，投影面积为1。"
+    },
+    {
+      "id": "11.4:M02:V01",
+      "parentId": "M02",
+      "slot": 1,
+      "params": {
+        "a": 1,
+        "b": 2
+      },
+      "skill": "cone-area",
+      "type": "number",
+      "stem": "圆锥 z=r，0≤z≤1，求∬_Σ z dS/(π√21)。",
+      "options": [],
+      "answer": "2/3",
+      "hints": [
+        "圆锥参数化面积元为√2 r dr dθ。",
+        "被积z=r。"
+      ],
+      "solution": [
+        "积分=2π√2∫₀ᵃr²dr=2π√2a³/3。",
+        "归一化结果=2a²/3=2/3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/4",
+          "why": "径向积分结果少一半。"
+        },
+        {
+          "wrong": "1",
+          "why": "错误地遗漏圆周角积分。"
+        }
+      ],
+      "pet": "第一类曲面积分用面积元，不受曲面定向影响。",
+      "check": "独立复算：参数化(r cosθ,r sinθ,r)，面积元√2r dr dθ。"
+    },
+    {
+      "id": "11.4:M02:V02",
+      "parentId": "M02",
+      "slot": 2,
+      "params": {
+        "a": 2,
+        "b": 3
+      },
+      "skill": "cone-area",
+      "type": "number",
+      "stem": "圆锥 z=r，0≤z≤2，求∬_Σ z dS/(π√22)。",
+      "options": [],
+      "answer": "8/3",
+      "hints": [
+        "圆锥参数化面积元为√2 r dr dθ。",
+        "被积z=r。"
+      ],
+      "solution": [
+        "积分=2π√2∫₀ᵃr²dr=2π√2a³/3。",
+        "归一化结果=2a²/3=8/3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1",
+          "why": "径向积分结果少一半。"
+        },
+        {
+          "wrong": "4",
+          "why": "错误地遗漏圆周角积分。"
+        }
+      ],
+      "pet": "第一类曲面积分用面积元，不受曲面定向影响。",
+      "check": "独立复算：参数化(r cosθ,r sinθ,r)，面积元√2r dr dθ。"
+    },
+    {
+      "id": "11.4:M02:V03",
+      "parentId": "M02",
+      "slot": 3,
+      "params": {
+        "a": 3,
+        "b": 1
+      },
+      "skill": "cone-area",
+      "type": "number",
+      "stem": "圆锥 z=r，0≤z≤3，求∬_Σ z dS/(π√23)。",
+      "options": [],
+      "answer": "6",
+      "hints": [
+        "圆锥参数化面积元为√2 r dr dθ。",
+        "被积z=r。"
+      ],
+      "solution": [
+        "积分=2π√2∫₀ᵃr²dr=2π√2a³/3。",
+        "归一化结果=2a²/3=6。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "9/4",
+          "why": "径向积分结果少一半。"
+        },
+        {
+          "wrong": "9",
+          "why": "错误地遗漏圆周角积分。"
+        }
+      ],
+      "pet": "第一类曲面积分用面积元，不受曲面定向影响。",
+      "check": "独立复算：参数化(r cosθ,r sinθ,r)，面积元√2r dr dθ。"
+    },
+    {
+      "id": "11.4:M02:V04",
+      "parentId": "M02",
+      "slot": 4,
+      "params": {
+        "a": 4,
+        "b": 2
+      },
+      "skill": "cone-area",
+      "type": "number",
+      "stem": "圆锥 z=r，0≤z≤4，求∬_Σ z dS/(π√24)。",
+      "options": [],
+      "answer": "32/3",
+      "hints": [
+        "圆锥参数化面积元为√2 r dr dθ。",
+        "被积z=r。"
+      ],
+      "solution": [
+        "积分=2π√2∫₀ᵃr²dr=2π√2a³/3。",
+        "归一化结果=2a²/3=32/3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "4",
+          "why": "径向积分结果少一半。"
+        },
+        {
+          "wrong": "16",
+          "why": "错误地遗漏圆周角积分。"
+        }
+      ],
+      "pet": "第一类曲面积分用面积元，不受曲面定向影响。",
+      "check": "独立复算：参数化(r cosθ,r sinθ,r)，面积元√2r dr dθ。"
+    },
+    {
+      "id": "11.4:M02:V05",
+      "parentId": "M02",
+      "slot": 5,
+      "params": {
+        "a": 5,
+        "b": 3
+      },
+      "skill": "cone-area",
+      "type": "number",
+      "stem": "圆锥 z=r，0≤z≤5，求∬_Σ z dS/(π√25)。",
+      "options": [],
+      "answer": "50/3",
+      "hints": [
+        "圆锥参数化面积元为√2 r dr dθ。",
+        "被积z=r。"
+      ],
+      "solution": [
+        "积分=2π√2∫₀ᵃr²dr=2π√2a³/3。",
+        "归一化结果=2a²/3=50/3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "25/4",
+          "why": "径向积分结果少一半。"
+        },
+        {
+          "wrong": "25",
+          "why": "错误地遗漏圆周角积分。"
+        }
+      ],
+      "pet": "第一类曲面积分用面积元，不受曲面定向影响。",
+      "check": "独立复算：参数化(r cosθ,r sinθ,r)，面积元√2r dr dθ。"
+    },
+    {
+      "id": "11.4:M02:V06",
+      "parentId": "M02",
+      "slot": 6,
+      "params": {
+        "a": 6,
+        "b": 1
+      },
+      "skill": "cone-area",
+      "type": "number",
+      "stem": "圆锥 z=r，0≤z≤6，求∬_Σ z dS/(π√26)。",
+      "options": [],
+      "answer": "24",
+      "hints": [
+        "圆锥参数化面积元为√2 r dr dθ。",
+        "被积z=r。"
+      ],
+      "solution": [
+        "积分=2π√2∫₀ᵃr²dr=2π√2a³/3。",
+        "归一化结果=2a²/3=24。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "9",
+          "why": "径向积分结果少一半。"
+        },
+        {
+          "wrong": "36",
+          "why": "错误地遗漏圆周角积分。"
+        }
+      ],
+      "pet": "第一类曲面积分用面积元，不受曲面定向影响。",
+      "check": "独立复算：参数化(r cosθ,r sinθ,r)，面积元√2r dr dθ。"
+    },
+    {
+      "id": "11.4:M03:V01",
+      "parentId": "M03",
+      "slot": 1,
+      "params": {
+        "a": 1,
+        "b": 2
+      },
+      "skill": "graph-density",
+      "type": "number",
+      "stem": "曲面 z=1x，(x,y)∈[0,2]×[0,1]，求∬_S1 dS / √(1+1²)。",
+      "options": [],
+      "answer": "2",
+      "hints": [
+        "曲面面积元√(1+a²)dxdy。",
+        "投影矩形面积b。"
+      ],
+      "solution": [
+        "面积=√(1+a²)·b。",
+        "归一化得2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1",
+          "why": "漏掉一半投影宽度。"
+        },
+        {
+          "wrong": "3",
+          "why": "把边长求和代替面积。"
+        }
+      ],
+      "pet": "第一类曲面积分用面积元，不受曲面定向影响。",
+      "check": "独立复算：斜平面每单位投影面积放大√(1+a²)。"
+    },
+    {
+      "id": "11.4:M03:V02",
+      "parentId": "M03",
+      "slot": 2,
+      "params": {
+        "a": 2,
+        "b": 3
+      },
+      "skill": "graph-density",
+      "type": "number",
+      "stem": "曲面 z=2x，(x,y)∈[0,3]×[0,1]，求∬_S1 dS / √(1+2²)。",
+      "options": [],
+      "answer": "3",
+      "hints": [
+        "曲面面积元√(1+a²)dxdy。",
+        "投影矩形面积b。"
+      ],
+      "solution": [
+        "面积=√(1+a²)·b。",
+        "归一化得3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "3/2",
+          "why": "漏掉一半投影宽度。"
+        },
+        {
+          "wrong": "4",
+          "why": "把边长求和代替面积。"
+        }
+      ],
+      "pet": "第一类曲面积分用面积元，不受曲面定向影响。",
+      "check": "独立复算：斜平面每单位投影面积放大√(1+a²)。"
+    },
+    {
+      "id": "11.4:M03:V03",
+      "parentId": "M03",
+      "slot": 3,
+      "params": {
+        "a": 3,
+        "b": 1
+      },
+      "skill": "graph-density",
+      "type": "number",
+      "stem": "曲面 z=3x，(x,y)∈[0,1]×[0,1]，求∬_S1 dS / √(1+3²)。",
+      "options": [],
+      "answer": "1",
+      "hints": [
+        "曲面面积元√(1+a²)dxdy。",
+        "投影矩形面积b。"
+      ],
+      "solution": [
+        "面积=√(1+a²)·b。",
+        "归一化得1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/2",
+          "why": "漏掉一半投影宽度。"
+        },
+        {
+          "wrong": "2",
+          "why": "把边长求和代替面积。"
+        }
+      ],
+      "pet": "第一类曲面积分用面积元，不受曲面定向影响。",
+      "check": "独立复算：斜平面每单位投影面积放大√(1+a²)。"
+    },
+    {
+      "id": "11.4:M03:V04",
+      "parentId": "M03",
+      "slot": 4,
+      "params": {
+        "a": 4,
+        "b": 2
+      },
+      "skill": "graph-density",
+      "type": "number",
+      "stem": "曲面 z=4x，(x,y)∈[0,2]×[0,1]，求∬_S1 dS / √(1+4²)。",
+      "options": [],
+      "answer": "2",
+      "hints": [
+        "曲面面积元√(1+a²)dxdy。",
+        "投影矩形面积b。"
+      ],
+      "solution": [
+        "面积=√(1+a²)·b。",
+        "归一化得2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1",
+          "why": "漏掉一半投影宽度。"
+        },
+        {
+          "wrong": "3",
+          "why": "把边长求和代替面积。"
+        }
+      ],
+      "pet": "第一类曲面积分用面积元，不受曲面定向影响。",
+      "check": "独立复算：斜平面每单位投影面积放大√(1+a²)。"
+    },
+    {
+      "id": "11.4:M03:V05",
+      "parentId": "M03",
+      "slot": 5,
+      "params": {
+        "a": 5,
+        "b": 3
+      },
+      "skill": "graph-density",
+      "type": "number",
+      "stem": "曲面 z=5x，(x,y)∈[0,3]×[0,1]，求∬_S1 dS / √(1+5²)。",
+      "options": [],
+      "answer": "3",
+      "hints": [
+        "曲面面积元√(1+a²)dxdy。",
+        "投影矩形面积b。"
+      ],
+      "solution": [
+        "面积=√(1+a²)·b。",
+        "归一化得3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "3/2",
+          "why": "漏掉一半投影宽度。"
+        },
+        {
+          "wrong": "4",
+          "why": "把边长求和代替面积。"
+        }
+      ],
+      "pet": "第一类曲面积分用面积元，不受曲面定向影响。",
+      "check": "独立复算：斜平面每单位投影面积放大√(1+a²)。"
+    },
+    {
+      "id": "11.4:M03:V06",
+      "parentId": "M03",
+      "slot": 6,
+      "params": {
+        "a": 6,
+        "b": 1
+      },
+      "skill": "graph-density",
+      "type": "number",
+      "stem": "曲面 z=6x，(x,y)∈[0,1]×[0,1]，求∬_S1 dS / √(1+6²)。",
+      "options": [],
+      "answer": "1",
+      "hints": [
+        "曲面面积元√(1+a²)dxdy。",
+        "投影矩形面积b。"
+      ],
+      "solution": [
+        "面积=√(1+a²)·b。",
+        "归一化得1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/2",
+          "why": "漏掉一半投影宽度。"
+        },
+        {
+          "wrong": "2",
+          "why": "把边长求和代替面积。"
+        }
+      ],
+      "pet": "第一类曲面积分用面积元，不受曲面定向影响。",
+      "check": "独立复算：斜平面每单位投影面积放大√(1+a²)。"
+    },
+    {
+      "id": "11.4:M04:V01",
+      "parentId": "M04",
+      "slot": 1,
+      "params": {
+        "a": 1,
+        "b": 2
+      },
+      "skill": "cylinder-area",
+      "type": "number",
+      "stem": "圆柱 x²+y²=1，0≤z≤2 的侧面积除以2π，求值。",
+      "options": [],
+      "answer": "2",
+      "hints": [
+        "侧面积=底面周长×高。",
+        "圆周长2πa。"
+      ],
+      "solution": [
+        "A=2πa·b。",
+        "A/(2π)=ab=2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1",
+          "why": "漏掉周长的一半。"
+        },
+        {
+          "wrong": "3",
+          "why": "把半径和高度相加。"
+        }
+      ],
+      "pet": "第一类曲面积分用面积元，不受曲面定向影响。",
+      "check": "独立复算：柱侧展开为宽2πa、高b的矩形。"
+    },
+    {
+      "id": "11.4:M04:V02",
+      "parentId": "M04",
+      "slot": 2,
+      "params": {
+        "a": 2,
+        "b": 3
+      },
+      "skill": "cylinder-area",
+      "type": "number",
+      "stem": "圆柱 x²+y²=4，0≤z≤3 的侧面积除以2π，求值。",
+      "options": [],
+      "answer": "6",
+      "hints": [
+        "侧面积=底面周长×高。",
+        "圆周长2πa。"
+      ],
+      "solution": [
+        "A=2πa·b。",
+        "A/(2π)=ab=6。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "3",
+          "why": "漏掉周长的一半。"
+        },
+        {
+          "wrong": "5",
+          "why": "把半径和高度相加。"
+        }
+      ],
+      "pet": "第一类曲面积分用面积元，不受曲面定向影响。",
+      "check": "独立复算：柱侧展开为宽2πa、高b的矩形。"
+    },
+    {
+      "id": "11.4:M04:V03",
+      "parentId": "M04",
+      "slot": 3,
+      "params": {
+        "a": 3,
+        "b": 1
+      },
+      "skill": "cylinder-area",
+      "type": "number",
+      "stem": "圆柱 x²+y²=9，0≤z≤1 的侧面积除以2π，求值。",
+      "options": [],
+      "answer": "3",
+      "hints": [
+        "侧面积=底面周长×高。",
+        "圆周长2πa。"
+      ],
+      "solution": [
+        "A=2πa·b。",
+        "A/(2π)=ab=3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "3/2",
+          "why": "漏掉周长的一半。"
+        },
+        {
+          "wrong": "4",
+          "why": "把半径和高度相加。"
+        }
+      ],
+      "pet": "第一类曲面积分用面积元，不受曲面定向影响。",
+      "check": "独立复算：柱侧展开为宽2πa、高b的矩形。"
+    },
+    {
+      "id": "11.4:M04:V04",
+      "parentId": "M04",
+      "slot": 4,
+      "params": {
+        "a": 4,
+        "b": 2
+      },
+      "skill": "cylinder-area",
+      "type": "number",
+      "stem": "圆柱 x²+y²=16，0≤z≤2 的侧面积除以2π，求值。",
+      "options": [],
+      "answer": "8",
+      "hints": [
+        "侧面积=底面周长×高。",
+        "圆周长2πa。"
+      ],
+      "solution": [
+        "A=2πa·b。",
+        "A/(2π)=ab=8。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "4",
+          "why": "漏掉周长的一半。"
+        },
+        {
+          "wrong": "6",
+          "why": "把半径和高度相加。"
+        }
+      ],
+      "pet": "第一类曲面积分用面积元，不受曲面定向影响。",
+      "check": "独立复算：柱侧展开为宽2πa、高b的矩形。"
+    },
+    {
+      "id": "11.4:M04:V05",
+      "parentId": "M04",
+      "slot": 5,
+      "params": {
+        "a": 5,
+        "b": 3
+      },
+      "skill": "cylinder-area",
+      "type": "number",
+      "stem": "圆柱 x²+y²=25，0≤z≤3 的侧面积除以2π，求值。",
+      "options": [],
+      "answer": "15",
+      "hints": [
+        "侧面积=底面周长×高。",
+        "圆周长2πa。"
+      ],
+      "solution": [
+        "A=2πa·b。",
+        "A/(2π)=ab=15。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "15/2",
+          "why": "漏掉周长的一半。"
+        },
+        {
+          "wrong": "8",
+          "why": "把半径和高度相加。"
+        }
+      ],
+      "pet": "第一类曲面积分用面积元，不受曲面定向影响。",
+      "check": "独立复算：柱侧展开为宽2πa、高b的矩形。"
+    },
+    {
+      "id": "11.4:M04:V06",
+      "parentId": "M04",
+      "slot": 6,
+      "params": {
+        "a": 6,
+        "b": 1
+      },
+      "skill": "cylinder-area",
+      "type": "number",
+      "stem": "圆柱 x²+y²=36，0≤z≤1 的侧面积除以2π，求值。",
+      "options": [],
+      "answer": "6",
+      "hints": [
+        "侧面积=底面周长×高。",
+        "圆周长2πa。"
+      ],
+      "solution": [
+        "A=2πa·b。",
+        "A/(2π)=ab=6。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "3",
+          "why": "漏掉周长的一半。"
+        },
+        {
+          "wrong": "7",
+          "why": "把半径和高度相加。"
+        }
+      ],
+      "pet": "第一类曲面积分用面积元，不受曲面定向影响。",
+      "check": "独立复算：柱侧展开为宽2πa、高b的矩形。"
+    },
+    {
+      "id": "11.4:M05:V01",
+      "parentId": "M05",
+      "slot": 1,
+      "params": {
+        "a": 1,
+        "b": 2
+      },
+      "skill": "sphere-cap",
+      "type": "number",
+      "stem": "球半径R=3的顶部球冠高度h=1，求面积/2π。",
+      "options": [],
+      "answer": "3",
+      "hints": [
+        "球冠面积为2πRh。",
+        "R=a+b，h=a。"
+      ],
+      "solution": [
+        "A=2π(3)1。",
+        "A/(2π)=3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "3/2",
+          "why": "只取半个球冠面积。"
+        },
+        {
+          "wrong": "4",
+          "why": "把球冠系数多加1。"
+        }
+      ],
+      "pet": "第一类曲面积分用面积元，不受曲面定向影响。",
+      "check": "独立复算：球带面积公式A=2πRh。"
+    },
+    {
+      "id": "11.4:M05:V02",
+      "parentId": "M05",
+      "slot": 2,
+      "params": {
+        "a": 2,
+        "b": 3
+      },
+      "skill": "sphere-cap",
+      "type": "number",
+      "stem": "球半径R=5的顶部球冠高度h=2，求面积/2π。",
+      "options": [],
+      "answer": "10",
+      "hints": [
+        "球冠面积为2πRh。",
+        "R=a+b，h=a。"
+      ],
+      "solution": [
+        "A=2π(5)2。",
+        "A/(2π)=10。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "5",
+          "why": "只取半个球冠面积。"
+        },
+        {
+          "wrong": "11",
+          "why": "把球冠系数多加1。"
+        }
+      ],
+      "pet": "第一类曲面积分用面积元，不受曲面定向影响。",
+      "check": "独立复算：球带面积公式A=2πRh。"
+    },
+    {
+      "id": "11.4:M05:V03",
+      "parentId": "M05",
+      "slot": 3,
+      "params": {
+        "a": 3,
+        "b": 1
+      },
+      "skill": "sphere-cap",
+      "type": "number",
+      "stem": "球半径R=4的顶部球冠高度h=3，求面积/2π。",
+      "options": [],
+      "answer": "12",
+      "hints": [
+        "球冠面积为2πRh。",
+        "R=a+b，h=a。"
+      ],
+      "solution": [
+        "A=2π(4)3。",
+        "A/(2π)=12。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "6",
+          "why": "只取半个球冠面积。"
+        },
+        {
+          "wrong": "13",
+          "why": "把球冠系数多加1。"
+        }
+      ],
+      "pet": "第一类曲面积分用面积元，不受曲面定向影响。",
+      "check": "独立复算：球带面积公式A=2πRh。"
+    },
+    {
+      "id": "11.4:M05:V04",
+      "parentId": "M05",
+      "slot": 4,
+      "params": {
+        "a": 4,
+        "b": 2
+      },
+      "skill": "sphere-cap",
+      "type": "number",
+      "stem": "球半径R=6的顶部球冠高度h=4，求面积/2π。",
+      "options": [],
+      "answer": "24",
+      "hints": [
+        "球冠面积为2πRh。",
+        "R=a+b，h=a。"
+      ],
+      "solution": [
+        "A=2π(6)4。",
+        "A/(2π)=24。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "12",
+          "why": "只取半个球冠面积。"
+        },
+        {
+          "wrong": "25",
+          "why": "把球冠系数多加1。"
+        }
+      ],
+      "pet": "第一类曲面积分用面积元，不受曲面定向影响。",
+      "check": "独立复算：球带面积公式A=2πRh。"
+    },
+    {
+      "id": "11.4:M05:V05",
+      "parentId": "M05",
+      "slot": 5,
+      "params": {
+        "a": 5,
+        "b": 3
+      },
+      "skill": "sphere-cap",
+      "type": "number",
+      "stem": "球半径R=8的顶部球冠高度h=5，求面积/2π。",
+      "options": [],
+      "answer": "40",
+      "hints": [
+        "球冠面积为2πRh。",
+        "R=a+b，h=a。"
+      ],
+      "solution": [
+        "A=2π(8)5。",
+        "A/(2π)=40。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "20",
+          "why": "只取半个球冠面积。"
+        },
+        {
+          "wrong": "41",
+          "why": "把球冠系数多加1。"
+        }
+      ],
+      "pet": "第一类曲面积分用面积元，不受曲面定向影响。",
+      "check": "独立复算：球带面积公式A=2πRh。"
+    },
+    {
+      "id": "11.4:M05:V06",
+      "parentId": "M05",
+      "slot": 6,
+      "params": {
+        "a": 6,
+        "b": 1
+      },
+      "skill": "sphere-cap",
+      "type": "number",
+      "stem": "球半径R=7的顶部球冠高度h=6，求面积/2π。",
+      "options": [],
+      "answer": "42",
+      "hints": [
+        "球冠面积为2πRh。",
+        "R=a+b，h=a。"
+      ],
+      "solution": [
+        "A=2π(7)6。",
+        "A/(2π)=42。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "21",
+          "why": "只取半个球冠面积。"
+        },
+        {
+          "wrong": "43",
+          "why": "把球冠系数多加1。"
+        }
+      ],
+      "pet": "第一类曲面积分用面积元，不受曲面定向影响。",
+      "check": "独立复算：球带面积公式A=2πRh。"
+    },
+    {
+      "id": "11.4:M06:V01",
+      "parentId": "M06",
+      "slot": 1,
+      "params": {
+        "a": 1,
+        "b": 2
+      },
+      "skill": "plane-moment",
+      "type": "number",
+      "stem": "平面 z=1x，在0≤x≤2,0≤y≤1的曲面片上，密度ρ=x，求质量/√(1+1²)。",
+      "options": [],
+      "answer": "2",
+      "hints": [
+        "曲面面积元√(1+a²)dxdy。",
+        "归一化后质量为∫₀ᵇx dx。"
+      ],
+      "solution": [
+        "M/√(1+a²)=∫₀¹dy∫₀ᵇx dx。",
+        "结果=2,1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "4",
+          "why": "把密度取终点值。"
+        },
+        {
+          "wrong": "4/3",
+          "why": "一次幂积分分母错写3。"
+        }
+      ],
+      "pet": "第一类曲面积分用面积元，不受曲面定向影响。",
+      "check": "独立复算：斜平面面积因子约去后直接积投影密度。"
+    },
+    {
+      "id": "11.4:M06:V02",
+      "parentId": "M06",
+      "slot": 2,
+      "params": {
+        "a": 2,
+        "b": 3
+      },
+      "skill": "plane-moment",
+      "type": "number",
+      "stem": "平面 z=2x，在0≤x≤3,0≤y≤1的曲面片上，密度ρ=x，求质量/√(1+2²)。",
+      "options": [],
+      "answer": "9/2",
+      "hints": [
+        "曲面面积元√(1+a²)dxdy。",
+        "归一化后质量为∫₀ᵇx dx。"
+      ],
+      "solution": [
+        "M/√(1+a²)=∫₀¹dy∫₀ᵇx dx。",
+        "结果=9,2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "9",
+          "why": "把密度取终点值。"
+        },
+        {
+          "wrong": "3",
+          "why": "一次幂积分分母错写3。"
+        }
+      ],
+      "pet": "第一类曲面积分用面积元，不受曲面定向影响。",
+      "check": "独立复算：斜平面面积因子约去后直接积投影密度。"
+    },
+    {
+      "id": "11.4:M06:V03",
+      "parentId": "M06",
+      "slot": 3,
+      "params": {
+        "a": 3,
+        "b": 1
+      },
+      "skill": "plane-moment",
+      "type": "number",
+      "stem": "平面 z=3x，在0≤x≤1,0≤y≤1的曲面片上，密度ρ=x，求质量/√(1+3²)。",
+      "options": [],
+      "answer": "1/2",
+      "hints": [
+        "曲面面积元√(1+a²)dxdy。",
+        "归一化后质量为∫₀ᵇx dx。"
+      ],
+      "solution": [
+        "M/√(1+a²)=∫₀¹dy∫₀ᵇx dx。",
+        "结果=1,2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1",
+          "why": "把密度取终点值。"
+        },
+        {
+          "wrong": "1/3",
+          "why": "一次幂积分分母错写3。"
+        }
+      ],
+      "pet": "第一类曲面积分用面积元，不受曲面定向影响。",
+      "check": "独立复算：斜平面面积因子约去后直接积投影密度。"
+    },
+    {
+      "id": "11.4:M06:V04",
+      "parentId": "M06",
+      "slot": 4,
+      "params": {
+        "a": 4,
+        "b": 2
+      },
+      "skill": "plane-moment",
+      "type": "number",
+      "stem": "平面 z=4x，在0≤x≤2,0≤y≤1的曲面片上，密度ρ=x，求质量/√(1+4²)。",
+      "options": [],
+      "answer": "2",
+      "hints": [
+        "曲面面积元√(1+a²)dxdy。",
+        "归一化后质量为∫₀ᵇx dx。"
+      ],
+      "solution": [
+        "M/√(1+a²)=∫₀¹dy∫₀ᵇx dx。",
+        "结果=2,1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "4",
+          "why": "把密度取终点值。"
+        },
+        {
+          "wrong": "4/3",
+          "why": "一次幂积分分母错写3。"
+        }
+      ],
+      "pet": "第一类曲面积分用面积元，不受曲面定向影响。",
+      "check": "独立复算：斜平面面积因子约去后直接积投影密度。"
+    },
+    {
+      "id": "11.4:M06:V05",
+      "parentId": "M06",
+      "slot": 5,
+      "params": {
+        "a": 5,
+        "b": 3
+      },
+      "skill": "plane-moment",
+      "type": "number",
+      "stem": "平面 z=5x，在0≤x≤3,0≤y≤1的曲面片上，密度ρ=x，求质量/√(1+5²)。",
+      "options": [],
+      "answer": "9/2",
+      "hints": [
+        "曲面面积元√(1+a²)dxdy。",
+        "归一化后质量为∫₀ᵇx dx。"
+      ],
+      "solution": [
+        "M/√(1+a²)=∫₀¹dy∫₀ᵇx dx。",
+        "结果=9,2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "9",
+          "why": "把密度取终点值。"
+        },
+        {
+          "wrong": "3",
+          "why": "一次幂积分分母错写3。"
+        }
+      ],
+      "pet": "第一类曲面积分用面积元，不受曲面定向影响。",
+      "check": "独立复算：斜平面面积因子约去后直接积投影密度。"
+    },
+    {
+      "id": "11.4:M06:V06",
+      "parentId": "M06",
+      "slot": 6,
+      "params": {
+        "a": 6,
+        "b": 1
+      },
+      "skill": "plane-moment",
+      "type": "number",
+      "stem": "平面 z=6x，在0≤x≤1,0≤y≤1的曲面片上，密度ρ=x，求质量/√(1+6²)。",
+      "options": [],
+      "answer": "1/2",
+      "hints": [
+        "曲面面积元√(1+a²)dxdy。",
+        "归一化后质量为∫₀ᵇx dx。"
+      ],
+      "solution": [
+        "M/√(1+a²)=∫₀¹dy∫₀ᵇx dx。",
+        "结果=1,2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1",
+          "why": "把密度取终点值。"
+        },
+        {
+          "wrong": "1/3",
+          "why": "一次幂积分分母错写3。"
+        }
+      ],
+      "pet": "第一类曲面积分用面积元，不受曲面定向影响。",
+      "check": "独立复算：斜平面面积因子约去后直接积投影密度。"
+    }
+  ]
+}

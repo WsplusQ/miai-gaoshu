@@ -1,0 +1,490 @@
+{
+  "sectionId": "12.1",
+  "questions": [
+    {
+      "id": "N11",
+      "category": "概念辨析",
+      "level": "L2",
+      "skill": "series-telescoping-log-diverge",
+      "requires": [
+        "N01"
+      ],
+      "type": "choice",
+      "stem": "关于级数∑_{n=1}∞ ln(1+1/n)，下列判断正确的是哪项？",
+      "options": [
+        {
+          "text": "发散，因为部分和S_n=ln(n+1)趋于无穷",
+          "why": "对：ln(1+1/n)=ln(n+1)−ln n，裂项后部分和为ln(n+1)。"
+        },
+        {
+          "text": "收敛，和为0",
+          "why": "错：部分和无界，不收敛。"
+        },
+        {
+          "text": "收敛，和为1",
+          "why": "错：部分和ln(n+1)→∞。"
+        },
+        {
+          "text": "无法判断",
+          "why": "错：裂项可以直接求出部分和。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "ln(1+1/n)=ln(n+1)−ln n。",
+        "求S_n后看ln(n+1)的极限。"
+      ],
+      "solution": [
+        "部分和S_n=ln2−ln1+ln3−ln2+…+ln(n+1)−ln n=ln(n+1)。",
+        "S_n→∞，所以发散，第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "通项趋0所以收敛",
+          "why": "调和型对数通项趋0但部分和无界。"
+        },
+        {
+          "wrong": "和为0",
+          "why": "首项消去后剩最后项ln(n+1)不趋0。"
+        }
+      ],
+      "pet": "裂项得ln(n+1)→∞，级数发散。",
+      "check": "独立验证：ln(n+1)单调无界，第一项吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §12.1 裂项级数（PDF p.248–254 / 书页241–247）",
+        "solutionRef": "教材裂项求和方法",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N12",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "series-telescoping-pair-product",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "求级数∑_{n=1}∞ 1/[(2n−1)(2n+1)]的和。",
+      "options": [],
+      "answer": "1/2",
+      "hints": [
+        "裂项：1/[(2n−1)(2n+1)]=(1/2)(1/(2n−1)−1/(2n+1))。",
+        "写出前N项部分和，中间项相消。"
+      ],
+      "solution": [
+        "S_N=1/2(1−1/3+1/3−…−1/(2N+1))。",
+        "=1/2(1−1/(2N+1))→1/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1",
+          "why": "漏裂项系数1/2；结果为1/2。"
+        },
+        {
+          "wrong": "1/4",
+          "why": "把裂项系数算成1/4；差为2，系数1/2。"
+        }
+      ],
+      "pet": "裂项系数1/2，剩首项1，和为1/2。",
+      "check": "独立验证：1/2×(1−0)=1/2，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §12.1 裂项级数（PDF p.248–254 / 书页241–247）",
+        "solutionRef": "教材裂项方法",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N13",
+      "category": "概念辨析",
+      "level": "L2",
+      "skill": "series-telescoping-sqrt-diverge",
+      "requires": [
+        "N01"
+      ],
+      "type": "choice",
+      "stem": "级数∑_{n=1}∞ (√(n+1)−√n)的敛散性及理由是哪项？",
+      "options": [
+        {
+          "text": "发散，因为部分和S_n=√(n+1)−1趋于无穷",
+          "why": "对：相邻根式逐项相消，只剩首尾。"
+        },
+        {
+          "text": "收敛，和为1",
+          "why": "错：√(n+1)无界。"
+        },
+        {
+          "text": "收敛，和为0",
+          "why": "错：部分和不是0。"
+        },
+        {
+          "text": "发散，因为通项不趋于0",
+          "why": "错：通项√(n+1)−√n=1/(√(n+1)+√n)→0。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "S_n=(√2−√1)+(√3−√2)+…。",
+        "相消后剩√(n+1)−1。"
+      ],
+      "solution": [
+        "裂项相消得S_n=√(n+1)−1→∞。",
+        "所以发散，第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "通项不趋0",
+          "why": "通项确实趋0，发散因部分和无界。"
+        },
+        {
+          "wrong": "和为1",
+          "why": "部分和极限不存在。"
+        }
+      ],
+      "pet": "√(n+1)−√n裂项，S_n=√(n+1)−1→∞。",
+      "check": "独立验证：部分和无界，第一项吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §12.1 裂项与发散（PDF p.248–254 / 书页241–247）",
+        "solutionRef": "教材裂项方法",
+        "solutionMode": "依据教材方法独立辨析并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N14",
+      "category": "概念辨析",
+      "level": "L1",
+      "skill": "series-finite-terms-property",
+      "requires": [
+        "N01"
+      ],
+      "type": "choice",
+      "stem": "在级数前面增加或去掉有限项，会怎样影响级数的敛散性？",
+      "options": [
+        {
+          "text": "不改变敛散性，但可能改变和",
+          "why": "对：有限项只改变部分和的尾部常数，不改变是否收敛。"
+        },
+        {
+          "text": "一定由收敛变发散",
+          "why": "错：不影响敛散性。"
+        },
+        {
+          "text": "和也不改变",
+          "why": "错：有限项改变总量，和可能变。"
+        },
+        {
+          "text": "敛散性和和都不变",
+          "why": "错：敛散性不变但和会变。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "去掉前m项后部分和只差一个常数。",
+        "极限是否存在不受常数平移影响。"
+      ],
+      "solution": [
+        "去掉有限项后的部分和等于原部分和减常数。",
+        "所以敛散性不变，但和可能改变，第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "和不变",
+          "why": "去掉有限项总和会减少。"
+        },
+        {
+          "wrong": "改变敛散性",
+          "why": "常数平移不影响极限存在性。"
+        }
+      ],
+      "pet": "增删有限项不改敛散性，只可能改和。",
+      "check": "独立验证：∑1/2^n和1，去掉首项1/2后和1/2，仍收敛，第一项吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §12.1 级数基本性质（PDF p.248–254 / 书页241–247）",
+        "solutionRef": "教材有限项性质",
+        "solutionMode": "依据教材性质独立辨析并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N15",
+      "category": "基础题",
+      "level": "L1",
+      "skill": "series-sum-from-partial-sum",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "若级数∑a_n的部分和为S_n=1−1/(n+1)，求该级数的和。",
+      "options": [],
+      "answer": "1",
+      "hints": [
+        "级数和是lim S_n。",
+        "1/(n+1)→0。"
+      ],
+      "solution": [
+        "lim(1−1/(n+1))=1。",
+        "所以和为1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "0",
+          "why": "忽略常数1。"
+        },
+        {
+          "wrong": "1/2",
+          "why": "只代n=1会得1/2，但级数和看n→∞。"
+        }
+      ],
+      "pet": "S_n极限1，和1。",
+      "check": "独立验证：n趋于∞，1/(n+1)趋0，得1，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §12.1 由部分和求和（PDF p.248–254 / 书页241–247）",
+        "solutionRef": "教材级数求和定义",
+        "solutionMode": "依据教材定义独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N16",
+      "category": "概念辨析",
+      "level": "L2",
+      "skill": "series-combination-divergence",
+      "requires": [
+        "N08"
+      ],
+      "type": "choice",
+      "stem": "若∑a_n收敛，∑b_n发散，则∑(a_n+b_n)一定如何？",
+      "options": [
+        {
+          "text": "一定发散",
+          "why": "对：若它收敛，则b_n=(a_n+b_n)−a_n为两收敛级数之差，矛盾。"
+        },
+        {
+          "text": "一定收敛",
+          "why": "错：收敛加发散必发散。"
+        },
+        {
+          "text": "可能收敛也可能发散",
+          "why": "错：反证排除收敛。"
+        },
+        {
+          "text": "一定等于∑a_n",
+          "why": "错：没有这个结论。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "用反证法：如果和收敛。",
+        "收敛级数之差仍收敛。"
+      ],
+      "solution": [
+        "假设∑(a_n+b_n)收敛，则∑b_n=∑(a_n+b_n)−∑a_n也收敛，矛盾。",
+        "所以一定发散，第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "可能收敛",
+          "why": "若收敛会推出b收敛。"
+        },
+        {
+          "wrong": "等于∑a_n",
+          "why": "无依据。"
+        }
+      ],
+      "pet": "收敛级数+发散级数=发散。",
+      "check": "独立验证：反证法，第一项吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §12.1 收敛级数性质（PDF p.248–254 / 书页241–247）",
+        "solutionRef": "教材级数线性性质",
+        "solutionMode": "依据教材性质独立辨析并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N17",
+      "category": "基础题",
+      "level": "L1",
+      "skill": "series-geometric-three-quarter",
+      "requires": [
+        "N02"
+      ],
+      "type": "number",
+      "stem": "求级数∑_{n=1}∞ 3/4^n的和。",
+      "options": [],
+      "answer": "1",
+      "hints": [
+        "提3：3∑_{n=1}∞(1/4)^n。",
+        "∑_{n=1}∞q^n=q/(1−q)，q=1/4。"
+      ],
+      "solution": [
+        "原式=3×(1/4)/(1−1/4)。",
+        "=3×(1/3)=1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "3/4",
+          "why": "只算首项3/4；后面还有。"
+        },
+        {
+          "wrong": "4",
+          "why": "用了n从0起算的和。"
+        }
+      ],
+      "pet": "3×[(1/4)/(3/4)]=1。",
+      "check": "独立验证：部分和=1−1/4^n趋于1，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §12.1 几何级数求和（PDF p.248–254 / 书页241–247）",
+        "solutionRef": "教材几何级数",
+        "solutionMode": "依据教材结论独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N18",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "series-geometric-negative-two-thirds",
+      "requires": [
+        "N02"
+      ],
+      "type": "number",
+      "stem": "求级数∑_{n=1}∞ (−2/3)^n的和。",
+      "options": [],
+      "answer": "-2/5",
+      "hints": [
+        "q=−2/3，首项q。",
+        "和=q/(1−q)=(−2/3)/(5/3)。"
+      ],
+      "solution": [
+        "原式=(−2/3)/(1+2/3)。",
+        "=−2/5。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "2/5",
+          "why": "漏首项负号；结果−2/5。"
+        },
+        {
+          "wrong": "−2",
+          "why": "分母误用1−2/3=1/3；应为1+2/3。"
+        }
+      ],
+      "pet": "q=−2/3，和为−2/5。",
+      "check": "独立验证：部分和=(−2/5)(1−(−2/3)^n)趋于−2/5，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §12.1 几何级数求和（PDF p.248–254 / 书页241–247）",
+        "solutionRef": "教材几何级数",
+        "solutionMode": "依据教材结论独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N19",
+      "category": "错因诊断",
+      "level": "L1",
+      "skill": "series-term-limit-converse-error",
+      "requires": [
+        "N06"
+      ],
+      "type": "choice",
+      "stem": "同学判断级数∑a_n收敛时只验证了a_n→0就下结论收敛，错在哪里？",
+      "options": [
+        {
+          "text": "a_n→0只是必要条件，不是充分条件",
+          "why": "对：还有通项趋0但部分和无界的级数。"
+        },
+        {
+          "text": "a_n→0是充分条件但不是必要条件",
+          "why": "错：说反了。"
+        },
+        {
+          "text": "a_n→0不能用于任何判断",
+          "why": "错：可用于判定发散。"
+        },
+        {
+          "text": "应改为a_n→1",
+          "why": "错：收敛通项必须趋0。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "调和级数∑1/n是经典反例。",
+        "通项趋0，但部分和发散。"
+      ],
+      "solution": [
+        "收敛⇒a_n→0，但a_n→0不能推出收敛，如∑1/n。",
+        "第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "充分非必要",
+          "why": "方向反了。"
+        },
+        {
+          "wrong": "完全没用",
+          "why": "逆否命题能判定发散。"
+        }
+      ],
+      "pet": "通项趋0只必要不充分，反例1/n。",
+      "check": "独立验证：∑1/n通项1/n→0但发散，第一项吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §12.1 收敛必要条件与反例（PDF p.248–254 / 书页241–247）",
+        "solutionRef": "教材收敛性判定",
+        "solutionMode": "依据教材性质独立辨析并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N20",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "series-telescoping-pair-double",
+      "requires": [
+        "N12"
+      ],
+      "type": "number",
+      "stem": "求级数∑_{n=1}∞ 2/[(2n−1)(2n+1)]的和。",
+      "options": [],
+      "answer": "1",
+      "hints": [
+        "2/[(2n−1)(2n+1)]=1/(2n−1)−1/(2n+1)。",
+        "裂项后部分和为1−1/(2N+1)。"
+      ],
+      "solution": [
+        "S_N=1−1/3+1/3−…−1/(2N+1)=1−1/(2N+1)。",
+        "极限为1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "2",
+          "why": "漏掉裂项系数或首项；结果1。"
+        },
+        {
+          "wrong": "1/2",
+          "why": "那是1/[(2n−1)(2n+1)]的和；本题分子多2。"
+        }
+      ],
+      "pet": "裂项后首项1，和1。",
+      "check": "独立验证：1−0=1，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §12.1 裂项级数（PDF p.248–254 / 书页241–247）",
+        "solutionRef": "教材裂项方法",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    }
+  ]
+}

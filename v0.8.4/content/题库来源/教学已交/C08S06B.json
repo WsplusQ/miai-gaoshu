@@ -1,0 +1,337 @@
+{
+  "sectionId": "8.6",
+  "questions": [
+    {
+      "id": "N08",
+      "category": "易错辨析",
+      "level": "L1",
+      "skill": "curve-projection-missing-plane-diagnosis",
+      "requires": [
+        "N03"
+      ],
+      "type": "choice",
+      "stem": "小苏求得某空间曲线在xOy平面上的投影后，只写“x²+y²=3/4”就说是投影曲线。问题在哪里？",
+      "options": [
+        {
+          "text": "x²+y²=3/4在空间中表示柱面，投影曲线还必须注明z=0，即联立x²+y²=3/4与z=0",
+          "why": "对：投影曲线位于xOy平面内，必须带平面条件z=0，否则是投影柱面。"
+        },
+        {
+          "text": "应该写成x²+y²=3/4且y=0",
+          "why": "错：xOy平面条件是z=0，不是y=0。"
+        },
+        {
+          "text": "应把3/4改成3/2",
+          "why": "错：常数由题设决定，问题在缺z=0。"
+        },
+        {
+          "text": "投影曲线不需要任何方程，只需画图",
+          "why": "错：投影曲线需用方程表示，且要明确所在平面。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "xOy平面上的曲线必须满足z=0。",
+        "单独一个含x、y的方程在空间是柱面。"
+      ],
+      "solution": [
+        "x²+y²=3/4在空间中是母线平行z轴的圆柱面。",
+        "投影曲线在这个柱面与xOy平面z=0的交线上。",
+        "应写{x²+y²=3/4，z=0}，第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "漏写z=0",
+          "why": "得到的是柱面不是平面曲线。"
+        },
+        {
+          "wrong": "写成y=0",
+          "why": "xOy平面条件是z=0。"
+        }
+      ],
+      "pet": "投影曲线要带所在平面：投影到xOy面就联立z=0，否则只是柱面。",
+      "check": "独立验证：x²+y²=3/4,z=0是圆曲线；去掉z=0成为柱面，第一项吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §8.6 投影曲线与投影柱面（PDF p.51–56 / 书页44–49）",
+        "solutionRef": "教材投影曲线求法",
+        "solutionMode": "依据教材方法独立辨析并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N09",
+      "category": "易错辨析",
+      "level": "L2",
+      "skill": "curve-projection-substitute-zero-diagnosis",
+      "requires": [
+        "N03",
+        "N04"
+      ],
+      "type": "choice",
+      "stem": "曲线由 x²+y²+z²=1 与 z=x 交成，求在xOy面上的投影。小苏把z=0代入球面得到x²+y²=1。问题在哪里？",
+      "options": [
+        {
+          "text": "不能直接令z=0，应利用曲线上的关系z=x消去z：x²+y²+x²=1，得投影2x²+y²=1且z=0",
+          "why": "对：投影消元要把曲线方程中的z用x表示再代入，而不是先令z=0。"
+        },
+        {
+          "text": "应该令x=0代入球面",
+          "why": "错：投影到xOy面要消z，令x=0是另一回事。"
+        },
+        {
+          "text": "投影应为x²+y²=0",
+          "why": "错：消元得2x²+y²=1，不是0。"
+        },
+        {
+          "text": "投影还是x²+y²=1，做法正确",
+          "why": "错：直接令z=0丢掉了平面z=x对x、y的约束。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "先由z=x得z关于x的表达式。",
+        "把z=x代入球面消去z，再限制z=0。"
+      ],
+      "solution": [
+        "曲线上的点满足z=x，代入球面x²+y²+z²=1。",
+        "得2x²+y²=1。",
+        "投影曲线为{2x²+y²=1，z=0}，第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "直接令z=0",
+          "why": "只得到球面赤道圆，不是该曲线的投影。"
+        },
+        {
+          "wrong": "保留z",
+          "why": "投影方程只含x、y。"
+        }
+      ],
+      "pet": "投影消元：先用平面关系z=x把z换掉，得2x²+y²=1，再写z=0；不能直接代z=0。",
+      "check": "独立验证：曲线上z=x，故投影满足2x²+y²=1；反过来给定该椭圆点取z=x即在曲线上，第一项吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §8.6 投影曲线的消元法（PDF p.51–56 / 书页44–49）",
+        "solutionRef": "教材投影曲线求法",
+        "solutionMode": "依据教材方法独立辨析并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N10",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "helix-turn-height",
+      "requires": [],
+      "type": "number",
+      "stem": "螺旋线 x=2cos t，y=2sin t，z=t/π，t从0开始增大。绕z轴旋转一整圈后，高度z增加了多少？",
+      "options": [],
+      "answer": "2",
+      "hints": [
+        "绕z轴一整圈对应t从0增加到2π。",
+        "z=t/π，代入t=2π。"
+      ],
+      "solution": [
+        "一圈：Δt=2π。",
+        "Δz=(2π)/π=2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "2π",
+          "why": "把t增量当高度；z=t/π，得2。"
+        },
+        {
+          "wrong": "1",
+          "why": "漏乘2；2π/π=2。"
+        }
+      ],
+      "pet": "一圈t增加2π，z=t/π增加2π/π=2。",
+      "check": "独立验证：t=0时z=0，t=2π时z=2，高度增加2，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §8.6 螺旋线参数方程（PDF p.51–56 / 书页44–49）",
+        "solutionRef": "教材螺旋线参数意义",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N11",
+      "category": "基础题",
+      "level": "L1",
+      "skill": "param-curve-point-coordinate",
+      "requires": [],
+      "type": "number",
+      "stem": "曲线的参数方程为 x=2cos t，y=2sin t，z=3t。当t=π/2时，求x+y。",
+      "options": [],
+      "answer": "2",
+      "hints": [
+        "代入t=π/2：cos(π/2)=0，sin(π/2)=1。",
+        "x=2×0=0，y=2×1=2。"
+      ],
+      "solution": [
+        "t=π/2时x=2cos(π/2)=0。",
+        "y=2sin(π/2)=2。",
+        "x+y=0+2=2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "0",
+          "why": "漏算y=2；x+y=2。"
+        },
+        {
+          "wrong": "1",
+          "why": "漏乘振幅2；y=2，和2。"
+        }
+      ],
+      "pet": "t=π/2：x=0，y=2，x+y=2。",
+      "check": "独立验证：t=π/2时点为(0,2,3π/2)，x+y=2，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §8.6 参数方程求点坐标（PDF p.51–56 / 书页44–49）",
+        "solutionRef": "教材参数曲线",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N12",
+      "category": "综合应用",
+      "level": "L2",
+      "skill": "curve-projection-sphere-plane-y",
+      "requires": [
+        "N03",
+        "N07"
+      ],
+      "type": "number",
+      "stem": "曲线由球面 x²+y²+z²=4 与平面 y=1 交成，它在xOz平面上的投影是圆，求该圆半径的平方。",
+      "options": [],
+      "answer": "3",
+      "hints": [
+        "投影到xOz面，把y=1代入球面消去y。",
+        "得x²+z²+1=4。"
+      ],
+      "solution": [
+        "y=1代入x²+y²+z²=4。",
+        "得x²+z²=3。",
+        "投影圆半径平方为3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "4",
+          "why": "4是球半径平方；投影圆半径平方3。"
+        },
+        {
+          "wrong": "2",
+          "why": "漏减1得3，不是2。"
+        }
+      ],
+      "pet": "消y：x²+1+z²=4→x²+z²=3，半径平方3。",
+      "check": "独立验证：球半径2，球心到平面y=1距离1，截面圆半径²=4−1=3，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §8.6 空间曲线在坐标面的投影（PDF p.51–56 / 书页44–49）",
+        "solutionRef": "教材投影曲线求法",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N13",
+      "category": "综合应用",
+      "level": "L2",
+      "skill": "param-curve-solve-parameter",
+      "requires": [],
+      "type": "number",
+      "stem": "曲线的参数方程为 x=t+1，y=t²，z=2t。当x=3时，求z。",
+      "options": [],
+      "answer": "4",
+      "hints": [
+        "由x=t+1=3求t。",
+        "t=2代入z=2t。"
+      ],
+      "solution": [
+        "t+1=3⇒t=2。",
+        "z=2t=4。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "2",
+          "why": "那是t值；z=2t=4。"
+        },
+        {
+          "wrong": "6",
+          "why": "代入错；t=2，z=4。"
+        }
+      ],
+      "pet": "x=3→t=2→z=2×2=4。",
+      "check": "独立验证：t=2时点(3,4,4)，x=3且z=4，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §8.6 参数方程与点坐标（PDF p.51–56 / 书页44–49）",
+        "solutionRef": "教材参数曲线",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N14",
+      "category": "概念辨析",
+      "level": "L1",
+      "skill": "param-elimination-two-surfaces",
+      "requires": [
+        "N01"
+      ],
+      "type": "choice",
+      "stem": "空间曲线的参数方程为 x=x(t)，y=y(t)，z=z(t)。消去参数t后得到两个曲面方程，下列说法正确的是哪一项？",
+      "options": [
+        {
+          "text": "这两个曲面方程必须联立，才表示原来的空间曲线",
+          "why": "对：消去t通常得到两个关系式，相当于两个曲面，其交线才是原曲线。"
+        },
+        {
+          "text": "任取其中一个曲面方程就已经是原曲线",
+          "why": "错：单个方程是曲面，包含的不只是原曲线上的点。"
+        },
+        {
+          "text": "消去t后只能得到一个方程",
+          "why": "错：三个坐标关系消去一个参数通常剩两个独立关系。"
+        },
+        {
+          "text": "两个方程相加后就是原曲线方程",
+          "why": "错：相加不保持与原参数曲线的等价性。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "三个坐标用一个参数表示，消去t会剩两个独立关系。",
+        "两个曲面联立才是曲线。"
+      ],
+      "solution": [
+        "三个坐标由一个参数确定，任取两对坐标消去t可得两个独立关系式。",
+        "每个关系式表示一个曲面，两曲面交线就是原曲线。",
+        "所以必须联立，第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "只取一个方程",
+          "why": "单个是曲面。"
+        },
+        {
+          "wrong": "认为只剩一个方程",
+          "why": "空间曲线需两个约束。"
+        }
+      ],
+      "pet": "参数t消去后得到两个曲面方程，必须联立才是曲线；单独一个是曲面。",
+      "check": "独立验证：x=t,y=t²,z=t消去t得y=x²与z=x，两曲面交线正是原参数曲线，第一项吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §8.6 参数方程与一般方程的互化（PDF p.51–56 / 书页44–49）",
+        "solutionRef": "教材曲线方程互化",
+        "solutionMode": "依据教材概念独立辨析并验证",
+        "verified": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,449 @@
+{
+  "sectionId": "12.7",
+  "questions": [
+    {
+      "id": "N01",
+      "category": "概念辨析",
+      "level": "L1",
+      "skill": "fourier-coefficient-formula",
+      "requires": [],
+      "type": "choice",
+      "stem": "周期为2π的函数f(x)的傅里叶系数a_n（n≥1）公式是哪项？",
+      "options": [
+        {
+          "text": "a_n=(1/π)∫_{-π}^{π} f(x)cos nx dx",
+          "why": "对：这是周期2π傅里叶余弦系数公式。"
+        },
+        {
+          "text": "a_n=(1/π)∫_{-π}^{π} f(x)sin nx dx",
+          "why": "错：那是b_n。"
+        },
+        {
+          "text": "a_n=∫_{-π}^{π} f(x)cos nx dx",
+          "why": "错：漏系数1/π。"
+        },
+        {
+          "text": "a_n=(1/2π)∫_{-π}^{π} f(x)cos nx dx",
+          "why": "错：周期2π时归一化系数为1/π。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "a_n配cos nx，b_n配sin nx。",
+        "周期2π系数前为1/π。"
+      ],
+      "solution": [
+        "a_n=(1/π)∫_{-π}π f(x)cos nx dx。",
+        "第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "用sin",
+          "why": "那是b_n。"
+        },
+        {
+          "wrong": "漏1/π",
+          "why": "归一化必须保留。"
+        }
+      ],
+      "pet": "a_n=(1/π)∫_{-π}π f cos nx dx。",
+      "check": "独立验证：f=1时a_n n≥1积分0，第一项吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §12.7 傅里叶系数（PDF p.301–313 / 书页294–306）",
+        "solutionRef": "教材傅里叶系数公式",
+        "solutionMode": "依据教材公式独立辨析并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N02",
+      "category": "概念辨析",
+      "level": "L1",
+      "skill": "fourier-orthogonality",
+      "requires": [
+        "N01"
+      ],
+      "type": "choice",
+      "stem": "三角函数系在[-π,π]上的正交性中，∫_{-π}^{π} sin(mx)sin(nx)dx（m≠n且为正整数）等于什么？",
+      "options": [
+        {
+          "text": "0",
+          "why": "对：不同频率的正弦乘积积分为0。"
+        },
+        {
+          "text": "π",
+          "why": "错：m=n时才是π。"
+        },
+        {
+          "text": "2π",
+          "why": "错：常数函数1的平方积分为2π。"
+        },
+        {
+          "text": "-π",
+          "why": "错：结果0。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "积化和差：sin m sin n=1/2[cos(m−n)−cos(m+n)]。",
+        "不同整数频率余弦在一个周期积分为0。"
+      ],
+      "solution": [
+        "m≠n时积化和差后各项∫cos kx=0。",
+        "所以积分为0，第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "π",
+          "why": "m=n时才是π。"
+        },
+        {
+          "wrong": "2π",
+          "why": "混淆常数函数。"
+        }
+      ],
+      "pet": "不同正弦/余弦互相正交，积分为0。",
+      "check": "独立验证：∫sin x sin2x=0，第一项吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §12.7 三角函数系正交性（PDF p.301–313 / 书页294–306）",
+        "solutionRef": "教材正交性",
+        "solutionMode": "依据教材性质独立辨析并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N03",
+      "category": "基础题",
+      "level": "L1",
+      "skill": "fourier-constant-a0",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "设f(x)=1（-π≤x≤π，周期2π），按a0=(1/π)∫_{-π}^{π}f(x)dx，求a0。",
+      "options": [],
+      "answer": "2",
+      "hints": [
+        "∫_{-π}^{π}1 dx=2π。",
+        "再乘1/π。"
+      ],
+      "solution": [
+        "a0=(1/π)×2π。",
+        "=2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1",
+          "why": "1是常数项a0/2，不是a0；按本题约定a0=2。"
+        },
+        {
+          "wrong": "0",
+          "why": "常数函数平均不为0。"
+        }
+      ],
+      "pet": "a0=(1/π)×2π=2。",
+      "check": "独立验证：a0=2，常数项a0/2=1，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §12.7 傅里叶系数（PDF p.301–313 / 书页294–306）",
+        "solutionRef": "教材常数函数展开",
+        "solutionMode": "依据教材公式独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N04",
+      "category": "基础题",
+      "level": "L1",
+      "skill": "fourier-x-b1",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "设f(x)=x（-π<x<π，周期2π），求其傅里叶级数的b1。",
+      "options": [],
+      "answer": "2",
+      "hints": [
+        "f为奇函数，b_n=(2/π)∫0π x sin nx dx。",
+        "n=1时∫0πx sinx dx=π。"
+      ],
+      "solution": [
+        "b1=(2/π)∫0πx sinx dx。",
+        "∫x sinx=[−x cosx+sinx]_0π=π。",
+        "b1=2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1",
+          "why": "漏奇函数公式系数2/π中的2；结果2。"
+        },
+        {
+          "wrong": "−2",
+          "why": "符号算反；x sinx在(0,π)为正。"
+        }
+      ],
+      "pet": "b1=(2/π)∫0πx sinx dx=2。",
+      "check": "独立验证：b1=2，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §12.7 奇函数正弦级数（PDF p.301–313 / 书页294–306）",
+        "solutionRef": "教材奇函数傅里叶系数",
+        "solutionMode": "依据教材公式独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N05",
+      "category": "概念辨析",
+      "level": "L1",
+      "skill": "fourier-even-bn-zero",
+      "requires": [
+        "N01"
+      ],
+      "type": "choice",
+      "stem": "若f(x)在[-π,π]上是偶函数，则它的傅里叶系数b_n（n≥1）满足什么？",
+      "options": [
+        {
+          "text": "b_n=0",
+          "why": "对：偶函数乘sin nx是奇函数，在对称区间积分为0。"
+        },
+        {
+          "text": "b_n=2a_n",
+          "why": "错：没有这个关系。"
+        },
+        {
+          "text": "b_n都等于1",
+          "why": "错：一般不为1。"
+        },
+        {
+          "text": "b_n=π",
+          "why": "错：不一定。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "b_n的积分中被积函数=f偶×sin奇=奇。",
+        "奇函数对称区间积分为0。"
+      ],
+      "solution": [
+        "偶函数f乘sin nx为奇函数，b_n=0。",
+        "傅里叶级数为余弦级数，第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "不一定0",
+          "why": "偶函数正弦系数全0。"
+        },
+        {
+          "wrong": "等于a_n",
+          "why": "正弦项消失谈不上等。"
+        }
+      ],
+      "pet": "偶函数只有余弦项，b_n=0。",
+      "check": "独立验证：f=cosx的b_n=0，第一项吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §12.7 偶函数傅里叶级数（PDF p.301–313 / 书页294–306）",
+        "solutionRef": "教材奇偶性简化",
+        "solutionMode": "依据教材性质独立辨析并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N06",
+      "category": "基础题",
+      "level": "L1",
+      "skill": "fourier-jump-average",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "设2π周期函数f(x)在x0处左右极限分别为2和6，求f的傅里叶级数在x0处的和S(x0)。",
+      "options": [],
+      "answer": "4",
+      "hints": [
+        "狄利克雷定理：间断点取左右极限平均。",
+        "(2+6)/2。"
+      ],
+      "solution": [
+        "S(x0)=[f(x0−0)+f(x0+0)]/2。",
+        "=(2+6)/2=4。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "2",
+          "why": "只取左极限；要平均。"
+        },
+        {
+          "wrong": "6",
+          "why": "只取右极限。"
+        }
+      ],
+      "pet": "跳跃点级数和=左右极限平均=(2+6)/2=4。",
+      "check": "独立验证：平均4，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §12.7 狄利克雷收敛定理（PDF p.301–313 / 书页294–306）",
+        "solutionRef": "教材收敛定理",
+        "solutionMode": "依据教材定理独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N07",
+      "category": "概念辨析",
+      "level": "L1",
+      "skill": "fourier-convergence-continuity",
+      "requires": [
+        "N01"
+      ],
+      "type": "choice",
+      "stem": "设f是以2π为周期的分段光滑函数，在连续点x0处其傅里叶级数的和S(x0)等于什么？",
+      "options": [
+        {
+          "text": "f(x0)",
+          "why": "对：狄利克雷定理在连续点收敛到函数值本身。"
+        },
+        {
+          "text": "0",
+          "why": "错：不一定为0。"
+        },
+        {
+          "text": "[f(x0−0)+f(x0+0)]/2",
+          "why": "错：这是间断点公式，连续时虽也等于f但非最直接结论。"
+        },
+        {
+          "text": "f(x0)/2",
+          "why": "错：那是间断点左右都取同值的误解。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "连续点左右极限都等于f(x0)。",
+        "狄利克雷定理。"
+      ],
+      "solution": [
+        "连续点f(x0−0)=f(x0+0)=f(x0)，故S(x0)=f(x0)。",
+        "第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "0",
+          "why": "不是恒零。"
+        },
+        {
+          "wrong": "一半",
+          "why": "连续点不折半。"
+        }
+      ],
+      "pet": "傅里叶级数在连续点收敛到f(x0)，间断点取平均。",
+      "check": "独立验证：f=cosx在0连续，S(0)=1=f(0)，第一项吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §12.7 收敛定理（PDF p.301–313 / 书页294–306）",
+        "solutionRef": "教材狄利克雷定理",
+        "solutionMode": "依据教材定理独立辨析并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N08",
+      "category": "概念辨析",
+      "level": "L1",
+      "skill": "fourier-antisym-sine-only",
+      "requires": [
+        "N01"
+      ],
+      "type": "choice",
+      "stem": "若f(x)在[-π,π]上是奇函数，则其傅里叶级数有什么特点？",
+      "options": [
+        {
+          "text": "a_n=0（含a0=0），只剩正弦项",
+          "why": "对：奇函数乘cos为奇，cos系数全0；乘sin为偶，正弦系数可非0。"
+        },
+        {
+          "text": "只剩余弦项",
+          "why": "错：那是偶函数。"
+        },
+        {
+          "text": "所有系数都为0",
+          "why": "错：奇函数一般有正弦项。"
+        },
+        {
+          "text": "a0不为0",
+          "why": "错：a0=(1/π)∫奇函数=0。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "奇×cos=奇，积分为0。",
+        "奇×sin=偶，可非0。"
+      ],
+      "solution": [
+        "奇函数的余弦系数全为0，含a0。",
+        "只余正弦级数，第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "余弦项",
+          "why": "奇偶对应相反。"
+        },
+        {
+          "wrong": "a0非0",
+          "why": "奇函数对称积分为0。"
+        }
+      ],
+      "pet": "奇函数→正弦级数，a0和a_n都0。",
+      "check": "独立验证：f=x只有正弦项，第一项吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §12.7 奇函数正弦级数（PDF p.301–313 / 书页294–306）",
+        "solutionRef": "教材奇偶性简化",
+        "solutionMode": "依据教材性质独立辨析并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N09",
+      "category": "基础题",
+      "level": "L1",
+      "skill": "fourier-cos-a1",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "设f(x)=cos x（-π≤x≤π，周期2π），求其傅里叶级数的a1。",
+      "options": [],
+      "answer": "1",
+      "hints": [
+        "a1=(1/π)∫_{-π}π cos²x dx。",
+        "cos²x平均1/2，一个周期积π。"
+      ],
+      "solution": [
+        "∫_{-π}πcos²x dx=π。",
+        "a1=π/π=1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "0",
+          "why": "f本身就是cos x，a1不应为0。"
+        },
+        {
+          "wrong": "1/2",
+          "why": "漏系数1/π或积分算错；a1=1。"
+        }
+      ],
+      "pet": "a1=(1/π)∫cos²x=1。",
+      "check": "独立验证：cos x展开就是cos x，a1=1，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §12.7 傅里叶系数（PDF p.301–313 / 书页294–306）",
+        "solutionRef": "教材傅里叶系数公式",
+        "solutionMode": "依据教材公式独立求解并验证",
+        "verified": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,438 @@
+{
+  "sectionId": "10.2",
+  "questions": [
+    {
+      "id": "N22",
+      "category": "综合应用",
+      "level": "L3",
+      "skill": "double-integral-polar-shifted-r2",
+      "requires": [
+        "N17"
+      ],
+      "type": "number",
+      "stem": "设D为圆盘x²+y²≤2y，且∬_D (x²+y²)dσ=kπ，求k。",
+      "options": [],
+      "answer": "3/2",
+      "hints": [
+        "边界r=2sinθ，0≤θ≤π，0≤r≤2sinθ。",
+        "x²+y²=r²，dσ=r dr dθ，径向积r³。"
+      ],
+      "solution": [
+        "∬_D(x²+y²)dσ=∫0^πdθ∫0^{2sinθ}r³dr。",
+        "=∫0^π(2sinθ)^4/4 dθ=4∫0^πsin⁴θ dθ。",
+        "∫0^πsin⁴θdθ=3π/8，所以积分=4×3π/8=3π/2，k=3/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/2",
+          "why": "按圆心在原点的单位圆算；偏心圆盘结果3/2。"
+        },
+        {
+          "wrong": "3/4",
+          "why": "漏掉因子4或sin⁴积分值；k=3/2。"
+        }
+      ],
+      "pet": "r上限2sinθ，积分4∫sin⁴=3π/2，k=3/2。",
+      "check": "独立验证：4×(3π/8)=3π/2，k=3/2，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §10.2 偏心圆盘极坐标积分（PDF p.143–160 / 书页136–153）",
+        "solutionRef": "教材极坐标积分",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N23",
+      "category": "综合应用",
+      "level": "L3",
+      "skill": "double-integral-linear-change-sum-squares",
+      "requires": [
+        "N15"
+      ],
+      "type": "number",
+      "stem": "作代换x=u+v，y=u−v，(u,v)∈[0,1]×[0,1]，求∬_D (x²+y²)dxdy。",
+      "options": [],
+      "answer": "8/3",
+      "hints": [
+        "x²+y²=(u+v)²+(u−v)²=2u²+2v²。",
+        "雅可比绝对值2，dxdy=2dudv。"
+      ],
+      "solution": [
+        "x²+y²=2u²+2v²，dxdy=2dudv。",
+        "原积分=∫0¹∫0¹(2u²+2v²)×2 dudv。",
+        "=4[∫0¹u²du+∫0¹v²dv]=4(1/3+1/3)=8/3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "4/3",
+          "why": "漏乘雅可比2；结果8/3。"
+        },
+        {
+          "wrong": "2/3",
+          "why": "漏乘交叉后的2；结果8/3。"
+        }
+      ],
+      "pet": "x²+y²=2u²+2v²，乘雅可比2，积出8/3。",
+      "check": "独立验证：4×(1/3+1/3)=8/3，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §10.2 二重积分换元法（PDF p.143–160 / 书页136–153）",
+        "solutionRef": "教材换元公式",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N24",
+      "category": "综合应用",
+      "level": "L3",
+      "skill": "double-integral-ellipse-y2",
+      "requires": [
+        "N18",
+        "N15"
+      ],
+      "type": "number",
+      "stem": "设D为椭圆x²/4+y²/9≤1所围区域，且∬_D y²dσ=kπ，求k。",
+      "options": [],
+      "answer": "27/2",
+      "hints": [
+        "令x=2u，y=3v，则D化为单位圆盘u²+v²≤1。",
+        "雅可比6，y²=9v²，被积式变54v²。"
+      ],
+      "solution": [
+        "x=2u,y=3v，dxdy=6dudv，y²=9v²。",
+        "∬_D y²dσ=54∬_{u²+v²≤1}v²dudv。",
+        "由对称性∬v²=π/4。",
+        "所以积分=54×π/4=27π/2，k=27/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "6",
+          "why": "把椭圆面积当积分；y²积分27π/2。"
+        },
+        {
+          "wrong": "27/4",
+          "why": "漏乘2或单位圆盘v²积分用错；k=27/2。"
+        }
+      ],
+      "pet": "雅可比6×y²=9v²×∬v²=π/4，得27π/2，k=27/2。",
+      "check": "独立验证：54×π/4=27π/2，k=27/2，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §10.2 换元法与椭圆区域（PDF p.143–160 / 书页136–153）",
+        "solutionRef": "教材换元公式",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N25",
+      "category": "概念辨析",
+      "level": "L2",
+      "skill": "polar-shifted-disk-limits",
+      "requires": [
+        "N17"
+      ],
+      "type": "choice",
+      "stem": "把圆盘D：x²+y²≤2y化为极坐标二次积分，下面哪组积分限正确？",
+      "options": [
+        {
+          "text": "0≤θ≤π，0≤r≤2sinθ",
+          "why": "对：边界x²+y²=2y化为r²=2r sinθ，即r=2sinθ，且sinθ≥0对应0到π。"
+        },
+        {
+          "text": "0≤θ≤2π，0≤r≤1",
+          "why": "错：那是圆心在原点的单位圆盘，不是x²+y²≤2y。"
+        },
+        {
+          "text": "0≤θ≤2π，0≤r≤2",
+          "why": "错：半径上限与角度有关，且θ不能取到sinθ<0的部分。"
+        },
+        {
+          "text": "0≤θ≤2π，0≤r≤2sinθ",
+          "why": "错：θ在(π,2π)时sinθ<0，r上限为负，无意义。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "将x=r cosθ,y=r sinθ代入边界。",
+        "r²=2r sinθ，r=2sinθ；要求sinθ≥0。"
+      ],
+      "solution": [
+        "边界代入得r=2sinθ，且r≥0要求sinθ≥0。",
+        "所以0≤θ≤π，0≤r≤2sinθ。",
+        "第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "r从0到1",
+          "why": "没有把圆心平移信息写进极坐标边界。"
+        },
+        {
+          "wrong": "θ从0到2π",
+          "why": "圆盘在x轴上方，极角只到π。"
+        }
+      ],
+      "pet": "圆心(0,1)半径1：r上限2sinθ，θ∈[0,π]。",
+      "check": "独立验证：该圆盘面积=∫0^π(1/2)(2sinθ)²dθ=2×π/2=π，与半径1圆面积π一致，第一项吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §10.2 极坐标积分限（PDF p.143–160 / 书页136–153）",
+        "solutionRef": "教材极坐标公式",
+        "solutionMode": "依据教材方法独立辨析并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N26",
+      "category": "综合应用",
+      "level": "L3",
+      "skill": "double-integral-triangle-sum-squares",
+      "requires": [
+        "N04",
+        "N11"
+      ],
+      "type": "number",
+      "stem": "设D是由x=0、y=0、x+y=1围成的三角形，求∬_D (x²+y²)dσ。",
+      "options": [],
+      "answer": "1/6",
+      "hints": [
+        "D：0≤x≤1，0≤y≤1−x。",
+        "内层∫0^{1−x}(x²+y²)dy=x²(1−x)+(1−x)³/3。"
+      ],
+      "solution": [
+        "积分限0≤x≤1，0≤y≤1−x。",
+        "内层=x²(1−x)+(1−x)³/3。",
+        "∫x²(1−x)dx=1/12；∫(1−x)³/3dx=1/12。",
+        "总和1/6。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/3",
+          "why": "把区域当单位正方形；三角形结果1/6。"
+        },
+        {
+          "wrong": "1/12",
+          "why": "只算了一项；两项各1/12。"
+        }
+      ],
+      "pet": "两项各1/12，总1/6。",
+      "check": "独立验证：∫0¹[x²(1−x)+(1−x)³/3]dx=1/12+1/12=1/6，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §10.2 三角形区域二重积分（PDF p.143–160 / 书页136–153）",
+        "solutionRef": "教材累次积分",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N27",
+      "category": "综合应用",
+      "level": "L2",
+      "skill": "double-integral-abs-square",
+      "requires": [
+        "N14"
+      ],
+      "type": "number",
+      "stem": "设D=[−1,1]×[−1,1]，求∬_D (|x|+|y|)dσ。",
+      "options": [],
+      "answer": "4",
+      "hints": [
+        "拆成∬|x|与∬|y|。",
+        "∬|x|=(∫−1¹|x|dx)×2。"
+      ],
+      "solution": [
+        "∫−1¹|x|dx=2×(1/2)=1，所以∬|x|dσ=1×2=2。",
+        "同理∬|y|=2。",
+        "总和4。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "2",
+          "why": "只算了一个绝对值；两项各2，共4。"
+        },
+        {
+          "wrong": "0",
+          "why": "把绝对值当奇函数；|x|是偶函数且非负。"
+        }
+      ],
+      "pet": "每一项积分2，共4。",
+      "check": "独立验证：∫−1¹∫−1¹|x|dydx=2×1=2，两项合计4，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §10.2 绝对值与对称区域（PDF p.143–160 / 书页136–153）",
+        "solutionRef": "教材二重积分性质与计算",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N28",
+      "category": "综合应用",
+      "level": "L3",
+      "skill": "double-integral-abs-disk",
+      "requires": [
+        "N16"
+      ],
+      "type": "number",
+      "stem": "设D为单位圆盘x²+y²≤1，求∬_D |x|dσ。",
+      "options": [],
+      "answer": "4/3",
+      "hints": [
+        "D关于x轴、y轴对称，|x|在四个象限分布相同。",
+        "先算第一象限部分∬x dσ=1/3。"
+      ],
+      "solution": [
+        "四个象限给相同贡献，总共是4倍第一象限部分。",
+        "第一象限∬x=∫0^{π/2}cosθdθ∫0¹r²dr=1×1/3=1/3。",
+        "所以∬_D|x|dσ=4×1/3=4/3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "0",
+          "why": "漏绝对值，把∬x=0当答案；|x|非负，结果4/3。"
+        },
+        {
+          "wrong": "1/3",
+          "why": "只算第一象限；还要乘4。"
+        }
+      ],
+      "pet": "四个象限相同，4×1/3=4/3。",
+      "check": "独立验证：4×1/3=4/3，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §10.2 极坐标与对称性（PDF p.143–160 / 书页136–153）",
+        "solutionRef": "教材极坐标计算",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N29",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "double-integral-parabolic-iterated",
+      "requires": [
+        "N04"
+      ],
+      "type": "number",
+      "stem": "计算累次积分∫₀¹dy∫₀^{y²} x dx。",
+      "options": [],
+      "answer": "1/10",
+      "hints": [
+        "内层∫0^{y²}x dx=y⁴/2。",
+        "外层∫0¹y⁴/2 dy。"
+      ],
+      "solution": [
+        "内层=(y²)²/2=y⁴/2。",
+        "外层=(1/2)×(1/5)=1/10。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/5",
+          "why": "漏内层1/2；结果1/10。"
+        },
+        {
+          "wrong": "1/3",
+          "why": "把上限y²当y；内层应得y⁴/2。"
+        }
+      ],
+      "pet": "内层y⁴/2，外层积出1/10。",
+      "check": "独立验证：∫0¹(y⁴/2)dy=1/10，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §10.2 累次积分（PDF p.143–160 / 书页136–153）",
+        "solutionRef": "教材累次积分",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N30",
+      "category": "综合应用",
+      "level": "L2",
+      "skill": "double-integral-polar-disk2-x2",
+      "requires": [
+        "N07",
+        "N16"
+      ],
+      "type": "number",
+      "stem": "设D为圆盘x²+y²≤4，且∬_D x²dσ=kπ，求k。",
+      "options": [],
+      "answer": "4",
+      "hints": [
+        "由对称性∬x²=∬y²=1/2∬(x²+y²)。",
+        "极坐标∬(x²+y²)=∫0^{2π}∫0²r³drdθ。"
+      ],
+      "solution": [
+        "∬_D(x²+y²)dσ=2π×[r⁴/4]_0²=2π×4=8π。",
+        "由对称性∬x²=8π/2=4π。",
+        "所以k=4。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "8",
+          "why": "忘记x²只占一半；k=4。"
+        },
+        {
+          "wrong": "2",
+          "why": "半径平方用错；r上限2，径向积r³得4。"
+        }
+      ],
+      "pet": "总r²积分8π，x²占一半4π，k=4。",
+      "check": "独立验证：∬x²=4π，k=4，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §10.2 极坐标与对称性（PDF p.143–160 / 书页136–153）",
+        "solutionRef": "教材极坐标公式",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N31",
+      "category": "综合应用",
+      "level": "L3",
+      "skill": "double-integral-max-unit-square",
+      "requires": [
+        "N13",
+        "N26"
+      ],
+      "type": "number",
+      "stem": "设D=[0,1]×[0,1]，求∬_D max(x,y)dσ。",
+      "options": [],
+      "answer": "2/3",
+      "hints": [
+        "max(x,y)=(x+y+|x−y|)/2。",
+        "∬(x+y)=1；∬|x−y|=1/3。"
+      ],
+      "solution": [
+        "max(x,y)=(x+y+|x−y|)/2。",
+        "∬_D(x+y)dσ=1/2+1/2=1。",
+        "由对称性∬|x−y|=2∫0¹dx∫0^x(x−y)dy=2∫0¹x²/2dx=1/3。",
+        "所以原积分=1/2(1+1/3)=2/3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/2",
+          "why": "把max当成平均；结果2/3。"
+        },
+        {
+          "wrong": "1",
+          "why": "漏算|x−y|项；总2/3。"
+        }
+      ],
+      "pet": "max=(x+y+|x−y|)/2，积分(1+1/3)/2=2/3。",
+      "check": "独立验证：1/2+1/2=1，|x−y|积分1/3，总2/3，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §10.2 分块与对称性（PDF p.143–160 / 书页136–153）",
+        "solutionRef": "教材二重积分计算",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    }
+  ]
+}

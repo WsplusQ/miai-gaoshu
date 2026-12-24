@@ -1,0 +1,49 @@
+{
+  "sectionId": "7.3",
+  "questions": [
+    {
+      "id": "mx-c07-s03-01",
+      "type": "number",
+      "stem": "在 x>0 上，y′=y/x+8，y(1)=1。求 y(e)/e，其中 e 为自然常数。",
+      "options": [],
+      "answer": "9",
+      "origin": "练习场同 ID，采用在用版本",
+      "details": {
+        "id": "mx-c07-s03-01",
+        "sectionId": "7.3",
+        "skillId": "homogeneous-ratio",
+        "role": "基础题",
+        "level": 1,
+        "kind": "numeric",
+        "prompt": "在 x>0 上，y′=y/x+8，y(1)=1。求 y(e)/e，其中 e 为自然常数。",
+        "answer": {
+          "type": "number",
+          "value": "9"
+        },
+        "hints": [
+          "右端只依赖比值 y/x。",
+          "令 u=y/x，用乘积法则求 y′。"
+        ],
+        "solution": [
+          "y=xu 给出 y′=u+xu′。消去 u 后有 u′=8/x，且 u(1)=1。",
+          "积分得 u(x)=1+8 ln x，故 y(e)/e=u(e)=9。",
+          "自查：代回 y=x(1+8 ln x) 求导，正好多出常数 8。"
+        ],
+        "commonErrors": [
+          {
+            "wrong": "把 y′ 直接换成 u′",
+            "why": "代回 y=x(1+8 ln x) 求导，正好多出常数 8。"
+          }
+        ],
+        "source": {
+          "type": "original",
+          "ref": "咪爱高数 · 离线规则 v1 · B07 · homogeneous-ratio · k=8",
+          "url": "",
+          "verified": false
+        },
+        "work": "u=\\frac yx,\\ y'=u+xu'\\Rightarrow u+xu'=u+8\\Rightarrow u'=\\frac{8}{x}\\Rightarrow u=8\\ln x+C;\\quad u(1)=1\\Rightarrow C=1;\\quad \\frac{y(e)}e=u(e)=8\\cdot1+1=9",
+        "key": "7.3:arena-mx-c07-s03-01"
+      }
+    }
+  ]
+}

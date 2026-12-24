@@ -1,0 +1,93 @@
+{
+  "sectionId": "7.9",
+  "questions": [
+    {
+      "id": "mx-c07-s09-01",
+      "type": "number",
+      "stem": "x>0 时，y=x^3 满足 x²y″+xy′−a y=0，求 a。",
+      "options": [],
+      "answer": "9",
+      "origin": "练习场同 ID，采用在用版本",
+      "details": {
+        "id": "mx-c07-s09-01",
+        "sectionId": "7.9",
+        "skillId": "euler-power",
+        "role": "基础题",
+        "level": 1,
+        "kind": "numeric",
+        "prompt": "x>0 时，y=x^3 满足 x²y″+xy′−a y=0，求 a。",
+        "answer": {
+          "type": "number",
+          "value": "9"
+        },
+        "hints": [
+          "比较各项中 x 的幂次。",
+          "先算 xy′ 和 x²y″。"
+        ],
+        "solution": [
+          "xy′=3y，x²y″=3×2y。各项都有相同的幂次。",
+          "除以非零的 y 得 a=3×2+3=9。",
+          "自查：第二次求导前幂次先减一，最后还要加上一阶导数项。"
+        ],
+        "commonErrors": [
+          {
+            "wrong": "把二阶系数直接写成指数的平方",
+            "why": "第二次求导前幂次先减一，最后还要加上一阶导数项。"
+          }
+        ],
+        "source": {
+          "type": "original",
+          "ref": "咪爱高数 · 离线规则 v1 · B08 · euler-power · k=3",
+          "url": "",
+          "verified": false
+        },
+        "work": "y=x^{3}\\Rightarrow xy'=3y,\\ x^2y''=3(3-1)y;\\quad x^2y''+xy'-ay=[3(3-1)+3-a]x^{3}=(9-a)x^{3}=0\\Rightarrow a=9",
+        "key": "7.9:arena-mx-c07-s09-01"
+      }
+    },
+    {
+      "id": "mx-c07-s09-02",
+      "type": "number",
+      "stem": "在 x>0 上，令 t=ln x，y(x)=u(t)。方程 x²y″+17xy′+y=0 变成 u″+A u′+u=0，求 A。",
+      "options": [],
+      "answer": "16",
+      "origin": "练习场同 ID，采用在用版本",
+      "details": {
+        "id": "mx-c07-s09-02",
+        "sectionId": "7.9",
+        "skillId": "euler-log",
+        "role": "变式题",
+        "level": 2,
+        "kind": "numeric",
+        "prompt": "在 x>0 上，令 t=ln x，y(x)=u(t)。方程 x²y″+17xy′+y=0 变成 u″+A u′+u=0，求 A。",
+        "answer": {
+          "type": "number",
+          "value": "16"
+        },
+        "hints": [
+          "先写出 dt/dx。",
+          "对 y′=u′/x 再求导，别漏掉 1/x 的导数。"
+        ],
+        "solution": [
+          "因为 dt/dx=1/x，所以 xy′=u′，x²y″=u″−u′。",
+          "合并一阶导数项得 A=17−1=16。",
+          "自查：二阶项也产生了一个负的一阶项。"
+        ],
+        "commonErrors": [
+          {
+            "wrong": "照抄原方程中 xy′ 的系数",
+            "why": "二阶项也产生了一个负的一阶项。"
+          }
+        ],
+        "source": {
+          "type": "original",
+          "ref": "咪爱高数 · 离线规则 v1 · B08 · euler-log · k=8",
+          "url": "",
+          "verified": false
+        },
+        "work": "t=\\ln x,\\ y=u(t):\\quad xy'=u'(t),\\ x^2y''=u''(t)-u'(t);\\quad x^2y''+17xy'+y=u''+(17-1)u'+u=0\\Rightarrow A=17-1=16",
+        "key": "7.9:arena-mx-c07-s09-02"
+      }
+    }
+  ]
+}

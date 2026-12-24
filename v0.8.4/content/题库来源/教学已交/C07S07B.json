@@ -1,0 +1,608 @@
+{
+  "sectionId": "7.7",
+  "questions": [
+    {
+      "id": "N13",
+      "category": "易错辨析",
+      "level": "L1",
+      "skill": "ode-char-sign-diagnosis",
+      "requires": [
+        "N01"
+      ],
+      "type": "choice",
+      "stem": "小苏给 y″+3y′−4y=0 写特征方程时写成 r²+3r+4=0。错在哪里？",
+      "options": [
+        {
+          "text": "常数项符号抄反了：y的系数是−4，特征方程应为r²+3r−4=0，根为1和−4",
+          "why": "对：把y=e^{rx}代入，y″→r²，y′→r，y→1，系数照抄，得r²+3r−4=0。"
+        },
+        {
+          "text": "特征方程应为r²−3r−4=0",
+          "why": "错：y′系数是+3，对应+3r，不是−3r。"
+        },
+        {
+          "text": "特征方程应写r²+3r+4=0，小苏没错",
+          "why": "错：原方程y的系数−4，特征方程常数项应为−4；r²+3r+4=0判别式−7<0，无实根与原方程不符。"
+        },
+        {
+          "text": "y的系数不进入特征方程",
+          "why": "错：y对应r⁰=1，系数−4必须写入常数项。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "代入y=e^{rx}：y″→r²，y′→r，y→1。",
+        "y的系数是−4，所以常数项是−4。"
+      ],
+      "solution": [
+        "代入y=e^{rx}约去e^{rx}：r²+3r−4=0。",
+        "因式分解(r−1)(r+4)=0，根为1和−4。",
+        "小苏把−4写成+4，第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "常数项取正",
+          "why": "符号照抄原方程系数。"
+        },
+        {
+          "wrong": "一次项取负",
+          "why": "y′前是+3，故+3r。"
+        }
+      ],
+      "pet": "特征方程系数照抄：y″+3y′−4y=0→r²+3r−4=0→(r−1)(r+4)=0。",
+      "check": "独立验证：r=1代入1+3−4=0，r=−4代入16−12−4=0；小苏的r²+3r+4判别式−7无实根，不吻合，第一项正确。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §7.7 特征方程的建立（PDF p.347–355 / 书页330–338）",
+        "solutionRef": "教材特征方程法",
+        "solutionMode": "依据教材方法独立辨析并代回验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N14",
+      "category": "易错辨析",
+      "level": "L1",
+      "skill": "ode-double-root-missing-x-diagnosis",
+      "requires": [
+        "N03"
+      ],
+      "type": "choice",
+      "stem": "小苏解 y″−4y′+4y=0，由(r−2)²=0写通解为 (C₁+C₂)e^{2x}。他错在哪里？",
+      "options": [
+        {
+          "text": "重根时两个解必须线性无关，第二个解应乘x：通解为(C₁+C₂x)e^{2x}",
+          "why": "对：r=2二重根，基本解组为e^{2x}与x e^{2x}，通解(C₁+C₂x)e^{2x}。"
+        },
+        {
+          "text": "应写C₁e^{2x}+C₂e^{2x}",
+          "why": "错：两解相同线性相关，只含一个独立常数，不是二阶通解。"
+        },
+        {
+          "text": "应写(C₁+C₂)e^{−2x}",
+          "why": "错：根是+2不是−2；且重根要补x。"
+        },
+        {
+          "text": "二重根不能写通解",
+          "why": "错：重根有标准通解(C₁+C₂x)e^{rx}。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "两个相同e^{2x}线性相关。",
+        "重根时第二个解是x e^{rx}。"
+      ],
+      "solution": [
+        "特征方程(r−2)²=0，二重根r=2。",
+        "基本解为e^{2x}和x e^{2x}。",
+        "通解(C₁+C₂x)e^{2x}，第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "两个e^{2x}",
+          "why": "线性相关，缺独立解。"
+        },
+        {
+          "wrong": "C1+C2合并",
+          "why": "只当常数，不含x项。"
+        }
+      ],
+      "pet": "二重根r：通解(C₁+C₂x)e^{rx}，不能写C₁e^{rx}+C₂e^{rx}。",
+      "check": "独立验证：x e^{2x}求导y′=e^{2x}(1+2x)，y″=e^{2x}(4+4x)，y″−4y′+4y=e^{2x}[(4+4x)−4(1+2x)+4x]=0，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §7.7 重特征根通解（PDF p.347–355 / 书页330–338）",
+        "solutionRef": "教材重根通解",
+        "solutionMode": "依据教材方法独立辨析并代回验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N15",
+      "category": "易错辨析",
+      "level": "L2",
+      "skill": "ode-complex-beta-missing-diagnosis",
+      "requires": [
+        "N05"
+      ],
+      "type": "choice",
+      "stem": "小苏解 y″+2y′+5y=0，求出根r=−1±2i，却写通解为 e^{−x}(C₁cos x+C₂sin x)。错在哪里？",
+      "options": [
+        {
+          "text": "虚部β=2，三角函数应为cos2x与sin2x：通解e^{−x}(C₁cos2x+C₂sin2x)",
+          "why": "对：r=α±βi中β=2，通解用cosβx、sinβx。"
+        },
+        {
+          "text": "实部α=−1，指数应是e^x",
+          "why": "错：α=−1，指数是e^{−x}，这步没错；错在β写成1。"
+        },
+        {
+          "text": "复根方程没有实值通解",
+          "why": "错：共轭复根对应实值通解e^{αx}(C₁cosβx+C₂sinβx)。"
+        },
+        {
+          "text": "应写e^{2x}(C₁cosx+C₂sinx)",
+          "why": "错：实部是−1不是2，虚部是2。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "r=−1±2i中α=−1，β=2。",
+        "通解用cosβx、sinβx。"
+      ],
+      "solution": [
+        "r=−1±2i，α=−1，β=2。",
+        "通解为e^{−x}(C₁cos2x+C₂sin2x)。",
+        "小苏把β写成1，第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "β=1",
+          "why": "2i的虚部是2。"
+        },
+        {
+          "wrong": "α=2",
+          "why": "实部是−1。"
+        }
+      ],
+      "pet": "根−1±2i→e^{−x}(C₁cos2x+C₂sin2x)；cos/sin里是2x不是x。",
+      "check": "独立验证：e^{−x}cos2x对应特征根r=−1+2i，满足r²+2r+5=(−8−6i)+(−2+6i)+10=0，所以是对应解；小苏写的cosx对应β=1不满足，第一项正确。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §7.7 共轭复根通解（PDF p.347–355 / 书页330–338）",
+        "solutionRef": "教材复根通解",
+        "solutionMode": "依据教材方法独立辨析并特征根验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N16",
+      "category": "易错辨析",
+      "level": "L2",
+      "skill": "ode-triple-root-missing-poly-diagnosis",
+      "requires": [
+        "N08"
+      ],
+      "type": "choice",
+      "stem": "小苏解 y‴−3y″+3y′−y=0，由(r−1)³=0写通解为 (C₁+C₂+C₃)e^x。他错在哪里？",
+      "options": [
+        {
+          "text": "三重根要配三个线性无关解e^x、xe^x、x²e^x，通解应为(C₁+C₂x+C₃x²)e^x",
+          "why": "对：三重根r给e^{rx},x e^{rx},x²e^{rx}三个独立解，常数要分别乘1、x、x²。"
+        },
+        {
+          "text": "应写C₁e^x+C₂e^x+C₃e^x",
+          "why": "错：三个同一函数线性相关，不能构成三阶通解。"
+        },
+        {
+          "text": "应写(C₁+C₂x)e^x，x²项多余",
+          "why": "错：三阶方程通解需3个独立常数，必须含x²e^x。"
+        },
+        {
+          "text": "三重根时通解只含一个常数",
+          "why": "错：三阶方程通解含3个独立任意常数。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "三重根需要三个独立解。",
+        "依次乘1、x、x²。"
+      ],
+      "solution": [
+        "特征方程(r−1)³=0，三重根r=1。",
+        "三个线性无关解为e^x、xe^x、x²e^x。",
+        "通解(C₁+C₂x+C₃x²)e^x，第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "常数合并",
+          "why": "C1+C2+C3只是一个常数。"
+        },
+        {
+          "wrong": "缺x²项",
+          "why": "三阶需要3个独立解。"
+        }
+      ],
+      "pet": "三重根r：通解(C₁+C₂x+C₃x²)e^{rx}；三个独立解1,x,x²乘e^{rx}。",
+      "check": "独立验证：x²e^x对特征(D−1)³作用为0；三个函数1,x,x²乘e^x线性无关，吻合，第一项正确。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §7.7 高阶重特征根（PDF p.347–355 / 书页330–338）",
+        "solutionRef": "教材高阶重根通解",
+        "solutionMode": "依据教材方法独立辨析并微分算子验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N17",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "ode-char-complex-shifted-ivp",
+      "requires": [
+        "N05"
+      ],
+      "type": "number",
+      "stem": "微分方程 y″+2y′+2y=0 满足 y(0)=1，y′(0)=0。其通解写成 e^{−x}(C₁cos x+C₂sin x)，求 C₁+C₂。",
+      "options": [],
+      "answer": "2",
+      "hints": [
+        "y(0)=C₁=1。",
+        "对y=e^{−x}(C₁cosx+C₂sinx)求导，y′(0)=−C₁+C₂=0，得C₂=1。"
+      ],
+      "solution": [
+        "特征方程r²+2r+2=0⇒r=−1±i，通解e^{−x}(C₁cosx+C₂sinx)。",
+        "y(0)=C₁=1。",
+        "y′=e^{−x}[(-C₁+C₂)cosx+(-C₁-C₂)sinx]，y′(0)=−C₁+C₂=0⇒C₂=1。",
+        "C₁+C₂=2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "0",
+          "why": "把y′(0)=−C₁−C₂或符号算错；=−C₁+C₂=0得C₂=1。"
+        },
+        {
+          "wrong": "1",
+          "why": "漏了C₂；C₁+C₂=2。"
+        }
+      ],
+      "pet": "C₁=1；y′(0)=−C₁+C₂=0→C₂=1，所以C₁+C₂=2，y=e^{−x}(cosx+sinx)。",
+      "check": "独立验证：y=e^{−x}(cosx+sinx)，y(0)=1；y′=e^{−x}(−cosx−sinx−sinx+cosx)=−2e^{−x}sinx，y′(0)=0；y″+2y′+2y=0，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §7.7 共轭复根与初值（PDF p.347–355 / 书页330–338）",
+        "solutionRef": "教材复根通解",
+        "solutionMode": "依据教材方法独立求解并代回验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N18",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "ode-double-root-ivp-coeff",
+      "requires": [
+        "N03",
+        "N14"
+      ],
+      "type": "number",
+      "stem": "微分方程 y″−4y′+4y=0 满足 y(0)=1，y′(0)=0。通解写成 (C₁+C₂x)e^{2x}，求 C₂。",
+      "options": [],
+      "answer": "-2",
+      "hints": [
+        "y(0)=C₁=1。",
+        "y′=e^{2x}[2(C₁+C₂x)+C₂]，y′(0)=2C₁+C₂=0。"
+      ],
+      "solution": [
+        "特征根r=2二重，通解(C₁+C₂x)e^{2x}。",
+        "y(0)=C₁=1。",
+        "y′=e^{2x}(2C₁+C₂+2C₂x)，y′(0)=2+C₂=0⇒C₂=−2。",
+        "所以C₂=−2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "2",
+          "why": "符号算反；2C₁+C₂=0，C₂=−2。"
+        },
+        {
+          "wrong": "−1",
+          "why": "漏了2C₁的2倍；C₂=−2。"
+        }
+      ],
+      "pet": "C₁=1；y′=e^{2x}(2+2C₂x+C₂)，y′(0)=2+C₂=0→C₂=−2。",
+      "check": "独立验证：y=(1−2x)e^{2x}，y′=e^{2x}(−4x)，y″=e^{2x}(−4−8x)；y″−4y′+4y=e^{2x}[−4−8x+16x+4−8x]=0，y(0)=1,y′(0)=0，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §7.7 重根通解与初值（PDF p.347–355 / 书页330–338）",
+        "solutionRef": "教材重根通解",
+        "solutionMode": "依据教材方法独立求解并代回验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N19",
+      "category": "基础题",
+      "level": "L1",
+      "skill": "ode-char-cubic-double-sum",
+      "requires": [
+        "N07"
+      ],
+      "type": "number",
+      "stem": "微分方程 y‴−4y″+5y′−2y=0 的三个特征根之和是多少？",
+      "options": [],
+      "answer": "4",
+      "hints": [
+        "特征方程r³−4r²+5r−2=0。",
+        "因式分解(r−1)²(r−2)=0，或由韦达定理根和=−(−4)=4。"
+      ],
+      "solution": [
+        "特征方程r³−4r²+5r−2=0=(r−1)²(r−2)。",
+        "根为1,1,2（按重数计）。",
+        "和为1+1+2=4。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "−4",
+          "why": "韦达定理根和=−a₂/1=4；注意系数是−4。"
+        },
+        {
+          "wrong": "2",
+          "why": "只取最大根；按重数求和为4。"
+        }
+      ],
+      "pet": "r³−4r²+5r−2=(r−1)²(r−2)，根1,1,2，和4。",
+      "check": "独立验证：展开(r−1)²(r−2)=(r²−2r+1)(r−2)=r³−4r²+5r−2，根和4，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §7.7 高阶特征方程（PDF p.347–355 / 书页330–338）",
+        "solutionRef": "教材特征方程因式分解",
+        "solutionMode": "依据教材方法独立求解并展开验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N20",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "ode-char-trig-eval-pi9",
+      "requires": [
+        "N04"
+      ],
+      "type": "number",
+      "stem": "微分方程 y″+9y=0 满足 y(0)=2，y′(0)=0，求 y(π/9)。",
+      "options": [],
+      "answer": "1",
+      "hints": [
+        "特征根±3i，通解y=C₁cos3x+C₂sin3x。",
+        "y(0)=2⇒C₁=2；y′(0)=3C₂=0⇒C₂=0，y=2cos3x。"
+      ],
+      "solution": [
+        "r²+9=0⇒r=±3i，y=C₁cos3x+C₂sin3x。",
+        "y(0)=C₁=2；y′(0)=3C₂=0⇒C₂=0。",
+        "y=2cos3x，x=π/9时3x=π/3，cos(π/3)=1/2。",
+        "y(π/9)=2×1/2=1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "2",
+          "why": "把cos(π/3)当1；cos(π/3)=1/2，结果1。"
+        },
+        {
+          "wrong": "√3",
+          "why": "把sin/cos值记混；cos(π/3)=1/2，结果1。"
+        }
+      ],
+      "pet": "y=2cos3x；3·π/9=π/3，cos=1/2，y(π/9)=1。",
+      "check": "独立验证：y=2cos3x，y″+9y=−18cos3x+18cos3x=0，y(0)=2,y′(0)=0，y(π/9)=2cos(π/3)=1，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §7.7 共轭复根通解（PDF p.347–355 / 书页330–338）",
+        "solutionRef": "教材复根通解",
+        "solutionMode": "依据教材方法独立求解并代回验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N21",
+      "category": "综合应用",
+      "level": "L3",
+      "skill": "ode-fourth-order-even-roots-ivp",
+      "requires": [
+        "N01",
+        "N07"
+      ],
+      "type": "number",
+      "stem": "微分方程 y⁗−5y″+4y=0 满足 y(0)=1，y′(0)=0，y″(0)=0，y‴(0)=0，求 y(ln 2)。",
+      "options": [],
+      "answer": "23/24",
+      "hints": [
+        "特征方程r⁴−5r²+4=(r²−1)(r²−4)=0，根±1,±2。",
+        "通解C₁e^x+C₂e^{−x}+C₃e^{2x}+C₄e^{−2x}；四个初值解出系数后合并成双曲余弦更简洁。"
+      ],
+      "solution": [
+        "r⁴−5r²+4=(r²−1)(r²−4)=0，根±1,±2，通解C₁e^x+C₂e^{−x}+C₃e^{2x}+C₄e^{−2x}。",
+        "四个初值解得C₁=C₂=2/3，C₃=C₄=−1/6。",
+        "y=(2/3)(e^x+e^{−x})−(1/6)(e^{2x}+e^{−2x})=(4/3)coshx−(1/3)cosh2x。",
+        "x=ln2：cosh(ln2)=5/4，cosh(2ln2)=17/8。",
+        "y(ln2)=4/3×5/4−1/3×17/8=5/3−17/24=23/24。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1",
+          "why": "只取y(0)=1；还需满足y′(0)=y″(0)=y‴(0)=0，结果23/24。"
+        },
+        {
+          "wrong": "5/3",
+          "why": "漏减(1/3)cosh2x项；结果23/24。"
+        }
+      ],
+      "pet": "根±1,±2；初值给y=4/3coshx−1/3cosh2x；coshln2=5/4，cosh2ln2=17/8，y(ln2)=23/24。",
+      "check": "独立验证：y=(4/3)coshx−(1/3)cosh2x，y(0)=1，y′=4/3sinhx−2/3sinh2x，y′(0)=0；y″=4/3coshx−4/3cosh2x，y″(0)=0；y‴=4/3sinhx−8/3sinh2x，y‴(0)=0；y(ln2)=23/24，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §7.7 高阶常系数齐次方程（PDF p.347–355 / 书页330–338）",
+        "solutionRef": "教材特征方程法与初值定常数",
+        "solutionMode": "依据教材方法独立求解并逐阶求导代回验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N22",
+      "category": "概念辨析",
+      "level": "L2",
+      "skill": "ode-fourth-order-repeated-general-choice",
+      "requires": [
+        "N01",
+        "N16"
+      ],
+      "type": "choice",
+      "stem": "微分方程 (D−2)³(D+1)y=0 的通解形式是哪一项？",
+      "options": [
+        {
+          "text": "y=(C₁+C₂x+C₃x²)e^{2x}+C₄e^{−x}",
+          "why": "对：r=2是三重根给出(C₁+C₂x+C₃x²)e^{2x}，r=−1单根给出C₄e^{−x}。"
+        },
+        {
+          "text": "y=(C₁+C₂+C₃)e^{2x}+C₄e^{−x}",
+          "why": "错：三次重根常数必须分别乘1,x,x²，否则三个解相同。"
+        },
+        {
+          "text": "y=C₁e^{2x}+C₂xe^{2x}+C₃e^{−x}",
+          "why": "错：少了x²e^{2x}项，只含3个独立常数，不够四阶方程。"
+        },
+        {
+          "text": "y=(C₁+C₂x)e^{2x}+(C₃+C₄x)e^{−x}",
+          "why": "错：把单根−1误当二重根，且2应三重，次数分配错误。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "r=2重数3，r=−1重数1。",
+        "重数m对应1,x,…,x^{m−1}乘e^{rx}。"
+      ],
+      "solution": [
+        "r=2三重，贡献(C₁+C₂x+C₃x²)e^{2x}。",
+        "r=−1单重，贡献C₄e^{−x}。",
+        "所以第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "常数合并",
+          "why": "重根需乘1,x,x²。"
+        },
+        {
+          "wrong": "次数分配反",
+          "why": "r=2三重，r=−1单重。"
+        }
+      ],
+      "pet": "(D−2)³(D+1) y=0：2是三重根配1,x,x²，−1单根配e^{−x}。",
+      "check": "独立验证：一阶常系数算子作用，e^{2x}族乘多项式1,x,x²被(D−2)³消为0；e^{−x}被(D+1)消为0，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §7.7 高阶常系数齐次方程通解（PDF p.347–355 / 书页330–338）",
+        "solutionRef": "教材特征根重数与通解",
+        "solutionMode": "依据教材方法独立辨析并算子验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N23",
+      "category": "综合应用",
+      "level": "L2",
+      "skill": "ode-simple-harmonic-motion",
+      "requires": [
+        "N04",
+        "N20"
+      ],
+      "type": "number",
+      "stem": "简谐振动位移 y(t) 满足 y″+4y=0，初始 y(0)=1，y′(0)=0。求 y(π/6)。",
+      "options": [],
+      "answer": "1/2",
+      "hints": [
+        "通解y=C₁cos2t+C₂sin2t。",
+        "初值给C₁=1,C₂=0，y=cos2t；代t=π/6。"
+      ],
+      "solution": [
+        "r²+4=0⇒r=±2i，y=C₁cos2t+C₂sin2t。",
+        "y(0)=C₁=1，y′(0)=2C₂=0⇒C₂=0，y=cos2t。",
+        "t=π/6时2t=π/3，y(π/6)=cos(π/3)=1/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "√3/2",
+          "why": "把cos(π/3)和sin(π/3)记混；cos(π/3)=1/2。"
+        },
+        {
+          "wrong": "1",
+          "why": "把2t=π/3误算成0；结果1/2。"
+        }
+      ],
+      "pet": "y=cos2t；t=π/6时2t=π/3，y=cos(π/3)=1/2。",
+      "check": "独立验证：y=cos2t，y″+4y=−4cos2t+4cos2t=0，y(0)=1，y′(0)=0，y(π/6)=1/2，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §7.7 常系数齐次方程的应用（PDF p.347–355 / 书页330–338）",
+        "solutionRef": "教材复根通解与初值",
+        "solutionMode": "依据教材方法独立求解并代回验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N24",
+      "category": "易错辨析",
+      "level": "L1",
+      "skill": "ode-pure-imaginary-wrong-real-diagnosis",
+      "requires": [
+        "N04"
+      ],
+      "type": "choice",
+      "stem": "小苏解 y″+4y=0，由r²+4=0写成r=±2，得通解C₁e^{2x}+C₂e^{−2x}。他错在哪里？",
+      "options": [
+        {
+          "text": "r²+4=0应得r²=−4，即r=±2i；通解应为C₁cos2x+C₂sin2x",
+          "why": "对：负数开方得纯虚根±2i，对应三角函数而不是实指数。"
+        },
+        {
+          "text": "特征方程应是r²−4=0",
+          "why": "错：原方程y″+4y=0对应r²+4=0，符号没错。"
+        },
+        {
+          "text": "通解C₁e^{2x}+C₂e^{−2x}也对",
+          "why": "错：代入左边得4C₁e^{2x}+4C₂e^{−2x}+4(C₁e^{2x}+C₂e^{−2x})≠0。"
+        },
+        {
+          "text": "应得r=±2但通解是C₁cos2x+C₂sin2x",
+          "why": "错：根是±2i不是±2；根决定解的形式。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "r²=−4开方引入虚数单位i。",
+        "纯虚根对应sin、cos。"
+      ],
+      "solution": [
+        "r²+4=0⇒r²=−4⇒r=±2i。",
+        "通解为C₁cos2x+C₂sin2x。",
+        "小苏把±2i写成±2，第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "r=±2",
+          "why": "负数开方得±2i。"
+        },
+        {
+          "wrong": "指数实解",
+          "why": "纯虚根给三角函数。"
+        }
+      ],
+      "pet": "r²+4=0→r=±2i；通解C₁cos2x+C₂sin2x，不是e^{±2x}。",
+      "check": "独立验证：C₁e^{2x}+C₂e^{−2x}代入y″+4y得8C₁e^{2x}+8C₂e^{−2x}≠0；cos2x代入得0，第一项吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §7.7 共轭复根（PDF p.347–355 / 书页330–338）",
+        "solutionRef": "教材复根通解",
+        "solutionMode": "依据教材方法独立辨析并代回验证",
+        "verified": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,465 @@
+{
+  "sectionId": "6.2",
+  "questions": [
+    {
+      "id": "N12",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "geom-arc-circle-param-quarter",
+      "requires": [
+        "N08"
+      ],
+      "type": "number",
+      "stem": "曲线 x=2cos t，y=2sin t（0≤t≤π/2）的弧长为 kπ，求 k。",
+      "options": [],
+      "answer": "1",
+      "hints": [
+        "参数弧长公式：L=∫₀^{π/2}√[(x′)²+(y′)²]dt。",
+        "x′=−2sint，y′=2cost，平方和为4，√=2。"
+      ],
+      "solution": [
+        "x′=−2sint，y′=2cost，(x′)²+(y′)²=4sin²t+4cos²t=4，速率为2。",
+        "L=∫₀^{π/2}2dt=2×(π/2)=π。",
+        "与kπ比较得k=1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "2",
+          "why": "把半径2直接当弧长系数；四分之一圆周长为π，k=1。"
+        },
+        {
+          "wrong": "1/2",
+          "why": "可能只算1/4圆时又额外除了2；L=π，k=1。"
+        }
+      ],
+      "pet": "速率√(x′²+y′²)=2；L=∫₀^{π/2}2dt=π，所以k=1。",
+      "check": "独立验证：半径2的圆周长4π，四分之一弧长π，与积分吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §6.2 参数曲线弧长（PDF p.286–298 / 书页269–281）",
+        "solutionRef": "教材参数方程弧长公式",
+        "solutionMode": "依据教材公式独立推导并几何弧长复核",
+        "verified": true
+      }
+    },
+    {
+      "id": "N13",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "geom-volume-between-line-parabola-x",
+      "requires": [
+        "N05"
+      ],
+      "type": "number",
+      "stem": "由曲线 y=x 与 y=x² 在 0≤x≤1 所围成的图形绕x轴旋转一周，所得旋转体体积为 kπ，求 k。",
+      "options": [],
+      "answer": "2/15",
+      "hints": [
+        "在[0,1]上x≥x²，截面为圆环：外半径x，内半径x²。",
+        "V=π∫₀¹[x²−(x²)²]dx。"
+      ],
+      "solution": [
+        "V=π∫₀¹(x²−x⁴)dx=π[x³/3−x⁵/5]₀¹。",
+        "=π(1/3−1/5)=2π/15，所以k=2/15。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "2/5",
+          "why": "可能积分或分数减法算错；∫₀¹(x²−x⁴)dx=1/3−1/5=2/15，不是2/5。"
+        },
+        {
+          "wrong": "1/3",
+          "why": "只算了外半径圆盘π∫x²；还需减内半径圆盘∫x⁴。"
+        }
+      ],
+      "pet": "圆环法：外半径x、内半径x²；V=π∫₀¹(x²−x⁴)dx=2π/15，k=2/15。",
+      "check": "独立验证：1/3−1/5=(5−3)/15=2/15，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §6.2 旋转体体积（PDF p.286–298 / 书页269–281）",
+        "solutionRef": "教材绕x轴旋转体体积圆环法",
+        "solutionMode": "依据教材公式独立推导并积分复核",
+        "verified": true
+      }
+    },
+    {
+      "id": "N14",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "geom-volume-y-axis-disk",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "由曲线 x=√y 与y轴在 0≤y≤4 所围成的图形绕y轴旋转一周，所得旋转体体积为 kπ，求 k。",
+      "options": [],
+      "answer": "8",
+      "hints": [
+        "绕y轴用水平圆盘：半径x=√y，厚度dy。",
+        "V=π∫₀⁴(√y)²dy=π∫₀⁴y dy。"
+      ],
+      "solution": [
+        "dV=πx²dy=π(√y)²dy=πy dy。",
+        "V=π∫₀⁴y dy=π[y²/2]₀⁴=π×16/2=8π。",
+        "所以k=8。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "4",
+          "why": "可能把∫₀⁴y dy误算成4；正确为y²/2在4处得8。"
+        },
+        {
+          "wrong": "16",
+          "why": "漏除以2；k=8。"
+        }
+      ],
+      "pet": "绕y轴圆盘：dV=πx²dy=πy dy；∫₀⁴y dy=8，所以k=8。",
+      "check": "独立验证：∫₀⁴y dy=8，V=8π，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §6.2 绕y轴旋转体体积（PDF p.286–298 / 书页269–281）",
+        "solutionRef": "教材水平圆盘法",
+        "solutionMode": "依据教材公式独立推导并积分复核",
+        "verified": true
+      }
+    },
+    {
+      "id": "N15",
+      "category": "概念辨析",
+      "level": "L1",
+      "skill": "geom-arc-param-formula-choice",
+      "requires": [
+        "N12"
+      ],
+      "type": "choice",
+      "stem": "设曲线由参数方程 x=x(t)，y=y(t)（α≤t≤β）给出且光滑，其弧长公式是哪一项？",
+      "options": [
+        {
+          "text": "L=∫_α^β √([x′(t)]²+[y′(t)]²)dt",
+          "why": "对：参数曲线弧长微元ds=√[(x′)²+(y′)²]dt，积分即得。"
+        },
+        {
+          "text": "L=∫_α^β [x′(t)+y′(t)]dt",
+          "why": "错：速率是平方和开根号，不是导数直接相加。"
+        },
+        {
+          "text": "L=∫_α^β √([x(t)]²+[y(t)]²)dt",
+          "why": "错：根号里应是导数x′、y′，不是原函数x、y。"
+        },
+        {
+          "text": "L=∫_α^β ([x′(t)]²+[y′(t)]²)dt",
+          "why": "错：漏了根号；ds等于速率的模不是平方和本身。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "ds=√(dx²+dy²)。",
+        "把dx=x′dt，dy=y′dt代入并提出dt。"
+      ],
+      "solution": [
+        "dx=x′(t)dt，dy=y′(t)dt。",
+        "ds=√(dx²+dy²)=√([x′]²+[y′]²)dt。",
+        "积分得L=∫_α^β√([x′]²+[y′]²)dt，第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "漏根号",
+          "why": "弧长微元等于速率乘dt。"
+        },
+        {
+          "wrong": "用x,y而非导数",
+          "why": "位置变化率由导数给出。"
+        }
+      ],
+      "pet": "参数弧长：先求速率√(x′²+y′²)，再对t积分∫_α^β。",
+      "check": "独立验证：圆x=2cost,y=2sint速率2，L=2×(π/2)=π，第一项吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §6.2 平面曲线弧长（PDF p.286–298 / 书页269–281）",
+        "solutionRef": "教材参数方程弧长公式",
+        "solutionMode": "依据教材公式独立改写并圆实例验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N16",
+      "category": "易错辨析",
+      "level": "L2",
+      "skill": "geom-area-absolute-sin-diagnosis",
+      "requires": [
+        "N01"
+      ],
+      "type": "choice",
+      "stem": "求曲线 y=sinx 与x轴在 0≤x≤2π 所围成的图形面积，小苏直接写∫₀^{2π}sinx dx=0。这个做法错在哪里？",
+      "options": [
+        {
+          "text": "sinx在[π,2π]为负，面积不能正负抵消；应分段取绝对值：∫₀^πsinx dx+∫_π^{2π}(−sinx)dx=2+2=4",
+          "why": "对：面积微元是上减下并保证非负，即|sinx|dx；两半周期各贡献面积2，总4。"
+        },
+        {
+          "text": "sinx在[0,2π]恒为正，积分不应为0",
+          "why": "错：sinx在[π,2π]为负；积分0是正负抵消，面积仍需取绝对值得4。"
+        },
+        {
+          "text": "面积应为∫₀^{2π}cosx dx=0",
+          "why": "错：被积函数是sinx高度不是cosx；而且也会抵消。"
+        },
+        {
+          "text": "面积就是0，因为上下抵消",
+          "why": "错：几何面积非负，不能抵消，结果4。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "在[0,π]上sinx≥0，在[π,2π]上sinx≤0。",
+        "面积要用|sinx|积分。"
+      ],
+      "solution": [
+        "面积A=∫₀^{2π}|sinx|dx。",
+        "∫₀^πsinx dx=[−cosx]₀^π=2。",
+        "∫_π^{2π}(−sinx)dx=[cosx]_π^{2π}=1−(−1)=2。",
+        "总面积2+2=4，第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "直接得0",
+          "why": "有符号积分正负抵消，不是面积。"
+        },
+        {
+          "wrong": "只算2",
+          "why": "只算了一个半周期，漏另一半。"
+        }
+      ],
+      "pet": "面积取绝对值：0π积2，π到2π积−sin也得2，总4，不是0。",
+      "check": "独立验证：∫₀^{2π}|sinx|=2∫₀^πsinx=2×2=4，第一项吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §6.2 平面图形面积与绝对值（PDF p.286–298 / 书页269–281）",
+        "solutionRef": "教材面积微元法",
+        "solutionMode": "依据教材概念独立辨析并分段积分验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N17",
+      "category": "易错辨析",
+      "level": "L3",
+      "skill": "geom-volume-y-axis-method-diagnosis",
+      "requires": [
+        "N06"
+      ],
+      "type": "choice",
+      "stem": "由 y=√x（0≤x≤1）、x=1、x轴围成的图形绕y轴旋转。小苏写 V=π∫₀¹(√x)²dx=π/2。这个做法错在哪里？",
+      "options": [
+        {
+          "text": "π∫₀¹(√x)²dx是绕x轴旋转的体积；绕y轴应柱壳法V=2π∫₀¹x·√x dx=2π×(2/5)=4π/5",
+          "why": "对：绕y轴用柱壳微元dV=2πx·y dx（半径x、高y）；或用水平圆环π∫₀¹(1−y⁴)dy，结果同为4π/5。"
+        },
+        {
+          "text": "只是漏了π，结果应为4π/5",
+          "why": "错：小苏的π∫x dx其实是绕x轴体积π/2；绕y轴不是补π的问题。"
+        },
+        {
+          "text": "绕y轴应V=π∫₀¹(y)²dy，直接得π/3",
+          "why": "错：用水平圆盘半径应是x（外层半径1、内半径y²的圆环），不是y；且区域不在y轴与曲线之间。"
+        },
+        {
+          "text": "绕y轴体积应为2π∫₀¹(√x)²dx=π",
+          "why": "错：柱壳要乘半径x和高y，不能只乘2π并对y平方积分。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "绕y轴选柱壳法：dV=2π(半径x)(高y)dx。",
+        "高y=√x，所以积分2π∫₀¹x√x dx。"
+      ],
+      "solution": [
+        "绕y轴柱壳半径x，高y=√x，dV=2πx√x dx。",
+        "V=2π∫₀¹x^{3/2}dx=2π×(2/5)=4π/5。",
+        "小苏公式其实是绕x轴圆盘法；第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "绕轴混淆",
+          "why": "绕x轴用π∫y²dx；绕y轴用2π∫x y dx或π∫(x_外²−x_内²)dy。"
+        },
+        {
+          "wrong": "漏半径x",
+          "why": "柱壳体积微元含2πx y dx。"
+        }
+      ],
+      "pet": "绕y轴柱壳dV=2πx y dx；y=√x时V=2π∫x^{3/2}dx=4π/5，别用绕x轴π∫y²dx。",
+      "check": "独立验证：2π×2/5=4π/5；水平圆环π∫₀¹(1−(y²)²)dy=π(1−1/5)=4π/5，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §6.2 绕y轴旋转体体积（PDF p.286–298 / 书页269–281）",
+        "solutionRef": "教材柱壳法与圆环法",
+        "solutionMode": "依据教材方法独立辨析并两法复核",
+        "verified": true
+      }
+    },
+    {
+      "id": "N18",
+      "category": "综合应用",
+      "level": "L3",
+      "skill": "geom-volume-washer-x-axis",
+      "requires": [
+        "N13"
+      ],
+      "type": "number",
+      "stem": "由曲线 y=x² 与直线 y=2x 所围成的图形绕x轴旋转一周，所得旋转体体积为 kπ，求 k。",
+      "options": [],
+      "answer": "64/15",
+      "hints": [
+        "交点x=0,2；在[0,2]上2x≥x²。",
+        "圆环外半径2x、内半径x²：V=π∫₀²[(2x)²−(x²)²]dx。"
+      ],
+      "solution": [
+        "联立x²=2x得x=0,2；在[0,2]上2x≥x²。",
+        "V=π∫₀²(4x²−x⁴)dx=π[(4/3)x³−x⁵/5]₀²。",
+        "代入2得π(32/3−32/5)=π×(64/15)，所以k=64/15。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "2/15",
+          "why": "可能套了y=x与y=x²的系数；本题外半径2x，结果64/15。"
+        },
+        {
+          "wrong": "32/15",
+          "why": "漏乘2或计算32/3−32/5时错；差为64/15。"
+        }
+      ],
+      "pet": "外半径2x，内半径x²：V=π∫₀²(4x²−x⁴)dx=π(32/3−32/5)=64π/15，k=64/15。",
+      "check": "独立验证：32/3−32/5=32×(5−3)/15=64/15，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §6.2 旋转体体积圆环法（PDF p.286–298 / 书页269–281）",
+        "solutionRef": "教材圆环法公式",
+        "solutionMode": "依据教材公式独立推导并分式复核",
+        "verified": true
+      }
+    },
+    {
+      "id": "N19",
+      "category": "基础题",
+      "level": "L1",
+      "skill": "geom-arc-line-five-twelve",
+      "requires": [
+        "N08"
+      ],
+      "type": "number",
+      "stem": "求直线 y=(5/12)x 在 0≤x≤12 上的一段弧长。",
+      "options": [],
+      "answer": "13",
+      "hints": [
+        "y′=5/12，√(1+(5/12)²)=√(169/144)=13/12。",
+        "L=∫₀^{12}(13/12)dx。"
+      ],
+      "solution": [
+        "y′=5/12，1+(y′)²=1+25/144=169/144。",
+        "√=13/12，L=(13/12)×12=13。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "12",
+          "why": "只算水平长度；斜线段长13。"
+        },
+        {
+          "wrong": "5",
+          "why": "只算竖直高度；弧长是斜边13。"
+        }
+      ],
+      "pet": "斜率5/12⇒√(1+y′²)=13/12；乘12得13，即5-12-13斜边。",
+      "check": "独立验证：两端点(0,0),(12,5)距离√(144+25)=13，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §6.2 平面曲线弧长（PDF p.286–298 / 书页269–281）",
+        "solutionRef": "教材直角坐标弧长公式",
+        "solutionMode": "依据教材公式独立推导并距离公式复核",
+        "verified": true
+      }
+    },
+    {
+      "id": "N20",
+      "category": "综合应用",
+      "level": "L2",
+      "skill": "geom-volume-sphere-semicircle",
+      "requires": [
+        "N05"
+      ],
+      "type": "number",
+      "stem": "曲线 y=√(4−x²) 与x轴围成的半圆绕x轴旋转一周，所得球体体积为 kπ，求 k。",
+      "options": [],
+      "answer": "32/3",
+      "hints": [
+        "半圆定义域[−2,2]，半径r=√(4−x²)。",
+        "V=π∫₋₂²(4−x²)dx。"
+      ],
+      "solution": [
+        "V=π∫₋₂²(√(4−x²))²dx=π∫₋₂²(4−x²)dx。",
+        "被积偶函数：=2π[4x−x³/3]₀²=2π(8−8/3)=2π×16/3=32π/3。",
+        "所以k=32/3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "8/3",
+          "why": "漏掉π外的对称因子2或代错；正确32/3。"
+        },
+        {
+          "wrong": "16/3",
+          "why": "只算了[0,2]一半，漏乘2；k=32/3。"
+        }
+      ],
+      "pet": "球半径2：V=4/3πr³=32π/3；积分π∫₋₂²(4−x²)dx也得32π/3，k=32/3。",
+      "check": "独立验证：球体积公式4/3π×2³=32π/3，与积分2π×(16/3)=32π/3吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §6.2 旋转体体积（PDF p.286–298 / 书页269–281）",
+        "solutionRef": "教材绕x轴旋转体体积公式",
+        "solutionMode": "依据教材公式独立推导并球体积公式复核",
+        "verified": true
+      }
+    },
+    {
+      "id": "N21",
+      "category": "综合应用",
+      "level": "L2",
+      "skill": "geom-volume-shell-y-axis-line",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "由直线 y=x、x=2 与x轴围成的图形绕y轴旋转一周，所得旋转体体积为 kπ，求 k。",
+      "options": [],
+      "answer": "16/3",
+      "hints": [
+        "绕y轴用柱壳法：半径x，高y=x，dV=2πx·x dx。",
+        "V=2π∫₀²x²dx。"
+      ],
+      "solution": [
+        "dV=2πx·y dx=2πx²dx。",
+        "V=2π∫₀²x²dx=2π[x³/3]₀²=2π×8/3=16π/3。",
+        "所以k=16/3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "8/3",
+          "why": "漏了柱壳法的2π系数中的2；k=16/3。"
+        },
+        {
+          "wrong": "16",
+          "why": "漏除3；∫x²=8/3，k=16/3。"
+        }
+      ],
+      "pet": "柱壳dV=2πx·x dx；V=2π∫₀²x²dx=16π/3，k=16/3。",
+      "check": "独立验证：2π×8/3=16π/3；水平圆环法π∫₀²(2²−y²)dy=π(8−8/3)=16π/3，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §6.2 绕y轴旋转体体积（PDF p.286–298 / 书页269–281）",
+        "solutionRef": "教材柱壳法与圆环法",
+        "solutionMode": "依据教材公式独立推导并两法复核",
+        "verified": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,513 @@
+{
+  "sectionId": "12.8",
+  "questions": [
+    {
+      "id": "N12",
+      "category": "概念辨析",
+      "level": "L1",
+      "skill": "general-antisym-sine-formula",
+      "requires": [
+        "N05"
+      ],
+      "type": "choice",
+      "stem": "周期2l的奇函数f(x)在[-l,l]上展开，其系数满足哪项？",
+      "options": [
+        {
+          "text": "a_n=0（含a0），b_n=(2/l)∫_0^l f(x)sin(nπx/l)dx",
+          "why": "对：奇×cos为奇积分为0；奇×sin为偶，对称积分变两倍半区间。"
+        },
+        {
+          "text": "b_n=0，只剩余弦项",
+          "why": "错：那是偶函数。"
+        },
+        {
+          "text": "b_n=(1/l)∫_0^l f sin(nπx/l)dx",
+          "why": "错：漏因子2。"
+        },
+        {
+          "text": "a0不为0",
+          "why": "错：a0=(1/l)∫奇函数=0。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "奇函数乘cos为奇。",
+        "奇函数乘sin为偶，半区间乘2。"
+      ],
+      "solution": [
+        "奇函数余弦系数全0，含a0。",
+        "正弦系数b_n=(2/l)∫0^l f sin(nπx/l)dx，第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "只余余弦",
+          "why": "奇偶弄反。"
+        },
+        {
+          "wrong": "漏2",
+          "why": "对称积分折半后保留两倍。"
+        }
+      ],
+      "pet": "奇函数在[-l,l]只余正弦项，b_n带2/l。",
+      "check": "独立验证：f=x、l=π还原§12.7 b_n公式，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §12.8 奇函数系数（PDF p.314–319 / 书页307–312）",
+        "solutionRef": "教材奇函数简化公式",
+        "solutionMode": "依据教材性质独立辨析并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N13",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "general-square-b1",
+      "requires": [
+        "N12"
+      ],
+      "type": "number",
+      "stem": "设f(x)在(0,l)上为1、在(−l,0)上为−1，以2l为周期。若其傅里叶系数b1=k/π，求k。",
+      "options": [],
+      "answer": "4",
+      "hints": [
+        "f为奇函数，b1=(2/l)∫0^l sin(πx/l)dx。",
+        "∫0^l sin(πx/l)dx=2l/π。"
+      ],
+      "solution": [
+        "b1=(2/l)∫0^l sin(πx/l)dx。",
+        "积分=2l/π，故b1=4/π，k=4。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "2",
+          "why": "漏系数2/l中的2；b1=4/π。"
+        },
+        {
+          "wrong": "4l",
+          "why": "结果与l无关，l消掉了。"
+        }
+      ],
+      "pet": "方波基频系数b1=4/π，和半周期l无关。",
+      "check": "独立验证：l=π还原§12.7方波b1=4/π，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §12.8 奇函数系数计算（PDF p.314–319 / 书页307–312）",
+        "solutionRef": "教材系数公式",
+        "solutionMode": "依据教材公式独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N14",
+      "category": "基础题",
+      "level": "L1",
+      "skill": "general-jump-average",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "周期T=8的函数在(0,4)上为2、在(4,8)上为6，x=4为跳跃点。求其傅里叶级数在x=4处的和S(4)。",
+      "options": [],
+      "answer": "4",
+      "hints": [
+        "跳跃点取左右极限平均。",
+        "左极限2，右极限6。"
+      ],
+      "solution": [
+        "S(4)=[f(4−0)+f(4+0)]/2。",
+        "=(2+6)/2=4。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "2",
+          "why": "只取左侧。"
+        },
+        {
+          "wrong": "6",
+          "why": "只取右侧。"
+        }
+      ],
+      "pet": "周期长度不影响跳跃点规则，S(4)=(2+6)/2=4。",
+      "check": "独立验证：平均4吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §12.8 收敛定理（PDF p.314–319 / 书页307–312）",
+        "solutionRef": "教材狄利克雷定理",
+        "solutionMode": "依据教材定理独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N15",
+      "category": "提高题",
+      "level": "L2",
+      "skill": "general-absx-a1",
+      "requires": [
+        "N05"
+      ],
+      "type": "number",
+      "stem": "设f(x)=|x|（-2≤x≤2，周期4），若其傅里叶系数a1=k/π²，求k。",
+      "options": [],
+      "answer": "-8",
+      "hints": [
+        "l=2，f偶，a1=(2/2)∫0²x cos(πx/2)dx。",
+        "∫0²x cos(πx/2)dx=−8/π²。"
+      ],
+      "solution": [
+        "a1=∫0²x cos(πx/2)dx。",
+        "分部积分得∫=−8/π²，k=−8。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "8",
+          "why": "符号错；cosπ=−1使结果为负。"
+        },
+        {
+          "wrong": "−4",
+          "why": "系数或分部积分错；k=−8。"
+        }
+      ],
+      "pet": "l=2时a1=−8/π²，k=−8。",
+      "check": "独立验证：分部积分∫0²x cos(πx/2)dx=[2x sin(πx/2)/π+4cos(πx/2)/π²]_0²=−8/π²，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §12.8 偶函数系数（PDF p.314–319 / 书页307–312）",
+        "solutionRef": "教材系数公式与分部积分",
+        "solutionMode": "依据教材公式独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N16",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "general-harmonic-match",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "设f(x)=2+3cos(πx/l)（周期2l），求其傅里叶系数a1。",
+      "options": [],
+      "answer": "3",
+      "hints": [
+        "基频cos(πx/l)正是n=1的余弦项。",
+        "常数项与cos正交，a1只提取cos前系数。"
+      ],
+      "solution": [
+        "a1=(1/l)∫_{-l}^l[2+3cos(πx/l)]cos(πx/l)dx。",
+        "2部分积分为0，3cos²积分得3l，除l得3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "6",
+          "why": "误乘2；a1就是3，常数项a0=4。"
+        },
+        {
+          "wrong": "2",
+          "why": "2是常数项贡献，不进入a1。"
+        }
+      ],
+      "pet": "已写成标准谐波形式时，cos前的3就是a1。",
+      "check": "独立验证：a1=3吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §12.8 傅里叶系数（PDF p.314–319 / 书页307–312）",
+        "solutionRef": "教材系数正交提取",
+        "solutionMode": "依据教材公式独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N17",
+      "category": "基础题",
+      "level": "L1",
+      "skill": "general-fifth-harmonic",
+      "requires": [
+        "N02"
+      ],
+      "type": "number",
+      "stem": "周期T=12的傅里叶展开中，第五次谐波写作sin(Bπx)，规定B>0，求B。",
+      "options": [],
+      "answer": "5/6",
+      "hints": [
+        "T=12，l=6。",
+        "第n次谐波频率nπ/l，n=5。"
+      ],
+      "solution": [
+        "l=6，频率5π/6。",
+        "故B=5/6。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "5/12",
+          "why": "用T没用半周期l；应为5/6。"
+        },
+        {
+          "wrong": "5",
+          "why": "漏π/l因子。"
+        }
+      ],
+      "pet": "频率nπ/l=5π/6，B=5/6。",
+      "check": "独立验证：sin(5πx/6)周期12/5，是周期12函数的第5次谐波，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §12.8 谐波频率（PDF p.314–319 / 书页307–312）",
+        "solutionRef": "教材nπx/l公式",
+        "solutionMode": "依据教材公式独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N18",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "general-cosine-half-a0",
+      "requires": [
+        "N05"
+      ],
+      "type": "number",
+      "stem": "将f(x)=x（0<x<π）展开为余弦级数，若其系数a0=kπ，求k。",
+      "options": [],
+      "answer": "1",
+      "hints": [
+        "余弦级数对应偶延拓，a0=(2/π)∫0πx dx。",
+        "∫0πx dx=π²/2。"
+      ],
+      "solution": [
+        "a0=(2/π)×π²/2。",
+        "=π，k=1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "2",
+          "why": "漏除2或误用常数公式；a0=π。"
+        },
+        {
+          "wrong": "1/2",
+          "why": "误把a0当常数项a0/2；题目问a0。"
+        }
+      ],
+      "pet": "偶延拓|x|后a0=(2/π)×π²/2=π，k=1。",
+      "check": "独立验证：偶延拓为|x|，其a0=π与§12.7一致，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §12.8 半区间余弦展开（PDF p.314–319 / 书页307–312）",
+        "solutionRef": "教材偶延拓系数",
+        "solutionMode": "依据教材公式独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N19",
+      "category": "概念辨析",
+      "level": "L1",
+      "skill": "general-period-frequency",
+      "requires": [
+        "N02"
+      ],
+      "type": "choice",
+      "stem": "若把函数的周期由2l扩大为4l，其傅里叶展开的基本角频率怎样变化？",
+      "options": [
+        {
+          "text": "由π/l变为π/(2l)，缩小为一半",
+          "why": "对：基频π/l与周期成反比，周期翻倍频率减半。"
+        },
+        {
+          "text": "变为原来的两倍",
+          "why": "错：周期变长频率变低。"
+        },
+        {
+          "text": "不变",
+          "why": "错：周期变了基频随之变。"
+        },
+        {
+          "text": "由π/l变为2π/l",
+          "why": "错：那是周期减半。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "基频=π/l，而T=2l。",
+        "l翻倍，π/l减半。"
+      ],
+      "solution": [
+        "原本基频π/l，新半周期为2l。",
+        "新基频π/(2l)，缩小一半，第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "翻倍",
+          "why": "周期与频率反向变化。"
+        },
+        {
+          "wrong": "不变",
+          "why": "周期改变基频必变。"
+        }
+      ],
+      "pet": "周期拉长一倍，基频降一半。",
+      "check": "独立验证：T=2π基频1，T=4π基频1/2，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §12.8 基频与周期（PDF p.314–319 / 书页307–312）",
+        "solutionRef": "教材nπx/l频率公式",
+        "solutionMode": "依据教材公式独立辨析并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N20",
+      "category": "基础题",
+      "level": "L1",
+      "skill": "general-cos-endpoint",
+      "requires": [
+        "N16"
+      ],
+      "type": "number",
+      "stem": "设f(x)=cos(πx/l)（周期2l），S(x)为其傅里叶级数的和函数，求S(l)。",
+      "options": [],
+      "answer": "-1",
+      "hints": [
+        "f在x=l处连续，且f(l)=cosπ。",
+        "周期两端值相同，不需取平均修正。"
+      ],
+      "solution": [
+        "x=l处连续，f(l)=cosπ=−1。",
+        "S(l)=f(l)=−1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1",
+          "why": "cosπ=−1不是1。"
+        },
+        {
+          "wrong": "0",
+          "why": "误套跳跃点平均；这里两侧都是−1。"
+        }
+      ],
+      "pet": "S(l)=f(l)=cosπ=−1。",
+      "check": "独立验证：级数只有n=1余弦项，在l取−1吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §12.8 收敛定理（PDF p.314–319 / 书页307–312）",
+        "solutionRef": "教材连续点收敛",
+        "solutionMode": "依据教材定理独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N21",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "general-orthogonality",
+      "requires": [
+        "N01"
+      ],
+      "type": "choice",
+      "stem": "当l>0时，∫_{-l}^{l} cos(πx/l)cos(2πx/l)dx等于什么？",
+      "options": [
+        {
+          "text": "0",
+          "why": "对：不同阶余弦在完整周期[-l,l]上正交。"
+        },
+        {
+          "text": "l",
+          "why": "错：同阶平方积分才是l。"
+        },
+        {
+          "text": "π",
+          "why": "错：没有这个值。"
+        },
+        {
+          "text": "2l",
+          "why": "错：常数函数平方积分才是2l。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "积化和差为cos(πx/l)±cos(3πx/l)的一半。",
+        "完整周期上cos(kπx/l)积分为0（k非零整数）。"
+      ],
+      "solution": [
+        "cos a cos b=1/2[cos(a−b)+cos(a+b)]。",
+        "两项在[-l,l]积分均为0，故积分0，第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "l",
+          "why": "这是同阶cos²的积分。"
+        },
+        {
+          "wrong": "π",
+          "why": "积分不含π。"
+        }
+      ],
+      "pet": "不同阶余弦在完整周期上正交，积分0。",
+      "check": "独立验证：直接积化和差积分0，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §12.8 三角函数系正交性（PDF p.314–319 / 书页307–312）",
+        "solutionRef": "教材正交关系",
+        "solutionMode": "依据教材性质独立辨析并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N22",
+      "category": "概念辨析",
+      "level": "L2",
+      "skill": "general-half-range-choice",
+      "requires": [
+        "N18"
+      ],
+      "type": "choice",
+      "stem": "只给出f在(0,l)上的表达式时，关于正弦级数与余弦级数，下列说法正确的是哪项？",
+      "options": [
+        {
+          "text": "偶延拓得余弦级数，奇延拓得正弦级数，两者一般不相等",
+          "why": "对：延拓方式不同，得到的周期函数不同，系数和收敛值也不同。"
+        },
+        {
+          "text": "两者一定相同",
+          "why": "错：奇偶延拓不同，展开一般不同。"
+        },
+        {
+          "text": "只能做余弦展开",
+          "why": "错：奇延拓也可做正弦展开。"
+        },
+        {
+          "text": "奇延拓得到余弦级数",
+          "why": "错：奇延拓只余正弦项。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "正弦级数对应奇函数，余弦级数对应偶函数。",
+        "同一半区间函数可作两种不同延拓。"
+      ],
+      "solution": [
+        "将(0,l)上函数偶延拓到(-l,l)得余弦级数。",
+        "奇延拓得正弦级数，二者一般不同，第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "一定相同",
+          "why": "不同延拓系数不同。"
+        },
+        {
+          "wrong": "奇延拓得余弦",
+          "why": "奇偶对应相反。"
+        }
+      ],
+      "pet": "半区间展开要先选延拓：偶→余弦，奇→正弦。",
+      "check": "独立验证：f=x在(0,π)正弦系数b1=2，余弦系数a1=−4/π，不同，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §12.8 半区间正弦余弦展开（PDF p.314–319 / 书页307–312）",
+        "solutionRef": "教材奇偶延拓",
+        "solutionMode": "依据教材方法独立辨析并验证",
+        "verified": true
+      }
+    }
+  ]
+}

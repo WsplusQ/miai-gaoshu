@@ -1,0 +1,490 @@
+{
+  "sectionId": "2.4",
+  "questions": [
+    {
+      "id": "N01",
+      "category": "概念辨析",
+      "level": "L1",
+      "skill": "implicit-differentiation-method",
+      "requires": [],
+      "type": "choice",
+      "stem": "用隐函数求导法对 F(x,y)=0 两边关于 x 求导时，正确的做法是哪一项？",
+      "options": [
+        {
+          "text": "把 y 看成 x 的函数 y(x)，对含 y 的项用链式法则再乘 y′",
+          "why": "对：方程确定 y=y(x)，两边对 x 求导，遇到 y 的函数要按复合函数求导，多乘一个 y′=dy/dx。"
+        },
+        {
+          "text": "把 y 当作常数，含 y 的项导数直接写 0",
+          "why": "错：y 随 x 变化，不是常数；如 xy=2 两边对 x 求导应得 y+x y′=0，而非常数处理。"
+        },
+        {
+          "text": "把 x 当作常数，只对 y 求导",
+          "why": "错：题目要求关于 x 求导，x 是自变量；只有把 y 看成 x 的隐函数。"
+        },
+        {
+          "text": "必须先把 y 解出来写成显函数，任何方程都能做到",
+          "why": "错：很多方程难以或无法显式解出 y（如 e^y+xy−e=0）；隐函数求导法不必解出 y。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "隐函数的本质：方程里的 y 实际是 x 的某个函数 y(x)。",
+        "对 x 求导时，遇到 y 的表达式要当作复合函数，例如 (y²)′=2y·y′。"
+      ],
+      "solution": [
+        "设方程 F(x,y)=0 确定了可导函数 y=y(x)，代入得恒等式 F(x,y(x))=0。",
+        "两边对 x 求导，由链式法则：F_x(x,y)+F_y(x,y)·y′=0（这里把 y 看成 x 的函数）。",
+        "因此含 y 的项不能当常数，应乘 y′；选第一项。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "把 y 当常数",
+          "why": "忘记 y 是 x 的函数；对 xy 求导得 y+xy′，不是 y。"
+        },
+        {
+          "wrong": "必须先显式解出 y",
+          "why": "隐函数求导法正是为了不解出 y 也能求导；很多隐函数无法用初等式子显式表示。"
+        }
+      ],
+      "pet": "隐函数求导口诀：两边对 x 求导，把 y 当作 x 的函数，遇到 y 就乘一个 y′。",
+      "check": "独立验证：xy=2 两边对 x 求导得 1·y+x·y′=0，所以 y′=−y/x；而显式 y=2/x 的导数 −2/x²=−y/x，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §2.4 隐函数求导法（PDF p.115–123 / 书页98–106）",
+        "solutionRef": "教材隐函数求导法：两边对 x 求导并乘 y′",
+        "solutionMode": "依据教材方法独立改写并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N02",
+      "category": "基础题",
+      "level": "L1",
+      "skill": "implicit-xy-constant",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "设 y=y(x) 由方程 xy=2 确定，求在点 (1,2) 处的导数 y′。",
+      "options": [],
+      "answer": "-2",
+      "hints": [
+        "两边对 x 求导：x 的导数乘 y 加 x 乘 y 的导数，即 y+x y′=0。",
+        "解出 y′=−y/x，再代入 x=1、y=2。"
+      ],
+      "solution": [
+        "方程 xy=2 两边对 x 求导：y+x y′=0。",
+        "解出 y′=−y/x。",
+        "在点 (1,2)：y′=−2/1=−2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "2",
+          "why": "符号弄错；y′=−y/x=−2/1=−2。"
+        },
+        {
+          "wrong": "−1/2",
+          "why": "可能把 x 和 y 的位置除反了；公式是 y′=−y/x，不是 −x/y；在 (1,2) 得 −2。"
+        }
+      ],
+      "pet": "xy 对 x 求导是 y+x y′（乘积法则），解得 y′=−y/x；代 (1,2) 得 −2。",
+      "check": "独立验证：y=2/x=2x^{−1}，y′=−2x^{−2}，x=1 得 −2；与隐函数求导一致。",
+      "source": {
+        "type": "original",
+        "ref": "《高等数学》第八版上册 §2.4 隐函数求导法（PDF p.115–123 / 书页98–106）；原创题",
+        "solutionRef": "依据教材隐函数求导法独立推导并显式验证",
+        "solutionMode": "原创：积式隐函数求导并显式复核",
+        "verified": true
+      }
+    },
+    {
+      "id": "N03",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "implicit-square-root",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "设 y=y(x) 由方程 y²=x+1 确定，求在点 (3,2) 处的导数 y′。",
+      "options": [],
+      "answer": "1/4",
+      "hints": [
+        "两边对 x 求导：左边 y² 是复合函数，导数为 2y·y′；右边 x+1 导数为 1。",
+        "2y y′=1 ⇒ y′=1/(2y)，再代入 y=2。"
+      ],
+      "solution": [
+        "方程 y²=x+1 两边对 x 求导：2y·y′=1。",
+        "解出 y′=1/(2y)。",
+        "点 (3,2) 处 y=2，所以 y′=1/(2×2)=1/4。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/2",
+          "why": "只对 y² 求导得 2y 后忘记右边还需除以 2y，或代 y=1；y′=1/(2y)=1/4。"
+        },
+        {
+          "wrong": "2",
+          "why": "把 2y 当成导数结果；正确应为 2y y′=1，解出 y′=1/(2y)=1/4。"
+        }
+      ],
+      "pet": "y² 对 x 求导不是 2y，是 2y·y′；等于 1 后 y′=1/(2y)，y=2 时是 1/4。",
+      "check": "独立验证：y=√(x+1)（取正支，因点 (3,2) 纵坐标正），y′=1/(2√(x+1))，x=3 得 1/(2×2)=1/4，吻合。",
+      "source": {
+        "type": "original",
+        "ref": "《高等数学》第八版上册 §2.4 隐函数求导法（PDF p.115–123 / 书页98–106）；原创题",
+        "solutionRef": "依据教材隐函数求导法独立推导并显式验证",
+        "solutionMode": "原创：二次隐函数求导并显式复核",
+        "verified": true
+      }
+    },
+    {
+      "id": "N04",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "implicit-second-xy",
+      "requires": [
+        "N02"
+      ],
+      "type": "number",
+      "stem": "设 y=y(x) 由方程 xy=1 确定，求在点 (1,1) 处的二阶导数 y″。",
+      "options": [],
+      "answer": "2",
+      "hints": [
+        "先一阶：两边对 x 求导得 y+x y′=0，所以 y′=−y/x，在 (1,1) 处 y′=−1。",
+        "再对 y+x y′=0 关于 x 求导（或对 y′=−y/x 求导），代入 x=y=1、y′=−1。"
+      ],
+      "solution": [
+        "xy=1 两边对 x 求导：y+x y′=0，故 y′=−y/x；在 (1,1) 处 y′=−1。",
+        "对 y+x y′=0 再关于 x 求导：y′+y′+x y″=0，即 2y′+x y″=0。",
+        "代入 x=1、y′=−1：−2+y″=0，所以 y″=2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "−1",
+          "why": "只算了一阶导数 y′=−1，题目问二阶导数；继续求导得 y″=2。"
+        },
+        {
+          "wrong": "−2",
+          "why": "二阶求导时符号弄错；2y′+x y″=0，y′=−1 得 −2+y″=0，y″=2。"
+        }
+      ],
+      "pet": "xy=1 的一阶是 y+x y′=0；再对 x 求导得 2y′+x y″=0，代 y′=−1、x=1 得 y″=2。",
+      "check": "独立验证：y=1/x，y′=−1/x²，y″=2/x³；x=1 得 2，与隐函数二阶导一致。",
+      "source": {
+        "type": "original",
+        "ref": "《高等数学》第八版上册 §2.4 隐函数二阶导数（PDF p.115–123 / 书页98–106）；原创题",
+        "solutionRef": "依据教材隐函数二阶求导法独立推导并显式验证",
+        "solutionMode": "原创：积式隐函数二阶导数并显式复核",
+        "verified": true
+      }
+    },
+    {
+      "id": "N05",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "parametric-trig-derivative",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "设参数方程 x=sin t，y=cos 2t。求 t=π/6 时 dy/dx 的值（角度用弧度）。",
+      "options": [],
+      "answer": "-2",
+      "hints": [
+        "先分别求 dx/dt 与 dy/dt：dx/dt=cos t，dy/dt=−2 sin 2t。",
+        "dy/dx=(dy/dt)/(dx/dt)；t=π/6 时 cos(π/6)=√3/2，sin(π/3)=√3/2。"
+      ],
+      "solution": [
+        "dx/dt=cos t，dy/dt=−2 sin 2t。",
+        "dy/dx=(dy/dt)/(dx/dt)=−2 sin 2t / cos t。",
+        "t=π/6 时：sin(2t)=sin(π/3)=√3/2，cos t=cos(π/6)=√3/2，所以 dy/dx=−2×(√3/2)/(√3/2)=−2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "2",
+          "why": "符号漏了负号；cos2t 导数是 −2sin2t，结果为 −2。"
+        },
+        {
+          "wrong": "−1",
+          "why": "可能漏掉内层系数 2；dy/dt=−2sin2t，比值化简为 −2。"
+        }
+      ],
+      "pet": "参数求导先分开：dx=cos t，dy=−2sin2t，相除后 t=π/6 约掉 √3/2，得 −2。",
+      "check": "独立验证：y=cos2t=1−2sin²t=1−2x²，dy/dx=−4x；t=π/6 时 x=sin(π/6)=1/2，所以 dy/dx=−2，吻合。",
+      "source": {
+        "type": "original",
+        "ref": "《高等数学》第八版上册 §2.4 参数方程确定的函数的导数（PDF p.115–123 / 书页98–106）；原创题",
+        "solutionRef": "依据教材参数方程求导公式独立推导并消参验证",
+        "solutionMode": "原创：三角参数方程求导并消参复核",
+        "verified": true
+      }
+    },
+    {
+      "id": "N06",
+      "category": "基础题",
+      "level": "L1",
+      "skill": "parametric-exp-derivative",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "设参数方程 x=e^t，y=e^{2t}。求 t=0 时 dy/dx 的值。",
+      "options": [],
+      "answer": "2",
+      "hints": [
+        "dx/dt=e^t，dy/dt=2e^{2t}。",
+        "dy/dx=(dy/dt)/(dx/dt)=2e^{2t}/e^t=2e^t，再代入 t=0。"
+      ],
+      "solution": [
+        "dx/dt=e^t，dy/dt=2e^{2t}。",
+        "dy/dx=(dy/dt)/(dx/dt)=2e^{2t}/e^t=2e^t。",
+        "t=0 时 e⁰=1，所以 dy/dx=2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1",
+          "why": "只算了 dx/dt 或 dy/dt 在 0 处为 1，忘记相除前 dy/dt 的系数 2。"
+        },
+        {
+          "wrong": "0",
+          "why": "把 t=0 误当成 e^t=0；e⁰=1，结果为 2。"
+        }
+      ],
+      "pet": "参数相除：dy/dx=2e^{2t}/e^t=2e^t；t=0 时 e⁰=1，答案 2。",
+      "check": "独立验证：消去 t 得 y=e^{2t}=(e^t)²=x²，dy/dx=2x，x=e⁰=1 时得 2，吻合。",
+      "source": {
+        "type": "original",
+        "ref": "《高等数学》第八版上册 §2.4 参数方程确定的函数的导数（PDF p.115–123 / 书页98–106）；原创题",
+        "solutionRef": "依据教材参数方程求导公式独立推导并消参验证",
+        "solutionMode": "原创：指数参数方程求导并消参复核",
+        "verified": true
+      }
+    },
+    {
+      "id": "N07",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "related-rates-square-area",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "一个正方形的边长以 2 cm/s 的速率增大。求边长等于 5 cm 时，正方形面积的增长速率（单位：cm²/s）。",
+      "options": [],
+      "answer": "20",
+      "hints": [
+        "设边长为 s(t)，面积为 A=s²；已知 ds/dt=2。",
+        "对时间 t 求导：dA/dt=2s·ds/dt，再代入 s=5、ds/dt=2。"
+      ],
+      "solution": [
+        "设 t 时刻边长为 s，面积为 A=s²，已知 ds/dt=2。",
+        "两边对 t 求导：dA/dt=2s·ds/dt。",
+        "当 s=5 时：dA/dt=2×5×2=20（cm²/s）。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "10",
+          "why": "只算了 2s=10，漏乘 ds/dt=2；结果为 20。"
+        },
+        {
+          "wrong": "4",
+          "why": "把 ds/dt 直接平方或只算 2×2；链式 dA/dt=2s ds/dt=20。"
+        }
+      ],
+      "pet": "面积 A=s² 对时间求导是 dA/dt=2s·ds/dt；代 s=5、ds/dt=2 得 20。",
+      "check": "独立验算：dA/dt=2×5×2=20；数值 0.01 s 后边长 5.02，面积 25.2004，增量 0.2004/0.01≈20.04→20。",
+      "source": {
+        "type": "original",
+        "ref": "《高等数学》第八版上册 §2.4 相关变化率（PDF p.115–123 / 书页98–106）；原创题",
+        "solutionRef": "依据教材相关变化率链式求导独立推导",
+        "solutionMode": "原创：正方形面积增长速率并数值复算",
+        "verified": true
+      }
+    },
+    {
+      "id": "N08",
+      "category": "综合应用",
+      "level": "L3",
+      "skill": "related-rates-ladder",
+      "requires": [
+        "N07"
+      ],
+      "type": "number",
+      "stem": "一架长 5 m 的梯子斜靠在竖直墙面上，下端在地面上以 2 m/s 的速率沿地面远离墙面滑动。求下端距墙 3 m 时，梯子上端沿墙下滑的速率（单位：m/s）。",
+      "options": [],
+      "answer": "3/2",
+      "hints": [
+        "设下端到墙距离 x，上端到地面高度 y，则 x²+y²=25；已知 dx/dt=2。",
+        "两边对时间求导：2x dx/dt+2y dy/dt=0；x=3 时 y=√(25−9)=4，求 dy/dt 的绝对值。"
+      ],
+      "solution": [
+        "设下端距墙 x(t)，上端高 y(t)，梯长 5 固定：x²+y²=25。",
+        "对 t 求导：2x dx/dt+2y dy/dt=0，即 x dx/dt+y dy/dt=0。",
+        "当 x=3 时 y=√(25−9)=4；dx/dt=2。代入：3×2+4·dy/dt=0 ⇒dy/dt=−6/4=−3/2。",
+        "负号表示 y 在减小，上端沿墙下滑的速率大小为 3/2 m/s。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "−3/2",
+          "why": "这是 y 的有向变化率（减小为负）；题目问下滑速率大小，应取 3/2。"
+        },
+        {
+          "wrong": "3",
+          "why": "可能把 dx/dt 与 y 的位置混了，或漏除 2y=8；|dy/dt|=|x dx/dt|/y=6/4=3/2。"
+        }
+      ],
+      "pet": "梯子模型 x²+y²=25：x=3 时 y=4；x dx/dt+y dy/dt=0 得 dy/dt=−6/4=−3/2，下滑速率取正的 3/2。",
+      "check": "独立验算：x=3,y=4；x dx/dt+y dy/dt=3×2+4×(−3/2)=6−6=0；速率大小 3/2 m/s。",
+      "source": {
+        "type": "original",
+        "ref": "《高等数学》第八版上册 §2.4 相关变化率（PDF p.115–123 / 书页98–106）；原创题",
+        "solutionRef": "依据教材相关变化率勾股关系独立推导",
+        "solutionMode": "原创：梯子下滑相关变化率并验算",
+        "verified": true
+      }
+    },
+    {
+      "id": "N09",
+      "category": "概念辨析",
+      "level": "L2",
+      "skill": "implicit-derivative-formula-fx-fy",
+      "requires": [
+        "N01"
+      ],
+      "type": "choice",
+      "stem": "设方程 F(x,y)=0 在点 (x₀,y₀) 附近确定了可导隐函数 y=y(x)，且 F_y(x₀,y₀)≠0，则 dy/dx 等于哪一项？",
+      "options": [
+        {
+          "text": "−F_x/F_y",
+          "why": "对：两边对 x 求导：F_x+F_y·y′=0，所以 y′=−F_x/F_y（其中偏导在 (x₀,y₀) 处取值）。"
+        },
+        {
+          "text": "F_x/F_y",
+          "why": "错：方程是 F_x+F_y y′=0，移项后应带负号。"
+        },
+        {
+          "text": "−F_y/F_x",
+          "why": "错：反倒了分子分母；除以 F_y 得 −F_x/F_y。"
+        },
+        {
+          "text": "F_y/F_x",
+          "why": "错：符号和倒数都不对；正确为 −F_x/F_y。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "把 y 看成 x 的函数代入 F(x,y(x))=0，两边对 x 求导得 F_x+F_y·y′=0。",
+        "移项后除以 F_y，得到 y′=−F_x/F_y；前提是 F_y≠0。"
+      ],
+      "solution": [
+        "设 F(x,y(x))=0，两边对 x 求导：F_x+F_y·y′=0。",
+        "因 F_y≠0，解出 y′=−F_x/F_y。",
+        "所以第一项正确；其余分别错成符号或分子分母颠倒。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "F_x/F_y",
+          "why": "漏掉负号；移项 F_y y′=−F_x 得 y′=−F_x/F_y。"
+        },
+        {
+          "wrong": "−F_y/F_x",
+          "why": "分子分母颠倒；应除以 F_y，而不是除以 F_x。"
+        }
+      ],
+      "pet": "隐函数求导公式：F_x+F_y y′=0 ⇒ y′=−F_x/F_y；负号加“x 对 y 交叉”。",
+      "check": "独立验证：F(x,y)=xy−2，F_x=y，F_y=x；公式 y′=−y/x，在 (1,2) 得 −2，与逐题求导一致。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §2.4 隐函数求导公式（PDF p.115–123 / 书页98–106）",
+        "solutionRef": "教材隐函数求导公式 y′=−F_x/F_y",
+        "solutionMode": "依据教材公式独立推导并具体验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N10",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "implicit-exp-product",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "设 y=y(x) 由方程 x e^y+y=1 确定，求在点 (1,0) 处的导数 y′。",
+      "options": [],
+      "answer": "-1/2",
+      "hints": [
+        "两边对 x 求导：x e^y 用乘积法则，y 项求导为 y′；含 y 的指数要乘 y′。",
+        "e^y+x e^y y′+y′=0，解出 y′=−e^y/(x e^y+1)，再代入 x=1、y=0。"
+      ],
+      "solution": [
+        "方程 x e^y+y=1 两边对 x 求导：e^y+x e^y·y′+y′=0。",
+        "提公因式：y′(x e^y+1)=−e^y，所以 y′=−e^y/(x e^y+1)。",
+        "代入 x=1、y=0（e⁰=1）：y′=−1/(1×1+1)=−1/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/2",
+          "why": "符号错；移项后分子有负号，y′=−1/2。"
+        },
+        {
+          "wrong": "−1",
+          "why": "漏掉 y 项导数的 +1 或把分母少加 1；x e^y+1=1+1=2，结果为 −1/2。"
+        }
+      ],
+      "pet": "x e^y 对 x 求导是 e^y+x e^y y′，再加 y′；代 (1,0) 得 y′=−1/(1+1)=−1/2。",
+      "check": "独立验算：x=1,y=0 满足 1·e⁰+0=1；两边微分 e^y dx+x e^y dy+dy=0 ⇒dx+dy+dy=0 ⇒dy/dx=−1/2，吻合。",
+      "source": {
+        "type": "original",
+        "ref": "《高等数学》第八版上册 §2.4 隐函数求导法（PDF p.115–123 / 书页98–106）；原创题",
+        "solutionRef": "依据教材隐函数求导法独立推导并微分复核",
+        "solutionMode": "原创：指数乘积隐函数求导并复算",
+        "verified": true
+      }
+    },
+    {
+      "id": "N11",
+      "category": "综合应用",
+      "level": "L3",
+      "skill": "parametric-second-derivative-inverse",
+      "requires": [
+        "N05"
+      ],
+      "type": "number",
+      "stem": "设参数方程 x=t³，y=t²。求 t=1 处的二阶导数 d²y/dx²。",
+      "options": [],
+      "answer": "-2/9",
+      "hints": [
+        "先求一阶：dx/dt=3t²，dy/dt=2t，所以 dy/dx=2/(3t)。",
+        "二阶公式 d²y/dx²=[d/dt(dy/dx)]/(dx/dt)；对 2/(3t) 关于 t 求导得 −2/(3t²)，再除以 3t²。"
+      ],
+      "solution": [
+        "dx/dt=3t²，dy/dt=2t，所以 dy/dx=(2t)/(3t²)=2/(3t)。",
+        "对 t 求导：d/dt[2/(3t)]=−2/(3t²)。",
+        "d²y/dx²=[d/dt(dy/dx)]/(dx/dt)=[−2/(3t²)]/(3t²)=−2/(9t⁴)。",
+        "t=1 时 d²y/dx²=−2/9。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "2/3",
+          "why": "只算了一阶导数 dy/dx 在 t=1 的值 2/3，题目要求二阶导数。"
+        },
+        {
+          "wrong": "−2/3",
+          "why": "只对 dy/dx 求关于 t 的导数得 −2/3，漏再除以 dx/dt=3；结果 −2/9。"
+        }
+      ],
+      "pet": "参数二阶导不是把 dy/dx 直接再对 t 求导就完：−2/(3t²) 还要除以 dx/dt=3t²，t=1 得 −2/9。",
+      "check": "独立验算：由 x=t³ 得 t=x^{1/3}；y=t²=x^{2/3}；y′=(2/3)x^{−1/3}，y″=(2/3)(−1/3)x^{−4/3}=−2/9·x^{−4/3}；x=1 得 −2/9，吻合。",
+      "source": {
+        "type": "original",
+        "ref": "《高等数学》第八版上册 §2.4 参数方程二阶导数（PDF p.115–123 / 书页98–106）；原创题",
+        "solutionRef": "依据教材参数方程二阶导数公式独立推导并消参验证",
+        "solutionMode": "原创：三次四次参数方程二阶导并消参复核",
+        "verified": true
+      }
+    }
+  ]
+}

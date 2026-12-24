@@ -1,0 +1,487 @@
+{
+  "sectionId": "10.2",
+  "questions": [
+    {
+      "id": "N01",
+      "category": "概念辨析",
+      "level": "L1",
+      "skill": "double-integral-x-region-limits",
+      "requires": [],
+      "type": "choice",
+      "stem": "若区域D可表示为a≤x≤b，φ₁(x)≤y≤φ₂(x)，则把二重积分∬_D f(x,y)dσ化为先y后x的累次积分，正确形式是哪项？",
+      "options": [
+        {
+          "text": "∫_a^b dx ∫_{φ₁(x)}^{φ₂(x)} f(x,y)dy",
+          "why": "对：先对y积分，上下限由x的边界函数给出。"
+        },
+        {
+          "text": "∫_a^b dy ∫_{φ₁(x)}^{φ₂(x)} f(x,y)dx",
+          "why": "错：外层变量应为x，内层为y。"
+        },
+        {
+          "text": "∫_{φ₁(x)}^{φ₂(x)} dx ∫_a^b f(x,y)dy",
+          "why": "错：上下限不能含积分变量x。"
+        },
+        {
+          "text": "∫_a^b dx ∫_a^b f(x,y)dy",
+          "why": "错：y的上下限不应都取a和b。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "X型区域：先固定x，y在φ₁(x)到φ₂(x)之间变化。",
+        "外层积分变量x的限是常数a、b。"
+      ],
+      "solution": [
+        "X型区域上，固定x后y从下边界φ₁(x)到上边界φ₂(x)。",
+        "所以写成∫_a^b dx∫_{φ₁(x)}^{φ₂(x)}f dy。",
+        "第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "外层dy",
+          "why": "与X型区域的描述变量不一致。"
+        },
+        {
+          "wrong": "限含x却作外层",
+          "why": "外层积分限必须是常数。"
+        }
+      ],
+      "pet": "X型区域：先y后x，∫_a^b dx∫_{φ₁(x)}^{φ₂(x)} f dy。",
+      "check": "独立验证：取f=1，公式给出∫_a^b[φ₂(x)−φ₁(x)]dx，正是X型区域面积，第一项吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §10.2 直角坐标下二重积分（PDF p.143–160 / 书页136–153）",
+        "solutionRef": "教材X型区域公式",
+        "solutionMode": "依据教材公式独立辨析并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N02",
+      "category": "基础题",
+      "level": "L1",
+      "skill": "double-integral-rectangle-linear",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "求∬_D (2x+y)dσ，其中D=[0,1]×[0,2]。",
+      "options": [],
+      "answer": "4",
+      "hints": [
+        "矩形上可先对y积分：∫0¹dx∫0²(2x+y)dy。",
+        "内层得4x+2。"
+      ],
+      "solution": [
+        "∫0¹dx∫0²(2x+y)dy=∫0¹(4x+2)dx。",
+        "= [2x²+2x]_0¹=2+2=4。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "2",
+          "why": "漏算2x项或面积；总积分4。"
+        },
+        {
+          "wrong": "6",
+          "why": "把y的上限2代错；内层4x+2，结果4。"
+        }
+      ],
+      "pet": "内层4x+2，外层积出2+2=4。",
+      "check": "独立验证：∬2x=2×0.5×2=2，∬y=2×1=2，合计4，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §10.2 矩形区域累次积分（PDF p.143–160 / 书页136–153）",
+        "solutionRef": "教材累次积分",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N03",
+      "category": "基础题",
+      "level": "L1",
+      "skill": "double-integral-rectangle-product",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "求∬_D x y dσ，其中D=[0,2]×[0,3]。",
+      "options": [],
+      "answer": "9",
+      "hints": [
+        "矩形上xy可分离：∬xy dσ=(∫0²x dx)(∫0³y dy)。",
+        "∫0²x=2，∫0³y=9/2。"
+      ],
+      "solution": [
+        "∬_D xy dσ=(∫0²x dx)(∫0³y dy)。",
+        "=2×9/2=9。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "6",
+          "why": "把两方向长度直接相乘；应乘积分值2×9/2=9。"
+        },
+        {
+          "wrong": "3",
+          "why": "漏一个方向的积分；结果9。"
+        }
+      ],
+      "pet": "分离变量：∫x=2，∫y=9/2，乘积9。",
+      "check": "独立验证：2×9/2=9，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §10.2 矩形区域积分（PDF p.143–160 / 书页136–153）",
+        "solutionRef": "教材累次积分",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N04",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "double-integral-triangle-y",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "设D是由y=x、y=0、x=2围成的三角形区域，求∬_D y dσ。",
+      "options": [],
+      "answer": "4/3",
+      "hints": [
+        "D写成0≤x≤2，0≤y≤x。",
+        "内层∫0^x y dy=x²/2。"
+      ],
+      "solution": [
+        "∬_D y dσ=∫0²dx∫0^x y dy。",
+        "内层得x²/2。",
+        "外层∫0²x²/2 dx=[x³/6]_0²=8/6=4/3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "2",
+          "why": "把三角形当矩形；应按y从0到x积分，结果4/3。"
+        },
+        {
+          "wrong": "8/3",
+          "why": "漏内层1/2因子；结果4/3。"
+        }
+      ],
+      "pet": "0≤x≤2，0≤y≤x，内层x²/2，外层积分4/3。",
+      "check": "独立验证：∫0²x²/2dx=4/3，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §10.2 三角形区域累次积分（PDF p.143–160 / 书页136–153）",
+        "solutionRef": "教材累次积分",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N05",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "double-integral-triangle-double-slope",
+      "requires": [
+        "N04"
+      ],
+      "type": "number",
+      "stem": "设D是由y=2x、y=0、x=1围成的三角形区域，求∬_D y dσ。",
+      "options": [],
+      "answer": "2/3",
+      "hints": [
+        "D：0≤x≤1，0≤y≤2x。",
+        "内层∫0^{2x} y dy=(2x)²/2=2x²。"
+      ],
+      "solution": [
+        "积分限0≤x≤1，0≤y≤2x。",
+        "内层=(2x)²/2=2x²。",
+        "外层∫0¹2x²dx=2/3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/3",
+          "why": "把上限误作x；上限2x使结果2/3。"
+        },
+        {
+          "wrong": "4/3",
+          "why": "漏内层1/2系数；结果2/3。"
+        }
+      ],
+      "pet": "内层2x²，外层积出2/3。",
+      "check": "独立验证：∫0¹2x²dx=2/3，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §10.2 三角形区域累次积分（PDF p.143–160 / 书页136–153）",
+        "solutionRef": "教材累次积分",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N06",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "double-integral-y-type-parabola",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "设D由x=y²、x=1、y=0围成，求∬_D x dσ。",
+      "options": [],
+      "answer": "2/5",
+      "hints": [
+        "按Y型：0≤y≤1，y²≤x≤1。",
+        "内层∫_{y²}¹x dx=(1−y⁴)/2。"
+      ],
+      "solution": [
+        "∬_D x dσ=∫0¹dy∫_{y²}¹x dx。",
+        "内层=(1−y⁴)/2。",
+        "外层=1/2[1−1/5]=2/5。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/2",
+          "why": "漏减y⁴的积分1/5；结果2/5。"
+        },
+        {
+          "wrong": "1",
+          "why": "把区域当矩形[0,1]×[0,1]；实际2/5。"
+        }
+      ],
+      "pet": "Y型：y²≤x≤1，内层(1−y⁴)/2，积分2/5。",
+      "check": "独立验证：1/2×(1−1/5)=2/5，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §10.2 Y型区域累次积分（PDF p.143–160 / 书页136–153）",
+        "solutionRef": "教材Y型区域公式",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N07",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "double-integral-polar-radial-sum",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "设D为单位圆盘x²+y²≤1，且∬_D (3x²+3y²+1)dσ=kπ，求k。",
+      "options": [],
+      "answer": "5/2",
+      "hints": [
+        "x²+y²=r²，dσ=r dr dθ，0≤r≤1，0≤θ≤2π。",
+        "被积函数化为3r²+1。"
+      ],
+      "solution": [
+        "原积分=∫0^{2π}dθ∫0¹(3r²+1)r dr。",
+        "内层∫0¹(3r³+r)dr=3/4+1/2=5/4。",
+        "外层2π×5/4=5π/2，所以k=5/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "3/2",
+          "why": "漏掉常数1对应的π；总系数5/2。"
+        },
+        {
+          "wrong": "5/4",
+          "why": "漏乘2π；k=5/2。"
+        }
+      ],
+      "pet": "极坐标：2π×(3/4+1/2)=5π/2，k=5/2。",
+      "check": "独立验证：3∬r²=3×π/2=3π/2，∬1=π，合计5π/2，k=5/2，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §10.2 极坐标计算二重积分（PDF p.143–160 / 书页136–153）",
+        "solutionRef": "教材极坐标公式",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N08",
+      "category": "概念辨析",
+      "level": "L2",
+      "skill": "double-integral-swap-order-basic",
+      "requires": [
+        "N01"
+      ],
+      "type": "choice",
+      "stem": "累次积分∫₀¹dx∫_x¹f(x,y)dy对应的区域改写为先x后y，正确形式是哪项？",
+      "options": [
+        {
+          "text": "∫₀¹dy∫₀^y f(x,y)dx",
+          "why": "对：区域为0≤x≤1，x≤y≤1，等价于0≤y≤1，0≤x≤y。"
+        },
+        {
+          "text": "∫₀¹dy∫_y¹ f(x,y)dx",
+          "why": "错：x应在0到y之间，不是y到1。"
+        },
+        {
+          "text": "∫₀¹dx∫₀^x f(x,y)dy",
+          "why": "错：没有交换次序，且内层限反了。"
+        },
+        {
+          "text": "∫₀¹dy∫₀¹ f(x,y)dx",
+          "why": "错：把区域误当成整个正方形。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "原区域：0≤x≤1，x≤y≤1。",
+        "画图看出它是y轴一侧、直线y=x上方的三角形。"
+      ],
+      "solution": [
+        "原区域由0≤x≤1，x≤y≤1确定。",
+        "改写成0≤y≤1，0≤x≤y。",
+        "所以∫₀¹dy∫₀^y f dx，第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "∫₀¹dy∫_y¹",
+          "why": "x的上下限弄反。"
+        },
+        {
+          "wrong": "整个正方形",
+          "why": "原区域只是正方形的一半。"
+        }
+      ],
+      "pet": "0≤x≤1,x≤y≤1换序成0≤y≤1,0≤x≤y。",
+      "check": "独立验证：取f=1，原积分∫0¹(1−x)dx=1/2；第一项∫0¹y dy=1/2，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §10.2 交换积分次序（PDF p.143–160 / 书页136–153）",
+        "solutionRef": "教材交换积分次序",
+        "solutionMode": "依据教材方法独立辨析并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N09",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "double-integral-iterated-poly",
+      "requires": [
+        "N04"
+      ],
+      "type": "number",
+      "stem": "计算累次积分∫₀¹dx∫_x¹ y dy。",
+      "options": [],
+      "answer": "1/3",
+      "hints": [
+        "内层∫_x¹ y dy=(1−x²)/2。",
+        "外层∫0¹(1−x²)/2 dx。"
+      ],
+      "solution": [
+        "内层=(1−x²)/2。",
+        "外层=1/2[x−x³/3]_0¹=1/2×(2/3)=1/3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/6",
+          "why": "只算了x²项或漏项；结果1/3。"
+        },
+        {
+          "wrong": "1/2",
+          "why": "漏掉−x²/2的积分；结果1/3。"
+        }
+      ],
+      "pet": "内层(1−x²)/2，外层积出1/3。",
+      "check": "独立验证：∫0¹(1−x²)/2dx=1/3，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §10.2 累次积分计算（PDF p.143–160 / 书页136–153）",
+        "solutionRef": "教材累次积分",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N10",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "double-integral-polar-radius",
+      "requires": [
+        "N07"
+      ],
+      "type": "number",
+      "stem": "设D为单位圆盘x²+y²≤1，且∬_D √(x²+y²)dσ=kπ，求k。",
+      "options": [],
+      "answer": "2/3",
+      "hints": [
+        "极坐标下√(x²+y²)=r，dσ=r dr dθ。",
+        "被积式变为r² dr dθ。"
+      ],
+      "solution": [
+        "原积分=∫0^{2π}dθ∫0¹r·r dr。",
+        "=2π×[r³/3]_0¹=2π/3。",
+        "所以k=2/3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/3",
+          "why": "只算了径向积分1/3，漏乘2π；k=2/3。"
+        },
+        {
+          "wrong": "1/2",
+          "why": "把被积函数当r²而不是r；k=2/3。"
+        }
+      ],
+      "pet": "极坐标∫∫r²drdθ=2π/3，k=2/3。",
+      "check": "独立验证：2π×1/3=2π/3，k=2/3，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §10.2 极坐标计算（PDF p.143–160 / 书页136–153）",
+        "solutionRef": "教材极坐标公式",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N11",
+      "category": "综合应用",
+      "level": "L3",
+      "skill": "double-integral-parabola-two-limits",
+      "requires": [
+        "N04",
+        "N06"
+      ],
+      "type": "number",
+      "stem": "设D是由y=x²与y=2x围成的闭区域，求∬_D y dσ。",
+      "options": [],
+      "answer": "32/15",
+      "hints": [
+        "交点x²=2x得x=0,2；在[0,2]上x²≤2x。",
+        "积分限0≤x≤2，x²≤y≤2x。"
+      ],
+      "solution": [
+        "由x²=2x得交点x=0和x=2。",
+        "D：0≤x≤2，x²≤y≤2x。",
+        "内层∫_{x²}^{2x}y dy=1/2(4x²−x⁴)。",
+        "外层=1/2(4×8/3−32/5)=1/2(32/3−32/5)=32/15。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "16/15",
+          "why": "漏掉内层1/2因子；结果32/15。"
+        },
+        {
+          "wrong": "8/3",
+          "why": "只积了x范围没做y积分；结果32/15。"
+        }
+      ],
+      "pet": "上下限x²到2x，内层(4x²−x⁴)/2，外层得32/15。",
+      "check": "独立验证：∫0²(4x²−x⁴)/2 dx=(32/3−32/5)/2=32/15，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §10.2 直角坐标下二重积分（PDF p.143–160 / 书页136–153）",
+        "solutionRef": "教材累次积分",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    }
+  ]
+}

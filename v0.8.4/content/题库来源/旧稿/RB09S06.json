@@ -1,0 +1,93 @@
+{
+  "sectionId": "8.6",
+  "questions": [
+    {
+      "id": "mx-c08-s06-01",
+      "type": "number",
+      "stem": "曲线满足 y=x²，z=x+y。它在 xOz 平面上的正投影中，x=6 时 z 是多少？",
+      "options": [],
+      "answer": "42",
+      "origin": "练习场同 ID，采用在用版本",
+      "details": {
+        "id": "mx-c08-s06-01",
+        "sectionId": "8.6",
+        "skillId": "curve-projection",
+        "role": "基础题",
+        "level": 1,
+        "kind": "numeric",
+        "prompt": "曲线满足 y=x²，z=x+y。它在 xOz 平面上的正投影中，x=6 时 z 是多少？",
+        "answer": {
+          "type": "number",
+          "value": "42"
+        },
+        "hints": [
+          "投影到 xOz 平面时要消去哪一个坐标？",
+          "先把 y 的表达式代入第二式。"
+        ],
+        "solution": [
+          "投影保留 x 和 z。先用原曲线的 y=x² 消元，得 z=x+x²。",
+          "代入 x=6 得 z=6+6²=42。",
+          "自查：投影点的 y 是零，原曲线点的 y 仍为 36。"
+        ],
+        "commonErrors": [
+          {
+            "wrong": "先把原方程里的 y 置零",
+            "why": "投影点的 y 是零，原曲线点的 y 仍为 36。"
+          }
+        ],
+        "source": {
+          "type": "original",
+          "ref": "咪爱高数 · 离线规则 v1 · B09 · curve-projection · k=6",
+          "url": "",
+          "verified": false
+        },
+        "work": "\\text{投影到 }xOz\\text{ 面要消去 }y:\\quad y=x^2\\Rightarrow z=x+y=x+x^2;\\quad x=6\\Rightarrow z=6+36=42",
+        "key": "8.6:arena-mx-c08-s06-01"
+      }
+    },
+    {
+      "id": "mx-c08-s06-02",
+      "type": "number",
+      "stem": "螺线 x=cos t，y=sin t，z=3t，t 从 0 开始增大。绕 z 轴一整圈后高度增加 Aπ，求 A。",
+      "options": [],
+      "answer": "6",
+      "origin": "练习场同 ID，采用在用版本",
+      "details": {
+        "id": "mx-c08-s06-02",
+        "sectionId": "8.6",
+        "skillId": "helix-pitch",
+        "role": "变式题",
+        "level": 2,
+        "kind": "numeric",
+        "prompt": "螺线 x=cos t，y=sin t，z=3t，t 从 0 开始增大。绕 z 轴一整圈后高度增加 Aπ，求 A。",
+        "answer": {
+          "type": "number",
+          "value": "6"
+        },
+        "hints": [
+          "看水平投影多久回到出发点。",
+          "把一个周期的参数增量代入 z 的变化量。"
+        ],
+        "solution": [
+          "水平投影为单位圆，首次绕完一圈时参数增加 2π。",
+          "高度增加 3×2π，因此 A=6。",
+          "自查：t=π 时横坐标为 −1，仍在出发点的对面。"
+        ],
+        "commonErrors": [
+          {
+            "wrong": "把半圈当一圈",
+            "why": "t=π 时横坐标为 −1，仍在出发点的对面。"
+          }
+        ],
+        "source": {
+          "type": "original",
+          "ref": "咪爱高数 · 离线规则 v1 · B09 · helix-pitch · k=3",
+          "url": "",
+          "verified": false
+        },
+        "work": "\\text{一圈 }\\Delta t=2\\pi;\\quad \\Delta z=3(t+2\\pi)-3t=6\\pi\\Rightarrow A=6",
+        "key": "8.6:arena-mx-c08-s06-02"
+      }
+    }
+  ]
+}

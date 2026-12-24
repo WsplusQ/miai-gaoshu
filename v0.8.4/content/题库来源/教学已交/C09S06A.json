@@ -1,0 +1,465 @@
+{
+  "sectionId": "9.6",
+  "questions": [
+    {
+      "id": "N01",
+      "category": "概念辨析",
+      "level": "L1",
+      "skill": "curve-tangent-normalplane-def",
+      "requires": [],
+      "type": "choice",
+      "stem": "空间曲线r(t)=(x(t),y(t),z(t))在t₀处的法平面是指什么？",
+      "options": [
+        {
+          "text": "过点r(t₀)且以切向量r′(t₀)为法向量的平面",
+          "why": "对：法平面与切线垂直，法向量取切向量。"
+        },
+        {
+          "text": "过点r(t₀)且以r′(t₀)为方向向量的直线",
+          "why": "错：那是切线，不是平面。"
+        },
+        {
+          "text": "曲面在点处的切平面",
+          "why": "错：法平面是曲线的概念。"
+        },
+        {
+          "text": "以点r(t₀)为球心的球面",
+          "why": "错：不是球面。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "法平面垂直于切线。",
+        "法平面的法向量就是切线方向r′(t₀)。"
+      ],
+      "solution": [
+        "曲线在t₀的切向量为r′(t₀)。",
+        "法平面过r(t₀)且与r′(t₀)垂直，方程r′(t₀)·(X−r(t₀))=0。",
+        "第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "与切线混淆",
+          "why": "直线是切线，平面是法平面。"
+        },
+        {
+          "wrong": "法向量取错",
+          "why": "法平面法向量是切向量。"
+        }
+      ],
+      "pet": "曲线法平面：过点，法向量=切向量r′(t₀)。",
+      "check": "独立验证：r(t)=(t,0,0)在t=0切向量(1,0,0)，法平面x=0确实垂直于切线，第一项吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §9.6 空间曲线的切线与法平面（PDF p.96–106 / 书页89–99）",
+        "solutionRef": "教材曲线法平面定义",
+        "solutionMode": "依据教材定义独立辨析并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N02",
+      "category": "基础题",
+      "level": "L1",
+      "skill": "curve-tangent-vector-param",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "曲线r(t)=(t²+1,t³,2t)在t=1处的切向量为(a,b,c)，求a+b+c。",
+      "options": [],
+      "answer": "7",
+      "hints": [
+        "r′(t)=(2t,3t²,2)。",
+        "代入t=1。"
+      ],
+      "solution": [
+        "r′(t)=(2t,3t²,2)。",
+        "t=1时切向量为(2,3,2)。",
+        "和为2+3+2=7。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "6",
+          "why": "漏掉z分量2；总和7。"
+        },
+        {
+          "wrong": "5",
+          "why": "把3t²算成2；3+2+2=7。"
+        }
+      ],
+      "pet": "r′=(2t,3t²,2)，t=1为(2,3,2)，和7。",
+      "check": "独立验证：各分量导数在t=1为2,3,2，和7，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §9.6 参数曲线切向量（PDF p.96–106 / 书页89–99）",
+        "solutionRef": "教材曲线切线公式",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N03",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "curve-normalplane-intercept",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "曲线r(t)=(t,t²,t³)在t=1处的法平面在x轴上的截距是多少？",
+      "options": [],
+      "answer": "6",
+      "hints": [
+        "切向量r′(t)=(1,2t,3t²)，t=1为(1,2,3)。",
+        "法平面：(x−1)+2(y−1)+3(z−1)=0，令y=z=0。"
+      ],
+      "solution": [
+        "点r(1)=(1,1,1)，切向量(1,2,3)。",
+        "法平面：1(x−1)+2(y−1)+3(z−1)=0。",
+        "化简x+2y+3z=6，令y=z=0得x=6。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1",
+          "why": "用了切点横坐标；平面截距需令y=z=0，得6。"
+        },
+        {
+          "wrong": "14",
+          "why": "错把y,z的系数当截距相加；x截距为6。"
+        }
+      ],
+      "pet": "法平面x+2y+3z=6，令y=z=0得x=6。",
+      "check": "独立验证：点(1,1,1)满足1+2+3=6，法向量(1,2,3)与切向量一致，x截距6，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §9.6 曲线法平面方程（PDF p.96–106 / 书页89–99）",
+        "solutionRef": "教材法平面方程",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N04",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "surface-explicit-tangent-value",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "曲面z=x²+2y²在点(1,1,3)处的切平面上，当x=2，y=2时z的值是多少？",
+      "options": [],
+      "answer": "9",
+      "hints": [
+        "f_x=2x=2，f_y=4y=4。",
+        "切平面z−3=2(x−1)+4(y−1)，即z=2x+4y−3。"
+      ],
+      "solution": [
+        "在(1,1,3)：f_x=2，f_y=4。",
+        "切平面：z−3=2(x−1)+4(y−1)。",
+        "化简z=2x+4y−3。",
+        "x=2,y=2时z=4+8−3=9。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "15",
+          "why": "漏掉常数−3；别忘z−3项，结果9。"
+        },
+        {
+          "wrong": "11",
+          "why": "把f_y算成2y=2；f_y=4y=4，结果9。"
+        }
+      ],
+      "pet": "切平面z=2x+4y−3，代(2,2)得9。",
+      "check": "独立验证：点为(1,1,3)，平面2x+4y−z=3过它；代(2,2)得z=9，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §9.6 显式曲面切平面（PDF p.96–106 / 书页89–99）",
+        "solutionRef": "教材曲面切平面公式",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N05",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "surface-implicit-tangent-intercept",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "曲面x²+2y²+z²=7在点(1,1,2)处的切平面在x轴上的截距是多少？",
+      "options": [],
+      "answer": "7",
+      "hints": [
+        "令F=x²+2y²+z²−7，法向量(2x,4y,2z)=(2,4,4)，可化简为(1,2,2)。",
+        "切平面：(x−1)+2(y−1)+2(z−2)=0，令y=z=0。"
+      ],
+      "solution": [
+        "法向量取(1,2,2)。",
+        "切平面：(x−1)+2(y−1)+2(z−2)=0。",
+        "化简x+2y+2z=7，令y=z=0得x=7。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1",
+          "why": "用了切点横坐标；截距是7。"
+        },
+        {
+          "wrong": "4",
+          "why": "混淆y或z截距；x截距为7。"
+        }
+      ],
+      "pet": "法向量(1,2,2)，切平面x+2y+2z=7，x截距7。",
+      "check": "独立验证：点(1,1,2)满足1+2+4=7；令y=z=0得x=7，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §9.6 曲面切平面方程（PDF p.96–106 / 书页89–99）",
+        "solutionRef": "教材曲面切平面公式",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N06",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "surface-normal-line-plane-hit",
+      "requires": [
+        "N04"
+      ],
+      "type": "number",
+      "stem": "曲面z=x²+y²在点(1,1,2)处的法线与平面z=0交于(x₀,y₀,0)，求x₀的值。",
+      "options": [],
+      "answer": "5",
+      "hints": [
+        "曲面写成F=x²+y²−z=0，法向量(2x,2y,−1)在点为(2,2,−1)。",
+        "法线：(1+2t,1+2t,2−t)，令z=0求t。"
+      ],
+      "solution": [
+        "法线方向(2,2,−1)，过(1,1,2)。",
+        "参数式x=1+2t，y=1+2t，z=2−t。",
+        "令z=0得t=2，x₀=1+4=5。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "2",
+          "why": "把t当x坐标；x=1+2t=5。"
+        },
+        {
+          "wrong": "-1",
+          "why": "符号错；z=2−t=0得t=2不是−2。"
+        }
+      ],
+      "pet": "法线(1+2t,1+2t,2−t)，令z=0得t=2，x₀=5。",
+      "check": "独立验证：法向量(2,2,−1)垂直切平面2(x−1)+2(y−1)−(z−2)=0；令z=0对应t=2，点(5,5,0)，x₀=5，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §9.6 曲面的法线（PDF p.96–106 / 书页89–99）",
+        "solutionRef": "教材曲面法线方程",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N07",
+      "category": "概念辨析",
+      "level": "L1",
+      "skill": "surface-gradient-normal",
+      "requires": [
+        "N01"
+      ],
+      "type": "choice",
+      "stem": "曲面F(x,y,z)=0在点P处（∇F(P)≠0）的法向量可以取哪一项？",
+      "options": [
+        {
+          "text": "∇F(P)=(F_x(P),F_y(P),F_z(P))",
+          "why": "对：梯度垂直于切平面，是曲面的法向量。"
+        },
+        {
+          "text": "任意与F(P)平行的向量",
+          "why": "错：F(P)是函数值，不是法向量。"
+        },
+        {
+          "text": "切平面内任意方向向量",
+          "why": "错：那与法向量垂直，不是法向量。"
+        },
+        {
+          "text": "只取(F_x(P),F_y(P),0)",
+          "why": "错：漏掉F_z分量。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "曲面隐式F=0的法向量与梯度有关。",
+        "梯度三个分量都要保留。"
+      ],
+      "solution": [
+        "F(x,y,z)=0在P的切平面法向量为∇F(P)。",
+        "第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "漏F_z",
+          "why": "三元函数梯度含三个分量。"
+        },
+        {
+          "wrong": "取切平面内向量",
+          "why": "那是切向不是法向。"
+        }
+      ],
+      "pet": "隐式曲面F=0：法向量=∇F=(F_x,F_y,F_z)。",
+      "check": "独立验证：球面F=x²+y²+z²−R²，∇F=(2x,2y,2z)沿半径方向，确实是法向量，第一项吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §9.6 曲面的切平面与法向量（PDF p.96–106 / 书页89–99）",
+        "solutionRef": "教材曲面法向量",
+        "solutionMode": "依据教材定义独立辨析并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N08",
+      "category": "基础题",
+      "level": "L3",
+      "skill": "parametric-surface-tangent-intercept",
+      "requires": [
+        "N07"
+      ],
+      "type": "number",
+      "stem": "参数曲面r(u,v)=(u+v,u−v,uv)在(u,v)=(1,1)对应点处的切平面在x轴上的截距是多少？",
+      "options": [],
+      "answer": "1",
+      "hints": [
+        "r_u=(1,1,v)，r_v=(1,−1,u)。",
+        "在(1,1)：r_u=(1,1,1)，r_v=(1,−1,1)，叉乘得要法向量。"
+      ],
+      "solution": [
+        "对应点r(1,1)=(2,0,1)。",
+        "r_u=(1,1,1)，r_v=(1,−1,1)，叉乘得(2,0,−2)，可取法向量(1,0,−1)。",
+        "切平面：(x−2)−(z−1)=0，即x−z=1。",
+        "令y=z=0，x=1，所以x截距为1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "2",
+          "why": "用了切点x坐标；平面x−z=1的x截距是1。"
+        },
+        {
+          "wrong": "-1",
+          "why": "符号错；x−z=1中令z=0得x=1。"
+        }
+      ],
+      "pet": "r_u×r_v=(2,0,−2)，切平面x−z=1，x截距1。",
+      "check": "独立验证：r_u×r_v=(1×1−1×(−1),1×1−1×1,1×(−1)−1×1)=(2,0,−2)，平面x−z=1过(2,0,1)，x截距1，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §9.6 参数曲面切平面（PDF p.96–106 / 书页89–99）",
+        "solutionRef": "教材参数曲面切平面",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N09",
+      "category": "概念辨析",
+      "level": "L2",
+      "skill": "curve-intersection-direction-cross",
+      "requires": [
+        "N07"
+      ],
+      "type": "choice",
+      "stem": "空间曲线由两曲面F(x,y,z)=0与G(x,y,z)=0相交给出，则曲线在交点处的切向量可取哪一项？",
+      "options": [
+        {
+          "text": "∇F×∇G",
+          "why": "对：切向量同时垂直于两曲面法向量，所以取叉积。"
+        },
+        {
+          "text": "∇F+∇G",
+          "why": "错：和向量不保证同时垂直两个法向量。"
+        },
+        {
+          "text": "∇F·∇G",
+          "why": "错：点积是数量，不是方向向量。"
+        },
+        {
+          "text": "只取∇F",
+          "why": "错：∇F只是曲面F的法向量，不一定沿曲线切线。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "切向量须同时垂直于∇F和∇G。",
+        "同时垂直两个向量用叉积。"
+      ],
+      "solution": [
+        "曲线切向量T⊥∇F，T⊥∇G。",
+        "所以T可取∇F×∇G。",
+        "第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "取点积",
+          "why": "点积得数不是向量。"
+        },
+        {
+          "wrong": "只取一个梯度",
+          "why": "切向量须同时垂直两个法向量。"
+        }
+      ],
+      "pet": "两曲面交线切向量=∇F×∇G。",
+      "check": "独立验证：F=x²+y²−1,G=z，交线单位圆，∇F×∇G=(2x,2y,0)×(0,0,1)=(2y,−2x,0)，正是圆的切向，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §9.6 两曲面交线的切线（PDF p.96–106 / 书页89–99）",
+        "solutionRef": "教材交线切向量公式",
+        "solutionMode": "依据教材方法独立辨析并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N10",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "intersection-curve-slope",
+      "requires": [
+        "N09"
+      ],
+      "type": "number",
+      "stem": "曲线由x²+y²=25与z=2相交得到。在点(3,4,2)处沿曲线切线方向看，dy/dx的值是多少？",
+      "options": [],
+      "answer": "-3/4",
+      "hints": [
+        "∇F=(2x,2y,0)=(6,8,0)，∇G=(0,0,1)。",
+        "叉乘方向(8,−6,0)，即(4,−3,0)。"
+      ],
+      "solution": [
+        "F=x²+y²−25，∇F=(6,8,0)；G=z−2，∇G=(0,0,1)。",
+        "∇F×∇G=(8,−6,0)，方向可简化(4,−3,0)。",
+        "dy/dx=−3/4。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "3/4",
+          "why": "漏负号；方向(4,−3,0)给−3/4。"
+        },
+        {
+          "wrong": "-4/3",
+          "why": "分量颠倒；dy/dx=−3/4。"
+        }
+      ],
+      "pet": "交线在z=2平面内是圆，切向(4,−3,0)，斜率−3/4。",
+      "check": "独立验证：圆的切线斜率为−x/y=−3/4，与叉积方向一致，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §9.6 两曲面交线的切线（PDF p.96–106 / 书页89–99）",
+        "solutionRef": "教材交线切向量方法",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    }
+  ]
+}

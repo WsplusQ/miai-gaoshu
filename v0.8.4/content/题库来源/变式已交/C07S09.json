@@ -1,0 +1,1339 @@
+{
+  "sectionId": "7.9",
+  "methods": [
+    {
+      "id": "M01",
+      "skill": "euler-second-order-distinct-power-basis",
+      "source": "用幂函数试探求二阶欧拉方程的指示方程，并由初值确定幂函数组合系数。",
+      "boundary": "x>0，p、q 为互异正整数。"
+    },
+    {
+      "id": "M02",
+      "skill": "euler-second-order-double-root-log-basis",
+      "source": "识别二阶欧拉方程的重根，写出含 ln x 的通解并确定其系数。",
+      "boundary": "x>0，r≥1。"
+    },
+    {
+      "id": "M03",
+      "skill": "euler-second-order-complex-power-basis",
+      "source": "识别二阶欧拉方程的共轭复根，写出幂函数乘三角函数的通解。",
+      "boundary": "x>0，α≥1，β>1。"
+    },
+    {
+      "id": "M04",
+      "skill": "euler-third-order-log-transform",
+      "source": "用 t=ln x 将三阶欧拉方程化为常系数线性方程并读取系数。",
+      "boundary": "x>0，参数为整数。"
+    },
+    {
+      "id": "M05",
+      "skill": "euler-third-order-distinct-power-basis",
+      "source": "将三阶欧拉方程化为指示方程，并用初值确定第三个幂函数解系数。",
+      "boundary": "x>0，p、q、r 为互异正整数。"
+    },
+    {
+      "id": "M06",
+      "skill": "euler-negative-domain-absolute-power-basis",
+      "source": "在 x<0 上使用 |x| 的幂构造通解，并用初值确定组合系数。",
+      "boundary": "x<0，p、q 为互异正整数。"
+    }
+  ],
+  "variants": [
+    {
+      "id": "7.9:M01:V01",
+      "parentId": "M01",
+      "slot": 1,
+      "params": {
+        "p": 1,
+        "q": 2,
+        "u": 3,
+        "v": 4
+      },
+      "skill": "euler-second-order-distinct-power-basis",
+      "type": "number",
+      "stem": "x>0 时，方程 x²y″−(2)x·y′+(2)y=0 的通解为 y=C₁x^1+C₂x^2。若 y(1)=3、xy′(1)=4，求 C₂。",
+      "options": [],
+      "answer": "1",
+      "hints": [
+        "幂函数试探给出指示方程 λ²−(p+q−1)λ+pq=0，根为 p、q。",
+        "由 y(1)=u、xy′(1)=v 得 C₁+C₂=u、pC₁+qC₂=v。"
+      ],
+      "solution": [
+        "联立 C₁+C₂=u、pC₁+qC₂=v。",
+        "C₂=(pu−v)/(p−q)=1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-1",
+          "why": "把 C₂ 的分子符号写反。"
+        },
+        {
+          "wrong": "-2",
+          "why": "联立时把 p、q 的位置写反。"
+        }
+      ],
+      "pet": "欧拉方程用 y=x^λ 试探时，x²y″、xy′ 分别化为 λ(λ−1)x^λ、λx^λ。",
+      "check": "独立验算：C₁=u−C₂，代入 pC₁+qC₂=v 得 C₂=1。"
+    },
+    {
+      "id": "7.9:M01:V02",
+      "parentId": "M01",
+      "slot": 2,
+      "params": {
+        "p": 2,
+        "q": 1,
+        "u": 1,
+        "v": 4
+      },
+      "skill": "euler-second-order-distinct-power-basis",
+      "type": "number",
+      "stem": "x>0 时，方程 x²y″−(2)x·y′+(2)y=0 的通解为 y=C₁x^2+C₂x^1。若 y(1)=1、xy′(1)=4，求 C₂。",
+      "options": [],
+      "answer": "-2",
+      "hints": [
+        "幂函数试探给出指示方程 λ²−(p+q−1)λ+pq=0，根为 p、q。",
+        "由 y(1)=u、xy′(1)=v 得 C₁+C₂=u、pC₁+qC₂=v。"
+      ],
+      "solution": [
+        "联立 C₁+C₂=u、pC₁+qC₂=v。",
+        "C₂=(pu−v)/(p−q)=-2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "2",
+          "why": "把 C₂ 的分子符号写反。"
+        },
+        {
+          "wrong": "-3",
+          "why": "联立时把 p、q 的位置写反。"
+        }
+      ],
+      "pet": "欧拉方程用 y=x^λ 试探时，x²y″、xy′ 分别化为 λ(λ−1)x^λ、λx^λ。",
+      "check": "独立验算：C₁=u−C₂，代入 pC₁+qC₂=v 得 C₂=-2。"
+    },
+    {
+      "id": "7.9:M01:V03",
+      "parentId": "M01",
+      "slot": 3,
+      "params": {
+        "p": 1,
+        "q": 3,
+        "u": 2,
+        "v": 5
+      },
+      "skill": "euler-second-order-distinct-power-basis",
+      "type": "number",
+      "stem": "x>0 时，方程 x²y″−(3)x·y′+(3)y=0 的通解为 y=C₁x^1+C₂x^3。若 y(1)=2、xy′(1)=5，求 C₂。",
+      "options": [],
+      "answer": "3/2",
+      "hints": [
+        "幂函数试探给出指示方程 λ²−(p+q−1)λ+pq=0，根为 p、q。",
+        "由 y(1)=u、xy′(1)=v 得 C₁+C₂=u、pC₁+qC₂=v。"
+      ],
+      "solution": [
+        "联立 C₁+C₂=u、pC₁+qC₂=v。",
+        "C₂=(pu−v)/(p−q)=3/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-3/2",
+          "why": "把 C₂ 的分子符号写反。"
+        },
+        {
+          "wrong": "-1/2",
+          "why": "联立时把 p、q 的位置写反。"
+        }
+      ],
+      "pet": "欧拉方程用 y=x^λ 试探时，x²y″、xy′ 分别化为 λ(λ−1)x^λ、λx^λ。",
+      "check": "独立验算：C₁=u−C₂，代入 pC₁+qC₂=v 得 C₂=3/2。"
+    },
+    {
+      "id": "7.9:M01:V04",
+      "parentId": "M01",
+      "slot": 4,
+      "params": {
+        "p": 3,
+        "q": 1,
+        "u": 2,
+        "v": 7
+      },
+      "skill": "euler-second-order-distinct-power-basis",
+      "type": "number",
+      "stem": "x>0 时，方程 x²y″−(3)x·y′+(3)y=0 的通解为 y=C₁x^3+C₂x^1。若 y(1)=2、xy′(1)=7，求 C₂。",
+      "options": [],
+      "answer": "-1/2",
+      "hints": [
+        "幂函数试探给出指示方程 λ²−(p+q−1)λ+pq=0，根为 p、q。",
+        "由 y(1)=u、xy′(1)=v 得 C₁+C₂=u、pC₁+qC₂=v。"
+      ],
+      "solution": [
+        "联立 C₁+C₂=u、pC₁+qC₂=v。",
+        "C₂=(pu−v)/(p−q)=-1/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/2",
+          "why": "把 C₂ 的分子符号写反。"
+        },
+        {
+          "wrong": "-5/2",
+          "why": "联立时把 p、q 的位置写反。"
+        }
+      ],
+      "pet": "欧拉方程用 y=x^λ 试探时，x²y″、xy′ 分别化为 λ(λ−1)x^λ、λx^λ。",
+      "check": "独立验算：C₁=u−C₂，代入 pC₁+qC₂=v 得 C₂=-1/2。"
+    },
+    {
+      "id": "7.9:M01:V05",
+      "parentId": "M01",
+      "slot": 5,
+      "params": {
+        "p": 2,
+        "q": 4,
+        "u": 3,
+        "v": 7
+      },
+      "skill": "euler-second-order-distinct-power-basis",
+      "type": "number",
+      "stem": "x>0 时，方程 x²y″−(5)x·y′+(8)y=0 的通解为 y=C₁x^2+C₂x^4。若 y(1)=3、xy′(1)=7，求 C₂。",
+      "options": [],
+      "answer": "1/2",
+      "hints": [
+        "幂函数试探给出指示方程 λ²−(p+q−1)λ+pq=0，根为 p、q。",
+        "由 y(1)=u、xy′(1)=v 得 C₁+C₂=u、pC₁+qC₂=v。"
+      ],
+      "solution": [
+        "联立 C₁+C₂=u、pC₁+qC₂=v。",
+        "C₂=(pu−v)/(p−q)=1/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-1/2",
+          "why": "把 C₂ 的分子符号写反。"
+        },
+        {
+          "wrong": "-5/2",
+          "why": "联立时把 p、q 的位置写反。"
+        }
+      ],
+      "pet": "欧拉方程用 y=x^λ 试探时，x²y″、xy′ 分别化为 λ(λ−1)x^λ、λx^λ。",
+      "check": "独立验算：C₁=u−C₂，代入 pC₁+qC₂=v 得 C₂=1/2。"
+    },
+    {
+      "id": "7.9:M01:V06",
+      "parentId": "M01",
+      "slot": 6,
+      "params": {
+        "p": 4,
+        "q": 2,
+        "u": 1,
+        "v": 6
+      },
+      "skill": "euler-second-order-distinct-power-basis",
+      "type": "number",
+      "stem": "x>0 时，方程 x²y″−(5)x·y′+(8)y=0 的通解为 y=C₁x^4+C₂x^2。若 y(1)=1、xy′(1)=6，求 C₂。",
+      "options": [],
+      "answer": "-1",
+      "hints": [
+        "幂函数试探给出指示方程 λ²−(p+q−1)λ+pq=0，根为 p、q。",
+        "由 y(1)=u、xy′(1)=v 得 C₁+C₂=u、pC₁+qC₂=v。"
+      ],
+      "solution": [
+        "联立 C₁+C₂=u、pC₁+qC₂=v。",
+        "C₂=(pu−v)/(p−q)=-1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1",
+          "why": "把 C₂ 的分子符号写反。"
+        },
+        {
+          "wrong": "-2",
+          "why": "联立时把 p、q 的位置写反。"
+        }
+      ],
+      "pet": "欧拉方程用 y=x^λ 试探时，x²y″、xy′ 分别化为 λ(λ−1)x^λ、λx^λ。",
+      "check": "独立验算：C₁=u−C₂，代入 pC₁+qC₂=v 得 C₂=-1。"
+    },
+    {
+      "id": "7.9:M02:V01",
+      "parentId": "M02",
+      "slot": 1,
+      "params": {
+        "r": 1,
+        "u": 2,
+        "v": 5
+      },
+      "skill": "euler-second-order-double-root-log-basis",
+      "type": "number",
+      "stem": "x>0 时，方程 x²y″−(1)x·y′+(1)y=0 的通解为 y=(C₁+C₂ln x)x^1。若 y(1)=2、xy′(1)=5，求 C₂。",
+      "options": [],
+      "answer": "3",
+      "hints": [
+        "指示方程为 (λ−r)²=0，所以通解含 C₂ln x·x^r。",
+        "由 y(1)=u 得 C₁=u；计算 xy′ 并代入 x=1 得 rC₁+C₂=v。"
+      ],
+      "solution": [
+        "C₁=u，C₂=v−ru。",
+        "C₂=3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "7",
+          "why": "把 C₂=v−ru 中的减号写成加号。"
+        },
+        {
+          "wrong": "5",
+          "why": "求 C₂ 时漏掉了 rC₁ 项。"
+        }
+      ],
+      "pet": "欧拉方程的重根 r 对应 `x^r` 与 `x^r ln x` 两个线性无关解。",
+      "check": "独立验算：xy′(1)=rC₁+C₂=2+3=5。"
+    },
+    {
+      "id": "7.9:M02:V02",
+      "parentId": "M02",
+      "slot": 2,
+      "params": {
+        "r": 2,
+        "u": 1,
+        "v": 6
+      },
+      "skill": "euler-second-order-double-root-log-basis",
+      "type": "number",
+      "stem": "x>0 时，方程 x²y″−(3)x·y′+(4)y=0 的通解为 y=(C₁+C₂ln x)x^2。若 y(1)=1、xy′(1)=6，求 C₂。",
+      "options": [],
+      "answer": "4",
+      "hints": [
+        "指示方程为 (λ−r)²=0，所以通解含 C₂ln x·x^r。",
+        "由 y(1)=u 得 C₁=u；计算 xy′ 并代入 x=1 得 rC₁+C₂=v。"
+      ],
+      "solution": [
+        "C₁=u，C₂=v−ru。",
+        "C₂=4。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "8",
+          "why": "把 C₂=v−ru 中的减号写成加号。"
+        },
+        {
+          "wrong": "6",
+          "why": "求 C₂ 时漏掉了 rC₁ 项。"
+        }
+      ],
+      "pet": "欧拉方程的重根 r 对应 `x^r` 与 `x^r ln x` 两个线性无关解。",
+      "check": "独立验算：xy′(1)=rC₁+C₂=2+4=6。"
+    },
+    {
+      "id": "7.9:M02:V03",
+      "parentId": "M02",
+      "slot": 3,
+      "params": {
+        "r": 1,
+        "u": 3,
+        "v": 8
+      },
+      "skill": "euler-second-order-double-root-log-basis",
+      "type": "number",
+      "stem": "x>0 时，方程 x²y″−(1)x·y′+(1)y=0 的通解为 y=(C₁+C₂ln x)x^1。若 y(1)=3、xy′(1)=8，求 C₂。",
+      "options": [],
+      "answer": "5",
+      "hints": [
+        "指示方程为 (λ−r)²=0，所以通解含 C₂ln x·x^r。",
+        "由 y(1)=u 得 C₁=u；计算 xy′ 并代入 x=1 得 rC₁+C₂=v。"
+      ],
+      "solution": [
+        "C₁=u，C₂=v−ru。",
+        "C₂=5。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "11",
+          "why": "把 C₂=v−ru 中的减号写成加号。"
+        },
+        {
+          "wrong": "8",
+          "why": "求 C₂ 时漏掉了 rC₁ 项。"
+        }
+      ],
+      "pet": "欧拉方程的重根 r 对应 `x^r` 与 `x^r ln x` 两个线性无关解。",
+      "check": "独立验算：xy′(1)=rC₁+C₂=3+5=8。"
+    },
+    {
+      "id": "7.9:M02:V04",
+      "parentId": "M02",
+      "slot": 4,
+      "params": {
+        "r": 3,
+        "u": 2,
+        "v": 12
+      },
+      "skill": "euler-second-order-double-root-log-basis",
+      "type": "number",
+      "stem": "x>0 时，方程 x²y″−(5)x·y′+(9)y=0 的通解为 y=(C₁+C₂ln x)x^3。若 y(1)=2、xy′(1)=12，求 C₂。",
+      "options": [],
+      "answer": "6",
+      "hints": [
+        "指示方程为 (λ−r)²=0，所以通解含 C₂ln x·x^r。",
+        "由 y(1)=u 得 C₁=u；计算 xy′ 并代入 x=1 得 rC₁+C₂=v。"
+      ],
+      "solution": [
+        "C₁=u，C₂=v−ru。",
+        "C₂=6。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "18",
+          "why": "把 C₂=v−ru 中的减号写成加号。"
+        },
+        {
+          "wrong": "12",
+          "why": "求 C₂ 时漏掉了 rC₁ 项。"
+        }
+      ],
+      "pet": "欧拉方程的重根 r 对应 `x^r` 与 `x^r ln x` 两个线性无关解。",
+      "check": "独立验算：xy′(1)=rC₁+C₂=6+6=12。"
+    },
+    {
+      "id": "7.9:M02:V05",
+      "parentId": "M02",
+      "slot": 5,
+      "params": {
+        "r": 2,
+        "u": 3,
+        "v": 13
+      },
+      "skill": "euler-second-order-double-root-log-basis",
+      "type": "number",
+      "stem": "x>0 时，方程 x²y″−(3)x·y′+(4)y=0 的通解为 y=(C₁+C₂ln x)x^2。若 y(1)=3、xy′(1)=13，求 C₂。",
+      "options": [],
+      "answer": "7",
+      "hints": [
+        "指示方程为 (λ−r)²=0，所以通解含 C₂ln x·x^r。",
+        "由 y(1)=u 得 C₁=u；计算 xy′ 并代入 x=1 得 rC₁+C₂=v。"
+      ],
+      "solution": [
+        "C₁=u，C₂=v−ru。",
+        "C₂=7。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "19",
+          "why": "把 C₂=v−ru 中的减号写成加号。"
+        },
+        {
+          "wrong": "13",
+          "why": "求 C₂ 时漏掉了 rC₁ 项。"
+        }
+      ],
+      "pet": "欧拉方程的重根 r 对应 `x^r` 与 `x^r ln x` 两个线性无关解。",
+      "check": "独立验算：xy′(1)=rC₁+C₂=6+7=13。"
+    },
+    {
+      "id": "7.9:M02:V06",
+      "parentId": "M02",
+      "slot": 6,
+      "params": {
+        "r": 4,
+        "u": 1,
+        "v": 12
+      },
+      "skill": "euler-second-order-double-root-log-basis",
+      "type": "number",
+      "stem": "x>0 时，方程 x²y″−(7)x·y′+(16)y=0 的通解为 y=(C₁+C₂ln x)x^4。若 y(1)=1、xy′(1)=12，求 C₂。",
+      "options": [],
+      "answer": "8",
+      "hints": [
+        "指示方程为 (λ−r)²=0，所以通解含 C₂ln x·x^r。",
+        "由 y(1)=u 得 C₁=u；计算 xy′ 并代入 x=1 得 rC₁+C₂=v。"
+      ],
+      "solution": [
+        "C₁=u，C₂=v−ru。",
+        "C₂=8。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "16",
+          "why": "把 C₂=v−ru 中的减号写成加号。"
+        },
+        {
+          "wrong": "12",
+          "why": "求 C₂ 时漏掉了 rC₁ 项。"
+        }
+      ],
+      "pet": "欧拉方程的重根 r 对应 `x^r` 与 `x^r ln x` 两个线性无关解。",
+      "check": "独立验算：xy′(1)=rC₁+C₂=4+8=12。"
+    },
+    {
+      "id": "7.9:M03:V01",
+      "parentId": "M03",
+      "slot": 1,
+      "params": {
+        "alpha": 1,
+        "beta": 2,
+        "u": 3,
+        "v": 4
+      },
+      "skill": "euler-second-order-complex-power-basis",
+      "type": "number",
+      "stem": "x>0 时，方程 x²y″−(1)x·y′+(5)y=0 的通解为 y=x^1[C₁cos(2ln x)+C₂sin(2ln x)]。若 y(1)=3、xy′(1)=4，求 C₂。",
+      "options": [],
+      "answer": "1/2",
+      "hints": [
+        "由 y(1)=u 得 C₁=u。",
+        "计算 xy′ 并代入 x=1，得 αC₁+βC₂=v。"
+      ],
+      "solution": [
+        "αu+βC₂=v。",
+        "C₂=(v−αu)/β=1/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "7/2",
+          "why": "把 αu+βC₂=v 移项时把 αu 的符号写反。"
+        },
+        {
+          "wrong": "2",
+          "why": "把 C₂=(v−αu)/β 误写成 C₂=(v−αu)β。"
+        }
+      ],
+      "pet": "复根 α±iβ 对应 `x^α` 乘以 `cos(βln x)` 与 `sin(βln x)`。",
+      "check": "独立验算：αu+βC₂=3+1=4。"
+    },
+    {
+      "id": "7.9:M03:V02",
+      "parentId": "M03",
+      "slot": 2,
+      "params": {
+        "alpha": 2,
+        "beta": 3,
+        "u": 1,
+        "v": 5
+      },
+      "skill": "euler-second-order-complex-power-basis",
+      "type": "number",
+      "stem": "x>0 时，方程 x²y″−(3)x·y′+(13)y=0 的通解为 y=x^2[C₁cos(3ln x)+C₂sin(3ln x)]。若 y(1)=1、xy′(1)=5，求 C₂。",
+      "options": [],
+      "answer": "1",
+      "hints": [
+        "由 y(1)=u 得 C₁=u。",
+        "计算 xy′ 并代入 x=1，得 αC₁+βC₂=v。"
+      ],
+      "solution": [
+        "αu+βC₂=v。",
+        "C₂=(v−αu)/β=1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "7/3",
+          "why": "把 αu+βC₂=v 移项时把 αu 的符号写反。"
+        },
+        {
+          "wrong": "9",
+          "why": "把 C₂=(v−αu)/β 误写成 C₂=(v−αu)β。"
+        }
+      ],
+      "pet": "复根 α±iβ 对应 `x^α` 乘以 `cos(βln x)` 与 `sin(βln x)`。",
+      "check": "独立验算：αu+βC₂=2+3=5。"
+    },
+    {
+      "id": "7.9:M03:V03",
+      "parentId": "M03",
+      "slot": 3,
+      "params": {
+        "alpha": 1,
+        "beta": 4,
+        "u": 2,
+        "v": 7
+      },
+      "skill": "euler-second-order-complex-power-basis",
+      "type": "number",
+      "stem": "x>0 时，方程 x²y″−(1)x·y′+(17)y=0 的通解为 y=x^1[C₁cos(4ln x)+C₂sin(4ln x)]。若 y(1)=2、xy′(1)=7，求 C₂。",
+      "options": [],
+      "answer": "5/4",
+      "hints": [
+        "由 y(1)=u 得 C₁=u。",
+        "计算 xy′ 并代入 x=1，得 αC₁+βC₂=v。"
+      ],
+      "solution": [
+        "αu+βC₂=v。",
+        "C₂=(v−αu)/β=5/4。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "9/4",
+          "why": "把 αu+βC₂=v 移项时把 αu 的符号写反。"
+        },
+        {
+          "wrong": "20",
+          "why": "把 C₂=(v−αu)/β 误写成 C₂=(v−αu)β。"
+        }
+      ],
+      "pet": "复根 α±iβ 对应 `x^α` 乘以 `cos(βln x)` 与 `sin(βln x)`。",
+      "check": "独立验算：αu+βC₂=2+5=7。"
+    },
+    {
+      "id": "7.9:M03:V04",
+      "parentId": "M03",
+      "slot": 4,
+      "params": {
+        "alpha": 3,
+        "beta": 2,
+        "u": 2,
+        "v": 7
+      },
+      "skill": "euler-second-order-complex-power-basis",
+      "type": "number",
+      "stem": "x>0 时，方程 x²y″−(5)x·y′+(13)y=0 的通解为 y=x^3[C₁cos(2ln x)+C₂sin(2ln x)]。若 y(1)=2、xy′(1)=7，求 C₂。",
+      "options": [],
+      "answer": "1/2",
+      "hints": [
+        "由 y(1)=u 得 C₁=u。",
+        "计算 xy′ 并代入 x=1，得 αC₁+βC₂=v。"
+      ],
+      "solution": [
+        "αu+βC₂=v。",
+        "C₂=(v−αu)/β=1/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "13/2",
+          "why": "把 αu+βC₂=v 移项时把 αu 的符号写反。"
+        },
+        {
+          "wrong": "2",
+          "why": "把 C₂=(v−αu)/β 误写成 C₂=(v−αu)β。"
+        }
+      ],
+      "pet": "复根 α±iβ 对应 `x^α` 乘以 `cos(βln x)` 与 `sin(βln x)`。",
+      "check": "独立验算：αu+βC₂=6+1=7。"
+    },
+    {
+      "id": "7.9:M03:V05",
+      "parentId": "M03",
+      "slot": 5,
+      "params": {
+        "alpha": 2,
+        "beta": 5,
+        "u": 3,
+        "v": 8
+      },
+      "skill": "euler-second-order-complex-power-basis",
+      "type": "number",
+      "stem": "x>0 时，方程 x²y″−(3)x·y′+(29)y=0 的通解为 y=x^2[C₁cos(5ln x)+C₂sin(5ln x)]。若 y(1)=3、xy′(1)=8，求 C₂。",
+      "options": [],
+      "answer": "2/5",
+      "hints": [
+        "由 y(1)=u 得 C₁=u。",
+        "计算 xy′ 并代入 x=1，得 αC₁+βC₂=v。"
+      ],
+      "solution": [
+        "αu+βC₂=v。",
+        "C₂=(v−αu)/β=2/5。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "14/5",
+          "why": "把 αu+βC₂=v 移项时把 αu 的符号写反。"
+        },
+        {
+          "wrong": "10",
+          "why": "把 C₂=(v−αu)/β 误写成 C₂=(v−αu)β。"
+        }
+      ],
+      "pet": "复根 α±iβ 对应 `x^α` 乘以 `cos(βln x)` 与 `sin(βln x)`。",
+      "check": "独立验算：αu+βC₂=6+2=8。"
+    },
+    {
+      "id": "7.9:M03:V06",
+      "parentId": "M03",
+      "slot": 6,
+      "params": {
+        "alpha": 4,
+        "beta": 3,
+        "u": 1,
+        "v": 9
+      },
+      "skill": "euler-second-order-complex-power-basis",
+      "type": "number",
+      "stem": "x>0 时，方程 x²y″−(7)x·y′+(25)y=0 的通解为 y=x^4[C₁cos(3ln x)+C₂sin(3ln x)]。若 y(1)=1、xy′(1)=9，求 C₂。",
+      "options": [],
+      "answer": "5/3",
+      "hints": [
+        "由 y(1)=u 得 C₁=u。",
+        "计算 xy′ 并代入 x=1，得 αC₁+βC₂=v。"
+      ],
+      "solution": [
+        "αu+βC₂=v。",
+        "C₂=(v−αu)/β=5/3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "13/3",
+          "why": "把 αu+βC₂=v 移项时把 αu 的符号写反。"
+        },
+        {
+          "wrong": "15",
+          "why": "把 C₂=(v−αu)/β 误写成 C₂=(v−αu)β。"
+        }
+      ],
+      "pet": "复根 α±iβ 对应 `x^α` 乘以 `cos(βln x)` 与 `sin(βln x)`。",
+      "check": "独立验算：αu+βC₂=4+5=9。"
+    },
+    {
+      "id": "7.9:M04:V01",
+      "parentId": "M04",
+      "slot": 1,
+      "params": {
+        "a": 5,
+        "b": 10,
+        "c": 3
+      },
+      "skill": "euler-third-order-log-transform",
+      "type": "number",
+      "stem": "x>0 时令 t=ln x、y(x)=u(t)。方程 x³y‴+(5)x²y″+(10)xy′+(3)y=0 化为 u‴+Au″+Bu′+Cu=0，求 B。",
+      "options": [],
+      "answer": "7",
+      "hints": [
+        "记 Θ=x d/dx，则 Θ=d/dt，x²y″=Θ(Θ−1)u，x³y‴=Θ(Θ−1)(Θ−2)u。",
+        "展开后 u′ 的系数为 2−a+b。"
+      ],
+      "solution": [
+        "x³y‴+ax²y″+bxy′+cy=u‴+(a−3)u″+(b−a+2)u′+(c−b)u。",
+        "B=b−a+2=7。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "3",
+          "why": "展开时把 u′ 系数中的 +2 写成 −2。"
+        },
+        {
+          "wrong": "17",
+          "why": "展开时把 −a 写成 +a。"
+        }
+      ],
+      "pet": "令 t=ln x 后，欧拉算子 x d/dx 化为 d/dt，欧拉方程变为常系数线性方程。",
+      "check": "独立验算：B=2−a+b=2−5+10=7。"
+    },
+    {
+      "id": "7.9:M04:V02",
+      "parentId": "M04",
+      "slot": 2,
+      "params": {
+        "a": 4,
+        "b": 8,
+        "c": 2
+      },
+      "skill": "euler-third-order-log-transform",
+      "type": "number",
+      "stem": "x>0 时令 t=ln x、y(x)=u(t)。方程 x³y‴+(4)x²y″+(8)xy′+(2)y=0 化为 u‴+Au″+Bu′+Cu=0，求 B。",
+      "options": [],
+      "answer": "6",
+      "hints": [
+        "记 Θ=x d/dx，则 Θ=d/dt，x²y″=Θ(Θ−1)u，x³y‴=Θ(Θ−1)(Θ−2)u。",
+        "展开后 u′ 的系数为 2−a+b。"
+      ],
+      "solution": [
+        "x³y‴+ax²y″+bxy′+cy=u‴+(a−3)u″+(b−a+2)u′+(c−b)u。",
+        "B=b−a+2=6。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "2",
+          "why": "展开时把 u′ 系数中的 +2 写成 −2。"
+        },
+        {
+          "wrong": "14",
+          "why": "展开时把 −a 写成 +a。"
+        }
+      ],
+      "pet": "令 t=ln x 后，欧拉算子 x d/dx 化为 d/dt，欧拉方程变为常系数线性方程。",
+      "check": "独立验算：B=2−a+b=2−4+8=6。"
+    },
+    {
+      "id": "7.9:M04:V03",
+      "parentId": "M04",
+      "slot": 3,
+      "params": {
+        "a": 6,
+        "b": 9,
+        "c": 4
+      },
+      "skill": "euler-third-order-log-transform",
+      "type": "number",
+      "stem": "x>0 时令 t=ln x、y(x)=u(t)。方程 x³y‴+(6)x²y″+(9)xy′+(4)y=0 化为 u‴+Au″+Bu′+Cu=0，求 B。",
+      "options": [],
+      "answer": "5",
+      "hints": [
+        "记 Θ=x d/dx，则 Θ=d/dt，x²y″=Θ(Θ−1)u，x³y‴=Θ(Θ−1)(Θ−2)u。",
+        "展开后 u′ 的系数为 2−a+b。"
+      ],
+      "solution": [
+        "x³y‴+ax²y″+bxy′+cy=u‴+(a−3)u″+(b−a+2)u′+(c−b)u。",
+        "B=b−a+2=5。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1",
+          "why": "展开时把 u′ 系数中的 +2 写成 −2。"
+        },
+        {
+          "wrong": "17",
+          "why": "展开时把 −a 写成 +a。"
+        }
+      ],
+      "pet": "令 t=ln x 后，欧拉算子 x d/dx 化为 d/dt，欧拉方程变为常系数线性方程。",
+      "check": "独立验算：B=2−a+b=2−6+9=5。"
+    },
+    {
+      "id": "7.9:M04:V04",
+      "parentId": "M04",
+      "slot": 4,
+      "params": {
+        "a": 3,
+        "b": 12,
+        "c": 5
+      },
+      "skill": "euler-third-order-log-transform",
+      "type": "number",
+      "stem": "x>0 时令 t=ln x、y(x)=u(t)。方程 x³y‴+(3)x²y″+(12)xy′+(5)y=0 化为 u‴+Au″+Bu′+Cu=0，求 B。",
+      "options": [],
+      "answer": "11",
+      "hints": [
+        "记 Θ=x d/dx，则 Θ=d/dt，x²y″=Θ(Θ−1)u，x³y‴=Θ(Θ−1)(Θ−2)u。",
+        "展开后 u′ 的系数为 2−a+b。"
+      ],
+      "solution": [
+        "x³y‴+ax²y″+bxy′+cy=u‴+(a−3)u″+(b−a+2)u′+(c−b)u。",
+        "B=b−a+2=11。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "7",
+          "why": "展开时把 u′ 系数中的 +2 写成 −2。"
+        },
+        {
+          "wrong": "17",
+          "why": "展开时把 −a 写成 +a。"
+        }
+      ],
+      "pet": "令 t=ln x 后，欧拉算子 x d/dx 化为 d/dt，欧拉方程变为常系数线性方程。",
+      "check": "独立验算：B=2−a+b=2−3+12=11。"
+    },
+    {
+      "id": "7.9:M04:V05",
+      "parentId": "M04",
+      "slot": 5,
+      "params": {
+        "a": 7,
+        "b": 13,
+        "c": 6
+      },
+      "skill": "euler-third-order-log-transform",
+      "type": "number",
+      "stem": "x>0 时令 t=ln x、y(x)=u(t)。方程 x³y‴+(7)x²y″+(13)xy′+(6)y=0 化为 u‴+Au″+Bu′+Cu=0，求 B。",
+      "options": [],
+      "answer": "8",
+      "hints": [
+        "记 Θ=x d/dx，则 Θ=d/dt，x²y″=Θ(Θ−1)u，x³y‴=Θ(Θ−1)(Θ−2)u。",
+        "展开后 u′ 的系数为 2−a+b。"
+      ],
+      "solution": [
+        "x³y‴+ax²y″+bxy′+cy=u‴+(a−3)u″+(b−a+2)u′+(c−b)u。",
+        "B=b−a+2=8。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "4",
+          "why": "展开时把 u′ 系数中的 +2 写成 −2。"
+        },
+        {
+          "wrong": "22",
+          "why": "展开时把 −a 写成 +a。"
+        }
+      ],
+      "pet": "令 t=ln x 后，欧拉算子 x d/dx 化为 d/dt，欧拉方程变为常系数线性方程。",
+      "check": "独立验算：B=2−a+b=2−7+13=8。"
+    },
+    {
+      "id": "7.9:M04:V06",
+      "parentId": "M04",
+      "slot": 6,
+      "params": {
+        "a": 8,
+        "b": 15,
+        "c": 7
+      },
+      "skill": "euler-third-order-log-transform",
+      "type": "number",
+      "stem": "x>0 时令 t=ln x、y(x)=u(t)。方程 x³y‴+(8)x²y″+(15)xy′+(7)y=0 化为 u‴+Au″+Bu′+Cu=0，求 B。",
+      "options": [],
+      "answer": "9",
+      "hints": [
+        "记 Θ=x d/dx，则 Θ=d/dt，x²y″=Θ(Θ−1)u，x³y‴=Θ(Θ−1)(Θ−2)u。",
+        "展开后 u′ 的系数为 2−a+b。"
+      ],
+      "solution": [
+        "x³y‴+ax²y″+bxy′+cy=u‴+(a−3)u″+(b−a+2)u′+(c−b)u。",
+        "B=b−a+2=9。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "5",
+          "why": "展开时把 u′ 系数中的 +2 写成 −2。"
+        },
+        {
+          "wrong": "25",
+          "why": "展开时把 −a 写成 +a。"
+        }
+      ],
+      "pet": "令 t=ln x 后，欧拉算子 x d/dx 化为 d/dt，欧拉方程变为常系数线性方程。",
+      "check": "独立验算：B=2−a+b=2−8+15=9。"
+    },
+    {
+      "id": "7.9:M05:V01",
+      "parentId": "M05",
+      "slot": 1,
+      "params": {
+        "p": 2,
+        "q": 3,
+        "r": 4,
+        "u": 2,
+        "v": 3,
+        "w": 4
+      },
+      "skill": "euler-third-order-distinct-power-basis",
+      "type": "number",
+      "stem": "x>0 时，方程 x³y‴−6x²y″+18xy′−6y=0 的通解为 y=C₁x^2+C₂x^3+C₃x^4。若 y(1)=2、xy′(1)=3、x²y″(1)+xy′(1)=4，求 C₃。",
+      "options": [],
+      "answer": "1/2",
+      "hints": [
+        "令 Θ=x d/dx，指示方程为 Θ³+(A−3)Θ²+(B−A+2)Θ+(C−B)=0，根为 p、q、r。",
+        "三个初值给出 C₁+C₂+C₃=u、pC₁+qC₂+rC₃=v、p²C₁+q²C₂+r²C₃=w。"
+      ],
+      "solution": [
+        "消去 C₁、C₂ 得 (r−p)(r−q)C₃=w−(p+q)v+pqu。",
+        "C₃=1/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-23/2",
+          "why": "消元时把 pqu 的符号写反。"
+        },
+        {
+          "wrong": "31/2",
+          "why": "消元时把 (p+q)v 的符号写反。"
+        }
+      ],
+      "pet": "高阶欧拉方程同样先写指示方程；`x²y″+xy′` 正是 Θ²y，适合取初值。",
+      "check": "独立验算：由 (r−p)(r−q)C₃=w−(p+q)v+pqu 得 C₃=1/2。"
+    },
+    {
+      "id": "7.9:M05:V02",
+      "parentId": "M05",
+      "slot": 2,
+      "params": {
+        "p": 2,
+        "q": 3,
+        "r": 5,
+        "u": 1,
+        "v": 4,
+        "w": 5
+      },
+      "skill": "euler-third-order-distinct-power-basis",
+      "type": "number",
+      "stem": "x>0 时，方程 x³y‴−7x²y″+22xy′−8y=0 的通解为 y=C₁x^2+C₂x^3+C₃x^5。若 y(1)=1、xy′(1)=4、x²y″(1)+xy′(1)=5，求 C₃。",
+      "options": [],
+      "answer": "-3/2",
+      "hints": [
+        "令 Θ=x d/dx，指示方程为 Θ³+(A−3)Θ²+(B−A+2)Θ+(C−B)=0，根为 p、q、r。",
+        "三个初值给出 C₁+C₂+C₃=u、pC₁+qC₂+rC₃=v、p²C₁+q²C₂+r²C₃=w。"
+      ],
+      "solution": [
+        "消去 C₁、C₂ 得 (r−p)(r−q)C₃=w−(p+q)v+pqu。",
+        "C₃=-3/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-7/2",
+          "why": "消元时把 pqu 的符号写反。"
+        },
+        {
+          "wrong": "31/6",
+          "why": "消元时把 (p+q)v 的符号写反。"
+        }
+      ],
+      "pet": "高阶欧拉方程同样先写指示方程；`x²y″+xy′` 正是 Θ²y，适合取初值。",
+      "check": "独立验算：由 (r−p)(r−q)C₃=w−(p+q)v+pqu 得 C₃=-3/2。"
+    },
+    {
+      "id": "7.9:M05:V03",
+      "parentId": "M05",
+      "slot": 3,
+      "params": {
+        "p": 2,
+        "q": 4,
+        "r": 5,
+        "u": 2,
+        "v": 5,
+        "w": 6
+      },
+      "skill": "euler-third-order-distinct-power-basis",
+      "type": "number",
+      "stem": "x>0 时，方程 x³y‴−8x²y″+28xy′−12y=0 的通解为 y=C₁x^2+C₂x^4+C₃x^5。若 y(1)=2、xy′(1)=5、x²y″(1)+xy′(1)=6，求 C₃。",
+      "options": [],
+      "answer": "-8/3",
+      "hints": [
+        "令 Θ=x d/dx，指示方程为 Θ³+(A−3)Θ²+(B−A+2)Θ+(C−B)=0，根为 p、q、r。",
+        "三个初值给出 C₁+C₂+C₃=u、pC₁+qC₂+rC₃=v、p²C₁+q²C₂+r²C₃=w。"
+      ],
+      "solution": [
+        "消去 C₁、C₂ 得 (r−p)(r−q)C₃=w−(p+q)v+pqu。",
+        "C₃=-8/3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-40/3",
+          "why": "消元时把 pqu 的符号写反。"
+        },
+        {
+          "wrong": "52/3",
+          "why": "消元时把 (p+q)v 的符号写反。"
+        }
+      ],
+      "pet": "高阶欧拉方程同样先写指示方程；`x²y″+xy′` 正是 Θ²y，适合取初值。",
+      "check": "独立验算：由 (r−p)(r−q)C₃=w−(p+q)v+pqu 得 C₃=-8/3。"
+    },
+    {
+      "id": "7.9:M05:V04",
+      "parentId": "M05",
+      "slot": 4,
+      "params": {
+        "p": 3,
+        "q": 4,
+        "r": 5,
+        "u": 1,
+        "v": 6,
+        "w": 8
+      },
+      "skill": "euler-third-order-distinct-power-basis",
+      "type": "number",
+      "stem": "x>0 时，方程 x³y‴−9x²y″+36xy′−24y=0 的通解为 y=C₁x^3+C₂x^4+C₃x^5。若 y(1)=1、xy′(1)=6、x²y″(1)+xy′(1)=8，求 C₃。",
+      "options": [],
+      "answer": "-11",
+      "hints": [
+        "令 Θ=x d/dx，指示方程为 Θ³+(A−3)Θ²+(B−A+2)Θ+(C−B)=0，根为 p、q、r。",
+        "三个初值给出 C₁+C₂+C₃=u、pC₁+qC₂+rC₃=v、p²C₁+q²C₂+r²C₃=w。"
+      ],
+      "solution": [
+        "消去 C₁、C₂ 得 (r−p)(r−q)C₃=w−(p+q)v+pqu。",
+        "C₃=-11。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-23",
+          "why": "消元时把 pqu 的符号写反。"
+        },
+        {
+          "wrong": "31",
+          "why": "消元时把 (p+q)v 的符号写反。"
+        }
+      ],
+      "pet": "高阶欧拉方程同样先写指示方程；`x²y″+xy′` 正是 Θ²y，适合取初值。",
+      "check": "独立验算：由 (r−p)(r−q)C₃=w−(p+q)v+pqu 得 C₃=-11。"
+    },
+    {
+      "id": "7.9:M05:V05",
+      "parentId": "M05",
+      "slot": 5,
+      "params": {
+        "p": 2,
+        "q": 3,
+        "r": 6,
+        "u": 2,
+        "v": 7,
+        "w": 9
+      },
+      "skill": "euler-third-order-distinct-power-basis",
+      "type": "number",
+      "stem": "x>0 时，方程 x³y‴−8x²y″+26xy′−10y=0 的通解为 y=C₁x^2+C₂x^3+C₃x^6。若 y(1)=2、xy′(1)=7、x²y″(1)+xy′(1)=9，求 C₃。",
+      "options": [],
+      "answer": "-7/6",
+      "hints": [
+        "令 Θ=x d/dx，指示方程为 Θ³+(A−3)Θ²+(B−A+2)Θ+(C−B)=0，根为 p、q、r。",
+        "三个初值给出 C₁+C₂+C₃=u、pC₁+qC₂+rC₃=v、p²C₁+q²C₂+r²C₃=w。"
+      ],
+      "solution": [
+        "消去 C₁、C₂ 得 (r−p)(r−q)C₃=w−(p+q)v+pqu。",
+        "C₃=-7/6。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-19/6",
+          "why": "消元时把 pqu 的符号写反。"
+        },
+        {
+          "wrong": "14/3",
+          "why": "消元时把 (p+q)v 的符号写反。"
+        }
+      ],
+      "pet": "高阶欧拉方程同样先写指示方程；`x²y″+xy′` 正是 Θ²y，适合取初值。",
+      "check": "独立验算：由 (r−p)(r−q)C₃=w−(p+q)v+pqu 得 C₃=-7/6。"
+    },
+    {
+      "id": "7.9:M05:V06",
+      "parentId": "M05",
+      "slot": 6,
+      "params": {
+        "p": 2,
+        "q": 4,
+        "r": 6,
+        "u": 1,
+        "v": 8,
+        "w": 10
+      },
+      "skill": "euler-third-order-distinct-power-basis",
+      "type": "number",
+      "stem": "x>0 时，方程 x³y‴−9x²y″+33xy′−15y=0 的通解为 y=C₁x^2+C₂x^4+C₃x^6。若 y(1)=1、xy′(1)=8、x²y″(1)+xy′(1)=10，求 C₃。",
+      "options": [],
+      "answer": "-15/4",
+      "hints": [
+        "令 Θ=x d/dx，指示方程为 Θ³+(A−3)Θ²+(B−A+2)Θ+(C−B)=0，根为 p、q、r。",
+        "三个初值给出 C₁+C₂+C₃=u、pC₁+qC₂+rC₃=v、p²C₁+q²C₂+r²C₃=w。"
+      ],
+      "solution": [
+        "消去 C₁、C₂ 得 (r−p)(r−q)C₃=w−(p+q)v+pqu。",
+        "C₃=-15/4。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-23/4",
+          "why": "消元时把 pqu 的符号写反。"
+        },
+        {
+          "wrong": "33/4",
+          "why": "消元时把 (p+q)v 的符号写反。"
+        }
+      ],
+      "pet": "高阶欧拉方程同样先写指示方程；`x²y″+xy′` 正是 Θ²y，适合取初值。",
+      "check": "独立验算：由 (r−p)(r−q)C₃=w−(p+q)v+pqu 得 C₃=-15/4。"
+    },
+    {
+      "id": "7.9:M06:V01",
+      "parentId": "M06",
+      "slot": 1,
+      "params": {
+        "p": 1,
+        "q": 2,
+        "u": 3,
+        "v": 4
+      },
+      "skill": "euler-negative-domain-absolute-power-basis",
+      "type": "number",
+      "stem": "x<0 时，方程 x²y″−(2)x·y′+(2)y=0 的通解为 y=C₁|x|^1+C₂|x|^2。若 y(−1)=3、xy′(−1)=4，求 C₁。",
+      "options": [],
+      "answer": "2",
+      "hints": [
+        "在 x<0 上令 t=ln|x|，幂函数解写为 |x|^p、|x|^q。",
+        "由 y(−1)=u、xy′(−1)=v 得 C₁+C₂=u、pC₁+qC₂=v。"
+      ],
+      "solution": [
+        "C₁+C₂=u，pC₁+qC₂=v。",
+        "C₁=(v−qu)/(p−q)=2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-2",
+          "why": "把 C₁ 的分子符号写反。"
+        },
+        {
+          "wrong": "-1",
+          "why": "消元时把 p、q 的位置写反。"
+        }
+      ],
+      "pet": "x<0 时欧拉方程的幂函数解应写成 |x|^λ，换元使用 t=ln|x|。",
+      "check": "独立验算：C₂=u−C₁，代入 pC₁+qC₂=v 得 C₁=2。"
+    },
+    {
+      "id": "7.9:M06:V02",
+      "parentId": "M06",
+      "slot": 2,
+      "params": {
+        "p": 2,
+        "q": 1,
+        "u": 1,
+        "v": 4
+      },
+      "skill": "euler-negative-domain-absolute-power-basis",
+      "type": "number",
+      "stem": "x<0 时，方程 x²y″−(2)x·y′+(2)y=0 的通解为 y=C₁|x|^2+C₂|x|^1。若 y(−1)=1、xy′(−1)=4，求 C₁。",
+      "options": [],
+      "answer": "3",
+      "hints": [
+        "在 x<0 上令 t=ln|x|，幂函数解写为 |x|^p、|x|^q。",
+        "由 y(−1)=u、xy′(−1)=v 得 C₁+C₂=u、pC₁+qC₂=v。"
+      ],
+      "solution": [
+        "C₁+C₂=u，pC₁+qC₂=v。",
+        "C₁=(v−qu)/(p−q)=3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-3",
+          "why": "把 C₁ 的分子符号写反。"
+        },
+        {
+          "wrong": "2",
+          "why": "消元时把 p、q 的位置写反。"
+        }
+      ],
+      "pet": "x<0 时欧拉方程的幂函数解应写成 |x|^λ，换元使用 t=ln|x|。",
+      "check": "独立验算：C₂=u−C₁，代入 pC₁+qC₂=v 得 C₁=3。"
+    },
+    {
+      "id": "7.9:M06:V03",
+      "parentId": "M06",
+      "slot": 3,
+      "params": {
+        "p": 1,
+        "q": 3,
+        "u": 2,
+        "v": 5
+      },
+      "skill": "euler-negative-domain-absolute-power-basis",
+      "type": "number",
+      "stem": "x<0 时，方程 x²y″−(3)x·y′+(3)y=0 的通解为 y=C₁|x|^1+C₂|x|^3。若 y(−1)=2、xy′(−1)=5，求 C₁。",
+      "options": [],
+      "answer": "1/2",
+      "hints": [
+        "在 x<0 上令 t=ln|x|，幂函数解写为 |x|^p、|x|^q。",
+        "由 y(−1)=u、xy′(−1)=v 得 C₁+C₂=u、pC₁+qC₂=v。"
+      ],
+      "solution": [
+        "C₁+C₂=u，pC₁+qC₂=v。",
+        "C₁=(v−qu)/(p−q)=1/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-1/2",
+          "why": "把 C₁ 的分子符号写反。"
+        },
+        {
+          "wrong": "-3/2",
+          "why": "消元时把 p、q 的位置写反。"
+        }
+      ],
+      "pet": "x<0 时欧拉方程的幂函数解应写成 |x|^λ，换元使用 t=ln|x|。",
+      "check": "独立验算：C₂=u−C₁，代入 pC₁+qC₂=v 得 C₁=1/2。"
+    },
+    {
+      "id": "7.9:M06:V04",
+      "parentId": "M06",
+      "slot": 4,
+      "params": {
+        "p": 3,
+        "q": 1,
+        "u": 2,
+        "v": 7
+      },
+      "skill": "euler-negative-domain-absolute-power-basis",
+      "type": "number",
+      "stem": "x<0 时，方程 x²y″−(3)x·y′+(3)y=0 的通解为 y=C₁|x|^3+C₂|x|^1。若 y(−1)=2、xy′(−1)=7，求 C₁。",
+      "options": [],
+      "answer": "5/2",
+      "hints": [
+        "在 x<0 上令 t=ln|x|，幂函数解写为 |x|^p、|x|^q。",
+        "由 y(−1)=u、xy′(−1)=v 得 C₁+C₂=u、pC₁+qC₂=v。"
+      ],
+      "solution": [
+        "C₁+C₂=u，pC₁+qC₂=v。",
+        "C₁=(v−qu)/(p−q)=5/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-5/2",
+          "why": "把 C₁ 的分子符号写反。"
+        },
+        {
+          "wrong": "1/2",
+          "why": "消元时把 p、q 的位置写反。"
+        }
+      ],
+      "pet": "x<0 时欧拉方程的幂函数解应写成 |x|^λ，换元使用 t=ln|x|。",
+      "check": "独立验算：C₂=u−C₁，代入 pC₁+qC₂=v 得 C₁=5/2。"
+    },
+    {
+      "id": "7.9:M06:V05",
+      "parentId": "M06",
+      "slot": 5,
+      "params": {
+        "p": 2,
+        "q": 4,
+        "u": 3,
+        "v": 7
+      },
+      "skill": "euler-negative-domain-absolute-power-basis",
+      "type": "number",
+      "stem": "x<0 时，方程 x²y″−(5)x·y′+(8)y=0 的通解为 y=C₁|x|^2+C₂|x|^4。若 y(−1)=3、xy′(−1)=7，求 C₁。",
+      "options": [],
+      "answer": "5/2",
+      "hints": [
+        "在 x<0 上令 t=ln|x|，幂函数解写为 |x|^p、|x|^q。",
+        "由 y(−1)=u、xy′(−1)=v 得 C₁+C₂=u、pC₁+qC₂=v。"
+      ],
+      "solution": [
+        "C₁+C₂=u，pC₁+qC₂=v。",
+        "C₁=(v−qu)/(p−q)=5/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-5/2",
+          "why": "把 C₁ 的分子符号写反。"
+        },
+        {
+          "wrong": "-1/2",
+          "why": "消元时把 p、q 的位置写反。"
+        }
+      ],
+      "pet": "x<0 时欧拉方程的幂函数解应写成 |x|^λ，换元使用 t=ln|x|。",
+      "check": "独立验算：C₂=u−C₁，代入 pC₁+qC₂=v 得 C₁=5/2。"
+    },
+    {
+      "id": "7.9:M06:V06",
+      "parentId": "M06",
+      "slot": 6,
+      "params": {
+        "p": 4,
+        "q": 2,
+        "u": 1,
+        "v": 6
+      },
+      "skill": "euler-negative-domain-absolute-power-basis",
+      "type": "number",
+      "stem": "x<0 时，方程 x²y″−(5)x·y′+(8)y=0 的通解为 y=C₁|x|^4+C₂|x|^2。若 y(−1)=1、xy′(−1)=6，求 C₁。",
+      "options": [],
+      "answer": "2",
+      "hints": [
+        "在 x<0 上令 t=ln|x|，幂函数解写为 |x|^p、|x|^q。",
+        "由 y(−1)=u、xy′(−1)=v 得 C₁+C₂=u、pC₁+qC₂=v。"
+      ],
+      "solution": [
+        "C₁+C₂=u，pC₁+qC₂=v。",
+        "C₁=(v−qu)/(p−q)=2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-2",
+          "why": "把 C₁ 的分子符号写反。"
+        },
+        {
+          "wrong": "1",
+          "why": "消元时把 p、q 的位置写反。"
+        }
+      ],
+      "pet": "x<0 时欧拉方程的幂函数解应写成 |x|^λ，换元使用 t=ln|x|。",
+      "check": "独立验算：C₂=u−C₁，代入 pC₁+qC₂=v 得 C₁=2。"
+    }
+  ]
+}

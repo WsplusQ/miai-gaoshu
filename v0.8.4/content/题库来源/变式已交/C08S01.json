@@ -1,0 +1,1555 @@
+{
+  "sectionId": "8.1",
+  "methods": [
+    {
+      "id": "M01",
+      "skill": "vector-linear-combination-coordinate",
+      "source": "按向量的线性运算求组合向量的指定坐标。",
+      "boundary": "坐标与组合系数为整数。"
+    },
+    {
+      "id": "M02",
+      "skill": "vector-collinearity-scalar-parameter",
+      "source": "利用共线向量的坐标比例关系求线性组合中的参数。",
+      "boundary": "用于消元的坐标对满足分母非零。"
+    },
+    {
+      "id": "M03",
+      "skill": "vector-internal-division-point",
+      "source": "由线段内分公式求分点的指定坐标。",
+      "boundary": "m、n 为正整数且 m≠n。"
+    },
+    {
+      "id": "M04",
+      "skill": "vector-scalar-projection",
+      "source": "用数量投影公式 Prj_a b=(a·b)/|a| 求有理数投影。",
+      "boundary": "a 为非零向量且 |a| 为正有理数。"
+    },
+    {
+      "id": "M05",
+      "skill": "vector-direction-cosine-from-points",
+      "source": "由两点确定向量，再计算其与坐标轴正方向的方向余弦。",
+      "boundary": "方向向量的模为正有理数。"
+    },
+    {
+      "id": "M06",
+      "skill": "vector-direction-cosine-identity",
+      "source": "利用方向余弦恒等式求第三个方向余弦的平方。",
+      "boundary": "给定方向余弦满足前三项平方和不超过 1。"
+    }
+  ],
+  "variants": [
+    {
+      "id": "8.1:M01:V01",
+      "parentId": "M01",
+      "slot": 1,
+      "params": {
+        "a": [
+          1,
+          2,
+          3
+        ],
+        "b": [
+          4,
+          5,
+          6
+        ],
+        "c": [
+          7,
+          8,
+          9
+        ]
+      },
+      "skill": "vector-linear-combination-coordinate",
+      "type": "number",
+      "stem": "已知向量 a=(1, 2, 3)、b=(4, 5, 6)、c=(7, 8, 9)，求向量 2a−3b+c 的 y 坐标。",
+      "options": [],
+      "answer": "-3",
+      "hints": [
+        "向量的线性运算逐坐标进行。",
+        "y 坐标为 2a_y−3b_y+c_y。"
+      ],
+      "solution": [
+        "2a_y−3b_y+c_y=2·2−3·5+8。",
+        "结果为 -3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-5",
+          "why": "计算 y 坐标时漏掉了 a_y 前面的系数 2。"
+        },
+        {
+          "wrong": "27",
+          "why": "把 −3b_y 误写成 +3b_y。"
+        }
+      ],
+      "pet": "向量线性组合的每个坐标都等于对应坐标的同一线性组合。",
+      "check": "独立验算：2·2−3·5+8=-3。"
+    },
+    {
+      "id": "8.1:M01:V02",
+      "parentId": "M01",
+      "slot": 2,
+      "params": {
+        "a": [
+          2,
+          -1,
+          3
+        ],
+        "b": [
+          1,
+          4,
+          -2
+        ],
+        "c": [
+          5,
+          2,
+          7
+        ]
+      },
+      "skill": "vector-linear-combination-coordinate",
+      "type": "number",
+      "stem": "已知向量 a=(2, -1, 3)、b=(1, 4, -2)、c=(5, 2, 7)，求向量 2a−3b+c 的 y 坐标。",
+      "options": [],
+      "answer": "-12",
+      "hints": [
+        "向量的线性运算逐坐标进行。",
+        "y 坐标为 2a_y−3b_y+c_y。"
+      ],
+      "solution": [
+        "2a_y−3b_y+c_y=2·-1−3·4+2。",
+        "结果为 -12。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-11",
+          "why": "计算 y 坐标时漏掉了 a_y 前面的系数 2。"
+        },
+        {
+          "wrong": "12",
+          "why": "把 −3b_y 误写成 +3b_y。"
+        }
+      ],
+      "pet": "向量线性组合的每个坐标都等于对应坐标的同一线性组合。",
+      "check": "独立验算：2·-1−3·4+2=-12。"
+    },
+    {
+      "id": "8.1:M01:V03",
+      "parentId": "M01",
+      "slot": 3,
+      "params": {
+        "a": [
+          -1,
+          3,
+          2
+        ],
+        "b": [
+          2,
+          1,
+          5
+        ],
+        "c": [
+          4,
+          -2,
+          6
+        ]
+      },
+      "skill": "vector-linear-combination-coordinate",
+      "type": "number",
+      "stem": "已知向量 a=(-1, 3, 2)、b=(2, 1, 5)、c=(4, -2, 6)，求向量 2a−3b+c 的 y 坐标。",
+      "options": [],
+      "answer": "1",
+      "hints": [
+        "向量的线性运算逐坐标进行。",
+        "y 坐标为 2a_y−3b_y+c_y。"
+      ],
+      "solution": [
+        "2a_y−3b_y+c_y=2·3−3·1+-2。",
+        "结果为 1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-2",
+          "why": "计算 y 坐标时漏掉了 a_y 前面的系数 2。"
+        },
+        {
+          "wrong": "7",
+          "why": "把 −3b_y 误写成 +3b_y。"
+        }
+      ],
+      "pet": "向量线性组合的每个坐标都等于对应坐标的同一线性组合。",
+      "check": "独立验算：2·3−3·1+-2=1。"
+    },
+    {
+      "id": "8.1:M01:V04",
+      "parentId": "M01",
+      "slot": 4,
+      "params": {
+        "a": [
+          3,
+          2,
+          -1
+        ],
+        "b": [
+          -2,
+          5,
+          4
+        ],
+        "c": [
+          1,
+          6,
+          8
+        ]
+      },
+      "skill": "vector-linear-combination-coordinate",
+      "type": "number",
+      "stem": "已知向量 a=(3, 2, -1)、b=(-2, 5, 4)、c=(1, 6, 8)，求向量 2a−3b+c 的 y 坐标。",
+      "options": [],
+      "answer": "-5",
+      "hints": [
+        "向量的线性运算逐坐标进行。",
+        "y 坐标为 2a_y−3b_y+c_y。"
+      ],
+      "solution": [
+        "2a_y−3b_y+c_y=2·2−3·5+6。",
+        "结果为 -5。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-7",
+          "why": "计算 y 坐标时漏掉了 a_y 前面的系数 2。"
+        },
+        {
+          "wrong": "25",
+          "why": "把 −3b_y 误写成 +3b_y。"
+        }
+      ],
+      "pet": "向量线性组合的每个坐标都等于对应坐标的同一线性组合。",
+      "check": "独立验算：2·2−3·5+6=-5。"
+    },
+    {
+      "id": "8.1:M01:V05",
+      "parentId": "M01",
+      "slot": 5,
+      "params": {
+        "a": [
+          0,
+          4,
+          5
+        ],
+        "b": [
+          3,
+          -2,
+          1
+        ],
+        "c": [
+          6,
+          1,
+          7
+        ]
+      },
+      "skill": "vector-linear-combination-coordinate",
+      "type": "number",
+      "stem": "已知向量 a=(0, 4, 5)、b=(3, -2, 1)、c=(6, 1, 7)，求向量 2a−3b+c 的 y 坐标。",
+      "options": [],
+      "answer": "15",
+      "hints": [
+        "向量的线性运算逐坐标进行。",
+        "y 坐标为 2a_y−3b_y+c_y。"
+      ],
+      "solution": [
+        "2a_y−3b_y+c_y=2·4−3·-2+1。",
+        "结果为 15。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "11",
+          "why": "计算 y 坐标时漏掉了 a_y 前面的系数 2。"
+        },
+        {
+          "wrong": "3",
+          "why": "把 −3b_y 误写成 +3b_y。"
+        }
+      ],
+      "pet": "向量线性组合的每个坐标都等于对应坐标的同一线性组合。",
+      "check": "独立验算：2·4−3·-2+1=15。"
+    },
+    {
+      "id": "8.1:M01:V06",
+      "parentId": "M01",
+      "slot": 6,
+      "params": {
+        "a": [
+          2,
+          5,
+          -3
+        ],
+        "b": [
+          4,
+          1,
+          2
+        ],
+        "c": [
+          -1,
+          7,
+          4
+        ]
+      },
+      "skill": "vector-linear-combination-coordinate",
+      "type": "number",
+      "stem": "已知向量 a=(2, 5, -3)、b=(4, 1, 2)、c=(-1, 7, 4)，求向量 2a−3b+c 的 y 坐标。",
+      "options": [],
+      "answer": "14",
+      "hints": [
+        "向量的线性运算逐坐标进行。",
+        "y 坐标为 2a_y−3b_y+c_y。"
+      ],
+      "solution": [
+        "2a_y−3b_y+c_y=2·5−3·1+7。",
+        "结果为 14。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "9",
+          "why": "计算 y 坐标时漏掉了 a_y 前面的系数 2。"
+        },
+        {
+          "wrong": "20",
+          "why": "把 −3b_y 误写成 +3b_y。"
+        }
+      ],
+      "pet": "向量线性组合的每个坐标都等于对应坐标的同一线性组合。",
+      "check": "独立验算：2·5−3·1+7=14。"
+    },
+    {
+      "id": "8.1:M02:V01",
+      "parentId": "M02",
+      "slot": 1,
+      "params": {
+        "a": [
+          1,
+          2,
+          3
+        ],
+        "b": [
+          2,
+          -1,
+          1
+        ],
+        "c": [
+          "5/3",
+          0,
+          "5/3"
+        ],
+        "lambda": 2,
+        "mu": 3
+      },
+      "skill": "vector-collinearity-scalar-parameter",
+      "type": "number",
+      "stem": "已知 a=(1, 2, 3)、b=(2, -1, 1)、c=(5/3, 0, 5/3)。若 a+λb 与 c 共线，求 λ。",
+      "options": [],
+      "answer": "2",
+      "hints": [
+        "共线意味着存在实数 μ，使 a+λb=μc。",
+        "选取两个坐标分量，消去 μ 后求 λ。"
+      ],
+      "solution": [
+        "取第 1、2 个坐标消去 μ，得 λ=(a_2c_1−a_1c_2)/(b_1c_2−b_2c_1)。",
+        "λ=10/3/5/3=2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-2",
+          "why": "把共线关系 a+λb=μc 中的 λ 符号写反。"
+        },
+        {
+          "wrong": "2/3",
+          "why": "消元时把比例因子 μ 误当成 λ 的分母。"
+        }
+      ],
+      "pet": "共线向量的坐标对应成比例，但比例因子不一定为 1，需保留并消去。",
+      "check": "独立验算：a+λb=μc，其中 λ=2、μ=3。"
+    },
+    {
+      "id": "8.1:M02:V02",
+      "parentId": "M02",
+      "slot": 2,
+      "params": {
+        "a": [
+          2,
+          1,
+          -1
+        ],
+        "b": [
+          1,
+          3,
+          2
+        ],
+        "c": [
+          "1/2",
+          -1,
+          "-3/2"
+        ],
+        "lambda": -1,
+        "mu": 2
+      },
+      "skill": "vector-collinearity-scalar-parameter",
+      "type": "number",
+      "stem": "已知 a=(2, 1, -1)、b=(1, 3, 2)、c=(1/2, -1, -3/2)。若 a+λb 与 c 共线，求 λ。",
+      "options": [],
+      "answer": "-1",
+      "hints": [
+        "共线意味着存在实数 μ，使 a+λb=μc。",
+        "选取两个坐标分量，消去 μ 后求 λ。"
+      ],
+      "solution": [
+        "取第 1、2 个坐标消去 μ，得 λ=(a_2c_1−a_1c_2)/(b_1c_2−b_2c_1)。",
+        "λ=5/2/-5/2=-1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1",
+          "why": "把共线关系 a+λb=μc 中的 λ 符号写反。"
+        },
+        {
+          "wrong": "-1/2",
+          "why": "消元时把比例因子 μ 误当成 λ 的分母。"
+        }
+      ],
+      "pet": "共线向量的坐标对应成比例，但比例因子不一定为 1，需保留并消去。",
+      "check": "独立验算：a+λb=μc，其中 λ=-1、μ=2。"
+    },
+    {
+      "id": "8.1:M02:V03",
+      "parentId": "M02",
+      "slot": 3,
+      "params": {
+        "a": [
+          -1,
+          2,
+          4
+        ],
+        "b": [
+          3,
+          1,
+          -2
+        ],
+        "c": [
+          -4,
+          "-5/2",
+          1
+        ],
+        "lambda": 3,
+        "mu": -2
+      },
+      "skill": "vector-collinearity-scalar-parameter",
+      "type": "number",
+      "stem": "已知 a=(-1, 2, 4)、b=(3, 1, -2)、c=(-4, -5/2, 1)。若 a+λb 与 c 共线，求 λ。",
+      "options": [],
+      "answer": "3",
+      "hints": [
+        "共线意味着存在实数 μ，使 a+λb=μc。",
+        "选取两个坐标分量，消去 μ 后求 λ。"
+      ],
+      "solution": [
+        "取第 1、2 个坐标消去 μ，得 λ=(a_2c_1−a_1c_2)/(b_1c_2−b_2c_1)。",
+        "λ=-21/2/-7/2=3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-3",
+          "why": "把共线关系 a+λb=μc 中的 λ 符号写反。"
+        },
+        {
+          "wrong": "-3/2",
+          "why": "消元时把比例因子 μ 误当成 λ 的分母。"
+        }
+      ],
+      "pet": "共线向量的坐标对应成比例，但比例因子不一定为 1，需保留并消去。",
+      "check": "独立验算：a+λb=μc，其中 λ=3、μ=-2。"
+    },
+    {
+      "id": "8.1:M02:V04",
+      "parentId": "M02",
+      "slot": 4,
+      "params": {
+        "a": [
+          1,
+          -2,
+          3
+        ],
+        "b": [
+          2,
+          4,
+          -1
+        ],
+        "c": [
+          "1/2",
+          0,
+          "5/8"
+        ],
+        "lambda": "1/2",
+        "mu": 4
+      },
+      "skill": "vector-collinearity-scalar-parameter",
+      "type": "number",
+      "stem": "已知 a=(1, -2, 3)、b=(2, 4, -1)、c=(1/2, 0, 5/8)。若 a+λb 与 c 共线，求 λ。",
+      "options": [],
+      "answer": "1/2",
+      "hints": [
+        "共线意味着存在实数 μ，使 a+λb=μc。",
+        "选取两个坐标分量，消去 μ 后求 λ。"
+      ],
+      "solution": [
+        "取第 1、2 个坐标消去 μ，得 λ=(a_2c_1−a_1c_2)/(b_1c_2−b_2c_1)。",
+        "λ=-1/-2=1/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-1/2",
+          "why": "把共线关系 a+λb=μc 中的 λ 符号写反。"
+        },
+        {
+          "wrong": "1/8",
+          "why": "消元时把比例因子 μ 误当成 λ 的分母。"
+        }
+      ],
+      "pet": "共线向量的坐标对应成比例，但比例因子不一定为 1，需保留并消去。",
+      "check": "独立验算：a+λb=μc，其中 λ=1/2、μ=4。"
+    },
+    {
+      "id": "8.1:M02:V05",
+      "parentId": "M02",
+      "slot": 5,
+      "params": {
+        "a": [
+          3,
+          1,
+          2
+        ],
+        "b": [
+          -2,
+          5,
+          1
+        ],
+        "c": [
+          "7/5",
+          "-9/5",
+          0
+        ],
+        "lambda": -2,
+        "mu": 5
+      },
+      "skill": "vector-collinearity-scalar-parameter",
+      "type": "number",
+      "stem": "已知 a=(3, 1, 2)、b=(-2, 5, 1)、c=(7/5, -9/5, 0)。若 a+λb 与 c 共线，求 λ。",
+      "options": [],
+      "answer": "-2",
+      "hints": [
+        "共线意味着存在实数 μ，使 a+λb=μc。",
+        "选取两个坐标分量，消去 μ 后求 λ。"
+      ],
+      "solution": [
+        "取第 1、2 个坐标消去 μ，得 λ=(a_2c_1−a_1c_2)/(b_1c_2−b_2c_1)。",
+        "λ=34/5/-17/5=-2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "2",
+          "why": "把共线关系 a+λb=μc 中的 λ 符号写反。"
+        },
+        {
+          "wrong": "-2/5",
+          "why": "消元时把比例因子 μ 误当成 λ 的分母。"
+        }
+      ],
+      "pet": "共线向量的坐标对应成比例，但比例因子不一定为 1，需保留并消去。",
+      "check": "独立验算：a+λb=μc，其中 λ=-2、μ=5。"
+    },
+    {
+      "id": "8.1:M02:V06",
+      "parentId": "M02",
+      "slot": 6,
+      "params": {
+        "a": [
+          2,
+          3,
+          -1
+        ],
+        "b": [
+          4,
+          -2,
+          3
+        ],
+        "c": [
+          9,
+          "-5/2",
+          "11/2"
+        ],
+        "lambda": 4,
+        "mu": 2
+      },
+      "skill": "vector-collinearity-scalar-parameter",
+      "type": "number",
+      "stem": "已知 a=(2, 3, -1)、b=(4, -2, 3)、c=(9, -5/2, 11/2)。若 a+λb 与 c 共线，求 λ。",
+      "options": [],
+      "answer": "4",
+      "hints": [
+        "共线意味着存在实数 μ，使 a+λb=μc。",
+        "选取两个坐标分量，消去 μ 后求 λ。"
+      ],
+      "solution": [
+        "取第 1、2 个坐标消去 μ，得 λ=(a_2c_1−a_1c_2)/(b_1c_2−b_2c_1)。",
+        "λ=32/8=4。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-4",
+          "why": "把共线关系 a+λb=μc 中的 λ 符号写反。"
+        },
+        {
+          "wrong": "2",
+          "why": "消元时把比例因子 μ 误当成 λ 的分母。"
+        }
+      ],
+      "pet": "共线向量的坐标对应成比例，但比例因子不一定为 1，需保留并消去。",
+      "check": "独立验算：a+λb=μc，其中 λ=4、μ=2。"
+    },
+    {
+      "id": "8.1:M03:V01",
+      "parentId": "M03",
+      "slot": 1,
+      "params": {
+        "xA": 1,
+        "xB": 7,
+        "m": 2,
+        "n": 3
+      },
+      "skill": "vector-internal-division-point",
+      "type": "number",
+      "stem": "已知点 A 的 x 坐标为 1，点 B 的 x 坐标为 7。点 P 内分线段 AB，且 AP:PB=2:3，求 P 的 x 坐标。",
+      "options": [],
+      "answer": "17/5",
+      "hints": [
+        "内分公式为 P=(nA+mB)/(m+n)。",
+        "只取 x 坐标计算。"
+      ],
+      "solution": [
+        "x_P=(n·x_A+m·x_B)/(m+n)。",
+        "x_P=17/5。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "23/5",
+          "why": "把内分公式中 A、B 的权重写反。"
+        },
+        {
+          "wrong": "-11",
+          "why": "把内分公式误用成外分公式。"
+        }
+      ],
+      "pet": "内分公式中，靠近 A 的权重来自 PB 的长度 n，靠近 B 的权重来自 AP 的长度 m。",
+      "check": "独立验算：(n·x_A+m·x_B)/(m+n)=17/5。"
+    },
+    {
+      "id": "8.1:M03:V02",
+      "parentId": "M03",
+      "slot": 2,
+      "params": {
+        "xA": 4,
+        "xB": 10,
+        "m": 1,
+        "n": 2
+      },
+      "skill": "vector-internal-division-point",
+      "type": "number",
+      "stem": "已知点 A 的 x 坐标为 4，点 B 的 x 坐标为 10。点 P 内分线段 AB，且 AP:PB=1:2，求 P 的 x 坐标。",
+      "options": [],
+      "answer": "6",
+      "hints": [
+        "内分公式为 P=(nA+mB)/(m+n)。",
+        "只取 x 坐标计算。"
+      ],
+      "solution": [
+        "x_P=(n·x_A+m·x_B)/(m+n)。",
+        "x_P=6。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "8",
+          "why": "把内分公式中 A、B 的权重写反。"
+        },
+        {
+          "wrong": "-2",
+          "why": "把内分公式误用成外分公式。"
+        }
+      ],
+      "pet": "内分公式中，靠近 A 的权重来自 PB 的长度 n，靠近 B 的权重来自 AP 的长度 m。",
+      "check": "独立验算：(n·x_A+m·x_B)/(m+n)=6。"
+    },
+    {
+      "id": "8.1:M03:V03",
+      "parentId": "M03",
+      "slot": 3,
+      "params": {
+        "xA": -2,
+        "xB": 5,
+        "m": 3,
+        "n": 1
+      },
+      "skill": "vector-internal-division-point",
+      "type": "number",
+      "stem": "已知点 A 的 x 坐标为 -2，点 B 的 x 坐标为 5。点 P 内分线段 AB，且 AP:PB=3:1，求 P 的 x 坐标。",
+      "options": [],
+      "answer": "13/4",
+      "hints": [
+        "内分公式为 P=(nA+mB)/(m+n)。",
+        "只取 x 坐标计算。"
+      ],
+      "solution": [
+        "x_P=(n·x_A+m·x_B)/(m+n)。",
+        "x_P=13/4。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-1/4",
+          "why": "把内分公式中 A、B 的权重写反。"
+        },
+        {
+          "wrong": "17/2",
+          "why": "把内分公式误用成外分公式。"
+        }
+      ],
+      "pet": "内分公式中，靠近 A 的权重来自 PB 的长度 n，靠近 B 的权重来自 AP 的长度 m。",
+      "check": "独立验算：(n·x_A+m·x_B)/(m+n)=13/4。"
+    },
+    {
+      "id": "8.1:M03:V04",
+      "parentId": "M03",
+      "slot": 4,
+      "params": {
+        "xA": 3,
+        "xB": -1,
+        "m": 2,
+        "n": 5
+      },
+      "skill": "vector-internal-division-point",
+      "type": "number",
+      "stem": "已知点 A 的 x 坐标为 3，点 B 的 x 坐标为 -1。点 P 内分线段 AB，且 AP:PB=2:5，求 P 的 x 坐标。",
+      "options": [],
+      "answer": "13/7",
+      "hints": [
+        "内分公式为 P=(nA+mB)/(m+n)。",
+        "只取 x 坐标计算。"
+      ],
+      "solution": [
+        "x_P=(n·x_A+m·x_B)/(m+n)。",
+        "x_P=13/7。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/7",
+          "why": "把内分公式中 A、B 的权重写反。"
+        },
+        {
+          "wrong": "17/3",
+          "why": "把内分公式误用成外分公式。"
+        }
+      ],
+      "pet": "内分公式中，靠近 A 的权重来自 PB 的长度 n，靠近 B 的权重来自 AP 的长度 m。",
+      "check": "独立验算：(n·x_A+m·x_B)/(m+n)=13/7。"
+    },
+    {
+      "id": "8.1:M03:V05",
+      "parentId": "M03",
+      "slot": 5,
+      "params": {
+        "xA": -3,
+        "xB": 9,
+        "m": 4,
+        "n": 2
+      },
+      "skill": "vector-internal-division-point",
+      "type": "number",
+      "stem": "已知点 A 的 x 坐标为 -3，点 B 的 x 坐标为 9。点 P 内分线段 AB，且 AP:PB=4:2，求 P 的 x 坐标。",
+      "options": [],
+      "answer": "5",
+      "hints": [
+        "内分公式为 P=(nA+mB)/(m+n)。",
+        "只取 x 坐标计算。"
+      ],
+      "solution": [
+        "x_P=(n·x_A+m·x_B)/(m+n)。",
+        "x_P=5。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1",
+          "why": "把内分公式中 A、B 的权重写反。"
+        },
+        {
+          "wrong": "21",
+          "why": "把内分公式误用成外分公式。"
+        }
+      ],
+      "pet": "内分公式中，靠近 A 的权重来自 PB 的长度 n，靠近 B 的权重来自 AP 的长度 m。",
+      "check": "独立验算：(n·x_A+m·x_B)/(m+n)=5。"
+    },
+    {
+      "id": "8.1:M03:V06",
+      "parentId": "M03",
+      "slot": 6,
+      "params": {
+        "xA": 2,
+        "xB": 8,
+        "m": 1,
+        "n": 4
+      },
+      "skill": "vector-internal-division-point",
+      "type": "number",
+      "stem": "已知点 A 的 x 坐标为 2，点 B 的 x 坐标为 8。点 P 内分线段 AB，且 AP:PB=1:4，求 P 的 x 坐标。",
+      "options": [],
+      "answer": "16/5",
+      "hints": [
+        "内分公式为 P=(nA+mB)/(m+n)。",
+        "只取 x 坐标计算。"
+      ],
+      "solution": [
+        "x_P=(n·x_A+m·x_B)/(m+n)。",
+        "x_P=16/5。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "34/5",
+          "why": "把内分公式中 A、B 的权重写反。"
+        },
+        {
+          "wrong": "0",
+          "why": "把内分公式误用成外分公式。"
+        }
+      ],
+      "pet": "内分公式中，靠近 A 的权重来自 PB 的长度 n，靠近 B 的权重来自 AP 的长度 m。",
+      "check": "独立验算：(n·x_A+m·x_B)/(m+n)=16/5。"
+    },
+    {
+      "id": "8.1:M04:V01",
+      "parentId": "M04",
+      "slot": 1,
+      "params": {
+        "a": [
+          3,
+          4,
+          0
+        ],
+        "b": [
+          2,
+          -1,
+          3
+        ],
+        "norm": 5
+      },
+      "skill": "vector-scalar-projection",
+      "type": "number",
+      "stem": "已知 a=(3, 4, 0)、b=(2, -1, 3)，且 |a|=5，求 b 在 a 上的数量投影 Prj_a b。",
+      "options": [],
+      "answer": "2/5",
+      "hints": [
+        "数量投影公式为 Prj_a b=(a·b)/|a|。",
+        "先计算点积，再除以 |a|。"
+      ],
+      "solution": [
+        "a·b=2。",
+        "Prj_a b=2/5=2/5。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "2",
+          "why": "只计算了点积，忘记除以 |a|。"
+        },
+        {
+          "wrong": "2/25",
+          "why": "把分母 |a| 误写成了 |a|²。"
+        }
+      ],
+      "pet": "数量投影是带符号的标量，不是向量；分母是投影目标的模。",
+      "check": "独立验算：(a·b)/|a|=2/5=2/5。"
+    },
+    {
+      "id": "8.1:M04:V02",
+      "parentId": "M04",
+      "slot": 2,
+      "params": {
+        "a": [
+          1,
+          2,
+          2
+        ],
+        "b": [
+          4,
+          1,
+          -2
+        ],
+        "norm": 3
+      },
+      "skill": "vector-scalar-projection",
+      "type": "number",
+      "stem": "已知 a=(1, 2, 2)、b=(4, 1, -2)，且 |a|=3，求 b 在 a 上的数量投影 Prj_a b。",
+      "options": [],
+      "answer": "2/3",
+      "hints": [
+        "数量投影公式为 Prj_a b=(a·b)/|a|。",
+        "先计算点积，再除以 |a|。"
+      ],
+      "solution": [
+        "a·b=2。",
+        "Prj_a b=2/3=2/3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "2",
+          "why": "只计算了点积，忘记除以 |a|。"
+        },
+        {
+          "wrong": "2/9",
+          "why": "把分母 |a| 误写成了 |a|²。"
+        }
+      ],
+      "pet": "数量投影是带符号的标量，不是向量；分母是投影目标的模。",
+      "check": "独立验算：(a·b)/|a|=2/3=2/3。"
+    },
+    {
+      "id": "8.1:M04:V03",
+      "parentId": "M04",
+      "slot": 3,
+      "params": {
+        "a": [
+          2,
+          3,
+          6
+        ],
+        "b": [
+          1,
+          5,
+          -1
+        ],
+        "norm": 7
+      },
+      "skill": "vector-scalar-projection",
+      "type": "number",
+      "stem": "已知 a=(2, 3, 6)、b=(1, 5, -1)，且 |a|=7，求 b 在 a 上的数量投影 Prj_a b。",
+      "options": [],
+      "answer": "11/7",
+      "hints": [
+        "数量投影公式为 Prj_a b=(a·b)/|a|。",
+        "先计算点积，再除以 |a|。"
+      ],
+      "solution": [
+        "a·b=11。",
+        "Prj_a b=11/7=11/7。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "11",
+          "why": "只计算了点积，忘记除以 |a|。"
+        },
+        {
+          "wrong": "11/49",
+          "why": "把分母 |a| 误写成了 |a|²。"
+        }
+      ],
+      "pet": "数量投影是带符号的标量，不是向量；分母是投影目标的模。",
+      "check": "独立验算：(a·b)/|a|=11/7=11/7。"
+    },
+    {
+      "id": "8.1:M04:V04",
+      "parentId": "M04",
+      "slot": 4,
+      "params": {
+        "a": [
+          4,
+          0,
+          3
+        ],
+        "b": [
+          -2,
+          4,
+          1
+        ],
+        "norm": 5
+      },
+      "skill": "vector-scalar-projection",
+      "type": "number",
+      "stem": "已知 a=(4, 0, 3)、b=(-2, 4, 1)，且 |a|=5，求 b 在 a 上的数量投影 Prj_a b。",
+      "options": [],
+      "answer": "-1",
+      "hints": [
+        "数量投影公式为 Prj_a b=(a·b)/|a|。",
+        "先计算点积，再除以 |a|。"
+      ],
+      "solution": [
+        "a·b=-5。",
+        "Prj_a b=-5/5=-1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-5",
+          "why": "只计算了点积，忘记除以 |a|。"
+        },
+        {
+          "wrong": "-1/5",
+          "why": "把分母 |a| 误写成了 |a|²。"
+        }
+      ],
+      "pet": "数量投影是带符号的标量，不是向量；分母是投影目标的模。",
+      "check": "独立验算：(a·b)/|a|=-5/5=-1。"
+    },
+    {
+      "id": "8.1:M04:V05",
+      "parentId": "M04",
+      "slot": 5,
+      "params": {
+        "a": [
+          6,
+          6,
+          3
+        ],
+        "b": [
+          2,
+          -1,
+          4
+        ],
+        "norm": 9
+      },
+      "skill": "vector-scalar-projection",
+      "type": "number",
+      "stem": "已知 a=(6, 6, 3)、b=(2, -1, 4)，且 |a|=9，求 b 在 a 上的数量投影 Prj_a b。",
+      "options": [],
+      "answer": "2",
+      "hints": [
+        "数量投影公式为 Prj_a b=(a·b)/|a|。",
+        "先计算点积，再除以 |a|。"
+      ],
+      "solution": [
+        "a·b=18。",
+        "Prj_a b=18/9=2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "18",
+          "why": "只计算了点积，忘记除以 |a|。"
+        },
+        {
+          "wrong": "2/9",
+          "why": "把分母 |a| 误写成了 |a|²。"
+        }
+      ],
+      "pet": "数量投影是带符号的标量，不是向量；分母是投影目标的模。",
+      "check": "独立验算：(a·b)/|a|=18/9=2。"
+    },
+    {
+      "id": "8.1:M04:V06",
+      "parentId": "M04",
+      "slot": 6,
+      "params": {
+        "a": [
+          8,
+          15,
+          0
+        ],
+        "b": [
+          3,
+          2,
+          5
+        ],
+        "norm": 17
+      },
+      "skill": "vector-scalar-projection",
+      "type": "number",
+      "stem": "已知 a=(8, 15, 0)、b=(3, 2, 5)，且 |a|=17，求 b 在 a 上的数量投影 Prj_a b。",
+      "options": [],
+      "answer": "54/17",
+      "hints": [
+        "数量投影公式为 Prj_a b=(a·b)/|a|。",
+        "先计算点积，再除以 |a|。"
+      ],
+      "solution": [
+        "a·b=54。",
+        "Prj_a b=54/17=54/17。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "54",
+          "why": "只计算了点积，忘记除以 |a|。"
+        },
+        {
+          "wrong": "54/289",
+          "why": "把分母 |a| 误写成了 |a|²。"
+        }
+      ],
+      "pet": "数量投影是带符号的标量，不是向量；分母是投影目标的模。",
+      "check": "独立验算：(a·b)/|a|=54/17=54/17。"
+    },
+    {
+      "id": "8.1:M05:V01",
+      "parentId": "M05",
+      "slot": 1,
+      "params": {
+        "A": [
+          1,
+          2,
+          3
+        ],
+        "B": [
+          4,
+          6,
+          15
+        ],
+        "norm": 13
+      },
+      "skill": "vector-direction-cosine-from-points",
+      "type": "number",
+      "stem": "已知 A(1, 2, 3)、B(4, 6, 15)，且 |AB|=13，求向量 AB 与 y 轴正向夹角的余弦。",
+      "options": [],
+      "answer": "4/13",
+      "hints": [
+        "先求 AB=(x_B−x_A, y_B−y_A, z_B−z_A)。",
+        "方向余弦等于对应坐标除以向量模。"
+      ],
+      "solution": [
+        "AB 的 y 坐标为 4。",
+        "cos α_y=4/13=4/13。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "4",
+          "why": "把方向余弦误写成向量对应坐标。"
+        },
+        {
+          "wrong": "13/4",
+          "why": "把方向余弦的分子分母写反。"
+        }
+      ],
+      "pet": "向量与坐标轴正方向的方向余弦，是向量对应坐标与向量模的比。",
+      "check": "独立验算：(y_B−y_A)/|AB|=4/13=4/13。"
+    },
+    {
+      "id": "8.1:M05:V02",
+      "parentId": "M05",
+      "slot": 2,
+      "params": {
+        "A": [
+          1,
+          2,
+          3
+        ],
+        "B": [
+          5,
+          5,
+          15
+        ],
+        "norm": 13
+      },
+      "skill": "vector-direction-cosine-from-points",
+      "type": "number",
+      "stem": "已知 A(1, 2, 3)、B(5, 5, 15)，且 |AB|=13，求向量 AB 与 y 轴正向夹角的余弦。",
+      "options": [],
+      "answer": "3/13",
+      "hints": [
+        "先求 AB=(x_B−x_A, y_B−y_A, z_B−z_A)。",
+        "方向余弦等于对应坐标除以向量模。"
+      ],
+      "solution": [
+        "AB 的 y 坐标为 3。",
+        "cos α_y=3/13=3/13。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "3",
+          "why": "把方向余弦误写成向量对应坐标。"
+        },
+        {
+          "wrong": "13/3",
+          "why": "把方向余弦的分子分母写反。"
+        }
+      ],
+      "pet": "向量与坐标轴正方向的方向余弦，是向量对应坐标与向量模的比。",
+      "check": "独立验算：(y_B−y_A)/|AB|=3/13=3/13。"
+    },
+    {
+      "id": "8.1:M05:V03",
+      "parentId": "M05",
+      "slot": 3,
+      "params": {
+        "A": [
+          2,
+          1,
+          4
+        ],
+        "B": [
+          3,
+          3,
+          6
+        ],
+        "norm": 3
+      },
+      "skill": "vector-direction-cosine-from-points",
+      "type": "number",
+      "stem": "已知 A(2, 1, 4)、B(3, 3, 6)，且 |AB|=3，求向量 AB 与 y 轴正向夹角的余弦。",
+      "options": [],
+      "answer": "2/3",
+      "hints": [
+        "先求 AB=(x_B−x_A, y_B−y_A, z_B−z_A)。",
+        "方向余弦等于对应坐标除以向量模。"
+      ],
+      "solution": [
+        "AB 的 y 坐标为 2。",
+        "cos α_y=2/3=2/3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "2",
+          "why": "把方向余弦误写成向量对应坐标。"
+        },
+        {
+          "wrong": "3/2",
+          "why": "把方向余弦的分子分母写反。"
+        }
+      ],
+      "pet": "向量与坐标轴正方向的方向余弦，是向量对应坐标与向量模的比。",
+      "check": "独立验算：(y_B−y_A)/|AB|=2/3=2/3。"
+    },
+    {
+      "id": "8.1:M05:V04",
+      "parentId": "M05",
+      "slot": 4,
+      "params": {
+        "A": [
+          1,
+          3,
+          2
+        ],
+        "B": [
+          3,
+          4,
+          4
+        ],
+        "norm": 3
+      },
+      "skill": "vector-direction-cosine-from-points",
+      "type": "number",
+      "stem": "已知 A(1, 3, 2)、B(3, 4, 4)，且 |AB|=3，求向量 AB 与 y 轴正向夹角的余弦。",
+      "options": [],
+      "answer": "1/3",
+      "hints": [
+        "先求 AB=(x_B−x_A, y_B−y_A, z_B−z_A)。",
+        "方向余弦等于对应坐标除以向量模。"
+      ],
+      "solution": [
+        "AB 的 y 坐标为 1。",
+        "cos α_y=1/3=1/3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1",
+          "why": "把方向余弦误写成向量对应坐标。"
+        },
+        {
+          "wrong": "3",
+          "why": "把方向余弦的分子分母写反。"
+        }
+      ],
+      "pet": "向量与坐标轴正方向的方向余弦，是向量对应坐标与向量模的比。",
+      "check": "独立验算：(y_B−y_A)/|AB|=1/3=1/3。"
+    },
+    {
+      "id": "8.1:M05:V05",
+      "parentId": "M05",
+      "slot": 5,
+      "params": {
+        "A": [
+          2,
+          1,
+          5
+        ],
+        "B": [
+          6,
+          13,
+          8
+        ],
+        "norm": 13
+      },
+      "skill": "vector-direction-cosine-from-points",
+      "type": "number",
+      "stem": "已知 A(2, 1, 5)、B(6, 13, 8)，且 |AB|=13，求向量 AB 与 y 轴正向夹角的余弦。",
+      "options": [],
+      "answer": "12/13",
+      "hints": [
+        "先求 AB=(x_B−x_A, y_B−y_A, z_B−z_A)。",
+        "方向余弦等于对应坐标除以向量模。"
+      ],
+      "solution": [
+        "AB 的 y 坐标为 12。",
+        "cos α_y=12/13=12/13。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "12",
+          "why": "把方向余弦误写成向量对应坐标。"
+        },
+        {
+          "wrong": "13/12",
+          "why": "把方向余弦的分子分母写反。"
+        }
+      ],
+      "pet": "向量与坐标轴正方向的方向余弦，是向量对应坐标与向量模的比。",
+      "check": "独立验算：(y_B−y_A)/|AB|=12/13=12/13。"
+    },
+    {
+      "id": "8.1:M05:V06",
+      "parentId": "M05",
+      "slot": 6,
+      "params": {
+        "A": [
+          1,
+          1,
+          2
+        ],
+        "B": [
+          3,
+          4,
+          8
+        ],
+        "norm": 7
+      },
+      "skill": "vector-direction-cosine-from-points",
+      "type": "number",
+      "stem": "已知 A(1, 1, 2)、B(3, 4, 8)，且 |AB|=7，求向量 AB 与 y 轴正向夹角的余弦。",
+      "options": [],
+      "answer": "3/7",
+      "hints": [
+        "先求 AB=(x_B−x_A, y_B−y_A, z_B−z_A)。",
+        "方向余弦等于对应坐标除以向量模。"
+      ],
+      "solution": [
+        "AB 的 y 坐标为 3。",
+        "cos α_y=3/7=3/7。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "3",
+          "why": "把方向余弦误写成向量对应坐标。"
+        },
+        {
+          "wrong": "7/3",
+          "why": "把方向余弦的分子分母写反。"
+        }
+      ],
+      "pet": "向量与坐标轴正方向的方向余弦，是向量对应坐标与向量模的比。",
+      "check": "独立验算：(y_B−y_A)/|AB|=3/7=3/7。"
+    },
+    {
+      "id": "8.1:M06:V01",
+      "parentId": "M06",
+      "slot": 1,
+      "params": {
+        "alpha": "1/3",
+        "beta": "2/3"
+      },
+      "skill": "vector-direction-cosine-identity",
+      "type": "number",
+      "stem": "某向量与 x、y 轴正方向夹角的余弦分别为 cos α=1/3、cos β=2/3。求它与 z 轴正方向夹角余弦的平方 cos²γ。",
+      "options": [],
+      "answer": "4/9",
+      "hints": [
+        "方向余弦满足 cos²α+cos²β+cos²γ=1。",
+        "因此 cos²γ=1−cos²α−cos²β。"
+      ],
+      "solution": [
+        "cos²γ=1−(1/3)²−(2/3)²。",
+        "cos²γ=4/9。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "0",
+          "why": "误把方向余弦恒等式中的平方去掉。"
+        },
+        {
+          "wrong": "2/3",
+          "why": "把 cos²α 前的负号写成正号。"
+        }
+      ],
+      "pet": "方向余弦恒等式是三个平方和为 1，计算时平方作用于整个余弦值。",
+      "check": "独立验算：cos²α+cos²β+cos²γ=1/9+4/9+4/9=1。"
+    },
+    {
+      "id": "8.1:M06:V02",
+      "parentId": "M06",
+      "slot": 2,
+      "params": {
+        "alpha": "2/3",
+        "beta": "2/3"
+      },
+      "skill": "vector-direction-cosine-identity",
+      "type": "number",
+      "stem": "某向量与 x、y 轴正方向夹角的余弦分别为 cos α=2/3、cos β=2/3。求它与 z 轴正方向夹角余弦的平方 cos²γ。",
+      "options": [],
+      "answer": "1/9",
+      "hints": [
+        "方向余弦满足 cos²α+cos²β+cos²γ=1。",
+        "因此 cos²γ=1−cos²α−cos²β。"
+      ],
+      "solution": [
+        "cos²γ=1−(2/3)²−(2/3)²。",
+        "cos²γ=1/9。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-1/3",
+          "why": "误把方向余弦恒等式中的平方去掉。"
+        },
+        {
+          "wrong": "1",
+          "why": "把 cos²α 前的负号写成正号。"
+        }
+      ],
+      "pet": "方向余弦恒等式是三个平方和为 1，计算时平方作用于整个余弦值。",
+      "check": "独立验算：cos²α+cos²β+cos²γ=4/9+4/9+1/9=1。"
+    },
+    {
+      "id": "8.1:M06:V03",
+      "parentId": "M06",
+      "slot": 3,
+      "params": {
+        "alpha": "3/13",
+        "beta": "4/13"
+      },
+      "skill": "vector-direction-cosine-identity",
+      "type": "number",
+      "stem": "某向量与 x、y 轴正方向夹角的余弦分别为 cos α=3/13、cos β=4/13。求它与 z 轴正方向夹角余弦的平方 cos²γ。",
+      "options": [],
+      "answer": "144/169",
+      "hints": [
+        "方向余弦满足 cos²α+cos²β+cos²γ=1。",
+        "因此 cos²γ=1−cos²α−cos²β。"
+      ],
+      "solution": [
+        "cos²γ=1−(3/13)²−(4/13)²。",
+        "cos²γ=144/169。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "6/13",
+          "why": "误把方向余弦恒等式中的平方去掉。"
+        },
+        {
+          "wrong": "162/169",
+          "why": "把 cos²α 前的负号写成正号。"
+        }
+      ],
+      "pet": "方向余弦恒等式是三个平方和为 1，计算时平方作用于整个余弦值。",
+      "check": "独立验算：cos²α+cos²β+cos²γ=9/169+16/169+144/169=1。"
+    },
+    {
+      "id": "8.1:M06:V04",
+      "parentId": "M06",
+      "slot": 4,
+      "params": {
+        "alpha": "4/13",
+        "beta": "12/13"
+      },
+      "skill": "vector-direction-cosine-identity",
+      "type": "number",
+      "stem": "某向量与 x、y 轴正方向夹角的余弦分别为 cos α=4/13、cos β=12/13。求它与 z 轴正方向夹角余弦的平方 cos²γ。",
+      "options": [],
+      "answer": "9/169",
+      "hints": [
+        "方向余弦满足 cos²α+cos²β+cos²γ=1。",
+        "因此 cos²γ=1−cos²α−cos²β。"
+      ],
+      "solution": [
+        "cos²γ=1−(4/13)²−(12/13)²。",
+        "cos²γ=9/169。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-3/13",
+          "why": "误把方向余弦恒等式中的平方去掉。"
+        },
+        {
+          "wrong": "41/169",
+          "why": "把 cos²α 前的负号写成正号。"
+        }
+      ],
+      "pet": "方向余弦恒等式是三个平方和为 1，计算时平方作用于整个余弦值。",
+      "check": "独立验算：cos²α+cos²β+cos²γ=16/169+144/169+9/169=1。"
+    },
+    {
+      "id": "8.1:M06:V05",
+      "parentId": "M06",
+      "slot": 5,
+      "params": {
+        "alpha": "2/7",
+        "beta": "3/7"
+      },
+      "skill": "vector-direction-cosine-identity",
+      "type": "number",
+      "stem": "某向量与 x、y 轴正方向夹角的余弦分别为 cos α=2/7、cos β=3/7。求它与 z 轴正方向夹角余弦的平方 cos²γ。",
+      "options": [],
+      "answer": "36/49",
+      "hints": [
+        "方向余弦满足 cos²α+cos²β+cos²γ=1。",
+        "因此 cos²γ=1−cos²α−cos²β。"
+      ],
+      "solution": [
+        "cos²γ=1−(2/7)²−(3/7)²。",
+        "cos²γ=36/49。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "2/7",
+          "why": "误把方向余弦恒等式中的平方去掉。"
+        },
+        {
+          "wrong": "44/49",
+          "why": "把 cos²α 前的负号写成正号。"
+        }
+      ],
+      "pet": "方向余弦恒等式是三个平方和为 1，计算时平方作用于整个余弦值。",
+      "check": "独立验算：cos²α+cos²β+cos²γ=4/49+9/49+36/49=1。"
+    },
+    {
+      "id": "8.1:M06:V06",
+      "parentId": "M06",
+      "slot": 6,
+      "params": {
+        "alpha": "3/7",
+        "beta": "6/7"
+      },
+      "skill": "vector-direction-cosine-identity",
+      "type": "number",
+      "stem": "某向量与 x、y 轴正方向夹角的余弦分别为 cos α=3/7、cos β=6/7。求它与 z 轴正方向夹角余弦的平方 cos²γ。",
+      "options": [],
+      "answer": "4/49",
+      "hints": [
+        "方向余弦满足 cos²α+cos²β+cos²γ=1。",
+        "因此 cos²γ=1−cos²α−cos²β。"
+      ],
+      "solution": [
+        "cos²γ=1−(3/7)²−(6/7)²。",
+        "cos²γ=4/49。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-2/7",
+          "why": "误把方向余弦恒等式中的平方去掉。"
+        },
+        {
+          "wrong": "22/49",
+          "why": "把 cos²α 前的负号写成正号。"
+        }
+      ],
+      "pet": "方向余弦恒等式是三个平方和为 1，计算时平方作用于整个余弦值。",
+      "check": "独立验算：cos²α+cos²β+cos²γ=9/49+36/49+4/49=1。"
+    }
+  ]
+}

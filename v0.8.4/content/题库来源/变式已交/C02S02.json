@@ -1,0 +1,1327 @@
+{
+  "sectionId": "2.2",
+  "methods": [
+    {
+      "id": "M01",
+      "skill": "derivative-sum-difference-polynomial",
+      "source": "由幂函数求导公式及和差法则独立构造。",
+      "boundary": "多项式处处可导。"
+    },
+    {
+      "id": "M02",
+      "skill": "derivative-quotient-linear-quadratic",
+      "source": "由商的求导法则在零点独立构造。",
+      "boundary": "分母在求导点不为零。"
+    },
+    {
+      "id": "M03",
+      "skill": "derivative-chain-power-linear",
+      "source": "由幂函数复合线性内层的链式法则构造。",
+      "boundary": "内层在求导点为正，保证实数幂可导。"
+    },
+    {
+      "id": "M04",
+      "skill": "derivative-inverse-arctangent-affine",
+      "source": "由反正切求导公式及链式法则构造。",
+      "boundary": "反正切在实数域处处可导。"
+    },
+    {
+      "id": "M05",
+      "skill": "derivative-product-trigonometric",
+      "source": "由乘积法则与正弦链式法则构造。",
+      "boundary": "三角函数角度使用弧度。"
+    },
+    {
+      "id": "M06",
+      "skill": "derivative-logarithmic-quotient-chain",
+      "source": "由对数定义域、链式法则与商的求导法则构造。",
+      "boundary": "对数真值在求导点为正，分母不为零。"
+    }
+  ],
+  "variants": [
+    {
+      "id": "2.2:M01:V01",
+      "parentId": "M01",
+      "slot": 1,
+      "params": {
+        "x0": 0,
+        "a": 2,
+        "b": -3,
+        "c": 4,
+        "d": -1
+      },
+      "skill": "derivative-sum-difference-polynomial",
+      "type": "number",
+      "stem": "设 f(x)=2x³−3x²+4x−1，用和差与幂函数求导法则求 f′(0)。",
+      "options": [],
+      "answer": "4",
+      "hints": [
+        "分别对三次项、二次项和一次项求导。",
+        "常数项导数为零，再代入指定点。"
+      ],
+      "solution": [
+        "f′(x)=2·3x²+(-3)·2x+(4)。",
+        "代入 x=0，得 f′(0)=4。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "5",
+          "why": "幂函数求导时指数没有减一。"
+        },
+        {
+          "wrong": "3",
+          "why": "误把常数项纳入求导结果。"
+        }
+      ],
+      "pet": "每一项独立求导，常数项先安静地退场。",
+      "check": "独立验算：按 (x^n)′=n x^(n−1) 逐项求导后代入，结果应为 4。"
+    },
+    {
+      "id": "2.2:M01:V02",
+      "parentId": "M01",
+      "slot": 2,
+      "params": {
+        "x0": 1,
+        "a": -1,
+        "b": 2,
+        "c": -5,
+        "d": 3
+      },
+      "skill": "derivative-sum-difference-polynomial",
+      "type": "number",
+      "stem": "设 f(x)=-1x³+2x²−5x+3，用和差与幂函数求导法则求 f′(1)。",
+      "options": [],
+      "answer": "-4",
+      "hints": [
+        "分别对三次项、二次项和一次项求导。",
+        "常数项导数为零，再代入指定点。"
+      ],
+      "solution": [
+        "f′(x)=-1·3x²+(2)·2x+(-5)。",
+        "代入 x=1，得 f′(1)=-4。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-5",
+          "why": "幂函数求导时指数没有减一。"
+        },
+        {
+          "wrong": "-1",
+          "why": "误把常数项纳入求导结果。"
+        }
+      ],
+      "pet": "每一项独立求导，常数项先安静地退场。",
+      "check": "独立验算：按 (x^n)′=n x^(n−1) 逐项求导后代入，结果应为 -4。"
+    },
+    {
+      "id": "2.2:M01:V03",
+      "parentId": "M01",
+      "slot": 3,
+      "params": {
+        "x0": -1,
+        "a": 3,
+        "b": 1,
+        "c": -2,
+        "d": 4
+      },
+      "skill": "derivative-sum-difference-polynomial",
+      "type": "number",
+      "stem": "设 f(x)=3x³+1x²−2x+4，用和差与幂函数求导法则求 f′(-1)。",
+      "options": [],
+      "answer": "5",
+      "hints": [
+        "分别对三次项、二次项和一次项求导。",
+        "常数项导数为零，再代入指定点。"
+      ],
+      "solution": [
+        "f′(x)=3·3x²+(1)·2x+(-2)。",
+        "代入 x=-1，得 f′(-1)=5。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-7",
+          "why": "幂函数求导时指数没有减一。"
+        },
+        {
+          "wrong": "9",
+          "why": "误把常数项纳入求导结果。"
+        }
+      ],
+      "pet": "每一项独立求导，常数项先安静地退场。",
+      "check": "独立验算：按 (x^n)′=n x^(n−1) 逐项求导后代入，结果应为 5。"
+    },
+    {
+      "id": "2.2:M01:V04",
+      "parentId": "M01",
+      "slot": 4,
+      "params": {
+        "x0": "1/2",
+        "a": -2,
+        "b": 4,
+        "c": 1,
+        "d": -3
+      },
+      "skill": "derivative-sum-difference-polynomial",
+      "type": "number",
+      "stem": "设 f(x)=-2x³+4x²+1x−3，用和差与幂函数求导法则求 f′(1/2)。",
+      "options": [],
+      "answer": "7/2",
+      "hints": [
+        "分别对三次项、二次项和一次项求导。",
+        "常数项导数为零，再代入指定点。"
+      ],
+      "solution": [
+        "f′(x)=-2·3x²+(4)·2x+(1)。",
+        "代入 x=1/2，得 f′(1/2)=7/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "0",
+          "why": "幂函数求导时指数没有减一。"
+        },
+        {
+          "wrong": "1/2",
+          "why": "误把常数项纳入求导结果。"
+        }
+      ],
+      "pet": "每一项独立求导，常数项先安静地退场。",
+      "check": "独立验算：按 (x^n)′=n x^(n−1) 逐项求导后代入，结果应为 7/2。"
+    },
+    {
+      "id": "2.2:M01:V05",
+      "parentId": "M01",
+      "slot": 5,
+      "params": {
+        "x0": "-1/2",
+        "a": 1,
+        "b": -2,
+        "c": 5,
+        "d": 2
+      },
+      "skill": "derivative-sum-difference-polynomial",
+      "type": "number",
+      "stem": "设 f(x)=1x³−2x²+5x+2，用和差与幂函数求导法则求 f′(-1/2)。",
+      "options": [],
+      "answer": "31/4",
+      "hints": [
+        "分别对三次项、二次项和一次项求导。",
+        "常数项导数为零，再代入指定点。"
+      ],
+      "solution": [
+        "f′(x)=1·3x²+(-2)·2x+(5)。",
+        "代入 x=-1/2，得 f′(-1/2)=31/4。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "7/2",
+          "why": "幂函数求导时指数没有减一。"
+        },
+        {
+          "wrong": "39/4",
+          "why": "误把常数项纳入求导结果。"
+        }
+      ],
+      "pet": "每一项独立求导，常数项先安静地退场。",
+      "check": "独立验算：按 (x^n)′=n x^(n−1) 逐项求导后代入，结果应为 31/4。"
+    },
+    {
+      "id": "2.2:M01:V06",
+      "parentId": "M01",
+      "slot": 6,
+      "params": {
+        "x0": 2,
+        "a": 2,
+        "b": -1,
+        "c": 3,
+        "d": 5
+      },
+      "skill": "derivative-sum-difference-polynomial",
+      "type": "number",
+      "stem": "设 f(x)=2x³−1x²+3x+5，用和差与幂函数求导法则求 f′(2)。",
+      "options": [],
+      "answer": "23",
+      "hints": [
+        "分别对三次项、二次项和一次项求导。",
+        "常数项导数为零，再代入指定点。"
+      ],
+      "solution": [
+        "f′(x)=2·3x²+(-1)·2x+(3)。",
+        "代入 x=2，得 f′(2)=23。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "7",
+          "why": "幂函数求导时指数没有减一。"
+        },
+        {
+          "wrong": "28",
+          "why": "误把常数项纳入求导结果。"
+        }
+      ],
+      "pet": "每一项独立求导，常数项先安静地退场。",
+      "check": "独立验算：按 (x^n)′=n x^(n−1) 逐项求导后代入，结果应为 23。"
+    },
+    {
+      "id": "2.2:M02:V01",
+      "parentId": "M02",
+      "slot": 1,
+      "params": {
+        "a": 2,
+        "b": -3,
+        "c": 1,
+        "d": 2
+      },
+      "skill": "derivative-quotient-linear-quadratic",
+      "type": "number",
+      "stem": "设 y=(2x+(-3))/(1x²+(2))，求 y′(0)。",
+      "options": [],
+      "answer": "7/4",
+      "hints": [
+        "使用商的求导法则，不分别对分子分母求导后相除。",
+        "代入 x=0，注意分母为 d。"
+      ],
+      "solution": [
+        "y′=((a)(c x²+d)−(a x+b)(2c x))/(c x²+d)²。",
+        "在 x=0 处，y′(0)=(a d−b c)/d²=7/4。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/4",
+          "why": "商的法则中分子减法误写成加法。"
+        },
+        {
+          "wrong": "1",
+          "why": "只对分子求导并忽略分母变化。"
+        }
+      ],
+      "pet": "商法则的分子要“先导后不导，减后导先不导”。",
+      "check": "独立验算：分子在 0 处为 b、导数为 a，分母为 d、导数为 0，故 y′(0)=(ad−bc)/d²=7/4。"
+    },
+    {
+      "id": "2.2:M02:V02",
+      "parentId": "M02",
+      "slot": 2,
+      "params": {
+        "a": -2,
+        "b": 4,
+        "c": -3,
+        "d": 1
+      },
+      "skill": "derivative-quotient-linear-quadratic",
+      "type": "number",
+      "stem": "设 y=(-2x+(4))/(-3x²+(1))，求 y′(0)。",
+      "options": [],
+      "answer": "10",
+      "hints": [
+        "使用商的求导法则，不分别对分子分母求导后相除。",
+        "代入 x=0，注意分母为 d。"
+      ],
+      "solution": [
+        "y′=((a)(c x²+d)−(a x+b)(2c x))/(c x²+d)²。",
+        "在 x=0 处，y′(0)=(a d−b c)/d²=10。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-14",
+          "why": "商的法则中分子减法误写成加法。"
+        },
+        {
+          "wrong": "-2",
+          "why": "只对分子求导并忽略分母变化。"
+        }
+      ],
+      "pet": "商法则的分子要“先导后不导，减后导先不导”。",
+      "check": "独立验算：分子在 0 处为 b、导数为 a，分母为 d、导数为 0，故 y′(0)=(ad−bc)/d²=10。"
+    },
+    {
+      "id": "2.2:M02:V03",
+      "parentId": "M02",
+      "slot": 3,
+      "params": {
+        "a": 3,
+        "b": 1,
+        "c": 2,
+        "d": -4
+      },
+      "skill": "derivative-quotient-linear-quadratic",
+      "type": "number",
+      "stem": "设 y=(3x+(1))/(2x²+(-4))，求 y′(0)。",
+      "options": [],
+      "answer": "-7/8",
+      "hints": [
+        "使用商的求导法则，不分别对分子分母求导后相除。",
+        "代入 x=0，注意分母为 d。"
+      ],
+      "solution": [
+        "y′=((a)(c x²+d)−(a x+b)(2c x))/(c x²+d)²。",
+        "在 x=0 处，y′(0)=(a d−b c)/d²=-7/8。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-5/8",
+          "why": "商的法则中分子减法误写成加法。"
+        },
+        {
+          "wrong": "-3/4",
+          "why": "只对分子求导并忽略分母变化。"
+        }
+      ],
+      "pet": "商法则的分子要“先导后不导，减后导先不导”。",
+      "check": "独立验算：分子在 0 处为 b、导数为 a，分母为 d、导数为 0，故 y′(0)=(ad−bc)/d²=-7/8。"
+    },
+    {
+      "id": "2.2:M02:V04",
+      "parentId": "M02",
+      "slot": 4,
+      "params": {
+        "a": -1,
+        "b": 5,
+        "c": -2,
+        "d": 3
+      },
+      "skill": "derivative-quotient-linear-quadratic",
+      "type": "number",
+      "stem": "设 y=(-1x+(5))/(-2x²+(3))，求 y′(0)。",
+      "options": [],
+      "answer": "7/9",
+      "hints": [
+        "使用商的求导法则，不分别对分子分母求导后相除。",
+        "代入 x=0，注意分母为 d。"
+      ],
+      "solution": [
+        "y′=((a)(c x²+d)−(a x+b)(2c x))/(c x²+d)²。",
+        "在 x=0 处，y′(0)=(a d−b c)/d²=7/9。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-13/9",
+          "why": "商的法则中分子减法误写成加法。"
+        },
+        {
+          "wrong": "-1/3",
+          "why": "只对分子求导并忽略分母变化。"
+        }
+      ],
+      "pet": "商法则的分子要“先导后不导，减后导先不导”。",
+      "check": "独立验算：分子在 0 处为 b、导数为 a，分母为 d、导数为 0，故 y′(0)=(ad−bc)/d²=7/9。"
+    },
+    {
+      "id": "2.2:M02:V05",
+      "parentId": "M02",
+      "slot": 5,
+      "params": {
+        "a": 4,
+        "b": -2,
+        "c": 3,
+        "d": -1
+      },
+      "skill": "derivative-quotient-linear-quadratic",
+      "type": "number",
+      "stem": "设 y=(4x+(-2))/(3x²+(-1))，求 y′(0)。",
+      "options": [],
+      "answer": "2",
+      "hints": [
+        "使用商的求导法则，不分别对分子分母求导后相除。",
+        "代入 x=0，注意分母为 d。"
+      ],
+      "solution": [
+        "y′=((a)(c x²+d)−(a x+b)(2c x))/(c x²+d)²。",
+        "在 x=0 处，y′(0)=(a d−b c)/d²=2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-10",
+          "why": "商的法则中分子减法误写成加法。"
+        },
+        {
+          "wrong": "-4",
+          "why": "只对分子求导并忽略分母变化。"
+        }
+      ],
+      "pet": "商法则的分子要“先导后不导，减后导先不导”。",
+      "check": "独立验算：分子在 0 处为 b、导数为 a，分母为 d、导数为 0，故 y′(0)=(ad−bc)/d²=2。"
+    },
+    {
+      "id": "2.2:M02:V06",
+      "parentId": "M02",
+      "slot": 6,
+      "params": {
+        "a": 1,
+        "b": -4,
+        "c": -1,
+        "d": 5
+      },
+      "skill": "derivative-quotient-linear-quadratic",
+      "type": "number",
+      "stem": "设 y=(1x+(-4))/(-1x²+(5))，求 y′(0)。",
+      "options": [],
+      "answer": "1/25",
+      "hints": [
+        "使用商的求导法则，不分别对分子分母求导后相除。",
+        "代入 x=0，注意分母为 d。"
+      ],
+      "solution": [
+        "y′=((a)(c x²+d)−(a x+b)(2c x))/(c x²+d)²。",
+        "在 x=0 处，y′(0)=(a d−b c)/d²=1/25。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "9/25",
+          "why": "商的法则中分子减法误写成加法。"
+        },
+        {
+          "wrong": "1/5",
+          "why": "只对分子求导并忽略分母变化。"
+        }
+      ],
+      "pet": "商法则的分子要“先导后不导，减后导先不导”。",
+      "check": "独立验算：分子在 0 处为 b、导数为 a，分母为 d、导数为 0，故 y′(0)=(ad−bc)/d²=1/25。"
+    },
+    {
+      "id": "2.2:M03:V01",
+      "parentId": "M03",
+      "slot": 1,
+      "params": {
+        "a": 2,
+        "b": 3,
+        "n": 2
+      },
+      "skill": "derivative-chain-power-linear",
+      "type": "number",
+      "stem": "设 y=(2x+(3))^2，利用链式法则求 y′(0)。",
+      "options": [],
+      "answer": "12",
+      "hints": [
+        "先对外层幂函数求导，再乘内层线性函数的导数。",
+        "内层在 x=0 时为 b，且 b>0。"
+      ],
+      "solution": [
+        "y′=2(2x+(3))^1·(2)。",
+        "代入 x=0，得 y′(0)=2·(2)·(3)^1=12。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "18",
+          "why": "漏乘内层函数的导数 a。"
+        },
+        {
+          "wrong": "18",
+          "why": "外层求导后指数没有减一。"
+        }
+      ],
+      "pet": "链式法则像传话：外层算完，还要乘内层的速度。",
+      "check": "独立验算：外层导数为 n·u^(n−1)，内层导数为 a，代入 u(0)=b 得 12。"
+    },
+    {
+      "id": "2.2:M03:V02",
+      "parentId": "M03",
+      "slot": 2,
+      "params": {
+        "a": -1,
+        "b": 2,
+        "n": 3
+      },
+      "skill": "derivative-chain-power-linear",
+      "type": "number",
+      "stem": "设 y=(-1x+(2))^3，利用链式法则求 y′(0)。",
+      "options": [],
+      "answer": "-12",
+      "hints": [
+        "先对外层幂函数求导，再乘内层线性函数的导数。",
+        "内层在 x=0 时为 b，且 b>0。"
+      ],
+      "solution": [
+        "y′=3(-1x+(2))^2·(-1)。",
+        "代入 x=0，得 y′(0)=3·(-1)·(2)^2=-12。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-8",
+          "why": "漏乘内层函数的导数 a。"
+        },
+        {
+          "wrong": "24",
+          "why": "外层求导后指数没有减一。"
+        }
+      ],
+      "pet": "链式法则像传话：外层算完，还要乘内层的速度。",
+      "check": "独立验算：外层导数为 n·u^(n−1)，内层导数为 a，代入 u(0)=b 得 -12。"
+    },
+    {
+      "id": "2.2:M03:V03",
+      "parentId": "M03",
+      "slot": 3,
+      "params": {
+        "a": 3,
+        "b": 2,
+        "n": 4
+      },
+      "skill": "derivative-chain-power-linear",
+      "type": "number",
+      "stem": "设 y=(3x+(2))^4，利用链式法则求 y′(0)。",
+      "options": [],
+      "answer": "96",
+      "hints": [
+        "先对外层幂函数求导，再乘内层线性函数的导数。",
+        "内层在 x=0 时为 b，且 b>0。"
+      ],
+      "solution": [
+        "y′=4(3x+(2))^3·(3)。",
+        "代入 x=0，得 y′(0)=4·(3)·(2)^3=96。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "48",
+          "why": "漏乘内层函数的导数 a。"
+        },
+        {
+          "wrong": "64",
+          "why": "外层求导后指数没有减一。"
+        }
+      ],
+      "pet": "链式法则像传话：外层算完，还要乘内层的速度。",
+      "check": "独立验算：外层导数为 n·u^(n−1)，内层导数为 a，代入 u(0)=b 得 96。"
+    },
+    {
+      "id": "2.2:M03:V04",
+      "parentId": "M03",
+      "slot": 4,
+      "params": {
+        "a": -2,
+        "b": 1,
+        "n": 5
+      },
+      "skill": "derivative-chain-power-linear",
+      "type": "number",
+      "stem": "设 y=(-2x+(1))^5，利用链式法则求 y′(0)。",
+      "options": [],
+      "answer": "-10",
+      "hints": [
+        "先对外层幂函数求导，再乘内层线性函数的导数。",
+        "内层在 x=0 时为 b，且 b>0。"
+      ],
+      "solution": [
+        "y′=5(-2x+(1))^4·(-2)。",
+        "代入 x=0，得 y′(0)=5·(-2)·(1)^4=-10。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-2",
+          "why": "漏乘内层函数的导数 a。"
+        },
+        {
+          "wrong": "5",
+          "why": "外层求导后指数没有减一。"
+        }
+      ],
+      "pet": "链式法则像传话：外层算完，还要乘内层的速度。",
+      "check": "独立验算：外层导数为 n·u^(n−1)，内层导数为 a，代入 u(0)=b 得 -10。"
+    },
+    {
+      "id": "2.2:M03:V05",
+      "parentId": "M03",
+      "slot": 5,
+      "params": {
+        "a": "1/2",
+        "b": 4,
+        "n": 3
+      },
+      "skill": "derivative-chain-power-linear",
+      "type": "number",
+      "stem": "设 y=(1/2x+(4))^3，利用链式法则求 y′(0)。",
+      "options": [],
+      "answer": "24",
+      "hints": [
+        "先对外层幂函数求导，再乘内层线性函数的导数。",
+        "内层在 x=0 时为 b，且 b>0。"
+      ],
+      "solution": [
+        "y′=3(1/2x+(4))^2·(1/2)。",
+        "代入 x=0，得 y′(0)=3·(1/2)·(4)^2=24。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "32",
+          "why": "漏乘内层函数的导数 a。"
+        },
+        {
+          "wrong": "192",
+          "why": "外层求导后指数没有减一。"
+        }
+      ],
+      "pet": "链式法则像传话：外层算完，还要乘内层的速度。",
+      "check": "独立验算：外层导数为 n·u^(n−1)，内层导数为 a，代入 u(0)=b 得 24。"
+    },
+    {
+      "id": "2.2:M03:V06",
+      "parentId": "M03",
+      "slot": 6,
+      "params": {
+        "a": -3,
+        "b": "1/2",
+        "n": 2
+      },
+      "skill": "derivative-chain-power-linear",
+      "type": "number",
+      "stem": "设 y=(-3x+(1/2))^2，利用链式法则求 y′(0)。",
+      "options": [],
+      "answer": "-3",
+      "hints": [
+        "先对外层幂函数求导，再乘内层线性函数的导数。",
+        "内层在 x=0 时为 b，且 b>0。"
+      ],
+      "solution": [
+        "y′=2(-3x+(1/2))^1·(-3)。",
+        "代入 x=0，得 y′(0)=2·(-3)·(1/2)^1=-3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-3/4",
+          "why": "漏乘内层函数的导数 a。"
+        },
+        {
+          "wrong": "1/2",
+          "why": "外层求导后指数没有减一。"
+        }
+      ],
+      "pet": "链式法则像传话：外层算完，还要乘内层的速度。",
+      "check": "独立验算：外层导数为 n·u^(n−1)，内层导数为 a，代入 u(0)=b 得 -3。"
+    },
+    {
+      "id": "2.2:M04:V01",
+      "parentId": "M04",
+      "slot": 1,
+      "params": {
+        "a": 2,
+        "b": 1
+      },
+      "skill": "derivative-inverse-arctangent-affine",
+      "type": "number",
+      "stem": "设 y=arctan(2x+(1))，利用反函数求导公式求 y′(0)。",
+      "options": [],
+      "answer": "1",
+      "hints": [
+        "使用 (arctan u)′=1/(1+u²)。",
+        "由链式法则再乘 u′，最后代入 x=0。"
+      ],
+      "solution": [
+        "y′=(2)/(1+(2x+(1))²)。",
+        "代入 x=0，得 y′(0)=(2)/(1+(1)²)=1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "2",
+          "why": "把反正切导数误写成 1+u²，遗漏分母结构。"
+        },
+        {
+          "wrong": "2",
+          "why": "漏乘内层函数导数之外的分母因子。"
+        }
+      ],
+      "pet": "反函数求导先认清原函数，再把内层变化乘回去。",
+      "check": "独立验算：反正切导数的分母为 1+u²，u(0)=b、u′=a，故结果为 a/(1+b²)=1。"
+    },
+    {
+      "id": "2.2:M04:V02",
+      "parentId": "M04",
+      "slot": 2,
+      "params": {
+        "a": -1,
+        "b": 2
+      },
+      "skill": "derivative-inverse-arctangent-affine",
+      "type": "number",
+      "stem": "设 y=arctan(-1x+(2))，利用反函数求导公式求 y′(0)。",
+      "options": [],
+      "answer": "-1/5",
+      "hints": [
+        "使用 (arctan u)′=1/(1+u²)。",
+        "由链式法则再乘 u′，最后代入 x=0。"
+      ],
+      "solution": [
+        "y′=(-1)/(1+(-1x+(2))²)。",
+        "代入 x=0，得 y′(0)=(-1)/(1+(2)²)=-1/5。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "5",
+          "why": "把反正切导数误写成 1+u²，遗漏分母结构。"
+        },
+        {
+          "wrong": "-1",
+          "why": "漏乘内层函数导数之外的分母因子。"
+        }
+      ],
+      "pet": "反函数求导先认清原函数，再把内层变化乘回去。",
+      "check": "独立验算：反正切导数的分母为 1+u²，u(0)=b、u′=a，故结果为 a/(1+b²)=-1/5。"
+    },
+    {
+      "id": "2.2:M04:V03",
+      "parentId": "M04",
+      "slot": 3,
+      "params": {
+        "a": 3,
+        "b": -1
+      },
+      "skill": "derivative-inverse-arctangent-affine",
+      "type": "number",
+      "stem": "设 y=arctan(3x+(-1))，利用反函数求导公式求 y′(0)。",
+      "options": [],
+      "answer": "3/2",
+      "hints": [
+        "使用 (arctan u)′=1/(1+u²)。",
+        "由链式法则再乘 u′，最后代入 x=0。"
+      ],
+      "solution": [
+        "y′=(3)/(1+(3x+(-1))²)。",
+        "代入 x=0，得 y′(0)=(3)/(1+(-1)²)=3/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "2",
+          "why": "把反正切导数误写成 1+u²，遗漏分母结构。"
+        },
+        {
+          "wrong": "3",
+          "why": "漏乘内层函数导数之外的分母因子。"
+        }
+      ],
+      "pet": "反函数求导先认清原函数，再把内层变化乘回去。",
+      "check": "独立验算：反正切导数的分母为 1+u²，u(0)=b、u′=a，故结果为 a/(1+b²)=3/2。"
+    },
+    {
+      "id": "2.2:M04:V04",
+      "parentId": "M04",
+      "slot": 4,
+      "params": {
+        "a": -2,
+        "b": "1/2"
+      },
+      "skill": "derivative-inverse-arctangent-affine",
+      "type": "number",
+      "stem": "设 y=arctan(-2x+(1/2))，利用反函数求导公式求 y′(0)。",
+      "options": [],
+      "answer": "-8/5",
+      "hints": [
+        "使用 (arctan u)′=1/(1+u²)。",
+        "由链式法则再乘 u′，最后代入 x=0。"
+      ],
+      "solution": [
+        "y′=(-2)/(1+(-2x+(1/2))²)。",
+        "代入 x=0，得 y′(0)=(-2)/(1+(1/2)²)=-8/5。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "5/4",
+          "why": "把反正切导数误写成 1+u²，遗漏分母结构。"
+        },
+        {
+          "wrong": "-2",
+          "why": "漏乘内层函数导数之外的分母因子。"
+        }
+      ],
+      "pet": "反函数求导先认清原函数，再把内层变化乘回去。",
+      "check": "独立验算：反正切导数的分母为 1+u²，u(0)=b、u′=a，故结果为 a/(1+b²)=-8/5。"
+    },
+    {
+      "id": "2.2:M04:V05",
+      "parentId": "M04",
+      "slot": 5,
+      "params": {
+        "a": "1/2",
+        "b": -3
+      },
+      "skill": "derivative-inverse-arctangent-affine",
+      "type": "number",
+      "stem": "设 y=arctan(1/2x+(-3))，利用反函数求导公式求 y′(0)。",
+      "options": [],
+      "answer": "1/20",
+      "hints": [
+        "使用 (arctan u)′=1/(1+u²)。",
+        "由链式法则再乘 u′，最后代入 x=0。"
+      ],
+      "solution": [
+        "y′=(1/2)/(1+(1/2x+(-3))²)。",
+        "代入 x=0，得 y′(0)=(1/2)/(1+(-3)²)=1/20。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "10",
+          "why": "把反正切导数误写成 1+u²，遗漏分母结构。"
+        },
+        {
+          "wrong": "1/2",
+          "why": "漏乘内层函数导数之外的分母因子。"
+        }
+      ],
+      "pet": "反函数求导先认清原函数，再把内层变化乘回去。",
+      "check": "独立验算：反正切导数的分母为 1+u²，u(0)=b、u′=a，故结果为 a/(1+b²)=1/20。"
+    },
+    {
+      "id": "2.2:M04:V06",
+      "parentId": "M04",
+      "slot": 6,
+      "params": {
+        "a": -3,
+        "b": 2
+      },
+      "skill": "derivative-inverse-arctangent-affine",
+      "type": "number",
+      "stem": "设 y=arctan(-3x+(2))，利用反函数求导公式求 y′(0)。",
+      "options": [],
+      "answer": "-3/5",
+      "hints": [
+        "使用 (arctan u)′=1/(1+u²)。",
+        "由链式法则再乘 u′，最后代入 x=0。"
+      ],
+      "solution": [
+        "y′=(-3)/(1+(-3x+(2))²)。",
+        "代入 x=0，得 y′(0)=(-3)/(1+(2)²)=-3/5。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "5",
+          "why": "把反正切导数误写成 1+u²，遗漏分母结构。"
+        },
+        {
+          "wrong": "-3",
+          "why": "漏乘内层函数导数之外的分母因子。"
+        }
+      ],
+      "pet": "反函数求导先认清原函数，再把内层变化乘回去。",
+      "check": "独立验算：反正切导数的分母为 1+u²，u(0)=b、u′=a，故结果为 a/(1+b²)=-3/5。"
+    },
+    {
+      "id": "2.2:M05:V01",
+      "parentId": "M05",
+      "slot": 1,
+      "params": {
+        "a": 2,
+        "b": -3,
+        "d": 1,
+        "k": 0
+      },
+      "skill": "derivative-product-trigonometric",
+      "type": "number",
+      "stem": "设 y=(2x+(-3))(sin(0x)+(1))，用乘积法则求 y′(0)，角度用弧度。",
+      "options": [],
+      "answer": "2",
+      "hints": [
+        "使用乘积法则：前导后不导，加前不导后导。",
+        "在 x=0 处，正弦值为 0、余弦值为 1，再代入特殊角。"
+      ],
+      "solution": [
+        "y′=(2)(sin(0x)+(1))+(2x+(-3))·(0π/2)cos(0x)。",
+        "在 x=0 处代入特殊角三角函数值，得 y′(0)=2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "3",
+          "why": "乘积法则漏掉后一个因子的导数项。"
+        },
+        {
+          "wrong": "0",
+          "why": "把 sin(kπx/2) 的导数误写成 kπ/2 而不是 kπ/2·cos。"
+        }
+      ],
+      "pet": "两个因子都在变，乘积的导数两项都不能少。",
+      "check": "独立验算：按乘积法则在 0 点计算，前因子为 b、导数为 a，后因子为 d、导数为 0π/2，结果为 2。"
+    },
+    {
+      "id": "2.2:M05:V02",
+      "parentId": "M05",
+      "slot": 2,
+      "params": {
+        "a": -1,
+        "b": 4,
+        "d": 2,
+        "k": 1
+      },
+      "skill": "derivative-product-trigonometric",
+      "type": "number",
+      "stem": "设 y=(-1x+(4))(sin(π/2x)+(2))，用乘积法则求 y′(0)，角度用弧度。",
+      "options": [],
+      "answer": "-3",
+      "hints": [
+        "使用乘积法则：前导后不导，加前不导后导。",
+        "在 x=0 处，正弦值为 0、余弦值为 1，再代入特殊角。"
+      ],
+      "solution": [
+        "y′=(-1)(sin(π/2x)+(2))+(-1x+(4))·(1π/2)cos(π/2x)。",
+        "在 x=0 处代入特殊角三角函数值，得 y′(0)=-3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-2",
+          "why": "乘积法则漏掉后一个因子的导数项。"
+        },
+        {
+          "wrong": "4",
+          "why": "把 sin(kπx/2) 的导数误写成 kπ/2 而不是 kπ/2·cos。"
+        }
+      ],
+      "pet": "两个因子都在变，乘积的导数两项都不能少。",
+      "check": "独立验算：按乘积法则在 0 点计算，前因子为 b、导数为 a，后因子为 d、导数为 1π/2，结果为 -3。"
+    },
+    {
+      "id": "2.2:M05:V03",
+      "parentId": "M05",
+      "slot": 3,
+      "params": {
+        "a": 3,
+        "b": 1,
+        "d": -2,
+        "k": 2
+      },
+      "skill": "derivative-product-trigonometric",
+      "type": "number",
+      "stem": "设 y=(3x+(1))(sin(πx)+(-2))，用乘积法则求 y′(0)，角度用弧度。",
+      "options": [],
+      "answer": "-8",
+      "hints": [
+        "使用乘积法则：前导后不导，加前不导后导。",
+        "在 x=0 处，正弦值为 0、余弦值为 1，再代入特殊角。"
+      ],
+      "solution": [
+        "y′=(3)(sin(πx)+(-2))+(3x+(1))·(2π/2)cos(πx)。",
+        "在 x=0 处代入特殊角三角函数值，得 y′(0)=-8。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-6",
+          "why": "乘积法则漏掉后一个因子的导数项。"
+        },
+        {
+          "wrong": "2",
+          "why": "把 sin(kπx/2) 的导数误写成 kπ/2 而不是 kπ/2·cos。"
+        }
+      ],
+      "pet": "两个因子都在变，乘积的导数两项都不能少。",
+      "check": "独立验算：按乘积法则在 0 点计算，前因子为 b、导数为 a，后因子为 d、导数为 2π/2，结果为 -8。"
+    },
+    {
+      "id": "2.2:M05:V04",
+      "parentId": "M05",
+      "slot": 4,
+      "params": {
+        "a": -2,
+        "b": 5,
+        "d": 3,
+        "k": 3
+      },
+      "skill": "derivative-product-trigonometric",
+      "type": "number",
+      "stem": "设 y=(-2x+(5))(sin(3π/2x)+(3))，用乘积法则求 y′(0)，角度用弧度。",
+      "options": [],
+      "answer": "-4",
+      "hints": [
+        "使用乘积法则：前导后不导，加前不导后导。",
+        "在 x=0 处，正弦值为 0、余弦值为 1，再代入特殊角。"
+      ],
+      "solution": [
+        "y′=(-2)(sin(3π/2x)+(3))+(-2x+(5))·(3π/2)cos(3π/2x)。",
+        "在 x=0 处代入特殊角三角函数值，得 y′(0)=-4。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-3",
+          "why": "乘积法则漏掉后一个因子的导数项。"
+        },
+        {
+          "wrong": "15",
+          "why": "把 sin(kπx/2) 的导数误写成 kπ/2 而不是 kπ/2·cos。"
+        }
+      ],
+      "pet": "两个因子都在变，乘积的导数两项都不能少。",
+      "check": "独立验算：按乘积法则在 0 点计算，前因子为 b、导数为 a，后因子为 d、导数为 3π/2，结果为 -4。"
+    },
+    {
+      "id": "2.2:M05:V05",
+      "parentId": "M05",
+      "slot": 5,
+      "params": {
+        "a": 4,
+        "b": -2,
+        "d": -1,
+        "k": 1
+      },
+      "skill": "derivative-product-trigonometric",
+      "type": "number",
+      "stem": "设 y=(4x+(-2))(sin(π/2x)+(-1))，用乘积法则求 y′(0)，角度用弧度。",
+      "options": [],
+      "answer": "0",
+      "hints": [
+        "使用乘积法则：前导后不导，加前不导后导。",
+        "在 x=0 处，正弦值为 0、余弦值为 1，再代入特殊角。"
+      ],
+      "solution": [
+        "y′=(4)(sin(π/2x)+(-1))+(4x+(-2))·(1π/2)cos(π/2x)。",
+        "在 x=0 处代入特殊角三角函数值，得 y′(0)=0。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1",
+          "why": "乘积法则漏掉后一个因子的导数项。"
+        },
+        {
+          "wrong": "-2",
+          "why": "把 sin(kπx/2) 的导数误写成 kπ/2 而不是 kπ/2·cos。"
+        }
+      ],
+      "pet": "两个因子都在变，乘积的导数两项都不能少。",
+      "check": "独立验算：按乘积法则在 0 点计算，前因子为 b、导数为 a，后因子为 d、导数为 1π/2，结果为 0。"
+    },
+    {
+      "id": "2.2:M05:V06",
+      "parentId": "M05",
+      "slot": 6,
+      "params": {
+        "a": 1,
+        "b": -4,
+        "d": 5,
+        "k": 0
+      },
+      "skill": "derivative-product-trigonometric",
+      "type": "number",
+      "stem": "设 y=(1x+(-4))(sin(0x)+(5))，用乘积法则求 y′(0)，角度用弧度。",
+      "options": [],
+      "answer": "5",
+      "hints": [
+        "使用乘积法则：前导后不导，加前不导后导。",
+        "在 x=0 处，正弦值为 0、余弦值为 1，再代入特殊角。"
+      ],
+      "solution": [
+        "y′=(1)(sin(0x)+(5))+(1x+(-4))·(0π/2)cos(0x)。",
+        "在 x=0 处代入特殊角三角函数值，得 y′(0)=5。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "6",
+          "why": "乘积法则漏掉后一个因子的导数项。"
+        },
+        {
+          "wrong": "0",
+          "why": "把 sin(kπx/2) 的导数误写成 kπ/2 而不是 kπ/2·cos。"
+        }
+      ],
+      "pet": "两个因子都在变，乘积的导数两项都不能少。",
+      "check": "独立验算：按乘积法则在 0 点计算，前因子为 b、导数为 a，后因子为 d、导数为 0π/2，结果为 5。"
+    },
+    {
+      "id": "2.2:M06:V01",
+      "parentId": "M06",
+      "slot": 1,
+      "params": {
+        "a": 2,
+        "b": 3,
+        "c": 1,
+        "d": 2
+      },
+      "skill": "derivative-logarithmic-quotient-chain",
+      "type": "number",
+      "stem": "设 y=ln(2x²+(3))/(1x+(2))，求 y′(0)。",
+      "options": [],
+      "answer": "5/6",
+      "hints": [
+        "先用链式法则求对数真值的导数，再用商的求导法则。",
+        "在 x=0 处真值为 b>0，分母为 d≠0。"
+      ],
+      "solution": [
+        "对数真值的导数为 2a x/(a x²+b)，故 y′=[(2a x/(a x²+b))(c x+d)−c ln(a x²+b)]/(c x+d)²。",
+        "代入 x=0 且 ln b 的系数为 −c，得 y′(0)=(2ad−cb)/(bd)=5/6。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "5/2",
+          "why": "商的法则中漏除了对数真值在零点处的 b。"
+        },
+        {
+          "wrong": "1/2",
+          "why": "误把分母的导数当成整个商函数的导数。"
+        }
+      ],
+      "pet": "对数与商叠在一起时，先把每一层的导数说清楚。",
+      "check": "独立验算：在 0 点，分子为 ln b、分子导数为 2a/b，分母为 d、分母导数为 c，故 y′(0)=(2ad/b−c)/d=5/6。"
+    },
+    {
+      "id": "2.2:M06:V02",
+      "parentId": "M06",
+      "slot": 2,
+      "params": {
+        "a": -1,
+        "b": 2,
+        "c": -3,
+        "d": 1
+      },
+      "skill": "derivative-logarithmic-quotient-chain",
+      "type": "number",
+      "stem": "设 y=ln(-1x²+(2))/(-3x+(1))，求 y′(0)。",
+      "options": [],
+      "answer": "2",
+      "hints": [
+        "先用链式法则求对数真值的导数，再用商的求导法则。",
+        "在 x=0 处真值为 b>0，分母为 d≠0。"
+      ],
+      "solution": [
+        "对数真值的导数为 2a x/(a x²+b)，故 y′=[(2a x/(a x²+b))(c x+d)−c ln(a x²+b)]/(c x+d)²。",
+        "代入 x=0 且 ln b 的系数为 −c，得 y′(0)=(2ad−cb)/(bd)=2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "4",
+          "why": "商的法则中漏除了对数真值在零点处的 b。"
+        },
+        {
+          "wrong": "-3",
+          "why": "误把分母的导数当成整个商函数的导数。"
+        }
+      ],
+      "pet": "对数与商叠在一起时，先把每一层的导数说清楚。",
+      "check": "独立验算：在 0 点，分子为 ln b、分子导数为 2a/b，分母为 d、分母导数为 c，故 y′(0)=(2ad/b−c)/d=2。"
+    },
+    {
+      "id": "2.2:M06:V03",
+      "parentId": "M06",
+      "slot": 3,
+      "params": {
+        "a": 3,
+        "b": 4,
+        "c": 2,
+        "d": -1
+      },
+      "skill": "derivative-logarithmic-quotient-chain",
+      "type": "number",
+      "stem": "设 y=ln(3x²+(4))/(2x+(-1))，求 y′(0)。",
+      "options": [],
+      "answer": "7/2",
+      "hints": [
+        "先用链式法则求对数真值的导数，再用商的求导法则。",
+        "在 x=0 处真值为 b>0，分母为 d≠0。"
+      ],
+      "solution": [
+        "对数真值的导数为 2a x/(a x²+b)，故 y′=[(2a x/(a x²+b))(c x+d)−c ln(a x²+b)]/(c x+d)²。",
+        "代入 x=0 且 ln b 的系数为 −c，得 y′(0)=(2ad−cb)/(bd)=7/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "14",
+          "why": "商的法则中漏除了对数真值在零点处的 b。"
+        },
+        {
+          "wrong": "-2",
+          "why": "误把分母的导数当成整个商函数的导数。"
+        }
+      ],
+      "pet": "对数与商叠在一起时，先把每一层的导数说清楚。",
+      "check": "独立验算：在 0 点，分子为 ln b、分子导数为 2a/b，分母为 d、分母导数为 c，故 y′(0)=(2ad/b−c)/d=7/2。"
+    },
+    {
+      "id": "2.2:M06:V04",
+      "parentId": "M06",
+      "slot": 4,
+      "params": {
+        "a": -2,
+        "b": 1,
+        "c": -2,
+        "d": 3
+      },
+      "skill": "derivative-logarithmic-quotient-chain",
+      "type": "number",
+      "stem": "设 y=ln(-2x²+(1))/(-2x+(3))，求 y′(0)。",
+      "options": [],
+      "answer": "-10/3",
+      "hints": [
+        "先用链式法则求对数真值的导数，再用商的求导法则。",
+        "在 x=0 处真值为 b>0，分母为 d≠0。"
+      ],
+      "solution": [
+        "对数真值的导数为 2a x/(a x²+b)，故 y′=[(2a x/(a x²+b))(c x+d)−c ln(a x²+b)]/(c x+d)²。",
+        "代入 x=0 且 ln b 的系数为 −c，得 y′(0)=(2ad−cb)/(bd)=-10/3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-7/3",
+          "why": "商的法则中漏除了对数真值在零点处的 b。"
+        },
+        {
+          "wrong": "-2/3",
+          "why": "误把分母的导数当成整个商函数的导数。"
+        }
+      ],
+      "pet": "对数与商叠在一起时，先把每一层的导数说清楚。",
+      "check": "独立验算：在 0 点，分子为 ln b、分子导数为 2a/b，分母为 d、分母导数为 c，故 y′(0)=(2ad/b−c)/d=-10/3。"
+    },
+    {
+      "id": "2.2:M06:V05",
+      "parentId": "M06",
+      "slot": 5,
+      "params": {
+        "a": "1/2",
+        "b": 5,
+        "c": 3,
+        "d": -2
+      },
+      "skill": "derivative-logarithmic-quotient-chain",
+      "type": "number",
+      "stem": "设 y=ln(1/2x²+(5))/(3x+(-2))，求 y′(0)。",
+      "options": [],
+      "answer": "17/10",
+      "hints": [
+        "先用链式法则求对数真值的导数，再用商的求导法则。",
+        "在 x=0 处真值为 b>0，分母为 d≠0。"
+      ],
+      "solution": [
+        "对数真值的导数为 2a x/(a x²+b)，故 y′=[(2a x/(a x²+b))(c x+d)−c ln(a x²+b)]/(c x+d)²。",
+        "代入 x=0 且 ln b 的系数为 −c，得 y′(0)=(2ad−cb)/(bd)=17/10。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "17/2",
+          "why": "商的法则中漏除了对数真值在零点处的 b。"
+        },
+        {
+          "wrong": "-3/2",
+          "why": "误把分母的导数当成整个商函数的导数。"
+        }
+      ],
+      "pet": "对数与商叠在一起时，先把每一层的导数说清楚。",
+      "check": "独立验算：在 0 点，分子为 ln b、分子导数为 2a/b，分母为 d、分母导数为 c，故 y′(0)=(2ad/b−c)/d=17/10。"
+    },
+    {
+      "id": "2.2:M06:V06",
+      "parentId": "M06",
+      "slot": 6,
+      "params": {
+        "a": -3,
+        "b": 2,
+        "c": -1,
+        "d": 4
+      },
+      "skill": "derivative-logarithmic-quotient-chain",
+      "type": "number",
+      "stem": "设 y=ln(-3x²+(2))/(-1x+(4))，求 y′(0)。",
+      "options": [],
+      "answer": "-11/4",
+      "hints": [
+        "先用链式法则求对数真值的导数，再用商的求导法则。",
+        "在 x=0 处真值为 b>0，分母为 d≠0。"
+      ],
+      "solution": [
+        "对数真值的导数为 2a x/(a x²+b)，故 y′=[(2a x/(a x²+b))(c x+d)−c ln(a x²+b)]/(c x+d)²。",
+        "代入 x=0 且 ln b 的系数为 −c，得 y′(0)=(2ad−cb)/(bd)=-11/4。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-11/2",
+          "why": "商的法则中漏除了对数真值在零点处的 b。"
+        },
+        {
+          "wrong": "-1/4",
+          "why": "误把分母的导数当成整个商函数的导数。"
+        }
+      ],
+      "pet": "对数与商叠在一起时，先把每一层的导数说清楚。",
+      "check": "独立验算：在 0 点，分子为 ln b、分子导数为 2a/b，分母为 d、分母导数为 c，故 y′(0)=(2ad/b−c)/d=-11/4。"
+    }
+  ]
+}

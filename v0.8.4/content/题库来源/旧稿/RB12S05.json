@@ -1,0 +1,93 @@
+{
+  "sectionId": "11.5",
+  "questions": [
+    {
+      "id": "mx-c11-s05-01",
+      "type": "number",
+      "stem": "在 z=1 的单位正方形 0≤x,y≤1 上取下侧。求 F=(0,0,4x) 的有向通量。",
+      "options": [],
+      "answer": "-2",
+      "origin": "练习场同 ID，采用在用版本",
+      "details": {
+        "id": "mx-c11-s05-01",
+        "sectionId": "11.5",
+        "skillId": "downward-flux",
+        "role": "基础题",
+        "level": 1,
+        "kind": "numeric",
+        "prompt": "在 z=1 的单位正方形 0≤x,y≤1 上取下侧。求 F=(0,0,4x) 的有向通量。",
+        "answer": {
+          "type": "number",
+          "value": "-2"
+        },
+        "hints": [
+          "取下侧时单位法向量指向哪里？",
+          "将向量场与法向量作点积再积分。"
+        ],
+        "solution": [
+          "单位法向量为 (0,0,−1)，点积为 −4x。水平面上 dS=dx dy。",
+          "先沿 y 积分得到 −4x，再从 x=0 积到 1，通量为 -2。",
+          "自查：场的竖直分量非负，而法向朝下，通量应为负。"
+        ],
+        "commonErrors": [
+          {
+            "wrong": "沿用向上的法向量",
+            "why": "场的竖直分量非负，而法向朝下，通量应为负。"
+          }
+        ],
+        "source": {
+          "type": "original",
+          "ref": "咪爱高数 · 离线规则 v1 · B12 · downward-flux · k=4",
+          "url": "",
+          "verified": false
+        },
+        "work": "\\mathbf n=(0,0,-1);\\quad \\Phi=\\int_0^1\\!\\!\\int_0^1(0,0,4x)\\cdot(0,0,-1)\\,dxdy=\\int_0^1\\!\\!\\int_0^1(-4x)\\,dxdy=-4\\cdot\\frac12=-2",
+        "key": "11.5:arena-mx-c11-s05-01"
+      }
+    },
+    {
+      "id": "mx-c11-s05-02",
+      "type": "number",
+      "stem": "取 z=2x+y 在 0≤x,y≤1 上方的平面片，定向朝上。求 F=(9,0,0) 的通量。",
+      "options": [],
+      "answer": "-18",
+      "origin": "练习场同 ID，采用在用版本",
+      "details": {
+        "id": "mx-c11-s05-02",
+        "sectionId": "11.5",
+        "skillId": "tilted-flux",
+        "role": "变式题",
+        "level": 2,
+        "kind": "numeric",
+        "prompt": "取 z=2x+y 在 0≤x,y≤1 上方的平面片，定向朝上。求 F=(9,0,0) 的通量。",
+        "answer": {
+          "type": "number",
+          "value": "-18"
+        },
+        "hints": [
+          "斜面法向量也有水平分量。",
+          "直接写向上的向量面积元 (−zₓ,−zᵧ,1) dx dy。"
+        ],
+        "solution": [
+          "向量面积元为 (−2,−1,1) dx dy，与 F 作点积得 −18 dx dy。",
+          "投影区域面积为 1，所以通量为 -18。",
+          "自查：法向量有负的 x 分量，沿正 x 方向的场会贡献负通量。"
+        ],
+        "commonErrors": [
+          {
+            "wrong": "只看 F 的竖直分量",
+            "why": "法向量有负的 x 分量，沿正 x 方向的场会贡献负通量。"
+          }
+        ],
+        "source": {
+          "type": "original",
+          "ref": "咪爱高数 · 离线规则 v1 · B12 · tilted-flux · k=9",
+          "url": "",
+          "verified": false
+        },
+        "work": "z_x=2,\\ z_y=1;\\quad \\mathbf n\\,dS=(-z_x,-z_y,1)\\,dxdy=(-2,-1,1)\\,dxdy;\\quad \\Phi=\\iint(9,0,0)\\cdot(-2,-1,1)\\,dxdy=\\iint(-18)\\,dxdy=-18",
+        "key": "11.5:arena-mx-c11-s05-02"
+      }
+    }
+  ]
+}

@@ -1,0 +1,367 @@
+{
+  "sectionId": "7.9",
+  "questions": [
+    {
+      "id": "N09",
+      "category": "易错辨析",
+      "level": "L2",
+      "skill": "euler-derivative-operator-diagnosis",
+      "requires": [
+        "N01",
+        "N05"
+      ],
+      "type": "choice",
+      "stem": "解 x²y″+x y′−y=0 时，小苏令x=e^t（t=ln x），把x²y″直接写成D²u，得到u″+u−u=u″=0，于是写u=C₁+C₂t。问题出在哪里？",
+      "options": [
+        {
+          "text": "x²y″=D(D−1)u=D²u−Du，不是D²u；原方程应化为(D²−1)u=0，解u=C₁e^t+C₂e^{−t}，即y=C₁x+C₂/x",
+          "why": "对：x²y″=D(D−1)u，xy′=Du，相加后一次项抵消成(D²−1)u=0。"
+        },
+        {
+          "text": "x²y″=D²u+Du，原方程化为u″+2u′−u=0",
+          "why": "错：x²y″应为D(D−1)u=D²u−Du，符号写反了。"
+        },
+        {
+          "text": "xy′=D²u，不是Du",
+          "why": "错：xy′=Du，二阶导数才多一个D。"
+        },
+        {
+          "text": "x=e^t不能用于这个方程",
+          "why": "错：x>0时x=e^t正是标准代换，只是微分算子展开算错了。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "记住x²y″=D(D−1)u，xy′=Du。",
+        "代入原方程看一次项是否抵消。"
+      ],
+      "solution": [
+        "x=e^t，D=d/dt；xy′=Du，x²y″=D(D−1)u=D²u−Du。",
+        "代入：x²y″+xy′−y=(D²u−Du)+Du−u=(D²−1)u=0。",
+        "所以u=C₁e^t+C₂e^{−t}，y=C₁x+C₂x^{−1}，第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "把x²y″当D²u",
+          "why": "漏了−Du，导致原方程误成u″=0。"
+        },
+        {
+          "wrong": "把xy′当D²u",
+          "why": "xy′只有一阶导，等于Du。"
+        }
+      ],
+      "pet": "x=e^t后xy′=Du，x²y″=D(D−1)u；原式=(D²−1)u=0，不是u″=0。",
+      "check": "独立验证：D²u−u=0解u=C1e^t+C2e^{−t}即y=C1x+C2/x，代回x²y″+xy′−y=0成立，第一项吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §7.9 x=e^t代换与D记号（PDF p.363–364 / 书页346–347）",
+        "solutionRef": "教材欧拉方程代换法",
+        "solutionMode": "依据教材方法独立辨析并代回验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N10",
+      "category": "易错辨析",
+      "level": "L2",
+      "skill": "euler-negative-x-domain-diagnosis",
+      "requires": [
+        "N01"
+      ],
+      "type": "choice",
+      "stem": "在x<0的区间上解欧拉方程时，小苏直接写t=ln x把方程化为常系数方程。问题在哪里？",
+      "options": [
+        {
+          "text": "x<0时ln x无定义；应令t=ln|x|（或令x=−e^t），在x<0区间上使用含|x|的解",
+          "why": "对：x=e^t要求x>0；x<0时要用|x|或−x代换，保证ln有意义。"
+        },
+        {
+          "text": "x<0时也可以直接令t=ln x，只是结果取负号",
+          "why": "错：ln x在x<0处没有实定义，不能写ln x。"
+        },
+        {
+          "text": "x<0时欧拉方程没有解",
+          "why": "错：方程在x<0上照样有解，只是代换要改用ln|x|。"
+        },
+        {
+          "text": "必须把方程两边乘−1才能解",
+          "why": "错：乘−1不解决ln x无定义的问题，关键是改用ln|x|。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "先检查x=e^t能表示哪些x。",
+        "x<0时用|x|=−x，令t=ln|x|。"
+      ],
+      "solution": [
+        "x=e^t>0只覆盖x>0；x<0时lnx无实意义。",
+        "应改用t=ln|x|=ln(−x)，即x=−e^t，方程同样化为常系数形式。",
+        "所以第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "写t=lnx",
+          "why": "负数不能取实对数。"
+        },
+        {
+          "wrong": "认为无解",
+          "why": "x<0区间有解，用ln|x|代换即可。"
+        }
+      ],
+      "pet": "x>0用t=lnx；x<0用t=ln|x|或x=−e^t，别写ln负号。",
+      "check": "独立验证：x<0时y=x与y=1/x均满足x²y″+xy′−y=0，说明x<0确有解，用ln|x|可得到，第一项正确。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §7.9 欧拉方程中x的符号讨论（PDF p.363–364 / 书页346–347）",
+        "solutionRef": "教材x=e^t代换的适用范围",
+        "solutionMode": "依据教材方法独立辨析并代回验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N11",
+      "category": "综合应用",
+      "level": "L3",
+      "skill": "euler-infer-coeff-from-solutions",
+      "requires": [
+        "N01",
+        "N04"
+      ],
+      "type": "number",
+      "stem": "x>0时，y₁=x²与y₂=x²ln x都是微分方程 x²y″+a x y′+b y=0 的解，求a+b。",
+      "options": [],
+      "answer": "1",
+      "hints": [
+        "两个解对应特征方程r²+(a−1)r+b=0有二重根r=2。",
+        "由(r−2)²=r²−4r+4展开对比系数：a−1=−4，b=4。"
+      ],
+      "solution": [
+        "y₁=x²、y₂=x²lnx说明特征方程有二重根r=2。",
+        "特征方程r²+(a−1)r+b=(r−2)²=r²−4r+4。",
+        "a−1=−4⇒a=−3；b=4；a+b=1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "−1",
+          "why": "只算a或符号错；a=−3,b=4，和为1。"
+        },
+        {
+          "wrong": "7",
+          "why": "漏了−4；正确a+b=1。"
+        }
+      ],
+      "pet": "解x²、x²lnx说明二重根2：特征式(r−2)²=r²−4r+4，a=−3,b=4，和1。",
+      "check": "独立验证：a=−3,b=4，x²y″−3xy′+4y，y=x²代回(2−6+4)x²=0；y=x²lnx代回得ln项与常数项均为0，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §7.9 欧拉方程重根解的结构（PDF p.363–364 / 书页346–347）",
+        "solutionRef": "教材特征方程与幂函数解",
+        "solutionMode": "依据教材方法独立求解并代回验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N12",
+      "category": "易错辨析",
+      "level": "L3",
+      "skill": "euler-nonhom-xm-resonance-diagnosis",
+      "requires": [
+        "N01",
+        "N04"
+      ],
+      "type": "choice",
+      "stem": "x>0时，小苏解 x²y″−3x y′+3y=x³，设特解y*=Ax³，代入发现左边恒为0。他应如何修改？",
+      "options": [
+        {
+          "text": "这是与特征根r=3共振，改设y*=A x³ ln x，代入得2A x³=x³，A=1/2",
+          "why": "对：r=3是单特征根，右边x³对应共振，特解要乘lnx，求得A=1/2。"
+        },
+        {
+          "text": "改设y*=Ax²，代入得−A x²=x³无解",
+          "why": "错：x²对应的是特征根1相关的项，且幂次不匹配右边x³。"
+        },
+        {
+          "text": "改设y*=Ax⁴，A=1/7",
+          "why": "错：r=4不是特征根，但x⁴左边得7A x⁴，不能消去x³，幂次不对。"
+        },
+        {
+          "text": "方程无特解",
+          "why": "错：非齐次方程有特解，乘lnx可解。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "特征方程r²−4r+3=0的根是1,3，右边x³对应r=3。",
+        "共振时特解在x^r前乘lnx。"
+      ],
+      "solution": [
+        "特征方程r²+(−3−1)r+3=r²−4r+3=(r−1)(r−3)=0，r=3是单根。",
+        "右边x³对应共振，设y*=A x³lnx。",
+        "代入：x²y″−3xy′+3y=2A x³=x³⇒A=1/2，第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "设Ax³",
+          "why": "共振项被齐次部分消成0。"
+        },
+        {
+          "wrong": "A取1",
+          "why": "漏了系数2；2A=1，A=1/2。"
+        }
+      ],
+      "pet": "x³对应r=3是单根，特解Ax³lnx；左边得2A x³，A=1/2。",
+      "check": "独立验证：y=(1/2)x³lnx，y′=1/2(3x²lnx+x²)，y″=1/2(6xlnx+5x)；x²y″−3xy′+3y=1/2x³(6ln+5−9ln−3+3ln)=1/2x³×2=x³，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §7.9 欧拉方程非齐次项与共振（PDF p.363–364 / 书页346–347）",
+        "solutionRef": "教材欧拉方程待定系数法",
+        "solutionMode": "依据教材方法独立辨析并代回验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N13",
+      "category": "综合应用",
+      "level": "L3",
+      "skill": "euler-negative-domain-ivp",
+      "requires": [
+        "N01",
+        "N10"
+      ],
+      "type": "number",
+      "stem": "在x<0上，微分方程 x²y″+x y′−y=0 满足 y(−1)=1，y′(−1)=0，求 y(−2)。",
+      "options": [],
+      "answer": "5/4",
+      "hints": [
+        "x<0时解为y=C₁x+C₂x^{−1}；验证y=x和y=1/x都满足方程。",
+        "代入初值：−C₁−C₂=1，C₁−C₂=0，得C₁=C₂=−1/2。"
+      ],
+      "solution": [
+        "特征方程r(r−1)+r−1=r²−1=0，r=±1；x<0上通解y=C₁x+C₂x^{−1}。",
+        "由y(−1)=−C₁−C₂=1；y′=C₁−C₂x^{−2}，y′(−1)=C₁−C₂=0。",
+        "解得C₁=C₂=−1/2。",
+        "y(−2)=(−1/2)(−2)+(−1/2)/(−2)=1+1/4=5/4。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "3/4",
+          "why": "符号或除法错；y(−2)=1+1/4=5/4。"
+        },
+        {
+          "wrong": "−5/4",
+          "why": "符号错；C1=C2=−1/2在x=−2得5/4。"
+        }
+      ],
+      "pet": "x<0通解C1x+C2/x；初值得C1=C2=−1/2；y(−2)=1+1/4=5/4。",
+      "check": "独立验证：y=−x/2−1/(2x)；y(−1)=1/2+1/2=1；y′=−1/2+1/(2x²)，y′(−1)=−1/2+1/2=0；y″=−1/x³，x²y″+xy′−y=−1/x+(−x/2+1/(2x))−(−x/2−1/(2x))=0；y(−2)=1+1/4=5/4，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §7.9 欧拉方程x<0区间初值问题（PDF p.363–364 / 书页346–347）",
+        "solutionRef": "教材欧拉方程求解",
+        "solutionMode": "依据教材方法独立求解并代回验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N14",
+      "category": "综合应用",
+      "level": "L4",
+      "skill": "euler-nonhom-resonance-coeff",
+      "requires": [
+        "N01",
+        "N12"
+      ],
+      "type": "number",
+      "stem": "x>0时，微分方程 x²y″−2y=x² 有特解 y*=A x² ln x，求 A。",
+      "options": [],
+      "answer": "1/3",
+      "hints": [
+        "y*=Ax²lnx，y*′=A(2xlnx+x)，y*″=A(2lnx+3)。",
+        "代入x²y″−2y，lnx项抵消，只剩3A x²。"
+      ],
+      "solution": [
+        "y*=A x²lnx；y*′=A(2xlnx+x)，y*″=A(2lnx+3)。",
+        "x²y*″−2y*=A x²(2lnx+3)−2A x²lnx=3A x²。",
+        "3A=1⇒A=1/3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/2",
+          "why": "漏了常数3中的一项；结果为3A=1，A=1/3。"
+        },
+        {
+          "wrong": "1",
+          "why": "漏除3；A=1/3。"
+        }
+      ],
+      "pet": "设Ax²lnx，代入x²y″−2y=3A x²，3A=1，A=1/3。",
+      "check": "独立验证：y=(1/3)x²lnx；y′=1/3(2xlnx+x)，y″=1/3(2lnx+3)；x²y″−2y=1/3x²(2lnx+3)−2/3x²lnx=x²，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §7.9 欧拉方程共振特解（PDF p.363–364 / 书页346–347）",
+        "solutionRef": "教材欧拉方程待定系数法",
+        "solutionMode": "依据教材方法独立求解并代回验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N15",
+      "category": "概念辨析",
+      "level": "L1",
+      "skill": "euler-roots-cases",
+      "requires": [
+        "N01",
+        "N07"
+      ],
+      "type": "choice",
+      "stem": "关于x>0上欧拉方程 x²y″+a x y′+b y=0 的幂函数解法和特征方程，下列说法正确的是哪一项？",
+      "options": [
+        {
+          "text": "特征方程r(r−1)+ar+b=0可能有两个不等实根、重根或共轭复根；重根r时第二个解为x^r ln x",
+          "why": "对：欧拉方程经x=e^t化为常系数方程，特征根三种情形与常系数一致，重根补x^rlnx。"
+        },
+        {
+          "text": "特征方程一定有两个不同实根",
+          "why": "错：可能有重根或共轭复根，例如x²y″−xy′+y=0有二重根r=1。"
+        },
+        {
+          "text": "特征方程有重根时，两个解都写x^r，不用处理",
+          "why": "错：重根时x^r与自身线性相关，第二个解需乘lnx才线性无关。"
+        },
+        {
+          "text": "特征根为0时x⁰=1不能作为解，要直接舍去",
+          "why": "错：r=0对应解x⁰=1，是合法的非零解，不能舍去。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "欧拉方程经x=e^t化为常系数线性方程，根的情形也相同。",
+        "重根要在x^r前乘lnx，复根用x^αcos(βlnx)、x^αsin(βlnx)。"
+      ],
+      "solution": [
+        "令y=x^r得r(r−1)+ar+b=0，即r²+(a−1)r+b=0。",
+        "二次特征方程可能有两不同实根、重根或共轭复根。",
+        "重根r时第二解为x^rlnx；第一项完整正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "认为一定两不同实根",
+          "why": "判别式可为零或负。"
+        },
+        {
+          "wrong": "重根不处理",
+          "why": "需补x^rlnx。"
+        }
+      ],
+      "pet": "欧拉特征根三种情况：两不同实根、重根补x^rlnx、共轭复根配三角lnx。",
+      "check": "独立验证：x²y″−xy′+y=0特征(r−1)²=0重根1，解x与xlnx；第一项正确。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §7.9 欧拉方程特征根的三种情形（PDF p.363–364 / 书页346–347）",
+        "solutionRef": "教材欧拉方程求解",
+        "solutionMode": "依据教材方法独立辨析并验证",
+        "verified": true
+      }
+    }
+  ]
+}

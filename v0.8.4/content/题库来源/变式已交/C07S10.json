@@ -1,0 +1,1363 @@
+{
+  "sectionId": "7.10",
+  "methods": [
+    {
+      "id": "M01",
+      "skill": "linear-system-triangular-substitution",
+      "source": "先解三角系统的第二个方程，再代入第一个方程确定积分常数。",
+      "boundary": "a≠c，参数为有理数。"
+    },
+    {
+      "id": "M02",
+      "skill": "linear-system-elimination-distinct-roots",
+      "source": "消去一个未知函数化为二阶常系数方程，并由初值确定指数解系数。",
+      "boundary": "r₁≠r₂。"
+    },
+    {
+      "id": "M03",
+      "skill": "linear-system-elimination-double-root",
+      "source": "消元后识别二重根，利用初值确定带 t 因子的指数解系数。",
+      "boundary": "r>0。"
+    },
+    {
+      "id": "M04",
+      "skill": "linear-system-elimination-complex-roots",
+      "source": "消元后识别共轭复根，利用初值确定衰减或增长振荡解的正弦系数。",
+      "boundary": "h 为整数，k>1。"
+    },
+    {
+      "id": "M05",
+      "skill": "linear-system-constant-particular-solution",
+      "source": "对含常数输入项的常系数系统求常数特解并解二元线性方程组。",
+      "boundary": "ae−bd≠0。"
+    },
+    {
+      "id": "M06",
+      "skill": "linear-system-initial-second-derivative",
+      "source": "直接由方程组连续求导，计算初值点的二阶导数。",
+      "boundary": "参数为有理数。"
+    }
+  ],
+  "variants": [
+    {
+      "id": "7.10:M01:V01",
+      "parentId": "M01",
+      "slot": 1,
+      "params": {
+        "a": 1,
+        "b": 2,
+        "c": 3,
+        "u": 4,
+        "v": 5
+      },
+      "skill": "linear-system-triangular-substitution",
+      "type": "number",
+      "stem": "方程组 x′=(1)x+(2)y，y′=(3)y 的通解可写为 y=C₂e^(3t)、x=C₁e^(1t)+[2C₂/(3−1)]e^(3t)。若 x(0)=4、y(0)=5，求 C₁。",
+      "options": [],
+      "answer": "-1",
+      "hints": [
+        "由 y(0)=v 得 C₂=v。",
+        "代入 x(0)=u，得 C₁+bv/(c−a)=u。"
+      ],
+      "solution": [
+        "C₂=v，C₁=u−bv/(c−a)。",
+        "C₁=-1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "9",
+          "why": "把 C₁=u−bv/(c−a) 中的减号写成加号。"
+        },
+        {
+          "wrong": "3/2",
+          "why": "把分母 c−a 误写成 c+a。"
+        }
+      ],
+      "pet": "三角系统先解结构简单的方程，再代入另一方程，注意两个积分常数要由初值配齐。",
+      "check": "独立验算：C₁+bv/(c−a)=4=4。"
+    },
+    {
+      "id": "7.10:M01:V02",
+      "parentId": "M01",
+      "slot": 2,
+      "params": {
+        "a": 2,
+        "b": 3,
+        "c": 1,
+        "u": 2,
+        "v": 4
+      },
+      "skill": "linear-system-triangular-substitution",
+      "type": "number",
+      "stem": "方程组 x′=(2)x+(3)y，y′=(1)y 的通解可写为 y=C₂e^(1t)、x=C₁e^(2t)+[3C₂/(1−2)]e^(1t)。若 x(0)=2、y(0)=4，求 C₁。",
+      "options": [],
+      "answer": "14",
+      "hints": [
+        "由 y(0)=v 得 C₂=v。",
+        "代入 x(0)=u，得 C₁+bv/(c−a)=u。"
+      ],
+      "solution": [
+        "C₂=v，C₁=u−bv/(c−a)。",
+        "C₁=14。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-10",
+          "why": "把 C₁=u−bv/(c−a) 中的减号写成加号。"
+        },
+        {
+          "wrong": "-2",
+          "why": "把分母 c−a 误写成 c+a。"
+        }
+      ],
+      "pet": "三角系统先解结构简单的方程，再代入另一方程，注意两个积分常数要由初值配齐。",
+      "check": "独立验算：C₁+bv/(c−a)=2=2。"
+    },
+    {
+      "id": "7.10:M01:V03",
+      "parentId": "M01",
+      "slot": 3,
+      "params": {
+        "a": 1,
+        "b": 4,
+        "c": 4,
+        "u": 3,
+        "v": 2
+      },
+      "skill": "linear-system-triangular-substitution",
+      "type": "number",
+      "stem": "方程组 x′=(1)x+(4)y，y′=(4)y 的通解可写为 y=C₂e^(4t)、x=C₁e^(1t)+[4C₂/(4−1)]e^(4t)。若 x(0)=3、y(0)=2，求 C₁。",
+      "options": [],
+      "answer": "1/3",
+      "hints": [
+        "由 y(0)=v 得 C₂=v。",
+        "代入 x(0)=u，得 C₁+bv/(c−a)=u。"
+      ],
+      "solution": [
+        "C₂=v，C₁=u−bv/(c−a)。",
+        "C₁=1/3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "17/3",
+          "why": "把 C₁=u−bv/(c−a) 中的减号写成加号。"
+        },
+        {
+          "wrong": "7/5",
+          "why": "把分母 c−a 误写成 c+a。"
+        }
+      ],
+      "pet": "三角系统先解结构简单的方程，再代入另一方程，注意两个积分常数要由初值配齐。",
+      "check": "独立验算：C₁+bv/(c−a)=3=3。"
+    },
+    {
+      "id": "7.10:M01:V04",
+      "parentId": "M01",
+      "slot": 4,
+      "params": {
+        "a": 3,
+        "b": 2,
+        "c": 2,
+        "u": 5,
+        "v": 1
+      },
+      "skill": "linear-system-triangular-substitution",
+      "type": "number",
+      "stem": "方程组 x′=(3)x+(2)y，y′=(2)y 的通解可写为 y=C₂e^(2t)、x=C₁e^(3t)+[2C₂/(2−3)]e^(2t)。若 x(0)=5、y(0)=1，求 C₁。",
+      "options": [],
+      "answer": "7",
+      "hints": [
+        "由 y(0)=v 得 C₂=v。",
+        "代入 x(0)=u，得 C₁+bv/(c−a)=u。"
+      ],
+      "solution": [
+        "C₂=v，C₁=u−bv/(c−a)。",
+        "C₁=7。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "3",
+          "why": "把 C₁=u−bv/(c−a) 中的减号写成加号。"
+        },
+        {
+          "wrong": "23/5",
+          "why": "把分母 c−a 误写成 c+a。"
+        }
+      ],
+      "pet": "三角系统先解结构简单的方程，再代入另一方程，注意两个积分常数要由初值配齐。",
+      "check": "独立验算：C₁+bv/(c−a)=5=5。"
+    },
+    {
+      "id": "7.10:M01:V05",
+      "parentId": "M01",
+      "slot": 5,
+      "params": {
+        "a": 2,
+        "b": 5,
+        "c": 5,
+        "u": 1,
+        "v": 3
+      },
+      "skill": "linear-system-triangular-substitution",
+      "type": "number",
+      "stem": "方程组 x′=(2)x+(5)y，y′=(5)y 的通解可写为 y=C₂e^(5t)、x=C₁e^(2t)+[5C₂/(5−2)]e^(5t)。若 x(0)=1、y(0)=3，求 C₁。",
+      "options": [],
+      "answer": "-4",
+      "hints": [
+        "由 y(0)=v 得 C₂=v。",
+        "代入 x(0)=u，得 C₁+bv/(c−a)=u。"
+      ],
+      "solution": [
+        "C₂=v，C₁=u−bv/(c−a)。",
+        "C₁=-4。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "6",
+          "why": "把 C₁=u−bv/(c−a) 中的减号写成加号。"
+        },
+        {
+          "wrong": "-8/7",
+          "why": "把分母 c−a 误写成 c+a。"
+        }
+      ],
+      "pet": "三角系统先解结构简单的方程，再代入另一方程，注意两个积分常数要由初值配齐。",
+      "check": "独立验算：C₁+bv/(c−a)=1=1。"
+    },
+    {
+      "id": "7.10:M01:V06",
+      "parentId": "M01",
+      "slot": 6,
+      "params": {
+        "a": 4,
+        "b": 3,
+        "c": 1,
+        "u": 2,
+        "v": 5
+      },
+      "skill": "linear-system-triangular-substitution",
+      "type": "number",
+      "stem": "方程组 x′=(4)x+(3)y，y′=(1)y 的通解可写为 y=C₂e^(1t)、x=C₁e^(4t)+[3C₂/(1−4)]e^(1t)。若 x(0)=2、y(0)=5，求 C₁。",
+      "options": [],
+      "answer": "7",
+      "hints": [
+        "由 y(0)=v 得 C₂=v。",
+        "代入 x(0)=u，得 C₁+bv/(c−a)=u。"
+      ],
+      "solution": [
+        "C₂=v，C₁=u−bv/(c−a)。",
+        "C₁=7。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-3",
+          "why": "把 C₁=u−bv/(c−a) 中的减号写成加号。"
+        },
+        {
+          "wrong": "-1",
+          "why": "把分母 c−a 误写成 c+a。"
+        }
+      ],
+      "pet": "三角系统先解结构简单的方程，再代入另一方程，注意两个积分常数要由初值配齐。",
+      "check": "独立验算：C₁+bv/(c−a)=2=2。"
+    },
+    {
+      "id": "7.10:M02:V01",
+      "parentId": "M02",
+      "slot": 1,
+      "params": {
+        "r1": 1,
+        "r2": 2,
+        "u": 3,
+        "v": 4
+      },
+      "skill": "linear-system-elimination-distinct-roots",
+      "type": "number",
+      "stem": "方程组 x′=(2)y，y′=−x+(3)y 消元后得 x″−(3)x′+(2)x=0，其通解为 x=C₁e^(1t)+C₂e^(2t)。若 x(0)=3、x′(0)=4，求 C₂。",
+      "options": [],
+      "answer": "1",
+      "hints": [
+        "由 x(0)=u 得 C₁+C₂=u。",
+        "由 x′(0)=v 得 r₁C₁+r₂C₂=v，联立求 C₂。"
+      ],
+      "solution": [
+        "C₂=(r₁u−v)/(r₁−r₂)。",
+        "C₂=1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-1",
+          "why": "把 C₂ 的分子符号写反。"
+        },
+        {
+          "wrong": "-2",
+          "why": "联立时把 r₁、r₂ 的位置写反。"
+        }
+      ],
+      "pet": "消元得到二阶方程后，原系统的两个初值仍对应 x(0) 与 x′(0)，不要遗漏导数初值。",
+      "check": "独立验算：C₁=u−C₂，代入 r₁C₁+r₂C₂=v 得 C₂=1。"
+    },
+    {
+      "id": "7.10:M02:V02",
+      "parentId": "M02",
+      "slot": 2,
+      "params": {
+        "r1": 2,
+        "r2": 1,
+        "u": 1,
+        "v": 4
+      },
+      "skill": "linear-system-elimination-distinct-roots",
+      "type": "number",
+      "stem": "方程组 x′=(2)y，y′=−x+(3)y 消元后得 x″−(3)x′+(2)x=0，其通解为 x=C₁e^(2t)+C₂e^(1t)。若 x(0)=1、x′(0)=4，求 C₂。",
+      "options": [],
+      "answer": "-2",
+      "hints": [
+        "由 x(0)=u 得 C₁+C₂=u。",
+        "由 x′(0)=v 得 r₁C₁+r₂C₂=v，联立求 C₂。"
+      ],
+      "solution": [
+        "C₂=(r₁u−v)/(r₁−r₂)。",
+        "C₂=-2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "2",
+          "why": "把 C₂ 的分子符号写反。"
+        },
+        {
+          "wrong": "-3",
+          "why": "联立时把 r₁、r₂ 的位置写反。"
+        }
+      ],
+      "pet": "消元得到二阶方程后，原系统的两个初值仍对应 x(0) 与 x′(0)，不要遗漏导数初值。",
+      "check": "独立验算：C₁=u−C₂，代入 r₁C₁+r₂C₂=v 得 C₂=-2。"
+    },
+    {
+      "id": "7.10:M02:V03",
+      "parentId": "M02",
+      "slot": 3,
+      "params": {
+        "r1": 1,
+        "r2": 3,
+        "u": 2,
+        "v": 5
+      },
+      "skill": "linear-system-elimination-distinct-roots",
+      "type": "number",
+      "stem": "方程组 x′=(3)y，y′=−x+(4)y 消元后得 x″−(4)x′+(3)x=0，其通解为 x=C₁e^(1t)+C₂e^(3t)。若 x(0)=2、x′(0)=5，求 C₂。",
+      "options": [],
+      "answer": "3/2",
+      "hints": [
+        "由 x(0)=u 得 C₁+C₂=u。",
+        "由 x′(0)=v 得 r₁C₁+r₂C₂=v，联立求 C₂。"
+      ],
+      "solution": [
+        "C₂=(r₁u−v)/(r₁−r₂)。",
+        "C₂=3/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-3/2",
+          "why": "把 C₂ 的分子符号写反。"
+        },
+        {
+          "wrong": "-1/2",
+          "why": "联立时把 r₁、r₂ 的位置写反。"
+        }
+      ],
+      "pet": "消元得到二阶方程后，原系统的两个初值仍对应 x(0) 与 x′(0)，不要遗漏导数初值。",
+      "check": "独立验算：C₁=u−C₂，代入 r₁C₁+r₂C₂=v 得 C₂=3/2。"
+    },
+    {
+      "id": "7.10:M02:V04",
+      "parentId": "M02",
+      "slot": 4,
+      "params": {
+        "r1": 3,
+        "r2": 1,
+        "u": 2,
+        "v": 7
+      },
+      "skill": "linear-system-elimination-distinct-roots",
+      "type": "number",
+      "stem": "方程组 x′=(3)y，y′=−x+(4)y 消元后得 x″−(4)x′+(3)x=0，其通解为 x=C₁e^(3t)+C₂e^(1t)。若 x(0)=2、x′(0)=7，求 C₂。",
+      "options": [],
+      "answer": "-1/2",
+      "hints": [
+        "由 x(0)=u 得 C₁+C₂=u。",
+        "由 x′(0)=v 得 r₁C₁+r₂C₂=v，联立求 C₂。"
+      ],
+      "solution": [
+        "C₂=(r₁u−v)/(r₁−r₂)。",
+        "C₂=-1/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/2",
+          "why": "把 C₂ 的分子符号写反。"
+        },
+        {
+          "wrong": "-5/2",
+          "why": "联立时把 r₁、r₂ 的位置写反。"
+        }
+      ],
+      "pet": "消元得到二阶方程后，原系统的两个初值仍对应 x(0) 与 x′(0)，不要遗漏导数初值。",
+      "check": "独立验算：C₁=u−C₂，代入 r₁C₁+r₂C₂=v 得 C₂=-1/2。"
+    },
+    {
+      "id": "7.10:M02:V05",
+      "parentId": "M02",
+      "slot": 5,
+      "params": {
+        "r1": 2,
+        "r2": 4,
+        "u": 3,
+        "v": 7
+      },
+      "skill": "linear-system-elimination-distinct-roots",
+      "type": "number",
+      "stem": "方程组 x′=(8)y，y′=−x+(6)y 消元后得 x″−(6)x′+(8)x=0，其通解为 x=C₁e^(2t)+C₂e^(4t)。若 x(0)=3、x′(0)=7，求 C₂。",
+      "options": [],
+      "answer": "1/2",
+      "hints": [
+        "由 x(0)=u 得 C₁+C₂=u。",
+        "由 x′(0)=v 得 r₁C₁+r₂C₂=v，联立求 C₂。"
+      ],
+      "solution": [
+        "C₂=(r₁u−v)/(r₁−r₂)。",
+        "C₂=1/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-1/2",
+          "why": "把 C₂ 的分子符号写反。"
+        },
+        {
+          "wrong": "-5/2",
+          "why": "联立时把 r₁、r₂ 的位置写反。"
+        }
+      ],
+      "pet": "消元得到二阶方程后，原系统的两个初值仍对应 x(0) 与 x′(0)，不要遗漏导数初值。",
+      "check": "独立验算：C₁=u−C₂，代入 r₁C₁+r₂C₂=v 得 C₂=1/2。"
+    },
+    {
+      "id": "7.10:M02:V06",
+      "parentId": "M02",
+      "slot": 6,
+      "params": {
+        "r1": 4,
+        "r2": 2,
+        "u": 1,
+        "v": 6
+      },
+      "skill": "linear-system-elimination-distinct-roots",
+      "type": "number",
+      "stem": "方程组 x′=(8)y，y′=−x+(6)y 消元后得 x″−(6)x′+(8)x=0，其通解为 x=C₁e^(4t)+C₂e^(2t)。若 x(0)=1、x′(0)=6，求 C₂。",
+      "options": [],
+      "answer": "-1",
+      "hints": [
+        "由 x(0)=u 得 C₁+C₂=u。",
+        "由 x′(0)=v 得 r₁C₁+r₂C₂=v，联立求 C₂。"
+      ],
+      "solution": [
+        "C₂=(r₁u−v)/(r₁−r₂)。",
+        "C₂=-1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1",
+          "why": "把 C₂ 的分子符号写反。"
+        },
+        {
+          "wrong": "-2",
+          "why": "联立时把 r₁、r₂ 的位置写反。"
+        }
+      ],
+      "pet": "消元得到二阶方程后，原系统的两个初值仍对应 x(0) 与 x′(0)，不要遗漏导数初值。",
+      "check": "独立验算：C₁=u−C₂，代入 r₁C₁+r₂C₂=v 得 C₂=-1。"
+    },
+    {
+      "id": "7.10:M03:V01",
+      "parentId": "M03",
+      "slot": 1,
+      "params": {
+        "r": 1,
+        "u": 2,
+        "v": 5
+      },
+      "skill": "linear-system-elimination-double-root",
+      "type": "number",
+      "stem": "方程组 x′=(1)y，y′=x+(2)y 消元后得 x″−(2)x′+(1)x=0，其通解为 x=(C₁+C₂t)e^(1t)。若 x(0)=2、x′(0)=5，求 C₂。",
+      "options": [],
+      "answer": "3",
+      "hints": [
+        "由 x(0)=u 得 C₁=u。",
+        "求导并由 x′(0)=v 得 rC₁+C₂=v。"
+      ],
+      "solution": [
+        "C₁=u，C₂=v−ru。",
+        "C₂=3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "7",
+          "why": "把 C₂=v−ru 中的减号写成加号。"
+        },
+        {
+          "wrong": "5",
+          "why": "求 C₂ 时漏掉了 rC₁ 项。"
+        }
+      ],
+      "pet": "消元后出现二重根时，通解中要保留 `te^(rt)` 项，它对应原系统的广义特征向量结构。",
+      "check": "独立验算：x′(0)=rC₁+C₂=2+3=5。"
+    },
+    {
+      "id": "7.10:M03:V02",
+      "parentId": "M03",
+      "slot": 2,
+      "params": {
+        "r": 2,
+        "u": 1,
+        "v": 6
+      },
+      "skill": "linear-system-elimination-double-root",
+      "type": "number",
+      "stem": "方程组 x′=(4)y，y′=x+(4)y 消元后得 x″−(4)x′+(4)x=0，其通解为 x=(C₁+C₂t)e^(2t)。若 x(0)=1、x′(0)=6，求 C₂。",
+      "options": [],
+      "answer": "4",
+      "hints": [
+        "由 x(0)=u 得 C₁=u。",
+        "求导并由 x′(0)=v 得 rC₁+C₂=v。"
+      ],
+      "solution": [
+        "C₁=u，C₂=v−ru。",
+        "C₂=4。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "8",
+          "why": "把 C₂=v−ru 中的减号写成加号。"
+        },
+        {
+          "wrong": "6",
+          "why": "求 C₂ 时漏掉了 rC₁ 项。"
+        }
+      ],
+      "pet": "消元后出现二重根时，通解中要保留 `te^(rt)` 项，它对应原系统的广义特征向量结构。",
+      "check": "独立验算：x′(0)=rC₁+C₂=2+4=6。"
+    },
+    {
+      "id": "7.10:M03:V03",
+      "parentId": "M03",
+      "slot": 3,
+      "params": {
+        "r": 1,
+        "u": 3,
+        "v": 8
+      },
+      "skill": "linear-system-elimination-double-root",
+      "type": "number",
+      "stem": "方程组 x′=(1)y，y′=x+(2)y 消元后得 x″−(2)x′+(1)x=0，其通解为 x=(C₁+C₂t)e^(1t)。若 x(0)=3、x′(0)=8，求 C₂。",
+      "options": [],
+      "answer": "5",
+      "hints": [
+        "由 x(0)=u 得 C₁=u。",
+        "求导并由 x′(0)=v 得 rC₁+C₂=v。"
+      ],
+      "solution": [
+        "C₁=u，C₂=v−ru。",
+        "C₂=5。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "11",
+          "why": "把 C₂=v−ru 中的减号写成加号。"
+        },
+        {
+          "wrong": "8",
+          "why": "求 C₂ 时漏掉了 rC₁ 项。"
+        }
+      ],
+      "pet": "消元后出现二重根时，通解中要保留 `te^(rt)` 项，它对应原系统的广义特征向量结构。",
+      "check": "独立验算：x′(0)=rC₁+C₂=3+5=8。"
+    },
+    {
+      "id": "7.10:M03:V04",
+      "parentId": "M03",
+      "slot": 4,
+      "params": {
+        "r": 3,
+        "u": 2,
+        "v": 12
+      },
+      "skill": "linear-system-elimination-double-root",
+      "type": "number",
+      "stem": "方程组 x′=(9)y，y′=x+(6)y 消元后得 x″−(6)x′+(9)x=0，其通解为 x=(C₁+C₂t)e^(3t)。若 x(0)=2、x′(0)=12，求 C₂。",
+      "options": [],
+      "answer": "6",
+      "hints": [
+        "由 x(0)=u 得 C₁=u。",
+        "求导并由 x′(0)=v 得 rC₁+C₂=v。"
+      ],
+      "solution": [
+        "C₁=u，C₂=v−ru。",
+        "C₂=6。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "18",
+          "why": "把 C₂=v−ru 中的减号写成加号。"
+        },
+        {
+          "wrong": "12",
+          "why": "求 C₂ 时漏掉了 rC₁ 项。"
+        }
+      ],
+      "pet": "消元后出现二重根时，通解中要保留 `te^(rt)` 项，它对应原系统的广义特征向量结构。",
+      "check": "独立验算：x′(0)=rC₁+C₂=6+6=12。"
+    },
+    {
+      "id": "7.10:M03:V05",
+      "parentId": "M03",
+      "slot": 5,
+      "params": {
+        "r": 2,
+        "u": 3,
+        "v": 13
+      },
+      "skill": "linear-system-elimination-double-root",
+      "type": "number",
+      "stem": "方程组 x′=(4)y，y′=x+(4)y 消元后得 x″−(4)x′+(4)x=0，其通解为 x=(C₁+C₂t)e^(2t)。若 x(0)=3、x′(0)=13，求 C₂。",
+      "options": [],
+      "answer": "7",
+      "hints": [
+        "由 x(0)=u 得 C₁=u。",
+        "求导并由 x′(0)=v 得 rC₁+C₂=v。"
+      ],
+      "solution": [
+        "C₁=u，C₂=v−ru。",
+        "C₂=7。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "19",
+          "why": "把 C₂=v−ru 中的减号写成加号。"
+        },
+        {
+          "wrong": "13",
+          "why": "求 C₂ 时漏掉了 rC₁ 项。"
+        }
+      ],
+      "pet": "消元后出现二重根时，通解中要保留 `te^(rt)` 项，它对应原系统的广义特征向量结构。",
+      "check": "独立验算：x′(0)=rC₁+C₂=6+7=13。"
+    },
+    {
+      "id": "7.10:M03:V06",
+      "parentId": "M03",
+      "slot": 6,
+      "params": {
+        "r": 4,
+        "u": 1,
+        "v": 12
+      },
+      "skill": "linear-system-elimination-double-root",
+      "type": "number",
+      "stem": "方程组 x′=(16)y，y′=x+(8)y 消元后得 x″−(8)x′+(16)x=0，其通解为 x=(C₁+C₂t)e^(4t)。若 x(0)=1、x′(0)=12，求 C₂。",
+      "options": [],
+      "answer": "8",
+      "hints": [
+        "由 x(0)=u 得 C₁=u。",
+        "求导并由 x′(0)=v 得 rC₁+C₂=v。"
+      ],
+      "solution": [
+        "C₁=u，C₂=v−ru。",
+        "C₂=8。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "16",
+          "why": "把 C₂=v−ru 中的减号写成加号。"
+        },
+        {
+          "wrong": "12",
+          "why": "求 C₂ 时漏掉了 rC₁ 项。"
+        }
+      ],
+      "pet": "消元后出现二重根时，通解中要保留 `te^(rt)` 项，它对应原系统的广义特征向量结构。",
+      "check": "独立验算：x′(0)=rC₁+C₂=4+8=12。"
+    },
+    {
+      "id": "7.10:M04:V01",
+      "parentId": "M04",
+      "slot": 1,
+      "params": {
+        "h": 1,
+        "k": 2,
+        "u": 3,
+        "v": 4
+      },
+      "skill": "linear-system-elimination-complex-roots",
+      "type": "number",
+      "stem": "方程组 x′=(5)y，y′=−x+(2)y 消元后得 x″−(2)x′+(5)x=0，其通解为 x=e^(1t)[C₁cos(2t)+C₂sin(2t)]。若 x(0)=3、x′(0)=5·4，求 C₂。",
+      "options": [],
+      "answer": "17/2",
+      "hints": [
+        "由 x(0)=u 得 C₁=u。",
+        "求导并在 t=0 代入，得 hu+kC₂=av。"
+      ],
+      "solution": [
+        "C₂=(av−hu)/k。",
+        "C₂=17/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "23/2",
+          "why": "把 hu+kC₂=av 移项时把 hu 的符号写反。"
+        },
+        {
+          "wrong": "34",
+          "why": "把 C₂=(av−hu)/k 误写成 C₂=(av−hu)k。"
+        }
+      ],
+      "pet": "复根 h±ik 对应 `e^(ht)` 乘正弦余弦组合，初值导数用于确定正弦系数。",
+      "check": "独立验算：hu+kC₂=3+17=20。"
+    },
+    {
+      "id": "7.10:M04:V02",
+      "parentId": "M04",
+      "slot": 2,
+      "params": {
+        "h": 2,
+        "k": 3,
+        "u": 1,
+        "v": 5
+      },
+      "skill": "linear-system-elimination-complex-roots",
+      "type": "number",
+      "stem": "方程组 x′=(13)y，y′=−x+(4)y 消元后得 x″−(4)x′+(13)x=0，其通解为 x=e^(2t)[C₁cos(3t)+C₂sin(3t)]。若 x(0)=1、x′(0)=13·5，求 C₂。",
+      "options": [],
+      "answer": "21",
+      "hints": [
+        "由 x(0)=u 得 C₁=u。",
+        "求导并在 t=0 代入，得 hu+kC₂=av。"
+      ],
+      "solution": [
+        "C₂=(av−hu)/k。",
+        "C₂=21。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "67/3",
+          "why": "把 hu+kC₂=av 移项时把 hu 的符号写反。"
+        },
+        {
+          "wrong": "189",
+          "why": "把 C₂=(av−hu)/k 误写成 C₂=(av−hu)k。"
+        }
+      ],
+      "pet": "复根 h±ik 对应 `e^(ht)` 乘正弦余弦组合，初值导数用于确定正弦系数。",
+      "check": "独立验算：hu+kC₂=2+63=65。"
+    },
+    {
+      "id": "7.10:M04:V03",
+      "parentId": "M04",
+      "slot": 3,
+      "params": {
+        "h": 1,
+        "k": 4,
+        "u": 2,
+        "v": 6
+      },
+      "skill": "linear-system-elimination-complex-roots",
+      "type": "number",
+      "stem": "方程组 x′=(17)y，y′=−x+(2)y 消元后得 x″−(2)x′+(17)x=0，其通解为 x=e^(1t)[C₁cos(4t)+C₂sin(4t)]。若 x(0)=2、x′(0)=17·6，求 C₂。",
+      "options": [],
+      "answer": "25",
+      "hints": [
+        "由 x(0)=u 得 C₁=u。",
+        "求导并在 t=0 代入，得 hu+kC₂=av。"
+      ],
+      "solution": [
+        "C₂=(av−hu)/k。",
+        "C₂=25。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "26",
+          "why": "把 hu+kC₂=av 移项时把 hu 的符号写反。"
+        },
+        {
+          "wrong": "400",
+          "why": "把 C₂=(av−hu)/k 误写成 C₂=(av−hu)k。"
+        }
+      ],
+      "pet": "复根 h±ik 对应 `e^(ht)` 乘正弦余弦组合，初值导数用于确定正弦系数。",
+      "check": "独立验算：hu+kC₂=2+100=102。"
+    },
+    {
+      "id": "7.10:M04:V04",
+      "parentId": "M04",
+      "slot": 4,
+      "params": {
+        "h": 3,
+        "k": 2,
+        "u": 2,
+        "v": 7
+      },
+      "skill": "linear-system-elimination-complex-roots",
+      "type": "number",
+      "stem": "方程组 x′=(13)y，y′=−x+(6)y 消元后得 x″−(6)x′+(13)x=0，其通解为 x=e^(3t)[C₁cos(2t)+C₂sin(2t)]。若 x(0)=2、x′(0)=13·7，求 C₂。",
+      "options": [],
+      "answer": "85/2",
+      "hints": [
+        "由 x(0)=u 得 C₁=u。",
+        "求导并在 t=0 代入，得 hu+kC₂=av。"
+      ],
+      "solution": [
+        "C₂=(av−hu)/k。",
+        "C₂=85/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "97/2",
+          "why": "把 hu+kC₂=av 移项时把 hu 的符号写反。"
+        },
+        {
+          "wrong": "170",
+          "why": "把 C₂=(av−hu)/k 误写成 C₂=(av−hu)k。"
+        }
+      ],
+      "pet": "复根 h±ik 对应 `e^(ht)` 乘正弦余弦组合，初值导数用于确定正弦系数。",
+      "check": "独立验算：hu+kC₂=6+85=91。"
+    },
+    {
+      "id": "7.10:M04:V05",
+      "parentId": "M04",
+      "slot": 5,
+      "params": {
+        "h": 2,
+        "k": 5,
+        "u": 3,
+        "v": 8
+      },
+      "skill": "linear-system-elimination-complex-roots",
+      "type": "number",
+      "stem": "方程组 x′=(29)y，y′=−x+(4)y 消元后得 x″−(4)x′+(29)x=0，其通解为 x=e^(2t)[C₁cos(5t)+C₂sin(5t)]。若 x(0)=3、x′(0)=29·8，求 C₂。",
+      "options": [],
+      "answer": "226/5",
+      "hints": [
+        "由 x(0)=u 得 C₁=u。",
+        "求导并在 t=0 代入，得 hu+kC₂=av。"
+      ],
+      "solution": [
+        "C₂=(av−hu)/k。",
+        "C₂=226/5。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "238/5",
+          "why": "把 hu+kC₂=av 移项时把 hu 的符号写反。"
+        },
+        {
+          "wrong": "1130",
+          "why": "把 C₂=(av−hu)/k 误写成 C₂=(av−hu)k。"
+        }
+      ],
+      "pet": "复根 h±ik 对应 `e^(ht)` 乘正弦余弦组合，初值导数用于确定正弦系数。",
+      "check": "独立验算：hu+kC₂=6+226=232。"
+    },
+    {
+      "id": "7.10:M04:V06",
+      "parentId": "M04",
+      "slot": 6,
+      "params": {
+        "h": 4,
+        "k": 3,
+        "u": 1,
+        "v": 9
+      },
+      "skill": "linear-system-elimination-complex-roots",
+      "type": "number",
+      "stem": "方程组 x′=(25)y，y′=−x+(8)y 消元后得 x″−(8)x′+(25)x=0，其通解为 x=e^(4t)[C₁cos(3t)+C₂sin(3t)]。若 x(0)=1、x′(0)=25·9，求 C₂。",
+      "options": [],
+      "answer": "221/3",
+      "hints": [
+        "由 x(0)=u 得 C₁=u。",
+        "求导并在 t=0 代入，得 hu+kC₂=av。"
+      ],
+      "solution": [
+        "C₂=(av−hu)/k。",
+        "C₂=221/3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "229/3",
+          "why": "把 hu+kC₂=av 移项时把 hu 的符号写反。"
+        },
+        {
+          "wrong": "663",
+          "why": "把 C₂=(av−hu)/k 误写成 C₂=(av−hu)k。"
+        }
+      ],
+      "pet": "复根 h±ik 对应 `e^(ht)` 乘正弦余弦组合，初值导数用于确定正弦系数。",
+      "check": "独立验算：hu+kC₂=4+221=225。"
+    },
+    {
+      "id": "7.10:M05:V01",
+      "parentId": "M05",
+      "slot": 1,
+      "params": {
+        "a": 2,
+        "b": 1,
+        "c": 3,
+        "d": 1,
+        "e": 4,
+        "f": 5
+      },
+      "skill": "linear-system-constant-particular-solution",
+      "type": "number",
+      "stem": "方程组 x′=(2)x+(1)y+(3)，y′=(1)x+(4)y+(5) 有常数特解 x=X、y=Y，求 X。",
+      "options": [],
+      "answer": "-1",
+      "hints": [
+        "常数特解使导数均为 0，得到 aX+bY=−c、dX+eY=−f。",
+        "用克拉默法则，X=(bf−ce)/(ae−bd)。"
+      ],
+      "solution": [
+        "X=(bf−ce)/(ae−bd)，Y=(cd−af)/(ae−bd)。",
+        "X=-1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1",
+          "why": "把 X 的分子整体符号写反。"
+        },
+        {
+          "wrong": "17/7",
+          "why": "把 bf−ce 误写成 bf+ce。"
+        }
+      ],
+      "pet": "含常数项的系统可先求常数特解，它对应平衡点；齐次解再叠加常数特解。",
+      "check": "独立验算：aX+bY=-3=-3，dX+eY=-5=-5。"
+    },
+    {
+      "id": "7.10:M05:V02",
+      "parentId": "M05",
+      "slot": 2,
+      "params": {
+        "a": 1,
+        "b": 2,
+        "c": 4,
+        "d": 3,
+        "e": 5,
+        "f": 6
+      },
+      "skill": "linear-system-constant-particular-solution",
+      "type": "number",
+      "stem": "方程组 x′=(1)x+(2)y+(4)，y′=(3)x+(5)y+(6) 有常数特解 x=X、y=Y，求 X。",
+      "options": [],
+      "answer": "8",
+      "hints": [
+        "常数特解使导数均为 0，得到 aX+bY=−c、dX+eY=−f。",
+        "用克拉默法则，X=(bf−ce)/(ae−bd)。"
+      ],
+      "solution": [
+        "X=(bf−ce)/(ae−bd)，Y=(cd−af)/(ae−bd)。",
+        "X=8。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-8",
+          "why": "把 X 的分子整体符号写反。"
+        },
+        {
+          "wrong": "-32",
+          "why": "把 bf−ce 误写成 bf+ce。"
+        }
+      ],
+      "pet": "含常数项的系统可先求常数特解，它对应平衡点；齐次解再叠加常数特解。",
+      "check": "独立验算：aX+bY=-4=-4，dX+eY=-6=-6。"
+    },
+    {
+      "id": "7.10:M05:V03",
+      "parentId": "M05",
+      "slot": 3,
+      "params": {
+        "a": 3,
+        "b": 1,
+        "c": 2,
+        "d": 2,
+        "e": 4,
+        "f": 7
+      },
+      "skill": "linear-system-constant-particular-solution",
+      "type": "number",
+      "stem": "方程组 x′=(3)x+(1)y+(2)，y′=(2)x+(4)y+(7) 有常数特解 x=X、y=Y，求 X。",
+      "options": [],
+      "answer": "-1/10",
+      "hints": [
+        "常数特解使导数均为 0，得到 aX+bY=−c、dX+eY=−f。",
+        "用克拉默法则，X=(bf−ce)/(ae−bd)。"
+      ],
+      "solution": [
+        "X=(bf−ce)/(ae−bd)，Y=(cd−af)/(ae−bd)。",
+        "X=-1/10。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/10",
+          "why": "把 X 的分子整体符号写反。"
+        },
+        {
+          "wrong": "3/2",
+          "why": "把 bf−ce 误写成 bf+ce。"
+        }
+      ],
+      "pet": "含常数项的系统可先求常数特解，它对应平衡点；齐次解再叠加常数特解。",
+      "check": "独立验算：aX+bY=-2=-2，dX+eY=-7=-7。"
+    },
+    {
+      "id": "7.10:M05:V04",
+      "parentId": "M05",
+      "slot": 4,
+      "params": {
+        "a": 2,
+        "b": 3,
+        "c": 5,
+        "d": 1,
+        "e": 3,
+        "f": 4
+      },
+      "skill": "linear-system-constant-particular-solution",
+      "type": "number",
+      "stem": "方程组 x′=(2)x+(3)y+(5)，y′=(1)x+(3)y+(4) 有常数特解 x=X、y=Y，求 X。",
+      "options": [],
+      "answer": "-1",
+      "hints": [
+        "常数特解使导数均为 0，得到 aX+bY=−c、dX+eY=−f。",
+        "用克拉默法则，X=(bf−ce)/(ae−bd)。"
+      ],
+      "solution": [
+        "X=(bf−ce)/(ae−bd)，Y=(cd−af)/(ae−bd)。",
+        "X=-1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1",
+          "why": "把 X 的分子整体符号写反。"
+        },
+        {
+          "wrong": "9",
+          "why": "把 bf−ce 误写成 bf+ce。"
+        }
+      ],
+      "pet": "含常数项的系统可先求常数特解，它对应平衡点；齐次解再叠加常数特解。",
+      "check": "独立验算：aX+bY=-5=-5，dX+eY=-4=-4。"
+    },
+    {
+      "id": "7.10:M05:V05",
+      "parentId": "M05",
+      "slot": 5,
+      "params": {
+        "a": 4,
+        "b": 1,
+        "c": 6,
+        "d": 2,
+        "e": 5,
+        "f": 8
+      },
+      "skill": "linear-system-constant-particular-solution",
+      "type": "number",
+      "stem": "方程组 x′=(4)x+(1)y+(6)，y′=(2)x+(5)y+(8) 有常数特解 x=X、y=Y，求 X。",
+      "options": [],
+      "answer": "-11/9",
+      "hints": [
+        "常数特解使导数均为 0，得到 aX+bY=−c、dX+eY=−f。",
+        "用克拉默法则，X=(bf−ce)/(ae−bd)。"
+      ],
+      "solution": [
+        "X=(bf−ce)/(ae−bd)，Y=(cd−af)/(ae−bd)。",
+        "X=-11/9。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "11/9",
+          "why": "把 X 的分子整体符号写反。"
+        },
+        {
+          "wrong": "19/9",
+          "why": "把 bf−ce 误写成 bf+ce。"
+        }
+      ],
+      "pet": "含常数项的系统可先求常数特解，它对应平衡点；齐次解再叠加常数特解。",
+      "check": "独立验算：aX+bY=-6=-6，dX+eY=-8=-8。"
+    },
+    {
+      "id": "7.10:M05:V06",
+      "parentId": "M05",
+      "slot": 6,
+      "params": {
+        "a": 1,
+        "b": 3,
+        "c": 7,
+        "d": 4,
+        "e": 2,
+        "f": 5
+      },
+      "skill": "linear-system-constant-particular-solution",
+      "type": "number",
+      "stem": "方程组 x′=(1)x+(3)y+(7)，y′=(4)x+(2)y+(5) 有常数特解 x=X、y=Y，求 X。",
+      "options": [],
+      "answer": "-1/10",
+      "hints": [
+        "常数特解使导数均为 0，得到 aX+bY=−c、dX+eY=−f。",
+        "用克拉默法则，X=(bf−ce)/(ae−bd)。"
+      ],
+      "solution": [
+        "X=(bf−ce)/(ae−bd)，Y=(cd−af)/(ae−bd)。",
+        "X=-1/10。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/10",
+          "why": "把 X 的分子整体符号写反。"
+        },
+        {
+          "wrong": "-29/10",
+          "why": "把 bf−ce 误写成 bf+ce。"
+        }
+      ],
+      "pet": "含常数项的系统可先求常数特解，它对应平衡点；齐次解再叠加常数特解。",
+      "check": "独立验算：aX+bY=-7=-7，dX+eY=-5=-5。"
+    },
+    {
+      "id": "7.10:M06:V01",
+      "parentId": "M06",
+      "slot": 1,
+      "params": {
+        "a": 1,
+        "b": 2,
+        "c": 3,
+        "d": 4,
+        "u": 5,
+        "v": 6
+      },
+      "skill": "linear-system-initial-second-derivative",
+      "type": "number",
+      "stem": "方程组 x′=(1)x+(2)y，y′=(3)x+(4)y 满足 x(0)=5、y(0)=6，求 x″(0)。",
+      "options": [],
+      "answer": "95",
+      "hints": [
+        "先由方程组求 x′(0)=au+bv、y′(0)=cu+dv。",
+        "再对 x′=ax+by 求导，得 x″(0)=a x′(0)+b y′(0)。"
+      ],
+      "solution": [
+        "x″(0)=(a²+bc)u+b(a+d)v。",
+        "x″(0)=95。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "83",
+          "why": "展开时漏掉了 x′(0) 中的 abv 项。"
+        },
+        {
+          "wrong": "-1",
+          "why": "把 b(a+d)v 中的 a+d 误写成 a−d。"
+        }
+      ],
+      "pet": "系统初值问题中，高阶导数可由方程组逐次求导得到，不必先求完整通解。",
+      "check": "独立验算：a(au+bv)+b(cu+dv)=95。"
+    },
+    {
+      "id": "7.10:M06:V02",
+      "parentId": "M06",
+      "slot": 2,
+      "params": {
+        "a": 2,
+        "b": 1,
+        "c": 4,
+        "d": 3,
+        "u": 2,
+        "v": 5
+      },
+      "skill": "linear-system-initial-second-derivative",
+      "type": "number",
+      "stem": "方程组 x′=(2)x+(1)y，y′=(4)x+(3)y 满足 x(0)=2、y(0)=5，求 x″(0)。",
+      "options": [],
+      "answer": "41",
+      "hints": [
+        "先由方程组求 x′(0)=au+bv、y′(0)=cu+dv。",
+        "再对 x′=ax+by 求导，得 x″(0)=a x′(0)+b y′(0)。"
+      ],
+      "solution": [
+        "x″(0)=(a²+bc)u+b(a+d)v。",
+        "x″(0)=41。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "31",
+          "why": "展开时漏掉了 x′(0) 中的 abv 项。"
+        },
+        {
+          "wrong": "11",
+          "why": "把 b(a+d)v 中的 a+d 误写成 a−d。"
+        }
+      ],
+      "pet": "系统初值问题中，高阶导数可由方程组逐次求导得到，不必先求完整通解。",
+      "check": "独立验算：a(au+bv)+b(cu+dv)=41。"
+    },
+    {
+      "id": "7.10:M06:V03",
+      "parentId": "M06",
+      "slot": 3,
+      "params": {
+        "a": 1,
+        "b": 3,
+        "c": 2,
+        "d": 5,
+        "u": 4,
+        "v": 1
+      },
+      "skill": "linear-system-initial-second-derivative",
+      "type": "number",
+      "stem": "方程组 x′=(1)x+(3)y，y′=(2)x+(5)y 满足 x(0)=4、y(0)=1，求 x″(0)。",
+      "options": [],
+      "answer": "46",
+      "hints": [
+        "先由方程组求 x′(0)=au+bv、y′(0)=cu+dv。",
+        "再对 x′=ax+by 求导，得 x″(0)=a x′(0)+b y′(0)。"
+      ],
+      "solution": [
+        "x″(0)=(a²+bc)u+b(a+d)v。",
+        "x″(0)=46。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "43",
+          "why": "展开时漏掉了 x′(0) 中的 abv 项。"
+        },
+        {
+          "wrong": "16",
+          "why": "把 b(a+d)v 中的 a+d 误写成 a−d。"
+        }
+      ],
+      "pet": "系统初值问题中，高阶导数可由方程组逐次求导得到，不必先求完整通解。",
+      "check": "独立验算：a(au+bv)+b(cu+dv)=46。"
+    },
+    {
+      "id": "7.10:M06:V04",
+      "parentId": "M06",
+      "slot": 4,
+      "params": {
+        "a": 3,
+        "b": 2,
+        "c": 1,
+        "d": 4,
+        "u": 1,
+        "v": 7
+      },
+      "skill": "linear-system-initial-second-derivative",
+      "type": "number",
+      "stem": "方程组 x′=(3)x+(2)y，y′=(1)x+(4)y 满足 x(0)=1、y(0)=7，求 x″(0)。",
+      "options": [],
+      "answer": "109",
+      "hints": [
+        "先由方程组求 x′(0)=au+bv、y′(0)=cu+dv。",
+        "再对 x′=ax+by 求导，得 x″(0)=a x′(0)+b y′(0)。"
+      ],
+      "solution": [
+        "x″(0)=(a²+bc)u+b(a+d)v。",
+        "x″(0)=109。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "67",
+          "why": "展开时漏掉了 x′(0) 中的 abv 项。"
+        },
+        {
+          "wrong": "-3",
+          "why": "把 b(a+d)v 中的 a+d 误写成 a−d。"
+        }
+      ],
+      "pet": "系统初值问题中，高阶导数可由方程组逐次求导得到，不必先求完整通解。",
+      "check": "独立验算：a(au+bv)+b(cu+dv)=109。"
+    },
+    {
+      "id": "7.10:M06:V05",
+      "parentId": "M06",
+      "slot": 5,
+      "params": {
+        "a": 2,
+        "b": 4,
+        "c": 3,
+        "d": 2,
+        "u": 3,
+        "v": 2
+      },
+      "skill": "linear-system-initial-second-derivative",
+      "type": "number",
+      "stem": "方程组 x′=(2)x+(4)y，y′=(3)x+(2)y 满足 x(0)=3、y(0)=2，求 x″(0)。",
+      "options": [],
+      "answer": "80",
+      "hints": [
+        "先由方程组求 x′(0)=au+bv、y′(0)=cu+dv。",
+        "再对 x′=ax+by 求导，得 x″(0)=a x′(0)+b y′(0)。"
+      ],
+      "solution": [
+        "x″(0)=(a²+bc)u+b(a+d)v。",
+        "x″(0)=80。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "64",
+          "why": "展开时漏掉了 x′(0) 中的 abv 项。"
+        },
+        {
+          "wrong": "48",
+          "why": "把 b(a+d)v 中的 a+d 误写成 a−d。"
+        }
+      ],
+      "pet": "系统初值问题中，高阶导数可由方程组逐次求导得到，不必先求完整通解。",
+      "check": "独立验算：a(au+bv)+b(cu+dv)=80。"
+    },
+    {
+      "id": "7.10:M06:V06",
+      "parentId": "M06",
+      "slot": 6,
+      "params": {
+        "a": 4,
+        "b": 1,
+        "c": 2,
+        "d": 3,
+        "u": 2,
+        "v": 1
+      },
+      "skill": "linear-system-initial-second-derivative",
+      "type": "number",
+      "stem": "方程组 x′=(4)x+(1)y，y′=(2)x+(3)y 满足 x(0)=2、y(0)=1，求 x″(0)。",
+      "options": [],
+      "answer": "43",
+      "hints": [
+        "先由方程组求 x′(0)=au+bv、y′(0)=cu+dv。",
+        "再对 x′=ax+by 求导，得 x″(0)=a x′(0)+b y′(0)。"
+      ],
+      "solution": [
+        "x″(0)=(a²+bc)u+b(a+d)v。",
+        "x″(0)=43。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "39",
+          "why": "展开时漏掉了 x′(0) 中的 abv 项。"
+        },
+        {
+          "wrong": "37",
+          "why": "把 b(a+d)v 中的 a+d 误写成 a−d。"
+        }
+      ],
+      "pet": "系统初值问题中，高阶导数可由方程组逐次求导得到，不必先求完整通解。",
+      "check": "独立验算：a(au+bv)+b(cu+dv)=43。"
+    }
+  ]
+}

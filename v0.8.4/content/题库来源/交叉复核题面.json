@@ -1,0 +1,353 @@
+{
+  "version": "68fda71feea611a32ddf59d9cc6ac1f2a83ed0915ce0bd2322fc9f96850cf454",
+  "questions": [
+    {
+      "key": "C01S04/1.4:M06:V01",
+      "type": "choice",
+      "stem": "计算 lim_{x→0⁺} x^3/x^1。",
+      "options": [
+        "0",
+        "1",
+        "+∞",
+        "−∞"
+      ]
+    },
+    {
+      "key": "C01S04/1.4:M06:V02",
+      "type": "choice",
+      "stem": "计算 lim_{x→0⁺} x^5/x^2。",
+      "options": [
+        "1",
+        "0",
+        "+∞",
+        "−∞"
+      ]
+    },
+    {
+      "key": "C01S04/1.4:M06:V03",
+      "type": "choice",
+      "stem": "计算 lim_{x→0⁺} x^2/x^2。",
+      "options": [
+        "0",
+        "+∞",
+        "1",
+        "−∞"
+      ]
+    },
+    {
+      "key": "C01S04/1.4:M06:V04",
+      "type": "choice",
+      "stem": "计算 lim_{x→0⁺} x^1/x^3。",
+      "options": [
+        "0",
+        "1",
+        "−∞",
+        "+∞"
+      ]
+    },
+    {
+      "key": "C01S04/1.4:M06:V05",
+      "type": "choice",
+      "stem": "计算 lim_{x→0⁺} x^-1/x^-3。",
+      "options": [
+        "1",
+        "0",
+        "+∞",
+        "−∞"
+      ]
+    },
+    {
+      "key": "C01S04/1.4:M06:V06",
+      "type": "choice",
+      "stem": "计算 lim_{x→0⁺} x^-2/x^1。",
+      "options": [
+        "0",
+        "1",
+        "+∞",
+        "−∞"
+      ]
+    },
+    {
+      "key": "C02S02/2.2:M06:V01",
+      "type": "choice",
+      "stem": "设 y=ln(2x²+(3))/(1x+(2))，求 y′(0)。",
+      "options": [
+        "−(1)ln(3)/4",
+        "0",
+        "(1)ln(3)/4",
+        "−(1)ln(3)/5"
+      ]
+    },
+    {
+      "key": "C02S02/2.2:M06:V02",
+      "type": "choice",
+      "stem": "设 y=ln(-1x²+(2))/(-3x+(1))，求 y′(0)。",
+      "options": [
+        "−(-3)ln(2)/2",
+        "−(-3)ln(2)/1",
+        "0",
+        "(-3)ln(2)/1"
+      ]
+    },
+    {
+      "key": "C02S02/2.2:M06:V03",
+      "type": "choice",
+      "stem": "设 y=ln(3x²+(4))/(2x+(-1))，求 y′(0)。",
+      "options": [
+        "(2)ln(4)/1",
+        "−(2)ln(4)/2",
+        "−(2)ln(4)/1",
+        "0"
+      ]
+    },
+    {
+      "key": "C02S02/2.2:M06:V04",
+      "type": "choice",
+      "stem": "设 y=ln(-2x²+(6))/(-2x+(3))，求 y′(0)。",
+      "options": [
+        "0",
+        "(-2)ln(6)/9",
+        "−(-2)ln(6)/10",
+        "−(-2)ln(6)/9"
+      ]
+    },
+    {
+      "key": "C02S02/2.2:M06:V05",
+      "type": "choice",
+      "stem": "设 y=ln(1/2x²+(5))/(3x+(-2))，求 y′(0)。",
+      "options": [
+        "−(3)ln(5)/5",
+        "−(3)ln(5)/4",
+        "0",
+        "(3)ln(5)/4"
+      ]
+    },
+    {
+      "key": "C02S02/2.2:M06:V06",
+      "type": "choice",
+      "stem": "设 y=ln(-3x²+(2))/(-1x+(4))，求 y′(0)。",
+      "options": [
+        "(-1)ln(2)/16",
+        "−(-1)ln(2)/17",
+        "−(-1)ln(2)/16",
+        "0"
+      ]
+    },
+    {
+      "key": "C04S03/4.3:M03:V01",
+      "type": "number",
+      "stem": "对 ∫ (2)x arctan((1)x) dx 作分部积分。取 u=arctan((1)x)，dv=(2)x dx，令 v(0)=0。若首项 uv=A x²arctan((1)x)，求 A。",
+      "options": []
+    },
+    {
+      "key": "C04S03/4.3:M03:V02",
+      "type": "number",
+      "stem": "对 ∫ (-1)x arctan((2)x) dx 作分部积分。取 u=arctan((2)x)，dv=(-1)x dx，令 v(0)=0。若首项 uv=A x²arctan((2)x)，求 A。",
+      "options": []
+    },
+    {
+      "key": "C04S03/4.3:M03:V03",
+      "type": "number",
+      "stem": "对 ∫ (3)x arctan((-1)x) dx 作分部积分。取 u=arctan((-1)x)，dv=(3)x dx，令 v(0)=0。若首项 uv=A x²arctan((-1)x)，求 A。",
+      "options": []
+    },
+    {
+      "key": "C04S03/4.3:M03:V04",
+      "type": "number",
+      "stem": "对 ∫ (1/2)x arctan((4)x) dx 作分部积分。取 u=arctan((4)x)，dv=(1/2)x dx，令 v(0)=0。若首项 uv=A x²arctan((4)x)，求 A。",
+      "options": []
+    },
+    {
+      "key": "C04S03/4.3:M03:V05",
+      "type": "number",
+      "stem": "对 ∫ (-2)x arctan((1/2)x) dx 作分部积分。取 u=arctan((1/2)x)，dv=(-2)x dx，令 v(0)=0。若首项 uv=A x²arctan((1/2)x)，求 A。",
+      "options": []
+    },
+    {
+      "key": "C04S03/4.3:M03:V06",
+      "type": "number",
+      "stem": "对 ∫ (4)x arctan((2)x) dx 作分部积分。取 u=arctan((2)x)，dv=(4)x dx，令 v(0)=0。若首项 uv=A x²arctan((2)x)，求 A。",
+      "options": []
+    },
+    {
+      "key": "C04S03/4.3:M04:V01",
+      "type": "number",
+      "stem": "在 |(1)x|<1 上，对 ∫ (2)x arcsin((1)x) dx 作分部积分。取 u=arcsin((1)x)，dv=(2)x dx，令 v(0)=0。若首项 uv=A x²arcsin((1)x)，求 A。",
+      "options": []
+    },
+    {
+      "key": "C04S03/4.3:M04:V02",
+      "type": "number",
+      "stem": "在 |(2)x|<1 上，对 ∫ (-1)x arcsin((2)x) dx 作分部积分。取 u=arcsin((2)x)，dv=(-1)x dx，令 v(0)=0。若首项 uv=A x²arcsin((2)x)，求 A。",
+      "options": []
+    },
+    {
+      "key": "C04S03/4.3:M04:V03",
+      "type": "number",
+      "stem": "在 |(-1)x|<1 上，对 ∫ (3)x arcsin((-1)x) dx 作分部积分。取 u=arcsin((-1)x)，dv=(3)x dx，令 v(0)=0。若首项 uv=A x²arcsin((-1)x)，求 A。",
+      "options": []
+    },
+    {
+      "key": "C04S03/4.3:M04:V04",
+      "type": "number",
+      "stem": "在 |(4)x|<1 上，对 ∫ (1/2)x arcsin((4)x) dx 作分部积分。取 u=arcsin((4)x)，dv=(1/2)x dx，令 v(0)=0。若首项 uv=A x²arcsin((4)x)，求 A。",
+      "options": []
+    },
+    {
+      "key": "C04S03/4.3:M04:V05",
+      "type": "number",
+      "stem": "在 |(1/2)x|<1 上，对 ∫ (-2)x arcsin((1/2)x) dx 作分部积分。取 u=arcsin((1/2)x)，dv=(-2)x dx，令 v(0)=0。若首项 uv=A x²arcsin((1/2)x)，求 A。",
+      "options": []
+    },
+    {
+      "key": "C04S03/4.3:M04:V06",
+      "type": "number",
+      "stem": "在 |(2)x|<1 上，对 ∫ (4)x arcsin((2)x) dx 作分部积分。取 u=arcsin((2)x)，dv=(4)x dx，令 v(0)=0。若首项 uv=A x²arcsin((2)x)，求 A。",
+      "options": []
+    },
+    {
+      "key": "C04S03/4.3:M06:V01",
+      "type": "number",
+      "stem": "对每个整数 j≥0 定义 I_j=∫x^j sin((1)x)dx。连续两次分部积分后，将所有含余下积分的项合并，写成 I_n=初等项+K I_(n−2)，其中 n=2，求 K。",
+      "options": []
+    },
+    {
+      "key": "C04S03/4.3:M06:V02",
+      "type": "number",
+      "stem": "对每个整数 j≥0 定义 I_j=∫x^j sin((2)x)dx。连续两次分部积分后，将所有含余下积分的项合并，写成 I_n=初等项+K I_(n−2)，其中 n=3，求 K。",
+      "options": []
+    },
+    {
+      "key": "C04S03/4.3:M06:V03",
+      "type": "number",
+      "stem": "对每个整数 j≥0 定义 I_j=∫x^j sin((-1)x)dx。连续两次分部积分后，将所有含余下积分的项合并，写成 I_n=初等项+K I_(n−2)，其中 n=4，求 K。",
+      "options": []
+    },
+    {
+      "key": "C04S03/4.3:M06:V04",
+      "type": "number",
+      "stem": "对每个整数 j≥0 定义 I_j=∫x^j sin((1/2)x)dx。连续两次分部积分后，将所有含余下积分的项合并，写成 I_n=初等项+K I_(n−2)，其中 n=6，求 K。",
+      "options": []
+    },
+    {
+      "key": "C04S03/4.3:M06:V05",
+      "type": "number",
+      "stem": "对每个整数 j≥0 定义 I_j=∫x^j sin((-2)x)dx。连续两次分部积分后，将所有含余下积分的项合并，写成 I_n=初等项+K I_(n−2)，其中 n=2，求 K。",
+      "options": []
+    },
+    {
+      "key": "C04S03/4.3:M06:V06",
+      "type": "number",
+      "stem": "对每个整数 j≥0 定义 I_j=∫x^j sin((3/2)x)dx。连续两次分部积分后，将所有含余下积分的项合并，写成 I_n=初等项+K I_(n−2)，其中 n=7，求 K。",
+      "options": []
+    },
+    {
+      "key": "C09S02/9.2:M04:V01",
+      "type": "number",
+      "stem": "设 z=e^(ax+2y)，且 z_xy(0,0)=6。求常数 a。",
+      "options": []
+    },
+    {
+      "key": "C09S02/9.2:M04:V02",
+      "type": "number",
+      "stem": "设 z=e^(ax+2y)，且 z_xy(0,0)=-8。求常数 a。",
+      "options": []
+    },
+    {
+      "key": "C09S02/9.2:M04:V03",
+      "type": "number",
+      "stem": "设 z=e^(ax+2y)，且 z_xy(0,0)=-10。求常数 a。",
+      "options": []
+    },
+    {
+      "key": "C09S02/9.2:M04:V04",
+      "type": "number",
+      "stem": "设 z=e^(ax+2y)，且 z_xy(0,0)=1。求常数 a。",
+      "options": []
+    },
+    {
+      "key": "C09S02/9.2:M04:V05",
+      "type": "number",
+      "stem": "设 z=e^(ax+2y)，且 z_xy(0,0)=-6。求常数 a。",
+      "options": []
+    },
+    {
+      "key": "C09S02/9.2:M04:V06",
+      "type": "number",
+      "stem": "设 z=e^(ax+2y)，且 z_xy(0,0)=-4。求常数 a。",
+      "options": []
+    },
+    {
+      "key": "C11S02/11.2:M01:V01",
+      "type": "number",
+      "stem": "设 a=1、b=2，计算∫_L (2ax dx+2by dy)，L从(0,0)到(1,2)。",
+      "options": []
+    },
+    {
+      "key": "C11S02/11.2:M01:V02",
+      "type": "number",
+      "stem": "设 a=2、b=3，计算∫_L (2ax dx+2by dy)，L从(0,0)到(2,3)。",
+      "options": []
+    },
+    {
+      "key": "C11S02/11.2:M01:V03",
+      "type": "number",
+      "stem": "设 a=3、b=1，计算∫_L (2ax dx+2by dy)，L从(0,0)到(3,1)。",
+      "options": []
+    },
+    {
+      "key": "C11S02/11.2:M01:V04",
+      "type": "number",
+      "stem": "设 a=4、b=2，计算∫_L (2ax dx+2by dy)，L从(0,0)到(4,2)。",
+      "options": []
+    },
+    {
+      "key": "C11S02/11.2:M01:V05",
+      "type": "number",
+      "stem": "设 a=5、b=3，计算∫_L (2ax dx+2by dy)，L从(0,0)到(5,3)。",
+      "options": []
+    },
+    {
+      "key": "C11S02/11.2:M01:V06",
+      "type": "number",
+      "stem": "设 a=6、b=1，计算∫_L (2ax dx+2by dy)，L从(0,0)到(6,1)。",
+      "options": []
+    },
+    {
+      "key": "C11S06/11.6:M04:V01",
+      "type": "number",
+      "stem": "F=(x,y,z)通过半球面 x²+y²+z²=1、z≥0 连同底圆 z=0 的封闭曲面，求外向通量/(2π)。",
+      "options": []
+    },
+    {
+      "key": "C11S06/11.6:M04:V02",
+      "type": "number",
+      "stem": "F=(x,y,z)通过半球面 x²+y²+z²=4、z≥0 连同底圆 z=0 的封闭曲面，求外向通量/(2π)。",
+      "options": []
+    },
+    {
+      "key": "C11S06/11.6:M04:V03",
+      "type": "number",
+      "stem": "F=(x,y,z)通过半球面 x²+y²+z²=9、z≥0 连同底圆 z=0 的封闭曲面，求外向通量/(2π)。",
+      "options": []
+    },
+    {
+      "key": "C11S06/11.6:M04:V04",
+      "type": "number",
+      "stem": "F=(x,y,z)通过半球面 x²+y²+z²=16、z≥0 连同底圆 z=0 的封闭曲面，求外向通量/(2π)。",
+      "options": []
+    },
+    {
+      "key": "C11S06/11.6:M04:V05",
+      "type": "number",
+      "stem": "F=(x,y,z)通过半球面 x²+y²+z²=25、z≥0 连同底圆 z=0 的封闭曲面，求外向通量/(2π)。",
+      "options": []
+    },
+    {
+      "key": "C11S06/11.6:M04:V06",
+      "type": "number",
+      "stem": "F=(x,y,z)通过半球面 x²+y²+z²=36、z≥0 连同底圆 z=0 的封闭曲面，求外向通量/(2π)。",
+      "options": []
+    }
+  ]
+}

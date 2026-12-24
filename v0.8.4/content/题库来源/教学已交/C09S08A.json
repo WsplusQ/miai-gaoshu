@@ -1,0 +1,406 @@
+{
+  "sectionId": "9.8",
+  "questions": [
+    {
+      "id": "N01",
+      "category": "概念辨析",
+      "level": "L1",
+      "skill": "extreme-necessary-condition",
+      "requires": [],
+      "type": "choice",
+      "stem": "若f(x,y)在点P(x₀,y₀)处取极值且在P可微，则必有什么结论？",
+      "options": [
+        {
+          "text": "f_x(P)=0且f_y(P)=0",
+          "why": "对：可微极值点的必要条件是两个一阶偏导都为0。"
+        },
+        {
+          "text": "f_x(P)=0且f_y(P)≠0",
+          "why": "错：两个偏导都必须为0。"
+        },
+        {
+          "text": "f_x(P)和f_y(P)至少有一个为0",
+          "why": "错：两个都要为0。"
+        },
+        {
+          "text": "f_x(P)>0且f_y(P)>0",
+          "why": "错：极值点不是这个符号条件。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "极值点处沿x、y两个坐标方向的切线都应水平。",
+        "必要条件：两个偏导同时为0。"
+      ],
+      "solution": [
+        "在可微极值点，f_x=0且f_y=0。",
+        "这样的点称为驻点。",
+        "第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "只一个为0",
+          "why": "两个偏导都要为0。"
+        },
+        {
+          "wrong": "驻点必为极值",
+          "why": "驻点只是必要条件的结果，还需判别。"
+        }
+      ],
+      "pet": "可微极值点⇒驻点：f_x=f_y=0。",
+      "check": "独立验证：f=x²+y²在(0,0)取极小值且fx=2x=0,fy=2y=0，符合第一项。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §9.8 极值的必要条件（PDF p.115–124 / 书页108–117）",
+        "solutionRef": "教材极值必要条件",
+        "solutionMode": "依据教材定理独立辨析并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N02",
+      "category": "基础题",
+      "level": "L1",
+      "skill": "stationary-point-linear-quadratic",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "函数f(x,y)=2x²+y²+4x−6y+1的驻点为(x₀,y₀)，求x₀+y₀。",
+      "options": [],
+      "answer": "2",
+      "hints": [
+        "f_x=4x+4，f_y=2y−6。",
+        "令两个偏导都为0。"
+      ],
+      "solution": [
+        "f_x=4x+4=0得x₀=−1。",
+        "f_y=2y−6=0得y₀=3。",
+        "x₀+y₀=2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "4",
+          "why": "把y₀符号算错；y₀=3，和2。"
+        },
+        {
+          "wrong": "−2",
+          "why": "符号错；−1+3=2。"
+        }
+      ],
+      "pet": "解fx=0,fy=0得(−1,3)，和2。",
+      "check": "独立验证：fx=4(−1)+4=0，fy=2×3−6=0，和2，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §9.8 求驻点（PDF p.115–124 / 书页108–117）",
+        "solutionRef": "教材驻点求法",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N03",
+      "category": "基础题",
+      "level": "L1",
+      "skill": "stationary-point-count-cubic",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "函数f(x,y)=x³−3x+y³−3y的驻点共有多少个？",
+      "options": [],
+      "answer": "4",
+      "hints": [
+        "f_x=3x²−3=0，f_y=3y²−3=0。",
+        "x=±1，y=±1，组合起来。"
+      ],
+      "solution": [
+        "由f_x=3x²−3=0得x=±1。",
+        "由f_y=3y²−3=0得y=±1。",
+        "驻点(±1,±1)共4个。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "2",
+          "why": "漏掉组合，x,y各两个符号，共4个。"
+        },
+        {
+          "wrong": "3",
+          "why": "组合数算错；2×2=4。"
+        }
+      ],
+      "pet": "x=±1，y=±1，共2×2=4个驻点。",
+      "check": "独立验证：四个组合(1,1),(1,−1),(−1,1),(−1,−1)均满足fx=fy=0，共4个，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §9.8 驻点个数（PDF p.115–124 / 书页108–117）",
+        "solutionRef": "教材驻点求法",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N04",
+      "category": "概念辨析",
+      "level": "L1",
+      "skill": "second-derivative-test-sign",
+      "requires": [
+        "N01"
+      ],
+      "type": "choice",
+      "stem": "设f在驻点P处二阶偏导连续，记A=f_xx(P)，B=f_xy(P)，C=f_yy(P)。若AC−B²>0，则哪项正确？",
+      "options": [
+        {
+          "text": "当A>0时取极小值，A<0时取极大值",
+          "why": "对：AC−B²>0说明有极值，符号由A决定。"
+        },
+        {
+          "text": "当A>0时取极大值，A<0时取极小值",
+          "why": "错：符号关系反了。"
+        },
+        {
+          "text": "一定取极大值",
+          "why": "错：还要看A的符号。"
+        },
+        {
+          "text": "没有极值",
+          "why": "错：AC−B²>0正是有极值的判别。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "二阶判别法：看AC−B²及A的符号。",
+        "AC−B²>0有极值，A<0极大，A>0极小。"
+      ],
+      "solution": [
+        "AC−B²>0时P为极值点。",
+        "A>0取极小值，A<0取极大值。",
+        "第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "A符号反了",
+          "why": "A>0极小，A<0极大。"
+        },
+        {
+          "wrong": "与AC−B²<0混淆",
+          "why": "<0时是鞍点，不是极值点。"
+        }
+      ],
+      "pet": "AC−B²>0：A>0极小，A<0极大；<0无积分。",
+      "check": "独立验证：f=x²+y²在原点A=2,C=2,B=0，AC−B²=4>0,A>0取极小，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §9.8 二阶充分条件（PDF p.115–124 / 书页108–117）",
+        "solutionRef": "教材二阶判别法",
+        "solutionMode": "依据教材定理独立辨析并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N05",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "saddle-discriminant-value",
+      "requires": [
+        "N04"
+      ],
+      "type": "number",
+      "stem": "设f(x,y)=x²−y²，其驻点(0,0)处判别式AC−B²的值为多少？",
+      "options": [],
+      "answer": "-4",
+      "hints": [
+        "A=f_xx=2，C=f_yy=−2，B=f_xy=0。",
+        "AC−B²=2×(−2)−0。"
+      ],
+      "solution": [
+        "f_xx=2，f_yy=−2，f_xy=0。",
+        "AC−B²=2×(−2)−0=−4。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "4",
+          "why": "符号弄错；C=−2，结果为−4。"
+        },
+        {
+          "wrong": "0",
+          "why": "漏算C或符号；AC=−4。"
+        }
+      ],
+      "pet": "A=2,C=−2,B=0，判别式−4，是鞍点。",
+      "check": "独立验证：AC−B²=2×(−2)−0=−4<0，驻点(0,0)是鞍点，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §9.8 二阶判别式（PDF p.115–124 / 书页108–117）",
+        "solutionRef": "教材二阶判别法",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N06",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "quadratic-local-min-value",
+      "requires": [
+        "N04"
+      ],
+      "type": "number",
+      "stem": "求函数f(x,y)=x²+y²−2x−2y+5的极小值。",
+      "options": [],
+      "answer": "3",
+      "hints": [
+        "f_x=2x−2=0，f_y=2y−2=0，驻点(1,1)。",
+        "f_xx=2,f_yy=2,f_xy=0，判别式4>0，为极小。"
+      ],
+      "solution": [
+        "由f_x=0,f_y=0得驻点(1,1)。",
+        "A=2,C=2,B=0，AC−B²=4>0,A>0，取极小。",
+        "f(1,1)=1+1−2−2+5=3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1",
+          "why": "把驻点横坐标当函数值；函数值为3。"
+        },
+        {
+          "wrong": "0",
+          "why": "漏掉常数项5；1+1−2−2+5=3。"
+        }
+      ],
+      "pet": "驻点(1,1)，代入f得3。",
+      "check": "独立验证：配方f=(x−1)²+(y−1)²+3≥3，在(1,1)取3，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §9.8 极值计算（PDF p.115–124 / 书页108–117）",
+        "solutionRef": "教材二阶判别法",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N07",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "quadratic-local-max-value",
+      "requires": [
+        "N04"
+      ],
+      "type": "number",
+      "stem": "求函数f(x,y)=2x−x²−2y²的极大值。",
+      "options": [],
+      "answer": "1",
+      "hints": [
+        "f_x=2−2x=0，f_y=−4y=0，驻点(1,0)。",
+        "A=−2,C=−4,B=0，AC−B²=8>0,A<0，极大。"
+      ],
+      "solution": [
+        "驻点(1,0)。",
+        "A=−2,C=−4,B=0，判别式8>0,A<0，取极大。",
+        "f(1,0)=2−1−0=1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "2",
+          "why": "忘记减x²；f(1,0)=1。"
+        },
+        {
+          "wrong": "0",
+          "why": "把x=0当驻点；fx=2−2x=0得x=1。"
+        }
+      ],
+      "pet": "驻点(1,0)，极大值1。",
+      "check": "独立验证：配方f=1−(x−1)²−2y²≤1，在(1,0)取1，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §9.8 极值计算（PDF p.115–124 / 书页108–117）",
+        "solutionRef": "教材二阶判别法",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N08",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "lagrange-linear-on-circle",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "求函数f(x,y)=x+y在约束条件x²+y²=8下的最大值。",
+      "options": [],
+      "answer": "4",
+      "hints": [
+        "令L=x+y+λ(x²+y²−8)，得1+2λx=0，1+2λy=0。",
+        "所以x=y，代入约束2x²=8得x=y=±2。"
+      ],
+      "solution": [
+        "偏导：1+2λx=0，1+2λy=0，得x=y。",
+        "代入x²+y²=8：2x²=8，x=y=±2。",
+        "x=y=2时f=4；x=y=−2时f=−4。",
+        "最大值为4。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "2",
+          "why": "只算到x=2；x+y=4。"
+        },
+        {
+          "wrong": "8",
+          "why": "把约束值当最大值；最大为4。"
+        }
+      ],
+      "pet": "x=y=±2，取正得f=4最大。",
+      "check": "独立验证：由柯西(x+y)²≤2(x²+y²)=16，最大值≤4，在(2,2)取到4，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §9.8 拉格朗日乘数法（PDF p.115–124 / 书页108–117）",
+        "solutionRef": "教材条件极值",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N09",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "lagrange-product-linear-constraint",
+      "requires": [
+        "N08"
+      ],
+      "type": "number",
+      "stem": "在x+y=4的条件下，求f(x,y)=xy的最大值。",
+      "options": [],
+      "answer": "4",
+      "hints": [
+        "令L=xy+λ(x+y−4)，得y+λ=0，x+λ=0。",
+        "所以x=y，代入x+y=4得x=y=2。"
+      ],
+      "solution": [
+        "y+λ=0，x+λ=0得x=y。",
+        "代入x+y=4得x=y=2。",
+        "f=xy=4。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "8",
+          "why": "把x=2,y=4误代入；x=y=2，积4。"
+        },
+        {
+          "wrong": "2",
+          "why": "求成x值；xy=4。"
+        }
+      ],
+      "pet": "和一定时积最大在两数相等：x=y=2，积4。",
+      "check": "独立验证：y=4−x，f=x(4−x)=4−(x−2)²≤4，最大4，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §9.8 拉格朗日乘数法（PDF p.115–124 / 书页108–117）",
+        "solutionRef": "教材条件极值",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    }
+  ]
+}

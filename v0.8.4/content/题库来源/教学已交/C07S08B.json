@@ -1,0 +1,451 @@
+{
+  "sectionId": "7.8",
+  "questions": [
+    {
+      "id": "N10",
+      "category": "易错辨析",
+      "level": "L2",
+      "skill": "ode-trial-missing-resonance-x-diagnosis",
+      "requires": [
+        "N01",
+        "N03"
+      ],
+      "type": "choice",
+      "stem": "小苏解 y″−y=x e^x，直接设特解 y*=(Ax+B)e^x。他错在哪里？",
+      "options": [
+        {
+          "text": "λ=1是特征方程r²−1=0的单根，与f中e^x重合，必须多乘x：应设y*=x(Ax+B)e^x",
+          "why": "对：λ为单特征根时k=1，多项式因子与x^k都要乘，故试解x(Ax+B)e^x。"
+        },
+        {
+          "text": "应设y*=Ae^x，多项式B多余",
+          "why": "错：右边x e^x是一次多项式乘e^x，待定多项式也要一次。"
+        },
+        {
+          "text": "λ=1不是特征根，不用乘x",
+          "why": "错：r²−1=0的根是±1，λ=1确实是单根。"
+        },
+        {
+          "text": "应设y*=(Ax²+Bx+C)e^{2x}",
+          "why": "错：指数应为λ=1即e^x，不是e^{2x}。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "先看r²−1=0的根有没有λ=1。",
+        "单根要乘x，待定多项式次数与x相同。"
+      ],
+      "solution": [
+        "特征根r=±1，λ=1是单根，k=1。",
+        "P_m(x)=x是一次，R_m=Ax+B。",
+        "试解y*=x(Ax+B)e^x，第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "不乘x",
+          "why": "与特征根重合会共振，待定系数解不出。"
+        },
+        {
+          "wrong": "多项式降次",
+          "why": "右边是一次，试解多项式也一次。"
+        }
+      ],
+      "pet": "y″−y=xe^x：λ=1是单根，试解x(Ax+B)e^x；不能只设(Ax+B)e^x。",
+      "check": "独立验证：只设(Ax+B)e^x代入y″−y=e^x[(Ax+B+2A)−(Ax+B)]=2Ae^x，与xe^x不符；乘x后最高x²项匹配，第一项吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §7.8 e^{λx}多项式型待定系数（PDF p.356–362 / 书页339–345）",
+        "solutionRef": "教材待定系数法",
+        "solutionMode": "依据教材方法独立辨析并代回验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N11",
+      "category": "易错辨析",
+      "level": "L1",
+      "skill": "ode-nonhom-superposition-particular",
+      "requires": [
+        "N01"
+      ],
+      "type": "choice",
+      "stem": "设y₁*是L[y]=f₁(x)的一个特解，y₂*是L[y]=f₂(x)的一个特解。关于L[y]=f₁(x)+f₂(x)的特解，下列说法正确的是哪一项？",
+      "options": [
+        {
+          "text": "y*=y₁*+y₂*是L[y]=f₁+f₂的一个特解",
+          "why": "对：线性算子可叠加，L[y₁*+y₂*]=L[y₁*]+L[y₂*]=f₁+f₂。"
+        },
+        {
+          "text": "y*=y₁*−y₂*是L[y]=f₁+f₂的特解",
+          "why": "错：L[y₁*−y₂*]=f₁−f₂，不是f₁+f₂。"
+        },
+        {
+          "text": "必须先分别求通解再相乘",
+          "why": "错：非齐次特解满足叠加原理，直接相加即可，通解另加齐次通解。"
+        },
+        {
+          "text": "f₁+f₂时必须重新设一个全新的试解，不能拆开求",
+          "why": "错：可以拆成两个简单非齐次分别求特解再相加，这是叠加原理的用法。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "线性算子满足L[u+v]=L[u]+L[v]。",
+        "分别代入两个特解相加。"
+      ],
+      "solution": [
+        "L[y₁*+y₂*]=L[y₁*]+L[y₂*]=f₁+f₂。",
+        "所以y₁*+y₂*是L[y]=f₁+f₂的特解。",
+        "第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "相减",
+          "why": "得f1−f2。"
+        },
+        {
+          "wrong": "不能拆",
+          "why": "线性方程可拆开叠加。"
+        }
+      ],
+      "pet": "线性非齐次可叠加：L[y1*]=f1，L[y2*]=f2，则y1*+y2*解f1+f2。",
+      "check": "独立验证：L[y]=y″+y，取f1=1特解1，f2=x特解x，L[1+x]=0+(1+x)=1+x=f1+f2，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §7.8 叠加原理（PDF p.356–362 / 书页339–345）",
+        "solutionRef": "教材非齐次叠加原理",
+        "solutionMode": "依据教材原理独立辨析并实例验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N12",
+      "category": "易错辨析",
+      "level": "L2",
+      "skill": "ode-nonhom-ivp-missing-hom-diagnosis",
+      "requires": [
+        "N01",
+        "N03"
+      ],
+      "type": "choice",
+      "stem": "求 y″−y=e^x 满足 y(0)=0，y′(0)=0 的特解时，小苏算出y_p=(1/2)xe^x，见y_p(0)=0就写“C=0，特解就是y_p”。他错在哪里？",
+      "options": [
+        {
+          "text": "应先写出完整通解y=C₁e^x+C₂e^{−x}+(1/2)xe^x，再用两个初始条件定出C₁、C₂；y_p本身y′(0)=1/2≠0，不满足第二个初值",
+          "why": "对：非齐次特解不等于初值问题的特解，须先加齐次通解再用两个初值定两常数。"
+        },
+        {
+          "text": "应把y_p乘任意常数C，写成C y_p",
+          "why": "错：非齐次特解前不能乘任意常数；任意常数应配齐次通解。"
+        },
+        {
+          "text": "特解没问题，是因为y_p(0)=0已自动满足y(0)=0",
+          "why": "错：只满足一个初值不够，y′(0)=1/2≠0，必须调齐次常数修正。"
+        },
+        {
+          "text": "应改设y_p=Ae^x，不要乘x",
+          "why": "错：λ=1是特征根，必须乘x设Axe^x，否则解不出e^x项。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "初值问题特解=通解定常数。",
+        "检查y_p的导数在0处是否等于0。"
+      ],
+      "solution": [
+        "通解y=C₁e^x+C₂e^{−x}+(1/2)xe^x。",
+        "y_p′(0)=(1/2)(1+0)e⁰=1/2≠0，所以y_p单独不满足y′(0)=0。",
+        "必须代入两初值求C₁,C₂（解得C₁=−1/4,C₂=1/4），第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "y_p直接当特解",
+          "why": "只验了一个初值且导数不满足。"
+        },
+        {
+          "wrong": "特解乘C",
+          "why": "任意常数归齐次通解。"
+        }
+      ],
+      "pet": "先把y_p加齐次通解C₁e^x+C₂e^{−x}，再用y(0)=0和y′(0)=0一起定C₁,C₂。",
+      "check": "独立验证：通解定常数得C₁=−1/4,C₂=1/4，y=−1/4e^x+1/4e^{−x}+1/2xe^x，y(0)=0，y′(0)=−1/4−1/4+1/2=0，而y_p导数1/2不符，第一项吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §7.8 求初值问题特解的完整步骤（PDF p.356–362 / 书页339–345）",
+        "solutionRef": "教材待定系数法与初值定常数",
+        "solutionMode": "依据教材方法独立辨析并代回验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N13",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "ode-nonhom-poly-root-zero",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "微分方程 y″+y′=2x 有特解 y*=Ax²+Bx，求 B。",
+      "options": [],
+      "answer": "-2",
+      "hints": [
+        "特征方程r²+r=r(r+1)=0，λ=0是单根，所以设x(Ax+B)。",
+        "y*′=2Ax+B，y*″=2A；代入y″+y′=2x。"
+      ],
+      "solution": [
+        "r²+r=0根0,−1，λ=0是单根，设y*=Ax²+Bx。",
+        "y*″+y*′=2A+2Ax+B=2Ax+(2A+B)。",
+        "比较2x得2A=2⇒A=1；2A+B=0⇒B=−2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "2",
+          "why": "符号错；2A+B=0，A=1，B=−2。"
+        },
+        {
+          "wrong": "0",
+          "why": "可能设成Ax，漏了B常数项；正确B=−2。"
+        }
+      ],
+      "pet": "λ=0单根设Ax²+Bx；y″+y′=2Ax+(2A+B)=2x，A=1，B=−2。",
+      "check": "独立验证：y*=x²−2x，y*′=2x−2，y*″=2；y″+y′=2+(2x−2)=2x，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §7.8 多项式型待定系数（PDF p.356–362 / 书页339–345）",
+        "solutionRef": "教材待定系数法",
+        "solutionMode": "依据教材方法独立求解并代回验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N14",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "ode-nonhom-poly-nonroot-constant",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "微分方程 y″−4y′+4y=8x 有特解 y*=ax+b，求 b。",
+      "options": [],
+      "answer": "2",
+      "hints": [
+        "特征根r=2二重，λ=0不是特征根，所以设一次式ax+b。",
+        "y*′=a，y*″=0，代入得−4a+4(ax+b)=4ax+(4b−4a)。"
+      ],
+      "solution": [
+        "代入y*=ax+b：左边=0−4a+4(ax+b)=4ax+(4b−4a)。",
+        "比较8x得4a=8⇒a=2。",
+        "4b−4a=0⇒b=a=2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "0",
+          "why": "漏了−4y′的−4a项；4b−4a=0，b=2。"
+        },
+        {
+          "wrong": "8",
+          "why": "把常数项方程弄错；b=2。"
+        }
+      ],
+      "pet": "y*=ax+b代入：4ax+(4b−4a)=8x，a=2，b=2。",
+      "check": "独立验证：y*=2x+2，y*′=2，y*″=0；y″−4y′+4y=0−8+8x+8=8x，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §7.8 多项式型待定系数（PDF p.356–362 / 书页339–345）",
+        "solutionRef": "教材待定系数法",
+        "solutionMode": "依据教材方法独立求解并代回验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N15",
+      "category": "综合应用",
+      "level": "L3",
+      "skill": "ode-nonhom-exp-linear-resonant",
+      "requires": [
+        "N01",
+        "N10"
+      ],
+      "type": "number",
+      "stem": "微分方程 y″−3y′+2y=(x+1)e^x 有特解 y*=x e^x(Ax+B)，求 A。",
+      "options": [],
+      "answer": "-1/2",
+      "hints": [
+        "令y=e^x u，则y″−3y′+2y=e^x(u″−u′)。",
+        "设u=Ax²+Bx，u′=2Ax+B，u″=2A；u″−u′=−2Ax+(2A−B)=x+1。"
+      ],
+      "solution": [
+        "令y=e^x u，方程化为u″−u′=x+1。",
+        "取u=Ax²+Bx：u″−u′=2A−(2Ax+B)=−2Ax+(2A−B)。",
+        "对比x+1：−2A=1⇒A=−1/2；2A−B=1⇒B=−2。",
+        "所以A=−1/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/2",
+          "why": "符号错；−2A=1，A=−1/2。"
+        },
+        {
+          "wrong": "−1",
+          "why": "漏了系数2；A=−1/2。"
+        }
+      ],
+      "pet": "令y=e^x u化u″−u′=x+1，设u=Ax²+Bx，−2A=1得A=−1/2，B=−2。",
+      "check": "独立验证：u=−x²/2−2x，u′=−x−2，u″=−1，u″−u′=x+1，所以y″−3y′+2y=e^x(x+1)，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §7.8 e^{λx}多项式型共振（PDF p.356–362 / 书页339–345）",
+        "solutionRef": "教材指数代换与待定系数",
+        "solutionMode": "依据教材方法独立求解并代回验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N16",
+      "category": "综合应用",
+      "level": "L3",
+      "skill": "ode-nonhom-ivp-exp",
+      "requires": [
+        "N01",
+        "N02"
+      ],
+      "type": "number",
+      "stem": "微分方程 y″−y=e^{2x} 满足 y(0)=0，y′(0)=0，求 y(ln 2)。",
+      "options": [],
+      "answer": "5/12",
+      "hints": [
+        "λ=2不是特征根，设特解Ae^{2x}得A=1/3；通解C₁e^x+C₂e^{−x}+(1/3)e^{2x}。",
+        "由y(0)=0,y′(0)=0解C₁=−1/2,C₂=1/6，再代x=ln2。"
+      ],
+      "solution": [
+        "设y_p=Ae^{2x}：4A−A=1⇒A=1/3；通解y=C₁e^x+C₂e^{−x}+(1/3)e^{2x}。",
+        "y(0)=C₁+C₂+1/3=0；y′(0)=C₁−C₂+2/3=0。",
+        "解得C₁=−1/2，C₂=1/6。",
+        "y(ln2)=−1/2×2+1/6×1/2+1/3×4=−1+1/12+4/3=5/12。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "4/3",
+          "why": "只算特解项；需加齐次部分，结果5/12。"
+        },
+        {
+          "wrong": "−1",
+          "why": "只算齐次项；完整解5/12。"
+        }
+      ],
+      "pet": "y=C₁e^x+C₂e^{−x}+1/3e^{2x}；初值给C₁=−1/2,C₂=1/6，y(ln2)=5/12。",
+      "check": "独立验证：y=−1/2e^x+1/6e^{−x}+1/3e^{2x}，y(0)=−1/2+1/6+1/3=0，y′(0)=−1/2−1/6+2/3=0，y″−y=e^{2x}，y(ln2)=5/12，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §7.8 非齐次初值问题（PDF p.356–362 / 书页339–345）",
+        "solutionRef": "教材待定系数法与初值定常数",
+        "solutionMode": "依据教材方法独立求解并代回验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N17",
+      "category": "综合应用",
+      "level": "L3",
+      "skill": "ode-nonhom-superposition-trig-resonance",
+      "requires": [
+        "N01",
+        "N05",
+        "N06"
+      ],
+      "type": "number",
+      "stem": "微分方程 y″+4y=sin x+cos 2x 有特解 y*=(1/3)sin x+C x sin 2x，求 C。",
+      "options": [],
+      "answer": "1/4",
+      "hints": [
+        "拆成两个方程：y″+4y=sinx得y₁*=(1/3)sinx；y″+4y=cos2x共振，设y₂*=C x sin2x。",
+        "算(x sin2x)″+4(x sin2x)=4cos2x，乘C得4C cos2x=cos2x。"
+      ],
+      "solution": [
+        "对sinx项：设(1/3)sinx，y″+4y=(1/3)(−1+4)sinx=sinx，吻合。",
+        "对cos2x项：y₂*=C x sin2x，y₂*′=C(sin2x+2xcos2x)，y₂*″=C(4cos2x−4xsin2x)。",
+        "y₂*″+4y₂*=4Ccos2x，要等于cos2x，C=1/4。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/2",
+          "why": "漏了因子2；4C=1，C=1/4。"
+        },
+        {
+          "wrong": "1/8",
+          "why": "多除2；正确C=1/4。"
+        }
+      ],
+      "pet": "sinx项给1/3sinx；cos2x共振设Cxsin2x，L得4Ccos2x=cos2x，C=1/4。",
+      "check": "独立验证：y₂*=(1/4)xsin2x，y₂*″+4y₂*=cos2x；加(1/3)sinx项等于sinx+cos2x，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §7.8 叠加原理与三角型共振（PDF p.356–362 / 书页339–345）",
+        "solutionRef": "教材待定系数法与叠加原理",
+        "solutionMode": "依据教材方法独立求解并代回验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N18",
+      "category": "易错辨析",
+      "level": "L1",
+      "skill": "ode-sin-nonhom-missing-x-diagnosis",
+      "requires": [
+        "N01",
+        "N06"
+      ],
+      "type": "choice",
+      "stem": "小苏解 y″+y=sin x 时直接设特解 y*=A sin x，代入得0=sin x，发现解不出。他错在哪里？",
+      "options": [
+        {
+          "text": "±i是特征方程r²+1=0的根，与sinx对应，必须设共振形式y*=x(Acos x+Bsin x)",
+          "why": "对：sinx对应±i且恰为重根（单复根），待定特解要乘x并同时设cos和sin。"
+        },
+        {
+          "text": "应设y*=A cos x+B sin x，不用乘x",
+          "why": "错：不乘x时(Acos+Bsin)″+(Acos+Bsin)=0，代入左边恒为0，解不出sinx。"
+        },
+        {
+          "text": "应设y*=A x e^x",
+          "why": "错：右边是sinx没有指数因子，也不是e^x型。"
+        },
+        {
+          "text": "方程没有特解",
+          "why": "错：非齐次方程必有特解，只是试解形式要乘x。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "看sinx对应的是不是特征根±i。",
+        "三角型共振要乘x，并同时设cos和sin。"
+      ],
+      "solution": [
+        "特征方程r²+1=0，根r=±i。",
+        "f=sinx对应λ=±i，与特征根重合，k=1。",
+        "应设y*=x(Acosx+Bsinx)，第一项正确（可求得y*=−1/2 x cosx）。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "不乘x",
+          "why": "齐次解消掉，左边得0。"
+        },
+        {
+          "wrong": "只设sin项",
+          "why": "共振还要cos项配合。"
+        }
+      ],
+      "pet": "y″+y=sinx：±i是特征根，设x(Acosx+Bsinx)，不能直接设A sinx。",
+      "check": "独立验证：y*=−(1/2)xcosx，y*′=−1/2cosx+1/2xsinx，y*″=1/2sinx+1/2sinx+1/2xcosx=sinx+1/2xcosx；y*″+y*=sinx，吻合，第一项正确。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §7.8 三角型共振待定系数（PDF p.356–362 / 书页339–345）",
+        "solutionRef": "教材待定系数法",
+        "solutionMode": "依据教材方法独立辨析并代回验证",
+        "verified": true
+      }
+    }
+  ]
+}

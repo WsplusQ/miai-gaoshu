@@ -1,0 +1,438 @@
+{
+  "sectionId": "11.1",
+  "questions": [
+    {
+      "id": "N01",
+      "category": "概念辨析",
+      "level": "L1",
+      "skill": "arc-integral-orientation",
+      "requires": [],
+      "type": "choice",
+      "stem": "对弧长的曲线积分∫_L f(x,y)ds与曲线L的方向有什么关系？",
+      "options": [
+        {
+          "text": "与方向无关",
+          "why": "对：ds是弧长微元恒为正，换方向积分值不变。"
+        },
+        {
+          "text": "反向时积分变号",
+          "why": "错：变号是对坐标的曲线积分性质，不是对弧长。"
+        },
+        {
+          "text": "反向时积分翻倍",
+          "why": "错：弧长微元不分正负，方向不影响。"
+        },
+        {
+          "text": "必须沿x增大方向",
+          "why": "错：可以任意方向参数化。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "ds表示小弧段长度，始终非负。",
+        "看参数化时ds的表达式是否为正。"
+      ],
+      "solution": [
+        "对弧长曲线积分是Σf(ξ,η)Δs的极限，Δs为小弧段长度。",
+        "改变曲线方向不改变各小弧段长度，所以积分与方向无关。",
+        "第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "变号",
+          "why": "混淆了第二类曲线积分。"
+        },
+        {
+          "wrong": "必须x增大",
+          "why": "参数化可任意方向。"
+        }
+      ],
+      "pet": "对弧长积分ds恒正，与方向无关。",
+      "check": "独立验证：L从(0,0)到(1,0)∫1ds=1，反向参数化ds=|dt|仍为1，第一项吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §11.1 对弧长的曲线积分性质（PDF p.187–192 / 书页180–185）",
+        "solutionRef": "教材第一类曲线积分",
+        "solutionMode": "依据教材定义独立辨析并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N02",
+      "category": "基础题",
+      "level": "L1",
+      "skill": "arc-integral-segment-diagonal",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "设L为从(0,0)到(1,1)的直线段y=x，若∫_L x ds=k√2，求k。",
+      "options": [],
+      "answer": "1/2",
+      "hints": [
+        "令x=t,y=t，0≤t≤1。",
+        "ds=√(1²+1²)dt=√2dt。"
+      ],
+      "solution": [
+        "∫_L x ds=∫0¹ t·√2 dt。",
+        "=√2×1/2，所以k=1/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1",
+          "why": "漏掉t的积分1/2；k=1/2。"
+        },
+        {
+          "wrong": "√2",
+          "why": "把ds当dt；需乘√2。"
+        }
+      ],
+      "pet": "x=t,ds=√2dt，∫t dt=1/2，k=1/2。",
+      "check": "独立验证：∫0¹t√2dt=√2/2，k=1/2，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §11.1 弧长曲线积分计算（PDF p.187–192 / 书页180–185）",
+        "solutionRef": "教材参数化公式",
+        "solutionMode": "依据教材公式独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N03",
+      "category": "基础题",
+      "level": "L1",
+      "skill": "arc-integral-segment-slope2",
+      "requires": [
+        "N02"
+      ],
+      "type": "number",
+      "stem": "设L为从(0,0)到(1,2)的直线段y=2x，若∫_L (x+y)ds=k√5，求k。",
+      "options": [],
+      "answer": "3/2",
+      "hints": [
+        "令x=t,y=2t，0≤t≤1。",
+        "x+y=3t，ds=√5dt。"
+      ],
+      "solution": [
+        "∫_L(x+y)ds=∫0¹3t√5dt。",
+        "=3√5/2，所以k=3/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "3",
+          "why": "漏掉∫t dt=1/2；k=3/2。"
+        },
+        {
+          "wrong": "1",
+          "why": "把x+y误当1；实际3t。"
+        }
+      ],
+      "pet": "x+y=3t，ds=√5dt，积出3√5/2，k=3/2。",
+      "check": "独立验证：3√5×1/2=3√5/2，k=3/2，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §11.1 直线段弧长积分（PDF p.187–192 / 书页180–185）",
+        "solutionRef": "教材参数化公式",
+        "solutionMode": "依据教材公式独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N04",
+      "category": "基础题",
+      "level": "L1",
+      "skill": "arc-integral-quarter-circle-length",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "设L为第一象限内的四分之一单位圆弧x=cos t,y=sin t（0≤t≤π/2），若∫_L 1 ds=kπ，求k。",
+      "options": [],
+      "answer": "1/2",
+      "hints": [
+        "对弧长积分∫1ds就是曲线弧长。",
+        "半径1的圆周长2π，取四分之一。"
+      ],
+      "solution": [
+        "弧长=1/4×2π=π/2。",
+        "所以∫_L1ds=π/2，k=1/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1",
+          "why": "算成半圆或整圆；四分之一为π/2。"
+        },
+        {
+          "wrong": "1/4",
+          "why": "漏乘圆周长2π；k=1/2。"
+        }
+      ],
+      "pet": "∫1ds=弧长=π/2，k=1/2。",
+      "check": "独立验证：参数化ds=dt，∫0^{π/2}dt=π/2，k=1/2，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §11.1 弧长曲线积分的几何意义（PDF p.187–192 / 书页180–185）",
+        "solutionRef": "教材第一类曲线积分",
+        "solutionMode": "依据教材定义独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N05",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "arc-integral-circle-radius2-r2",
+      "requires": [
+        "N04"
+      ],
+      "type": "number",
+      "stem": "设L为圆周x²+y²=4，若∫_L (x²+y²)ds=kπ，求k。",
+      "options": [],
+      "answer": "16",
+      "hints": [
+        "圆周上x²+y²=4恒定。",
+        "半径为2的圆周长=4π。"
+      ],
+      "solution": [
+        "被积函数恒为4，积分=4×圆周长。",
+        "圆周长4π，所以积分=16π，k=16。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "4",
+          "why": "只乘了函数值4，漏乘周长4π；k=16。"
+        },
+        {
+          "wrong": "8",
+          "why": "圆周长误算成2π；半径2周长为4π。"
+        }
+      ],
+      "pet": "2πR=4π，乘常数4得16π，k=16。",
+      "check": "独立验证：4×4π=16π，k=16，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §11.1 圆周弧长积分（PDF p.187–192 / 书页180–185）",
+        "solutionRef": "教材参数化公式",
+        "solutionMode": "依据教材公式独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N06",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "arc-integral-space-diagonal",
+      "requires": [
+        "N02"
+      ],
+      "type": "number",
+      "stem": "设L为从(0,0,0)到(1,1,1)的直线段，若∫_L (x+y+z)ds=k√3，求k。",
+      "options": [],
+      "answer": "3/2",
+      "hints": [
+        "参数化x=y=z=t，0≤t≤1。",
+        "ds=√(1+1+1)dt=√3dt。"
+      ],
+      "solution": [
+        "x+y+z=3t，ds=√3dt。",
+        "积分=∫0¹3t√3dt=3√3/2，k=3/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "3",
+          "why": "漏掉∫t dt的1/2；k=3/2。"
+        },
+        {
+          "wrong": "1",
+          "why": "漏乘√3；k=3/2。"
+        }
+      ],
+      "pet": "3t×√3积分0到1得3√3/2，k=3/2。",
+      "check": "独立验证：3√3×1/2=3√3/2，k=3/2，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §11.1 空间曲线弧长积分（PDF p.187–192 / 书页180–185）",
+        "solutionRef": "教材参数化公式",
+        "solutionMode": "依据教材公式独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N07",
+      "category": "概念辨析",
+      "level": "L1",
+      "skill": "arc-integral-ds-formula",
+      "requires": [
+        "N01"
+      ],
+      "type": "choice",
+      "stem": "曲线L由参数方程x=φ(t),y=ψ(t)（α≤t≤β）给出，则弧长微元ds等于哪项？",
+      "options": [
+        {
+          "text": "√(φ′(t)²+ψ′(t)²)dt",
+          "why": "对：弧长微分公式ds=√(x′²+y′²)dt。"
+        },
+        {
+          "text": "(φ′(t)+ψ′(t))dt",
+          "why": "错：不是简单相加。"
+        },
+        {
+          "text": "√(φ(t)²+ψ(t)²)dt",
+          "why": "错：根号内应为导数平方。"
+        },
+        {
+          "text": "φ′(t)ψ′(t)dt",
+          "why": "错：不是乘积。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "小弧段近似√(Δx²+Δy²)。",
+        "取极限得√(x′²+y′²)dt。"
+      ],
+      "solution": [
+        "Δs≈√((φ′Δt)²+(ψ′Δt)²)=√(φ′²+ψ′²)Δt。",
+        "所以ds=√(φ′²+ψ′²)dt，第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "用φ,ψ而非导数",
+          "why": "弧长取决于变化率而非坐标值。"
+        },
+        {
+          "wrong": "直接相加",
+          "why": "距离是平方和开方。"
+        }
+      ],
+      "pet": "ds=√(x′²+y′²)dt。",
+      "check": "独立验证：直线x=t,y=t给ds=√2dt，与几何一致，第一项吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §11.1 弧长微元（PDF p.187–192 / 书页180–185）",
+        "solutionRef": "教材弧长公式",
+        "solutionMode": "依据教材公式独立辨析并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N08",
+      "category": "基础题",
+      "level": "L1",
+      "skill": "arc-integral-circle-x-symmetry",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "设L为单位圆周x²+y²=1，求∫_L x ds。",
+      "options": [],
+      "answer": "0",
+      "hints": [
+        "L关于y轴对称。",
+        "x在对称点变号，ds不变。"
+      ],
+      "solution": [
+        "圆周关于y轴对称，x关于x为奇函数。",
+        "两侧积分抵消，∫_L x ds=0。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "2",
+          "why": "把弧长2π或直径当结果；对称性给0。"
+        },
+        {
+          "wrong": "π",
+          "why": "忽略x的奇对称。"
+        }
+      ],
+      "pet": "单位圆关于y轴对称，x积分为0。",
+      "check": "独立验证：参数化∫0^{2π}cos t dt=0，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §11.1 对称性（PDF p.187–192 / 书页180–185）",
+        "solutionRef": "教材弧长积分性质",
+        "solutionMode": "依据教材性质独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N09",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "arc-integral-linear-density-mass",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "设L为x轴上从x=0到x=2的直线段，线密度ρ(x)=x，求该线段的质量。",
+      "options": [],
+      "answer": "2",
+      "hints": [
+        "质量=∫_L ρ(x)ds。",
+        "y=0时ds=dx，x从0到2。"
+      ],
+      "solution": [
+        "m=∫0²x dx。",
+        "=2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "4",
+          "why": "漏掉∫x dx的1/2；结果2。"
+        },
+        {
+          "wrong": "1",
+          "why": "区间长度误算成1；积分2。"
+        }
+      ],
+      "pet": "m=∫0²x dx=2。",
+      "check": "独立验证：[x²/2]_0²=2，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §11.1 曲线积分物理意义（PDF p.187–192 / 书页180–185）",
+        "solutionRef": "教材质量公式",
+        "solutionMode": "依据教材公式独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N10",
+      "category": "基础题",
+      "level": "L1",
+      "skill": "arc-integral-horizontal-line",
+      "requires": [
+        "N02"
+      ],
+      "type": "number",
+      "stem": "设L为直线段y=1，0≤x≤2，求∫_L (x+y)ds。",
+      "options": [],
+      "answer": "4",
+      "hints": [
+        "y=1时ds=dx。",
+        "被积式x+1从0到2积分。"
+      ],
+      "solution": [
+        "∫_L(x+y)ds=∫0²(x+1)dx。",
+        "=[x²/2+x]_0²=2+2=4。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "2",
+          "why": "漏掉常数1项；结果4。"
+        },
+        {
+          "wrong": "3",
+          "why": "把∫x算成1；结果4。"
+        }
+      ],
+      "pet": "∫0²(x+1)dx=2+2=4。",
+      "check": "独立验证：2+2=4，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §11.1 直线段弧长积分（PDF p.187–192 / 书页180–185）",
+        "solutionRef": "教材参数化公式",
+        "solutionMode": "依据教材公式独立求解并验证",
+        "verified": true
+      }
+    }
+  ]
+}

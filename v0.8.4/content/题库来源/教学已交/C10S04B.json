@@ -1,0 +1,427 @@
+{
+  "sectionId": "10.4",
+  "questions": [
+    {
+      "id": "N12",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "surface-area-cone-graph",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "锥面z=√(x²+y²)在圆盘x²+y²≤1上的面积为kπ√2，求k。",
+      "options": [],
+      "answer": "1",
+      "hints": [
+        "z_x=x/√(x²+y²)，z_y=y/√(x²+y²)。",
+        "z_x²+z_y²=1，面积元素√2 dσ。"
+      ],
+      "solution": [
+        "在非原点处z_x²+z_y²=(x²+y²)/(x²+y²)=1。",
+        "面积=∬_D√(1+1)dσ=√2×π。",
+        "所以k=1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "2",
+          "why": "把根号内结果当成2；√(1+1)=√2，系数1。"
+        },
+        {
+          "wrong": "1/2",
+          "why": "漏乘区域面积π；k=1。"
+        }
+      ],
+      "pet": "锥面dS=√2 dσ，面积π√2，k=1。",
+      "check": "独立验证：sqrt(1+1)=√2，乘圆盘面积π得π√2，k=1，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §10.4 锥面面积（PDF p.168–177 / 书页161–170）",
+        "solutionRef": "教材曲面面积公式",
+        "solutionMode": "依据教材公式独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N13",
+      "category": "基础题",
+      "level": "L1",
+      "skill": "solid-mass-constant-box",
+      "requires": [
+        "N04"
+      ],
+      "type": "number",
+      "stem": "空间立体Ω=[0,1]×[0,2]×[0,3]的体密度为常数2，求其质量。",
+      "options": [],
+      "answer": "12",
+      "hints": [
+        "空间立体质量=∭_Ω ρ dV。",
+        "体积1×2×3=6。"
+      ],
+      "solution": [
+        "体积=1×2×3=6。",
+        "质量=2×6=12。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "6",
+          "why": "漏乘密度2；结果12。"
+        },
+        {
+          "wrong": "11",
+          "why": "把体积算成1+2+3；应为6。"
+        }
+      ],
+      "pet": "质量=密度2×体积6=12。",
+      "check": "独立验证：2×6=12，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §10.4 空间立体质量（PDF p.168–177 / 书页161–170）",
+        "solutionRef": "教材质量公式",
+        "solutionMode": "依据教材公式独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N14",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "solid-mass-density-z",
+      "requires": [
+        "N13"
+      ],
+      "type": "number",
+      "stem": "立方体Ω=[0,1]×[0,1]×[0,1]的体密度为ρ(x,y,z)=z，求其质量。",
+      "options": [],
+      "answer": "1/2",
+      "hints": [
+        "质量=∭_Ω z dV。",
+        "x、y方向各积分1，z方向∫0¹z dz。"
+      ],
+      "solution": [
+        "m=1×1×∫0¹z dz。",
+        "=1/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1",
+          "why": "把密度最大值1当平均；积分结果1/2。"
+        },
+        {
+          "wrong": "1/3",
+          "why": "把∫z误算成∫z²；应为1/2。"
+        }
+      ],
+      "pet": "∭z dV=∫0¹z dz=1/2。",
+      "check": "独立验证：1×1×1/2=1/2，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §10.4 非均匀立体质量（PDF p.168–177 / 书页161–170）",
+        "solutionRef": "教材质量公式",
+        "solutionMode": "依据教材公式独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N15",
+      "category": "基础题",
+      "level": "L1",
+      "skill": "lamina-mass-density-xy",
+      "requires": [
+        "N05"
+      ],
+      "type": "number",
+      "stem": "平面薄片D=[0,1]×[0,1]的面密度为ρ(x,y)=xy，求其质量。",
+      "options": [],
+      "answer": "1/4",
+      "hints": [
+        "质量=∬_D xy dσ。",
+        "∫0¹x dx=1/2，∫0¹y dy=1/2。"
+      ],
+      "solution": [
+        "m=(∫0¹x dx)(∫0¹y dy)。",
+        "=1/2×1/2=1/4。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/2",
+          "why": "只积了一个变量；还要乘另一个1/2。"
+        },
+        {
+          "wrong": "1",
+          "why": "把密度当1；实际平均密度1/4。"
+        }
+      ],
+      "pet": "质量=(1/2)×(1/2)=1/4。",
+      "check": "独立验证：1/4，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §10.4 薄片质量（PDF p.168–177 / 书页161–170）",
+        "solutionRef": "教材质量公式",
+        "solutionMode": "依据教材公式独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N16",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "lamina-centroid-density-x",
+      "requires": [
+        "N05"
+      ],
+      "type": "number",
+      "stem": "平面薄片D=[0,1]×[0,1]的面密度为ρ(x,y)=x，求质心横坐标x̄。",
+      "options": [],
+      "answer": "2/3",
+      "hints": [
+        "质量m=∬x dσ=1/2。",
+        "x̄=(∬x·ρ dσ)/m=(∬x²dσ)/m。"
+      ],
+      "solution": [
+        "m=∫0¹∫0¹x dydx=1/2。",
+        "∬x²dσ=∫0¹x²dx=1/3。",
+        "x̄=(1/3)/(1/2)=2/3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/2",
+          "why": "把均匀薄片的x̄=1/2当答案；密度x使质心右移，x̄=2/3。"
+        },
+        {
+          "wrong": "1/3",
+          "why": "这是分子∬x²，未除以质量1/2。"
+        }
+      ],
+      "pet": "质量1/2，分子1/3，x̄=2/3。",
+      "check": "独立验证：(1/3)/(1/2)=2/3，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §10.4 非均匀薄片质心（PDF p.168–177 / 书页161–170）",
+        "solutionRef": "教材质心公式",
+        "solutionMode": "依据教材公式独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N17",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "lamina-inertia-disk2-xaxis",
+      "requires": [
+        "N09"
+      ],
+      "type": "number",
+      "stem": "均匀圆盘D：x²+y²≤4，面密度为1，关于x轴的转动惯量I_x=kπ，求k。",
+      "options": [],
+      "answer": "4",
+      "hints": [
+        "I_x=∬_D y²dσ。",
+        "由对称性I_x=I_y=1/2I₀；N09中I₀=8π。"
+      ],
+      "solution": [
+        "圆盘关于圆心对称，I_x=I_y。",
+        "I_x+I_y=I₀=8π。",
+        "所以I_x=4π，k=4。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "8",
+          "why": "用了总极惯性矩I₀；单轴为其一半，k=4。"
+        },
+        {
+          "wrong": "2",
+          "why": "半径或对称系数算错；k=4。"
+        }
+      ],
+      "pet": "I₀=8π，x轴占一半4π，k=4。",
+      "check": "独立验证：极坐标∫0^{2π}sin²θdθ∫0²r³dr=π×4=4π，k=4，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §10.4 转动惯量（PDF p.168–177 / 书页161–170）",
+        "solutionRef": "教材转动惯量公式",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N18",
+      "category": "概念辨析",
+      "level": "L1",
+      "skill": "lamina-centroid-formula-general",
+      "requires": [
+        "N07"
+      ],
+      "type": "choice",
+      "stem": "面密度为ρ(x,y)的平面薄片D，其质心横坐标x̄的正确表达式是哪项？",
+      "options": [
+        {
+          "text": "x̄=(∬_D xρ(x,y)dσ)/(∬_D ρ(x,y)dσ)",
+          "why": "对：分子是对y轴的静矩，分母是薄片质量。"
+        },
+        {
+          "text": "x̄=(∬_D ρ(x,y)dσ)/(∬_D xρ(x,y)dσ)",
+          "why": "错：分子分母倒置。"
+        },
+        {
+          "text": "x̄=∬_D xρ(x,y)dσ",
+          "why": "错：漏除以质量。"
+        },
+        {
+          "text": "x̄=(∬_D yρ(x,y)dσ)/(∬_D ρ(x,y)dσ)",
+          "why": "错：那是纵坐标ȳ的分子。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "先算质量m=∬ρ。",
+        "静矩M_y=∬xρ，x̄=M_y/m。"
+      ],
+      "solution": [
+        "薄片质量m=∬_D ρ dσ。",
+        "对y轴静矩M_y=∬_D xρ dσ。",
+        "x̄=M_y/m，第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "分子分母反",
+          "why": "坐标不可能大于区域面积与质量之比。"
+        },
+        {
+          "wrong": "漏除质量",
+          "why": "静矩不是坐标。"
+        }
+      ],
+      "pet": "x̄=∬xρ/∬ρ，分子静矩、分母质量。",
+      "check": "独立验证：N16中∬xρ=1/3，∬ρ=1/2，商2/3，第一项吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §10.4 质心公式（PDF p.168–177 / 书页161–170）",
+        "solutionRef": "教材质心公式",
+        "solutionMode": "依据教材公式独立辨析并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N19",
+      "category": "综合应用",
+      "level": "L2",
+      "skill": "surface-area-plane-triangle",
+      "requires": [
+        "N02"
+      ],
+      "type": "number",
+      "stem": "平面z=x+y在三角形区域x≥0,y≥0,x+y≤1上的面积为k√3，求k。",
+      "options": [],
+      "answer": "1/2",
+      "hints": [
+        "z_x=z_y=1，面积元素√3 dσ。",
+        "三角形面积1/2。"
+      ],
+      "solution": [
+        "面积=∬_D√(1+1+1)dσ=√3×面积。",
+        "面积1/2，所以结果为√3/2，k=1/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1",
+          "why": "把三角形当单位正方形；面积为1/2。"
+        },
+        {
+          "wrong": "3/2",
+          "why": "漏开方或面积算错；k=1/2。"
+        }
+      ],
+      "pet": "√3×三角形面积1/2=√3/2，k=1/2。",
+      "check": "独立验证：sqrt3×1/2=√3/2，k=1/2，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §10.4 曲面面积（PDF p.168–177 / 书页161–170）",
+        "solutionRef": "教材曲面面积公式",
+        "solutionMode": "依据教材公式独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N20",
+      "category": "综合应用",
+      "level": "L2",
+      "skill": "solid-centroid-tetra-z",
+      "requires": [
+        "N14"
+      ],
+      "type": "number",
+      "stem": "求由平面x+y+z=1与三个坐标面围成的均匀四面体的质心纵坐标z̄。",
+      "options": [],
+      "answer": "1/4",
+      "hints": [
+        "z̄=∭z dV / ∭1 dV。",
+        "四面体体积1/6，∭z dV=1/24。"
+      ],
+      "solution": [
+        "体积V=1/6。",
+        "∭z dV=1/24。",
+        "z̄=(1/24)/(1/6)=1/4。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/3",
+          "why": "把重心当三顶点平均；原点也是顶点，四面体质心各坐标为1/4。"
+        },
+        {
+          "wrong": "1/24",
+          "why": "这是∭z dV，未除以体积。"
+        }
+      ],
+      "pet": "均匀四面体质心(1/4,1/4,1/4)。",
+      "check": "独立验证：(1/24)/(1/6)=1/4，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §10.4 空间立体质心（PDF p.168–177 / 书页161–170）",
+        "solutionRef": "教材质心公式",
+        "solutionMode": "依据教材公式独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N21",
+      "category": "综合应用",
+      "level": "L3",
+      "skill": "lamina-inertia-density-y",
+      "requires": [
+        "N08"
+      ],
+      "type": "number",
+      "stem": "平面薄片D=[0,1]×[0,2]的面密度为ρ(x,y)=y，求关于x轴的转动惯量I_x。",
+      "options": [],
+      "answer": "4",
+      "hints": [
+        "I_x=∬y²ρ dσ=∬y³dσ。",
+        "x方向长度1，∫0²y³dy=4。"
+      ],
+      "solution": [
+        "I_x=∫0¹dx∫0²y²·y dy。",
+        "=1×[y⁴/4]_0²=16/4=4。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "8/3",
+          "why": "漏掉密度中的y，按均匀ρ=1算得8/3；实际4。"
+        },
+        {
+          "wrong": "2",
+          "why": "把y³积分算成2；结果为4。"
+        }
+      ],
+      "pet": "I_x=∫0²y³dy=4。",
+      "check": "独立验证：∫0²y³dy=16/4=4，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §10.4 非均匀薄片转动惯量（PDF p.168–177 / 书页161–170）",
+        "solutionRef": "教材转动惯量公式",
+        "solutionMode": "依据教材公式独立求解并验证",
+        "verified": true
+      }
+    }
+  ]
+}

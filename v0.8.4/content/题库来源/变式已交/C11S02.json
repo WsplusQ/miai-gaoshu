@@ -1,0 +1,1267 @@
+{
+  "sectionId": "11.2",
+  "methods": [
+    {
+      "id": "M01",
+      "skill": "exact-differential",
+      "source": "全微分曲线积分；参数逐组变化。",
+      "boundary": "线积分方向敏感；闭曲线正向取逆时针；全微分端点确定。"
+    },
+    {
+      "id": "M02",
+      "skill": "ydx-parabola",
+      "source": "抛物线上的y dx；参数逐组变化。",
+      "boundary": "线积分方向敏感；闭曲线正向取逆时针；全微分端点确定。"
+    },
+    {
+      "id": "M03",
+      "skill": "xdy-line",
+      "source": "线段上的x dy；参数逐组变化。",
+      "boundary": "线积分方向敏感；闭曲线正向取逆时针；全微分端点确定。"
+    },
+    {
+      "id": "M04",
+      "skill": "green-area",
+      "source": "格林公式面积积分；参数逐组变化。",
+      "boundary": "线积分方向敏感；闭曲线正向取逆时针；全微分端点确定。"
+    },
+    {
+      "id": "M05",
+      "skill": "orientation-circle",
+      "source": "方向反转的圆周积分；参数逐组变化。",
+      "boundary": "线积分方向敏感；闭曲线正向取逆时针；全微分端点确定。"
+    },
+    {
+      "id": "M06",
+      "skill": "potential-difference",
+      "source": "路径无关势函数；参数逐组变化。",
+      "boundary": "线积分方向敏感；闭曲线正向取逆时针；全微分端点确定。"
+    }
+  ],
+  "variants": [
+    {
+      "id": "11.2:M01:V01",
+      "parentId": "M01",
+      "slot": 1,
+      "params": {
+        "a": 1,
+        "b": 2
+      },
+      "skill": "exact-differential",
+      "type": "number",
+      "stem": "计算∫_L (2ax dx+2by dy)，L从(0,0)到(1,2)。",
+      "options": [],
+      "answer": "5",
+      "hints": [
+        "被积式是d(ax²+by²)。",
+        "只需比较端点势函数值。"
+      ],
+      "solution": [
+        "φ=ax²+by²。",
+        "积分=φ(1,2)−φ(0,0)=5。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1",
+          "why": "漏掉y方向势能变化。"
+        },
+        {
+          "wrong": "4",
+          "why": "漏掉x方向势能变化。"
+        }
+      ],
+      "pet": "第二类曲线积分必须标出方向，路径反转整体变号。",
+      "check": "独立复算：分别积分2ax dx与2by dy。"
+    },
+    {
+      "id": "11.2:M01:V02",
+      "parentId": "M01",
+      "slot": 2,
+      "params": {
+        "a": 2,
+        "b": 3
+      },
+      "skill": "exact-differential",
+      "type": "number",
+      "stem": "计算∫_L (2ax dx+2by dy)，L从(0,0)到(2,3)。",
+      "options": [],
+      "answer": "13",
+      "hints": [
+        "被积式是d(ax²+by²)。",
+        "只需比较端点势函数值。"
+      ],
+      "solution": [
+        "φ=ax²+by²。",
+        "积分=φ(2,3)−φ(0,0)=13。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "4",
+          "why": "漏掉y方向势能变化。"
+        },
+        {
+          "wrong": "9",
+          "why": "漏掉x方向势能变化。"
+        }
+      ],
+      "pet": "第二类曲线积分必须标出方向，路径反转整体变号。",
+      "check": "独立复算：分别积分2ax dx与2by dy。"
+    },
+    {
+      "id": "11.2:M01:V03",
+      "parentId": "M01",
+      "slot": 3,
+      "params": {
+        "a": 3,
+        "b": 1
+      },
+      "skill": "exact-differential",
+      "type": "number",
+      "stem": "计算∫_L (2ax dx+2by dy)，L从(0,0)到(3,1)。",
+      "options": [],
+      "answer": "10",
+      "hints": [
+        "被积式是d(ax²+by²)。",
+        "只需比较端点势函数值。"
+      ],
+      "solution": [
+        "φ=ax²+by²。",
+        "积分=φ(3,1)−φ(0,0)=10。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "9",
+          "why": "漏掉y方向势能变化。"
+        },
+        {
+          "wrong": "1",
+          "why": "漏掉x方向势能变化。"
+        }
+      ],
+      "pet": "第二类曲线积分必须标出方向，路径反转整体变号。",
+      "check": "独立复算：分别积分2ax dx与2by dy。"
+    },
+    {
+      "id": "11.2:M01:V04",
+      "parentId": "M01",
+      "slot": 4,
+      "params": {
+        "a": 4,
+        "b": 2
+      },
+      "skill": "exact-differential",
+      "type": "number",
+      "stem": "计算∫_L (2ax dx+2by dy)，L从(0,0)到(4,2)。",
+      "options": [],
+      "answer": "20",
+      "hints": [
+        "被积式是d(ax²+by²)。",
+        "只需比较端点势函数值。"
+      ],
+      "solution": [
+        "φ=ax²+by²。",
+        "积分=φ(4,2)−φ(0,0)=20。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "16",
+          "why": "漏掉y方向势能变化。"
+        },
+        {
+          "wrong": "4",
+          "why": "漏掉x方向势能变化。"
+        }
+      ],
+      "pet": "第二类曲线积分必须标出方向，路径反转整体变号。",
+      "check": "独立复算：分别积分2ax dx与2by dy。"
+    },
+    {
+      "id": "11.2:M01:V05",
+      "parentId": "M01",
+      "slot": 5,
+      "params": {
+        "a": 5,
+        "b": 3
+      },
+      "skill": "exact-differential",
+      "type": "number",
+      "stem": "计算∫_L (2ax dx+2by dy)，L从(0,0)到(5,3)。",
+      "options": [],
+      "answer": "34",
+      "hints": [
+        "被积式是d(ax²+by²)。",
+        "只需比较端点势函数值。"
+      ],
+      "solution": [
+        "φ=ax²+by²。",
+        "积分=φ(5,3)−φ(0,0)=34。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "25",
+          "why": "漏掉y方向势能变化。"
+        },
+        {
+          "wrong": "9",
+          "why": "漏掉x方向势能变化。"
+        }
+      ],
+      "pet": "第二类曲线积分必须标出方向，路径反转整体变号。",
+      "check": "独立复算：分别积分2ax dx与2by dy。"
+    },
+    {
+      "id": "11.2:M01:V06",
+      "parentId": "M01",
+      "slot": 6,
+      "params": {
+        "a": 6,
+        "b": 1
+      },
+      "skill": "exact-differential",
+      "type": "number",
+      "stem": "计算∫_L (2ax dx+2by dy)，L从(0,0)到(6,1)。",
+      "options": [],
+      "answer": "37",
+      "hints": [
+        "被积式是d(ax²+by²)。",
+        "只需比较端点势函数值。"
+      ],
+      "solution": [
+        "φ=ax²+by²。",
+        "积分=φ(6,1)−φ(0,0)=37。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "36",
+          "why": "漏掉y方向势能变化。"
+        },
+        {
+          "wrong": "1",
+          "why": "漏掉x方向势能变化。"
+        }
+      ],
+      "pet": "第二类曲线积分必须标出方向，路径反转整体变号。",
+      "check": "独立复算：分别积分2ax dx与2by dy。"
+    },
+    {
+      "id": "11.2:M02:V01",
+      "parentId": "M02",
+      "slot": 1,
+      "params": {
+        "a": 1,
+        "b": 2
+      },
+      "skill": "ydx-parabola",
+      "type": "number",
+      "stem": "抛物线 y=x² 上从(0,0)到(1,1)，求∫_L 2y dx。",
+      "options": [],
+      "answer": "2/3",
+      "hints": [
+        "取x作参数，y=x²，dx=dx。",
+        "积分为b∫₀ᵃx²dx。"
+      ],
+      "solution": [
+        "∫₀ᵃ2x²dx。",
+        "结果=2,3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "5/3",
+          "why": "误用一次幂积分。"
+        },
+        {
+          "wrong": "8/3",
+          "why": "幂次积分分母误写2。"
+        }
+      ],
+      "pet": "第二类曲线积分必须标出方向，路径反转整体变号。",
+      "check": "独立复算：代入抛物线后直接积分x²。"
+    },
+    {
+      "id": "11.2:M02:V02",
+      "parentId": "M02",
+      "slot": 2,
+      "params": {
+        "a": 2,
+        "b": 3
+      },
+      "skill": "ydx-parabola",
+      "type": "number",
+      "stem": "抛物线 y=x² 上从(0,0)到(2,4)，求∫_L 3y dx。",
+      "options": [],
+      "answer": "8",
+      "hints": [
+        "取x作参数，y=x²，dx=dx。",
+        "积分为b∫₀ᵃx²dx。"
+      ],
+      "solution": [
+        "∫₀ᵃ3x²dx。",
+        "结果=8,1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "9",
+          "why": "误用一次幂积分。"
+        },
+        {
+          "wrong": "10",
+          "why": "幂次积分分母误写2。"
+        }
+      ],
+      "pet": "第二类曲线积分必须标出方向，路径反转整体变号。",
+      "check": "独立复算：代入抛物线后直接积分x²。"
+    },
+    {
+      "id": "11.2:M02:V03",
+      "parentId": "M02",
+      "slot": 3,
+      "params": {
+        "a": 3,
+        "b": 1
+      },
+      "skill": "ydx-parabola",
+      "type": "number",
+      "stem": "抛物线 y=x² 上从(0,0)到(3,9)，求∫_L 1y dx。",
+      "options": [],
+      "answer": "9",
+      "hints": [
+        "取x作参数，y=x²，dx=dx。",
+        "积分为b∫₀ᵃx²dx。"
+      ],
+      "solution": [
+        "∫₀ᵃ1x²dx。",
+        "结果=9,1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "10",
+          "why": "误用一次幂积分。"
+        },
+        {
+          "wrong": "11",
+          "why": "幂次积分分母误写2。"
+        }
+      ],
+      "pet": "第二类曲线积分必须标出方向，路径反转整体变号。",
+      "check": "独立复算：代入抛物线后直接积分x²。"
+    },
+    {
+      "id": "11.2:M02:V04",
+      "parentId": "M02",
+      "slot": 4,
+      "params": {
+        "a": 4,
+        "b": 2
+      },
+      "skill": "ydx-parabola",
+      "type": "number",
+      "stem": "抛物线 y=x² 上从(0,0)到(4,16)，求∫_L 2y dx。",
+      "options": [],
+      "answer": "128/3",
+      "hints": [
+        "取x作参数，y=x²，dx=dx。",
+        "积分为b∫₀ᵃx²dx。"
+      ],
+      "solution": [
+        "∫₀ᵃ2x²dx。",
+        "结果=128,3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "131/3",
+          "why": "误用一次幂积分。"
+        },
+        {
+          "wrong": "134/3",
+          "why": "幂次积分分母误写2。"
+        }
+      ],
+      "pet": "第二类曲线积分必须标出方向，路径反转整体变号。",
+      "check": "独立复算：代入抛物线后直接积分x²。"
+    },
+    {
+      "id": "11.2:M02:V05",
+      "parentId": "M02",
+      "slot": 5,
+      "params": {
+        "a": 5,
+        "b": 3
+      },
+      "skill": "ydx-parabola",
+      "type": "number",
+      "stem": "抛物线 y=x² 上从(0,0)到(5,25)，求∫_L 3y dx。",
+      "options": [],
+      "answer": "125",
+      "hints": [
+        "取x作参数，y=x²，dx=dx。",
+        "积分为b∫₀ᵃx²dx。"
+      ],
+      "solution": [
+        "∫₀ᵃ3x²dx。",
+        "结果=125,1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "126",
+          "why": "误用一次幂积分。"
+        },
+        {
+          "wrong": "127",
+          "why": "幂次积分分母误写2。"
+        }
+      ],
+      "pet": "第二类曲线积分必须标出方向，路径反转整体变号。",
+      "check": "独立复算：代入抛物线后直接积分x²。"
+    },
+    {
+      "id": "11.2:M02:V06",
+      "parentId": "M02",
+      "slot": 6,
+      "params": {
+        "a": 6,
+        "b": 1
+      },
+      "skill": "ydx-parabola",
+      "type": "number",
+      "stem": "抛物线 y=x² 上从(0,0)到(6,36)，求∫_L 1y dx。",
+      "options": [],
+      "answer": "72",
+      "hints": [
+        "取x作参数，y=x²，dx=dx。",
+        "积分为b∫₀ᵃx²dx。"
+      ],
+      "solution": [
+        "∫₀ᵃ1x²dx。",
+        "结果=72,1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "73",
+          "why": "误用一次幂积分。"
+        },
+        {
+          "wrong": "74",
+          "why": "幂次积分分母误写2。"
+        }
+      ],
+      "pet": "第二类曲线积分必须标出方向，路径反转整体变号。",
+      "check": "独立复算：代入抛物线后直接积分x²。"
+    },
+    {
+      "id": "11.2:M03:V01",
+      "parentId": "M03",
+      "slot": 1,
+      "params": {
+        "a": 1,
+        "b": 2
+      },
+      "skill": "xdy-line",
+      "type": "number",
+      "stem": "线段L从(0,0)到(1,2)，求∫_L x dy。",
+      "options": [],
+      "answer": "1",
+      "hints": [
+        "参数化x=at,y=bt，0≤t≤1。",
+        "dy=b dt。"
+      ],
+      "solution": [
+        "∫₀¹(at)b dt。",
+        "结果=ab/2=1,1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "2",
+          "why": "把x取终点值。"
+        },
+        {
+          "wrong": "2/3",
+          "why": "把参数积分分母误写3。"
+        }
+      ],
+      "pet": "第二类曲线积分必须标出方向，路径反转整体变号。",
+      "check": "独立复算：线段上x随y线性增长，平均值a/2乘b。"
+    },
+    {
+      "id": "11.2:M03:V02",
+      "parentId": "M03",
+      "slot": 2,
+      "params": {
+        "a": 2,
+        "b": 3
+      },
+      "skill": "xdy-line",
+      "type": "number",
+      "stem": "线段L从(0,0)到(2,3)，求∫_L x dy。",
+      "options": [],
+      "answer": "3",
+      "hints": [
+        "参数化x=at,y=bt，0≤t≤1。",
+        "dy=b dt。"
+      ],
+      "solution": [
+        "∫₀¹(at)b dt。",
+        "结果=ab/2=3,1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "6",
+          "why": "把x取终点值。"
+        },
+        {
+          "wrong": "2",
+          "why": "把参数积分分母误写3。"
+        }
+      ],
+      "pet": "第二类曲线积分必须标出方向，路径反转整体变号。",
+      "check": "独立复算：线段上x随y线性增长，平均值a/2乘b。"
+    },
+    {
+      "id": "11.2:M03:V03",
+      "parentId": "M03",
+      "slot": 3,
+      "params": {
+        "a": 3,
+        "b": 1
+      },
+      "skill": "xdy-line",
+      "type": "number",
+      "stem": "线段L从(0,0)到(3,1)，求∫_L x dy。",
+      "options": [],
+      "answer": "3/2",
+      "hints": [
+        "参数化x=at,y=bt，0≤t≤1。",
+        "dy=b dt。"
+      ],
+      "solution": [
+        "∫₀¹(at)b dt。",
+        "结果=ab/2=3,2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "3",
+          "why": "把x取终点值。"
+        },
+        {
+          "wrong": "1",
+          "why": "把参数积分分母误写3。"
+        }
+      ],
+      "pet": "第二类曲线积分必须标出方向，路径反转整体变号。",
+      "check": "独立复算：线段上x随y线性增长，平均值a/2乘b。"
+    },
+    {
+      "id": "11.2:M03:V04",
+      "parentId": "M03",
+      "slot": 4,
+      "params": {
+        "a": 4,
+        "b": 2
+      },
+      "skill": "xdy-line",
+      "type": "number",
+      "stem": "线段L从(0,0)到(4,2)，求∫_L x dy。",
+      "options": [],
+      "answer": "4",
+      "hints": [
+        "参数化x=at,y=bt，0≤t≤1。",
+        "dy=b dt。"
+      ],
+      "solution": [
+        "∫₀¹(at)b dt。",
+        "结果=ab/2=4,1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "8",
+          "why": "把x取终点值。"
+        },
+        {
+          "wrong": "8/3",
+          "why": "把参数积分分母误写3。"
+        }
+      ],
+      "pet": "第二类曲线积分必须标出方向，路径反转整体变号。",
+      "check": "独立复算：线段上x随y线性增长，平均值a/2乘b。"
+    },
+    {
+      "id": "11.2:M03:V05",
+      "parentId": "M03",
+      "slot": 5,
+      "params": {
+        "a": 5,
+        "b": 3
+      },
+      "skill": "xdy-line",
+      "type": "number",
+      "stem": "线段L从(0,0)到(5,3)，求∫_L x dy。",
+      "options": [],
+      "answer": "15/2",
+      "hints": [
+        "参数化x=at,y=bt，0≤t≤1。",
+        "dy=b dt。"
+      ],
+      "solution": [
+        "∫₀¹(at)b dt。",
+        "结果=ab/2=15,2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "15",
+          "why": "把x取终点值。"
+        },
+        {
+          "wrong": "5",
+          "why": "把参数积分分母误写3。"
+        }
+      ],
+      "pet": "第二类曲线积分必须标出方向，路径反转整体变号。",
+      "check": "独立复算：线段上x随y线性增长，平均值a/2乘b。"
+    },
+    {
+      "id": "11.2:M03:V06",
+      "parentId": "M03",
+      "slot": 6,
+      "params": {
+        "a": 6,
+        "b": 1
+      },
+      "skill": "xdy-line",
+      "type": "number",
+      "stem": "线段L从(0,0)到(6,1)，求∫_L x dy。",
+      "options": [],
+      "answer": "3",
+      "hints": [
+        "参数化x=at,y=bt，0≤t≤1。",
+        "dy=b dt。"
+      ],
+      "solution": [
+        "∫₀¹(at)b dt。",
+        "结果=ab/2=3,1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "6",
+          "why": "把x取终点值。"
+        },
+        {
+          "wrong": "2",
+          "why": "把参数积分分母误写3。"
+        }
+      ],
+      "pet": "第二类曲线积分必须标出方向，路径反转整体变号。",
+      "check": "独立复算：线段上x随y线性增长，平均值a/2乘b。"
+    },
+    {
+      "id": "11.2:M04:V01",
+      "parentId": "M04",
+      "slot": 1,
+      "params": {
+        "a": 1,
+        "b": 2
+      },
+      "skill": "green-area",
+      "type": "number",
+      "stem": "正向矩形边界(0,0)→(1,0)→(1,2)→(0,2)→(0,0)，求∮_L (−y dx+x dy)。",
+      "options": [],
+      "answer": "4",
+      "hints": [
+        "格林公式中 Q_x−P_y=1−(−1)=2。",
+        "积分等于被积旋度乘区域面积。"
+      ],
+      "solution": [
+        "∮(−y dx+x dy)=∬2 dA。",
+        "结果=2×1×2=4。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "2",
+          "why": "漏算一个方向贡献。"
+        },
+        {
+          "wrong": "0",
+          "why": "误把保守场闭路积分定为0。"
+        }
+      ],
+      "pet": "第二类曲线积分必须标出方向，路径反转整体变号。",
+      "check": "独立复算：该形式是极角微分的倍数，矩形闭路积分为2倍面积。"
+    },
+    {
+      "id": "11.2:M04:V02",
+      "parentId": "M04",
+      "slot": 2,
+      "params": {
+        "a": 2,
+        "b": 3
+      },
+      "skill": "green-area",
+      "type": "number",
+      "stem": "正向矩形边界(0,0)→(2,0)→(2,3)→(0,3)→(0,0)，求∮_L (−y dx+x dy)。",
+      "options": [],
+      "answer": "12",
+      "hints": [
+        "格林公式中 Q_x−P_y=1−(−1)=2。",
+        "积分等于被积旋度乘区域面积。"
+      ],
+      "solution": [
+        "∮(−y dx+x dy)=∬2 dA。",
+        "结果=2×2×3=12。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "6",
+          "why": "漏算一个方向贡献。"
+        },
+        {
+          "wrong": "0",
+          "why": "误把保守场闭路积分定为0。"
+        }
+      ],
+      "pet": "第二类曲线积分必须标出方向，路径反转整体变号。",
+      "check": "独立复算：该形式是极角微分的倍数，矩形闭路积分为2倍面积。"
+    },
+    {
+      "id": "11.2:M04:V03",
+      "parentId": "M04",
+      "slot": 3,
+      "params": {
+        "a": 3,
+        "b": 1
+      },
+      "skill": "green-area",
+      "type": "number",
+      "stem": "正向矩形边界(0,0)→(3,0)→(3,1)→(0,1)→(0,0)，求∮_L (−y dx+x dy)。",
+      "options": [],
+      "answer": "6",
+      "hints": [
+        "格林公式中 Q_x−P_y=1−(−1)=2。",
+        "积分等于被积旋度乘区域面积。"
+      ],
+      "solution": [
+        "∮(−y dx+x dy)=∬2 dA。",
+        "结果=2×3×1=6。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "3",
+          "why": "漏算一个方向贡献。"
+        },
+        {
+          "wrong": "0",
+          "why": "误把保守场闭路积分定为0。"
+        }
+      ],
+      "pet": "第二类曲线积分必须标出方向，路径反转整体变号。",
+      "check": "独立复算：该形式是极角微分的倍数，矩形闭路积分为2倍面积。"
+    },
+    {
+      "id": "11.2:M04:V04",
+      "parentId": "M04",
+      "slot": 4,
+      "params": {
+        "a": 4,
+        "b": 2
+      },
+      "skill": "green-area",
+      "type": "number",
+      "stem": "正向矩形边界(0,0)→(4,0)→(4,2)→(0,2)→(0,0)，求∮_L (−y dx+x dy)。",
+      "options": [],
+      "answer": "16",
+      "hints": [
+        "格林公式中 Q_x−P_y=1−(−1)=2。",
+        "积分等于被积旋度乘区域面积。"
+      ],
+      "solution": [
+        "∮(−y dx+x dy)=∬2 dA。",
+        "结果=2×4×2=16。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "8",
+          "why": "漏算一个方向贡献。"
+        },
+        {
+          "wrong": "0",
+          "why": "误把保守场闭路积分定为0。"
+        }
+      ],
+      "pet": "第二类曲线积分必须标出方向，路径反转整体变号。",
+      "check": "独立复算：该形式是极角微分的倍数，矩形闭路积分为2倍面积。"
+    },
+    {
+      "id": "11.2:M04:V05",
+      "parentId": "M04",
+      "slot": 5,
+      "params": {
+        "a": 5,
+        "b": 3
+      },
+      "skill": "green-area",
+      "type": "number",
+      "stem": "正向矩形边界(0,0)→(5,0)→(5,3)→(0,3)→(0,0)，求∮_L (−y dx+x dy)。",
+      "options": [],
+      "answer": "30",
+      "hints": [
+        "格林公式中 Q_x−P_y=1−(−1)=2。",
+        "积分等于被积旋度乘区域面积。"
+      ],
+      "solution": [
+        "∮(−y dx+x dy)=∬2 dA。",
+        "结果=2×5×3=30。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "15",
+          "why": "漏算一个方向贡献。"
+        },
+        {
+          "wrong": "0",
+          "why": "误把保守场闭路积分定为0。"
+        }
+      ],
+      "pet": "第二类曲线积分必须标出方向，路径反转整体变号。",
+      "check": "独立复算：该形式是极角微分的倍数，矩形闭路积分为2倍面积。"
+    },
+    {
+      "id": "11.2:M04:V06",
+      "parentId": "M04",
+      "slot": 6,
+      "params": {
+        "a": 6,
+        "b": 1
+      },
+      "skill": "green-area",
+      "type": "number",
+      "stem": "正向矩形边界(0,0)→(6,0)→(6,1)→(0,1)→(0,0)，求∮_L (−y dx+x dy)。",
+      "options": [],
+      "answer": "12",
+      "hints": [
+        "格林公式中 Q_x−P_y=1−(−1)=2。",
+        "积分等于被积旋度乘区域面积。"
+      ],
+      "solution": [
+        "∮(−y dx+x dy)=∬2 dA。",
+        "结果=2×6×1=12。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "6",
+          "why": "漏算一个方向贡献。"
+        },
+        {
+          "wrong": "0",
+          "why": "误把保守场闭路积分定为0。"
+        }
+      ],
+      "pet": "第二类曲线积分必须标出方向，路径反转整体变号。",
+      "check": "独立复算：该形式是极角微分的倍数，矩形闭路积分为2倍面积。"
+    },
+    {
+      "id": "11.2:M05:V01",
+      "parentId": "M05",
+      "slot": 1,
+      "params": {
+        "a": 1,
+        "b": 2
+      },
+      "skill": "orientation-circle",
+      "type": "number",
+      "stem": "圆周 x²+y²=1 按顺时针方向，求∮_L (−y dx+x dy)/(2π)。",
+      "options": [],
+      "answer": "-1",
+      "hints": [
+        "逆时针积分为2πa²。",
+        "题目方向为顺时针，积分变号。"
+      ],
+      "solution": [
+        "逆时针参数化给出2πa²。",
+        "顺时针除以2π后为−1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1",
+          "why": "忽略方向符号。"
+        },
+        {
+          "wrong": "0",
+          "why": "误认为闭曲线积分为零。"
+        }
+      ],
+      "pet": "第二类曲线积分必须标出方向，路径反转整体变号。",
+      "check": "独立复算：参数化x=a cos t,y=−a sin t，t从0到2π。"
+    },
+    {
+      "id": "11.2:M05:V02",
+      "parentId": "M05",
+      "slot": 2,
+      "params": {
+        "a": 2,
+        "b": 3
+      },
+      "skill": "orientation-circle",
+      "type": "number",
+      "stem": "圆周 x²+y²=4 按顺时针方向，求∮_L (−y dx+x dy)/(2π)。",
+      "options": [],
+      "answer": "-4",
+      "hints": [
+        "逆时针积分为2πa²。",
+        "题目方向为顺时针，积分变号。"
+      ],
+      "solution": [
+        "逆时针参数化给出2πa²。",
+        "顺时针除以2π后为−4。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "4",
+          "why": "忽略方向符号。"
+        },
+        {
+          "wrong": "0",
+          "why": "误认为闭曲线积分为零。"
+        }
+      ],
+      "pet": "第二类曲线积分必须标出方向，路径反转整体变号。",
+      "check": "独立复算：参数化x=a cos t,y=−a sin t，t从0到2π。"
+    },
+    {
+      "id": "11.2:M05:V03",
+      "parentId": "M05",
+      "slot": 3,
+      "params": {
+        "a": 3,
+        "b": 1
+      },
+      "skill": "orientation-circle",
+      "type": "number",
+      "stem": "圆周 x²+y²=9 按顺时针方向，求∮_L (−y dx+x dy)/(2π)。",
+      "options": [],
+      "answer": "-9",
+      "hints": [
+        "逆时针积分为2πa²。",
+        "题目方向为顺时针，积分变号。"
+      ],
+      "solution": [
+        "逆时针参数化给出2πa²。",
+        "顺时针除以2π后为−9。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "9",
+          "why": "忽略方向符号。"
+        },
+        {
+          "wrong": "0",
+          "why": "误认为闭曲线积分为零。"
+        }
+      ],
+      "pet": "第二类曲线积分必须标出方向，路径反转整体变号。",
+      "check": "独立复算：参数化x=a cos t,y=−a sin t，t从0到2π。"
+    },
+    {
+      "id": "11.2:M05:V04",
+      "parentId": "M05",
+      "slot": 4,
+      "params": {
+        "a": 4,
+        "b": 2
+      },
+      "skill": "orientation-circle",
+      "type": "number",
+      "stem": "圆周 x²+y²=16 按顺时针方向，求∮_L (−y dx+x dy)/(2π)。",
+      "options": [],
+      "answer": "-16",
+      "hints": [
+        "逆时针积分为2πa²。",
+        "题目方向为顺时针，积分变号。"
+      ],
+      "solution": [
+        "逆时针参数化给出2πa²。",
+        "顺时针除以2π后为−16。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "16",
+          "why": "忽略方向符号。"
+        },
+        {
+          "wrong": "0",
+          "why": "误认为闭曲线积分为零。"
+        }
+      ],
+      "pet": "第二类曲线积分必须标出方向，路径反转整体变号。",
+      "check": "独立复算：参数化x=a cos t,y=−a sin t，t从0到2π。"
+    },
+    {
+      "id": "11.2:M05:V05",
+      "parentId": "M05",
+      "slot": 5,
+      "params": {
+        "a": 5,
+        "b": 3
+      },
+      "skill": "orientation-circle",
+      "type": "number",
+      "stem": "圆周 x²+y²=25 按顺时针方向，求∮_L (−y dx+x dy)/(2π)。",
+      "options": [],
+      "answer": "-25",
+      "hints": [
+        "逆时针积分为2πa²。",
+        "题目方向为顺时针，积分变号。"
+      ],
+      "solution": [
+        "逆时针参数化给出2πa²。",
+        "顺时针除以2π后为−25。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "25",
+          "why": "忽略方向符号。"
+        },
+        {
+          "wrong": "0",
+          "why": "误认为闭曲线积分为零。"
+        }
+      ],
+      "pet": "第二类曲线积分必须标出方向，路径反转整体变号。",
+      "check": "独立复算：参数化x=a cos t,y=−a sin t，t从0到2π。"
+    },
+    {
+      "id": "11.2:M05:V06",
+      "parentId": "M05",
+      "slot": 6,
+      "params": {
+        "a": 6,
+        "b": 1
+      },
+      "skill": "orientation-circle",
+      "type": "number",
+      "stem": "圆周 x²+y²=36 按顺时针方向，求∮_L (−y dx+x dy)/(2π)。",
+      "options": [],
+      "answer": "-36",
+      "hints": [
+        "逆时针积分为2πa²。",
+        "题目方向为顺时针，积分变号。"
+      ],
+      "solution": [
+        "逆时针参数化给出2πa²。",
+        "顺时针除以2π后为−36。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "36",
+          "why": "忽略方向符号。"
+        },
+        {
+          "wrong": "0",
+          "why": "误认为闭曲线积分为零。"
+        }
+      ],
+      "pet": "第二类曲线积分必须标出方向，路径反转整体变号。",
+      "check": "独立复算：参数化x=a cos t,y=−a sin t，t从0到2π。"
+    },
+    {
+      "id": "11.2:M06:V01",
+      "parentId": "M06",
+      "slot": 1,
+      "params": {
+        "a": 1,
+        "b": 2
+      },
+      "skill": "potential-difference",
+      "type": "number",
+      "stem": "计算∫_L d(x²+1y²)，L从(0,0)到(2,1)。",
+      "options": [],
+      "answer": "5",
+      "hints": [
+        "全微分积分只依赖起终点。",
+        "代入势函数两端作差。"
+      ],
+      "solution": [
+        "φ=x²+ay²。",
+        "积分=φ(2,1)−φ(0,0)=5。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "4",
+          "why": "漏掉y分量。"
+        },
+        {
+          "wrong": "1",
+          "why": "漏掉x分量。"
+        }
+      ],
+      "pet": "第二类曲线积分必须标出方向，路径反转整体变号。",
+      "check": "独立复算：将全微分拆为2x dx+2ay dy并沿任意分段直线路径积分。"
+    },
+    {
+      "id": "11.2:M06:V02",
+      "parentId": "M06",
+      "slot": 2,
+      "params": {
+        "a": 2,
+        "b": 3
+      },
+      "skill": "potential-difference",
+      "type": "number",
+      "stem": "计算∫_L d(x²+2y²)，L从(0,0)到(3,2)。",
+      "options": [],
+      "answer": "17",
+      "hints": [
+        "全微分积分只依赖起终点。",
+        "代入势函数两端作差。"
+      ],
+      "solution": [
+        "φ=x²+ay²。",
+        "积分=φ(3,2)−φ(0,0)=17。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "9",
+          "why": "漏掉y分量。"
+        },
+        {
+          "wrong": "8",
+          "why": "漏掉x分量。"
+        }
+      ],
+      "pet": "第二类曲线积分必须标出方向，路径反转整体变号。",
+      "check": "独立复算：将全微分拆为2x dx+2ay dy并沿任意分段直线路径积分。"
+    },
+    {
+      "id": "11.2:M06:V03",
+      "parentId": "M06",
+      "slot": 3,
+      "params": {
+        "a": 3,
+        "b": 1
+      },
+      "skill": "potential-difference",
+      "type": "number",
+      "stem": "计算∫_L d(x²+3y²)，L从(0,0)到(1,3)。",
+      "options": [],
+      "answer": "28",
+      "hints": [
+        "全微分积分只依赖起终点。",
+        "代入势函数两端作差。"
+      ],
+      "solution": [
+        "φ=x²+ay²。",
+        "积分=φ(1,3)−φ(0,0)=28。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1",
+          "why": "漏掉y分量。"
+        },
+        {
+          "wrong": "27",
+          "why": "漏掉x分量。"
+        }
+      ],
+      "pet": "第二类曲线积分必须标出方向，路径反转整体变号。",
+      "check": "独立复算：将全微分拆为2x dx+2ay dy并沿任意分段直线路径积分。"
+    },
+    {
+      "id": "11.2:M06:V04",
+      "parentId": "M06",
+      "slot": 4,
+      "params": {
+        "a": 4,
+        "b": 2
+      },
+      "skill": "potential-difference",
+      "type": "number",
+      "stem": "计算∫_L d(x²+4y²)，L从(0,0)到(2,4)。",
+      "options": [],
+      "answer": "68",
+      "hints": [
+        "全微分积分只依赖起终点。",
+        "代入势函数两端作差。"
+      ],
+      "solution": [
+        "φ=x²+ay²。",
+        "积分=φ(2,4)−φ(0,0)=68。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "4",
+          "why": "漏掉y分量。"
+        },
+        {
+          "wrong": "64",
+          "why": "漏掉x分量。"
+        }
+      ],
+      "pet": "第二类曲线积分必须标出方向，路径反转整体变号。",
+      "check": "独立复算：将全微分拆为2x dx+2ay dy并沿任意分段直线路径积分。"
+    },
+    {
+      "id": "11.2:M06:V05",
+      "parentId": "M06",
+      "slot": 5,
+      "params": {
+        "a": 5,
+        "b": 3
+      },
+      "skill": "potential-difference",
+      "type": "number",
+      "stem": "计算∫_L d(x²+5y²)，L从(0,0)到(3,5)。",
+      "options": [],
+      "answer": "134",
+      "hints": [
+        "全微分积分只依赖起终点。",
+        "代入势函数两端作差。"
+      ],
+      "solution": [
+        "φ=x²+ay²。",
+        "积分=φ(3,5)−φ(0,0)=134。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "9",
+          "why": "漏掉y分量。"
+        },
+        {
+          "wrong": "125",
+          "why": "漏掉x分量。"
+        }
+      ],
+      "pet": "第二类曲线积分必须标出方向，路径反转整体变号。",
+      "check": "独立复算：将全微分拆为2x dx+2ay dy并沿任意分段直线路径积分。"
+    },
+    {
+      "id": "11.2:M06:V06",
+      "parentId": "M06",
+      "slot": 6,
+      "params": {
+        "a": 6,
+        "b": 1
+      },
+      "skill": "potential-difference",
+      "type": "number",
+      "stem": "计算∫_L d(x²+6y²)，L从(0,0)到(1,6)。",
+      "options": [],
+      "answer": "217",
+      "hints": [
+        "全微分积分只依赖起终点。",
+        "代入势函数两端作差。"
+      ],
+      "solution": [
+        "φ=x²+ay²。",
+        "积分=φ(1,6)−φ(0,0)=217。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1",
+          "why": "漏掉y分量。"
+        },
+        {
+          "wrong": "216",
+          "why": "漏掉x分量。"
+        }
+      ],
+      "pet": "第二类曲线积分必须标出方向，路径反转整体变号。",
+      "check": "独立复算：将全微分拆为2x dx+2ay dy并沿任意分段直线路径积分。"
+    }
+  ]
+}

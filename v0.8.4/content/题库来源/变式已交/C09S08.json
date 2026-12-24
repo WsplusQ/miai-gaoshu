@@ -1,0 +1,1339 @@
+{
+  "sectionId": "9.8",
+  "methods": [
+    {
+      "id": "M01",
+      "skill": "quadratic-minimum",
+      "source": "二元二次函数极小值；独立构造参数族。",
+      "boundary": "参数使二阶型非退化、约束梯度非零且驻点可判定。"
+    },
+    {
+      "id": "M02",
+      "skill": "quadratic-maximum",
+      "source": "二元二次函数极大值；独立构造参数族。",
+      "boundary": "参数使二阶型非退化、约束梯度非零且驻点可判定。"
+    },
+    {
+      "id": "M03",
+      "skill": "hessian-classification",
+      "source": "驻点二阶判别式；独立构造参数族。",
+      "boundary": "参数使二阶型非退化、约束梯度非零且驻点可判定。"
+    },
+    {
+      "id": "M04",
+      "skill": "circle-constraint-maximum",
+      "source": "圆约束下线性函数最值；独立构造参数族。",
+      "boundary": "参数使二阶型非退化、约束梯度非零且驻点可判定。"
+    },
+    {
+      "id": "M05",
+      "skill": "stationary-point-count",
+      "source": "方程组驻点个数；独立构造参数族。",
+      "boundary": "参数使二阶型非退化、约束梯度非零且驻点可判定。"
+    },
+    {
+      "id": "M06",
+      "skill": "lagrange-coordinate",
+      "source": "拉格朗日约束点坐标；独立构造参数族。",
+      "boundary": "参数使二阶型非退化、约束梯度非零且驻点可判定。"
+    }
+  ],
+  "variants": [
+    {
+      "id": "9.8:M01:V01",
+      "parentId": "M01",
+      "slot": 1,
+      "params": {
+        "a": 3,
+        "b": 4,
+        "c": 5,
+        "r": 1
+      },
+      "skill": "quadratic-minimum",
+      "type": "number",
+      "stem": "求 f(x,y)=x²+6x+y²−8y+5 的极小值。",
+      "options": [],
+      "answer": "-20",
+      "hints": [
+        "配成两个平方的和。",
+        "平方项非负，取平方同时为零。"
+      ],
+      "solution": [
+        "f=(x+3)²+(y−4)²+-20。",
+        "极小值为 -20。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "30",
+          "why": "配方后把常数平方项符号写反。"
+        },
+        {
+          "wrong": "12",
+          "why": "只扣除 x 平移的平方，漏扣 y 平移。"
+        }
+      ],
+      "pet": "先找驻点，再看 Hessian；有约束时比较梯度与约束法向。",
+      "check": "独立验算：在 (-a,b) 处梯度为(0,0)，函数值为 c−a²−b²。"
+    },
+    {
+      "id": "9.8:M01:V02",
+      "parentId": "M01",
+      "slot": 2,
+      "params": {
+        "a": 4,
+        "b": 3,
+        "c": 6,
+        "r": 2
+      },
+      "skill": "quadratic-minimum",
+      "type": "number",
+      "stem": "求 f(x,y)=x²+8x+y²−6y+6 的极小值。",
+      "options": [],
+      "answer": "-19",
+      "hints": [
+        "配成两个平方的和。",
+        "平方项非负，取平方同时为零。"
+      ],
+      "solution": [
+        "f=(x+4)²+(y−3)²+-19。",
+        "极小值为 -19。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "31",
+          "why": "配方后把常数平方项符号写反。"
+        },
+        {
+          "wrong": "-1",
+          "why": "只扣除 x 平移的平方，漏扣 y 平移。"
+        }
+      ],
+      "pet": "先找驻点，再看 Hessian；有约束时比较梯度与约束法向。",
+      "check": "独立验算：在 (-a,b) 处梯度为(0,0)，函数值为 c−a²−b²。"
+    },
+    {
+      "id": "9.8:M01:V03",
+      "parentId": "M01",
+      "slot": 3,
+      "params": {
+        "a": 5,
+        "b": 12,
+        "c": 7,
+        "r": 1
+      },
+      "skill": "quadratic-minimum",
+      "type": "number",
+      "stem": "求 f(x,y)=x²+10x+y²−24y+7 的极小值。",
+      "options": [],
+      "answer": "-162",
+      "hints": [
+        "配成两个平方的和。",
+        "平方项非负，取平方同时为零。"
+      ],
+      "solution": [
+        "f=(x+5)²+(y−12)²+-162。",
+        "极小值为 -162。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "176",
+          "why": "配方后把常数平方项符号写反。"
+        },
+        {
+          "wrong": "126",
+          "why": "只扣除 x 平移的平方，漏扣 y 平移。"
+        }
+      ],
+      "pet": "先找驻点，再看 Hessian；有约束时比较梯度与约束法向。",
+      "check": "独立验算：在 (-a,b) 处梯度为(0,0)，函数值为 c−a²−b²。"
+    },
+    {
+      "id": "9.8:M01:V04",
+      "parentId": "M01",
+      "slot": 4,
+      "params": {
+        "a": 12,
+        "b": 5,
+        "c": 8,
+        "r": 2
+      },
+      "skill": "quadratic-minimum",
+      "type": "number",
+      "stem": "求 f(x,y)=x²+24x+y²−10y+8 的极小值。",
+      "options": [],
+      "answer": "-161",
+      "hints": [
+        "配成两个平方的和。",
+        "平方项非负，取平方同时为零。"
+      ],
+      "solution": [
+        "f=(x+12)²+(y−5)²+-161。",
+        "极小值为 -161。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "177",
+          "why": "配方后把常数平方项符号写反。"
+        },
+        {
+          "wrong": "-111",
+          "why": "只扣除 x 平移的平方，漏扣 y 平移。"
+        }
+      ],
+      "pet": "先找驻点，再看 Hessian；有约束时比较梯度与约束法向。",
+      "check": "独立验算：在 (-a,b) 处梯度为(0,0)，函数值为 c−a²−b²。"
+    },
+    {
+      "id": "9.8:M01:V05",
+      "parentId": "M01",
+      "slot": 5,
+      "params": {
+        "a": 8,
+        "b": 15,
+        "c": 9,
+        "r": 1
+      },
+      "skill": "quadratic-minimum",
+      "type": "number",
+      "stem": "求 f(x,y)=x²+16x+y²−30y+9 的极小值。",
+      "options": [],
+      "answer": "-280",
+      "hints": [
+        "配成两个平方的和。",
+        "平方项非负，取平方同时为零。"
+      ],
+      "solution": [
+        "f=(x+8)²+(y−15)²+-280。",
+        "极小值为 -280。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "298",
+          "why": "配方后把常数平方项符号写反。"
+        },
+        {
+          "wrong": "170",
+          "why": "只扣除 x 平移的平方，漏扣 y 平移。"
+        }
+      ],
+      "pet": "先找驻点，再看 Hessian；有约束时比较梯度与约束法向。",
+      "check": "独立验算：在 (-a,b) 处梯度为(0,0)，函数值为 c−a²−b²。"
+    },
+    {
+      "id": "9.8:M01:V06",
+      "parentId": "M01",
+      "slot": 6,
+      "params": {
+        "a": 15,
+        "b": 8,
+        "c": 10,
+        "r": 2
+      },
+      "skill": "quadratic-minimum",
+      "type": "number",
+      "stem": "求 f(x,y)=x²+30x+y²−16y+10 的极小值。",
+      "options": [],
+      "answer": "-279",
+      "hints": [
+        "配成两个平方的和。",
+        "平方项非负，取平方同时为零。"
+      ],
+      "solution": [
+        "f=(x+15)²+(y−8)²+-279。",
+        "极小值为 -279。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "299",
+          "why": "配方后把常数平方项符号写反。"
+        },
+        {
+          "wrong": "-151",
+          "why": "只扣除 x 平移的平方，漏扣 y 平移。"
+        }
+      ],
+      "pet": "先找驻点，再看 Hessian；有约束时比较梯度与约束法向。",
+      "check": "独立验算：在 (-a,b) 处梯度为(0,0)，函数值为 c−a²−b²。"
+    },
+    {
+      "id": "9.8:M02:V01",
+      "parentId": "M02",
+      "slot": 1,
+      "params": {
+        "a": 3,
+        "b": 4,
+        "c": 5,
+        "r": 1
+      },
+      "skill": "quadratic-maximum",
+      "type": "number",
+      "stem": "求 f(x,y)=−x²−6x−y²+8y+5 的极大值。",
+      "options": [],
+      "answer": "30",
+      "hints": [
+        "把负的平方项提出。",
+        "负平方和不大于零，顶点处取得最大值。"
+      ],
+      "solution": [
+        "f=−(x+3)²−(y−4)²+30。",
+        "极大值为 30。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-20",
+          "why": "把极大值误写成极小值常数。"
+        },
+        {
+          "wrong": "-2",
+          "why": "漏加 y 平移带来的平方。"
+        }
+      ],
+      "pet": "先找驻点，再看 Hessian；有约束时比较梯度与约束法向。",
+      "check": "独立验算：在 (-a,b) 处梯度为(0,0)，Hessian 为 −2I，故为极大值。"
+    },
+    {
+      "id": "9.8:M02:V02",
+      "parentId": "M02",
+      "slot": 2,
+      "params": {
+        "a": 4,
+        "b": 3,
+        "c": 6,
+        "r": 2
+      },
+      "skill": "quadratic-maximum",
+      "type": "number",
+      "stem": "求 f(x,y)=−x²−8x−y²+6y+6 的极大值。",
+      "options": [],
+      "answer": "31",
+      "hints": [
+        "把负的平方项提出。",
+        "负平方和不大于零，顶点处取得最大值。"
+      ],
+      "solution": [
+        "f=−(x+4)²−(y−3)²+31。",
+        "极大值为 31。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-19",
+          "why": "把极大值误写成极小值常数。"
+        },
+        {
+          "wrong": "13",
+          "why": "漏加 y 平移带来的平方。"
+        }
+      ],
+      "pet": "先找驻点，再看 Hessian；有约束时比较梯度与约束法向。",
+      "check": "独立验算：在 (-a,b) 处梯度为(0,0)，Hessian 为 −2I，故为极大值。"
+    },
+    {
+      "id": "9.8:M02:V03",
+      "parentId": "M02",
+      "slot": 3,
+      "params": {
+        "a": 5,
+        "b": 12,
+        "c": 7,
+        "r": 1
+      },
+      "skill": "quadratic-maximum",
+      "type": "number",
+      "stem": "求 f(x,y)=−x²−10x−y²+24y+7 的极大值。",
+      "options": [],
+      "answer": "176",
+      "hints": [
+        "把负的平方项提出。",
+        "负平方和不大于零，顶点处取得最大值。"
+      ],
+      "solution": [
+        "f=−(x+5)²−(y−12)²+176。",
+        "极大值为 176。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-162",
+          "why": "把极大值误写成极小值常数。"
+        },
+        {
+          "wrong": "-112",
+          "why": "漏加 y 平移带来的平方。"
+        }
+      ],
+      "pet": "先找驻点，再看 Hessian；有约束时比较梯度与约束法向。",
+      "check": "独立验算：在 (-a,b) 处梯度为(0,0)，Hessian 为 −2I，故为极大值。"
+    },
+    {
+      "id": "9.8:M02:V04",
+      "parentId": "M02",
+      "slot": 4,
+      "params": {
+        "a": 12,
+        "b": 5,
+        "c": 8,
+        "r": 2
+      },
+      "skill": "quadratic-maximum",
+      "type": "number",
+      "stem": "求 f(x,y)=−x²−24x−y²+10y+8 的极大值。",
+      "options": [],
+      "answer": "177",
+      "hints": [
+        "把负的平方项提出。",
+        "负平方和不大于零，顶点处取得最大值。"
+      ],
+      "solution": [
+        "f=−(x+12)²−(y−5)²+177。",
+        "极大值为 177。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-161",
+          "why": "把极大值误写成极小值常数。"
+        },
+        {
+          "wrong": "127",
+          "why": "漏加 y 平移带来的平方。"
+        }
+      ],
+      "pet": "先找驻点，再看 Hessian；有约束时比较梯度与约束法向。",
+      "check": "独立验算：在 (-a,b) 处梯度为(0,0)，Hessian 为 −2I，故为极大值。"
+    },
+    {
+      "id": "9.8:M02:V05",
+      "parentId": "M02",
+      "slot": 5,
+      "params": {
+        "a": 8,
+        "b": 15,
+        "c": 9,
+        "r": 1
+      },
+      "skill": "quadratic-maximum",
+      "type": "number",
+      "stem": "求 f(x,y)=−x²−16x−y²+30y+9 的极大值。",
+      "options": [],
+      "answer": "298",
+      "hints": [
+        "把负的平方项提出。",
+        "负平方和不大于零，顶点处取得最大值。"
+      ],
+      "solution": [
+        "f=−(x+8)²−(y−15)²+298。",
+        "极大值为 298。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-280",
+          "why": "把极大值误写成极小值常数。"
+        },
+        {
+          "wrong": "-152",
+          "why": "漏加 y 平移带来的平方。"
+        }
+      ],
+      "pet": "先找驻点，再看 Hessian；有约束时比较梯度与约束法向。",
+      "check": "独立验算：在 (-a,b) 处梯度为(0,0)，Hessian 为 −2I，故为极大值。"
+    },
+    {
+      "id": "9.8:M02:V06",
+      "parentId": "M02",
+      "slot": 6,
+      "params": {
+        "a": 15,
+        "b": 8,
+        "c": 10,
+        "r": 2
+      },
+      "skill": "quadratic-maximum",
+      "type": "number",
+      "stem": "求 f(x,y)=−x²−30x−y²+16y+10 的极大值。",
+      "options": [],
+      "answer": "299",
+      "hints": [
+        "把负的平方项提出。",
+        "负平方和不大于零，顶点处取得最大值。"
+      ],
+      "solution": [
+        "f=−(x+15)²−(y−8)²+299。",
+        "极大值为 299。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-279",
+          "why": "把极大值误写成极小值常数。"
+        },
+        {
+          "wrong": "171",
+          "why": "漏加 y 平移带来的平方。"
+        }
+      ],
+      "pet": "先找驻点，再看 Hessian；有约束时比较梯度与约束法向。",
+      "check": "独立验算：在 (-a,b) 处梯度为(0,0)，Hessian 为 −2I，故为极大值。"
+    },
+    {
+      "id": "9.8:M03:V01",
+      "parentId": "M03",
+      "slot": 1,
+      "params": {
+        "a": 3,
+        "b": 4,
+        "c": 5,
+        "r": 1
+      },
+      "skill": "hessian-classification",
+      "type": "number",
+      "stem": "函数 f(x,y)=3x²+2xy+4y²，求其驻点处二阶判别式 D=f_xx f_yy−f_xy²。",
+      "options": [],
+      "answer": "44",
+      "hints": [
+        "先求三个二阶偏导。",
+        "判别式中交叉偏导要平方。"
+      ],
+      "solution": [
+        "f_xx=6, f_yy=8, f_xy=2。",
+        "D=6·8−2²=44。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "52",
+          "why": "把交叉项平方的减号写成加号。"
+        },
+        {
+          "wrong": "20",
+          "why": "二阶偏导系数少乘2。"
+        }
+      ],
+      "pet": "先找驻点，再看 Hessian；有约束时比较梯度与约束法向。",
+      "check": "独立验算：Hessian 行列式为 det[[2a,2],[2,2b]]=4ab−4。"
+    },
+    {
+      "id": "9.8:M03:V02",
+      "parentId": "M03",
+      "slot": 2,
+      "params": {
+        "a": 4,
+        "b": 3,
+        "c": 6,
+        "r": 2
+      },
+      "skill": "hessian-classification",
+      "type": "number",
+      "stem": "函数 f(x,y)=4x²+2xy+3y²，求其驻点处二阶判别式 D=f_xx f_yy−f_xy²。",
+      "options": [],
+      "answer": "44",
+      "hints": [
+        "先求三个二阶偏导。",
+        "判别式中交叉偏导要平方。"
+      ],
+      "solution": [
+        "f_xx=8, f_yy=6, f_xy=2。",
+        "D=8·6−2²=44。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "52",
+          "why": "把交叉项平方的减号写成加号。"
+        },
+        {
+          "wrong": "20",
+          "why": "二阶偏导系数少乘2。"
+        }
+      ],
+      "pet": "先找驻点，再看 Hessian；有约束时比较梯度与约束法向。",
+      "check": "独立验算：Hessian 行列式为 det[[2a,2],[2,2b]]=4ab−4。"
+    },
+    {
+      "id": "9.8:M03:V03",
+      "parentId": "M03",
+      "slot": 3,
+      "params": {
+        "a": 5,
+        "b": 12,
+        "c": 7,
+        "r": 1
+      },
+      "skill": "hessian-classification",
+      "type": "number",
+      "stem": "函数 f(x,y)=5x²+2xy+12y²，求其驻点处二阶判别式 D=f_xx f_yy−f_xy²。",
+      "options": [],
+      "answer": "236",
+      "hints": [
+        "先求三个二阶偏导。",
+        "判别式中交叉偏导要平方。"
+      ],
+      "solution": [
+        "f_xx=10, f_yy=24, f_xy=2。",
+        "D=10·24−2²=236。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "244",
+          "why": "把交叉项平方的减号写成加号。"
+        },
+        {
+          "wrong": "116",
+          "why": "二阶偏导系数少乘2。"
+        }
+      ],
+      "pet": "先找驻点，再看 Hessian；有约束时比较梯度与约束法向。",
+      "check": "独立验算：Hessian 行列式为 det[[2a,2],[2,2b]]=4ab−4。"
+    },
+    {
+      "id": "9.8:M03:V04",
+      "parentId": "M03",
+      "slot": 4,
+      "params": {
+        "a": 12,
+        "b": 5,
+        "c": 8,
+        "r": 2
+      },
+      "skill": "hessian-classification",
+      "type": "number",
+      "stem": "函数 f(x,y)=12x²+2xy+5y²，求其驻点处二阶判别式 D=f_xx f_yy−f_xy²。",
+      "options": [],
+      "answer": "236",
+      "hints": [
+        "先求三个二阶偏导。",
+        "判别式中交叉偏导要平方。"
+      ],
+      "solution": [
+        "f_xx=24, f_yy=10, f_xy=2。",
+        "D=24·10−2²=236。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "244",
+          "why": "把交叉项平方的减号写成加号。"
+        },
+        {
+          "wrong": "116",
+          "why": "二阶偏导系数少乘2。"
+        }
+      ],
+      "pet": "先找驻点，再看 Hessian；有约束时比较梯度与约束法向。",
+      "check": "独立验算：Hessian 行列式为 det[[2a,2],[2,2b]]=4ab−4。"
+    },
+    {
+      "id": "9.8:M03:V05",
+      "parentId": "M03",
+      "slot": 5,
+      "params": {
+        "a": 8,
+        "b": 15,
+        "c": 9,
+        "r": 1
+      },
+      "skill": "hessian-classification",
+      "type": "number",
+      "stem": "函数 f(x,y)=8x²+2xy+15y²，求其驻点处二阶判别式 D=f_xx f_yy−f_xy²。",
+      "options": [],
+      "answer": "476",
+      "hints": [
+        "先求三个二阶偏导。",
+        "判别式中交叉偏导要平方。"
+      ],
+      "solution": [
+        "f_xx=16, f_yy=30, f_xy=2。",
+        "D=16·30−2²=476。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "484",
+          "why": "把交叉项平方的减号写成加号。"
+        },
+        {
+          "wrong": "236",
+          "why": "二阶偏导系数少乘2。"
+        }
+      ],
+      "pet": "先找驻点，再看 Hessian；有约束时比较梯度与约束法向。",
+      "check": "独立验算：Hessian 行列式为 det[[2a,2],[2,2b]]=4ab−4。"
+    },
+    {
+      "id": "9.8:M03:V06",
+      "parentId": "M03",
+      "slot": 6,
+      "params": {
+        "a": 15,
+        "b": 8,
+        "c": 10,
+        "r": 2
+      },
+      "skill": "hessian-classification",
+      "type": "number",
+      "stem": "函数 f(x,y)=15x²+2xy+8y²，求其驻点处二阶判别式 D=f_xx f_yy−f_xy²。",
+      "options": [],
+      "answer": "476",
+      "hints": [
+        "先求三个二阶偏导。",
+        "判别式中交叉偏导要平方。"
+      ],
+      "solution": [
+        "f_xx=30, f_yy=16, f_xy=2。",
+        "D=30·16−2²=476。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "484",
+          "why": "把交叉项平方的减号写成加号。"
+        },
+        {
+          "wrong": "236",
+          "why": "二阶偏导系数少乘2。"
+        }
+      ],
+      "pet": "先找驻点，再看 Hessian；有约束时比较梯度与约束法向。",
+      "check": "独立验算：Hessian 行列式为 det[[2a,2],[2,2b]]=4ab−4。"
+    },
+    {
+      "id": "9.8:M04:V01",
+      "parentId": "M04",
+      "slot": 1,
+      "params": {
+        "a": 3,
+        "b": 4,
+        "c": 5,
+        "r": 1
+      },
+      "skill": "circle-constraint-maximum",
+      "type": "number",
+      "stem": "在约束 x²+y²=1 下，求线性函数 3x+4y 的最大值。",
+      "options": [],
+      "answer": "5",
+      "hints": [
+        "线性函数的梯度为(a,b)。",
+        "圆上最大值等于半径乘梯度模。"
+      ],
+      "solution": [
+        "∇f=(3,4)，|∇f|=5。",
+        "最大值为 1|∇f|=5。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "7",
+          "why": "把梯度分量直接相加。"
+        },
+        {
+          "wrong": "25",
+          "why": "把梯度模长误平方。"
+        }
+      ],
+      "pet": "先找驻点，再看 Hessian；有约束时比较梯度与约束法向。",
+      "check": "独立验算：由柯西不等式 ax+by≤√(a²+b²)√(x²+y²)。"
+    },
+    {
+      "id": "9.8:M04:V02",
+      "parentId": "M04",
+      "slot": 2,
+      "params": {
+        "a": 4,
+        "b": 3,
+        "c": 6,
+        "r": 2
+      },
+      "skill": "circle-constraint-maximum",
+      "type": "number",
+      "stem": "在约束 x²+y²=4 下，求线性函数 4x+3y 的最大值。",
+      "options": [],
+      "answer": "10",
+      "hints": [
+        "线性函数的梯度为(a,b)。",
+        "圆上最大值等于半径乘梯度模。"
+      ],
+      "solution": [
+        "∇f=(4,3)，|∇f|=5。",
+        "最大值为 2|∇f|=10。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "14",
+          "why": "把梯度分量直接相加。"
+        },
+        {
+          "wrong": "50",
+          "why": "把梯度模长误平方。"
+        }
+      ],
+      "pet": "先找驻点，再看 Hessian；有约束时比较梯度与约束法向。",
+      "check": "独立验算：由柯西不等式 ax+by≤√(a²+b²)√(x²+y²)。"
+    },
+    {
+      "id": "9.8:M04:V03",
+      "parentId": "M04",
+      "slot": 3,
+      "params": {
+        "a": 5,
+        "b": 12,
+        "c": 7,
+        "r": 1
+      },
+      "skill": "circle-constraint-maximum",
+      "type": "number",
+      "stem": "在约束 x²+y²=1 下，求线性函数 5x+12y 的最大值。",
+      "options": [],
+      "answer": "13",
+      "hints": [
+        "线性函数的梯度为(a,b)。",
+        "圆上最大值等于半径乘梯度模。"
+      ],
+      "solution": [
+        "∇f=(5,12)，|∇f|=13。",
+        "最大值为 1|∇f|=13。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "17",
+          "why": "把梯度分量直接相加。"
+        },
+        {
+          "wrong": "169",
+          "why": "把梯度模长误平方。"
+        }
+      ],
+      "pet": "先找驻点，再看 Hessian；有约束时比较梯度与约束法向。",
+      "check": "独立验算：由柯西不等式 ax+by≤√(a²+b²)√(x²+y²)。"
+    },
+    {
+      "id": "9.8:M04:V04",
+      "parentId": "M04",
+      "slot": 4,
+      "params": {
+        "a": 12,
+        "b": 5,
+        "c": 8,
+        "r": 2
+      },
+      "skill": "circle-constraint-maximum",
+      "type": "number",
+      "stem": "在约束 x²+y²=4 下，求线性函数 12x+5y 的最大值。",
+      "options": [],
+      "answer": "26",
+      "hints": [
+        "线性函数的梯度为(a,b)。",
+        "圆上最大值等于半径乘梯度模。"
+      ],
+      "solution": [
+        "∇f=(12,5)，|∇f|=13。",
+        "最大值为 2|∇f|=26。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "34",
+          "why": "把梯度分量直接相加。"
+        },
+        {
+          "wrong": "338",
+          "why": "把梯度模长误平方。"
+        }
+      ],
+      "pet": "先找驻点，再看 Hessian；有约束时比较梯度与约束法向。",
+      "check": "独立验算：由柯西不等式 ax+by≤√(a²+b²)√(x²+y²)。"
+    },
+    {
+      "id": "9.8:M04:V05",
+      "parentId": "M04",
+      "slot": 5,
+      "params": {
+        "a": 8,
+        "b": 15,
+        "c": 9,
+        "r": 1
+      },
+      "skill": "circle-constraint-maximum",
+      "type": "number",
+      "stem": "在约束 x²+y²=1 下，求线性函数 8x+15y 的最大值。",
+      "options": [],
+      "answer": "17",
+      "hints": [
+        "线性函数的梯度为(a,b)。",
+        "圆上最大值等于半径乘梯度模。"
+      ],
+      "solution": [
+        "∇f=(8,15)，|∇f|=17。",
+        "最大值为 1|∇f|=17。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "23",
+          "why": "把梯度分量直接相加。"
+        },
+        {
+          "wrong": "289",
+          "why": "把梯度模长误平方。"
+        }
+      ],
+      "pet": "先找驻点，再看 Hessian；有约束时比较梯度与约束法向。",
+      "check": "独立验算：由柯西不等式 ax+by≤√(a²+b²)√(x²+y²)。"
+    },
+    {
+      "id": "9.8:M04:V06",
+      "parentId": "M04",
+      "slot": 6,
+      "params": {
+        "a": 15,
+        "b": 8,
+        "c": 10,
+        "r": 2
+      },
+      "skill": "circle-constraint-maximum",
+      "type": "number",
+      "stem": "在约束 x²+y²=4 下，求线性函数 15x+8y 的最大值。",
+      "options": [],
+      "answer": "34",
+      "hints": [
+        "线性函数的梯度为(a,b)。",
+        "圆上最大值等于半径乘梯度模。"
+      ],
+      "solution": [
+        "∇f=(15,8)，|∇f|=17。",
+        "最大值为 2|∇f|=34。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "46",
+          "why": "把梯度分量直接相加。"
+        },
+        {
+          "wrong": "578",
+          "why": "把梯度模长误平方。"
+        }
+      ],
+      "pet": "先找驻点，再看 Hessian；有约束时比较梯度与约束法向。",
+      "check": "独立验算：由柯西不等式 ax+by≤√(a²+b²)√(x²+y²)。"
+    },
+    {
+      "id": "9.8:M05:V01",
+      "parentId": "M05",
+      "slot": 1,
+      "params": {
+        "a": 3,
+        "b": 4,
+        "c": 5,
+        "r": 1
+      },
+      "skill": "stationary-point-count",
+      "type": "number",
+      "stem": "求方程组 f_x=2x−6=0、f_y=2y−8=0 的唯一驻点的 x 坐标。",
+      "options": [],
+      "answer": "3",
+      "hints": [
+        "分别解两个一元一次方程。",
+        "驻点必须同时满足两个偏导为零。"
+      ],
+      "solution": [
+        "x=3，y=4 是唯一联立解。",
+        "驻点的 x 坐标为 3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "4",
+          "why": "把 y 坐标误当成所求 x 坐标。"
+        },
+        {
+          "wrong": "7",
+          "why": "把两个坐标相加。"
+        }
+      ],
+      "pet": "先找驻点，再看 Hessian；有约束时比较梯度与约束法向。",
+      "check": "独立验算：代入 (a,b) 两式均为0，且系数矩阵为2I可逆。"
+    },
+    {
+      "id": "9.8:M05:V02",
+      "parentId": "M05",
+      "slot": 2,
+      "params": {
+        "a": 4,
+        "b": 3,
+        "c": 6,
+        "r": 2
+      },
+      "skill": "stationary-point-count",
+      "type": "number",
+      "stem": "求方程组 f_x=2x−8=0、f_y=2y−6=0 的唯一驻点的 x 坐标。",
+      "options": [],
+      "answer": "4",
+      "hints": [
+        "分别解两个一元一次方程。",
+        "驻点必须同时满足两个偏导为零。"
+      ],
+      "solution": [
+        "x=4，y=3 是唯一联立解。",
+        "驻点的 x 坐标为 4。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "3",
+          "why": "把 y 坐标误当成所求 x 坐标。"
+        },
+        {
+          "wrong": "7",
+          "why": "把两个坐标相加。"
+        }
+      ],
+      "pet": "先找驻点，再看 Hessian；有约束时比较梯度与约束法向。",
+      "check": "独立验算：代入 (a,b) 两式均为0，且系数矩阵为2I可逆。"
+    },
+    {
+      "id": "9.8:M05:V03",
+      "parentId": "M05",
+      "slot": 3,
+      "params": {
+        "a": 5,
+        "b": 12,
+        "c": 7,
+        "r": 1
+      },
+      "skill": "stationary-point-count",
+      "type": "number",
+      "stem": "求方程组 f_x=2x−10=0、f_y=2y−24=0 的唯一驻点的 x 坐标。",
+      "options": [],
+      "answer": "5",
+      "hints": [
+        "分别解两个一元一次方程。",
+        "驻点必须同时满足两个偏导为零。"
+      ],
+      "solution": [
+        "x=5，y=12 是唯一联立解。",
+        "驻点的 x 坐标为 5。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "12",
+          "why": "把 y 坐标误当成所求 x 坐标。"
+        },
+        {
+          "wrong": "17",
+          "why": "把两个坐标相加。"
+        }
+      ],
+      "pet": "先找驻点，再看 Hessian；有约束时比较梯度与约束法向。",
+      "check": "独立验算：代入 (a,b) 两式均为0，且系数矩阵为2I可逆。"
+    },
+    {
+      "id": "9.8:M05:V04",
+      "parentId": "M05",
+      "slot": 4,
+      "params": {
+        "a": 12,
+        "b": 5,
+        "c": 8,
+        "r": 2
+      },
+      "skill": "stationary-point-count",
+      "type": "number",
+      "stem": "求方程组 f_x=2x−24=0、f_y=2y−10=0 的唯一驻点的 x 坐标。",
+      "options": [],
+      "answer": "12",
+      "hints": [
+        "分别解两个一元一次方程。",
+        "驻点必须同时满足两个偏导为零。"
+      ],
+      "solution": [
+        "x=12，y=5 是唯一联立解。",
+        "驻点的 x 坐标为 12。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "5",
+          "why": "把 y 坐标误当成所求 x 坐标。"
+        },
+        {
+          "wrong": "17",
+          "why": "把两个坐标相加。"
+        }
+      ],
+      "pet": "先找驻点，再看 Hessian；有约束时比较梯度与约束法向。",
+      "check": "独立验算：代入 (a,b) 两式均为0，且系数矩阵为2I可逆。"
+    },
+    {
+      "id": "9.8:M05:V05",
+      "parentId": "M05",
+      "slot": 5,
+      "params": {
+        "a": 8,
+        "b": 15,
+        "c": 9,
+        "r": 1
+      },
+      "skill": "stationary-point-count",
+      "type": "number",
+      "stem": "求方程组 f_x=2x−16=0、f_y=2y−30=0 的唯一驻点的 x 坐标。",
+      "options": [],
+      "answer": "8",
+      "hints": [
+        "分别解两个一元一次方程。",
+        "驻点必须同时满足两个偏导为零。"
+      ],
+      "solution": [
+        "x=8，y=15 是唯一联立解。",
+        "驻点的 x 坐标为 8。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "15",
+          "why": "把 y 坐标误当成所求 x 坐标。"
+        },
+        {
+          "wrong": "23",
+          "why": "把两个坐标相加。"
+        }
+      ],
+      "pet": "先找驻点，再看 Hessian；有约束时比较梯度与约束法向。",
+      "check": "独立验算：代入 (a,b) 两式均为0，且系数矩阵为2I可逆。"
+    },
+    {
+      "id": "9.8:M05:V06",
+      "parentId": "M05",
+      "slot": 6,
+      "params": {
+        "a": 15,
+        "b": 8,
+        "c": 10,
+        "r": 2
+      },
+      "skill": "stationary-point-count",
+      "type": "number",
+      "stem": "求方程组 f_x=2x−30=0、f_y=2y−16=0 的唯一驻点的 x 坐标。",
+      "options": [],
+      "answer": "15",
+      "hints": [
+        "分别解两个一元一次方程。",
+        "驻点必须同时满足两个偏导为零。"
+      ],
+      "solution": [
+        "x=15，y=8 是唯一联立解。",
+        "驻点的 x 坐标为 15。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "8",
+          "why": "把 y 坐标误当成所求 x 坐标。"
+        },
+        {
+          "wrong": "23",
+          "why": "把两个坐标相加。"
+        }
+      ],
+      "pet": "先找驻点，再看 Hessian；有约束时比较梯度与约束法向。",
+      "check": "独立验算：代入 (a,b) 两式均为0，且系数矩阵为2I可逆。"
+    },
+    {
+      "id": "9.8:M06:V01",
+      "parentId": "M06",
+      "slot": 1,
+      "params": {
+        "a": 3,
+        "b": 4,
+        "c": 5,
+        "r": 1
+      },
+      "skill": "lagrange-coordinate",
+      "type": "number",
+      "stem": "在约束 x²+y²=1 下，用拉格朗日乘数法求使 3x+4y 取得最大值的点的 x 坐标。",
+      "options": [],
+      "answer": "3/5",
+      "hints": [
+        "最大点沿约束圆的外法向梯度方向。",
+        "将单位方向乘以半径 r。"
+      ],
+      "solution": [
+        "最大点=(r a/|∇f|, r b/|∇f|)。",
+        "x=3/5。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "4/5",
+          "why": "把 y 方向梯度分量当成 x 坐标。"
+        },
+        {
+          "wrong": "1",
+          "why": "在半径缩放后的 x 分子上多加1。"
+        }
+      ],
+      "pet": "先找驻点，再看 Hessian；有约束时比较梯度与约束法向。",
+      "check": "独立验算：点的坐标满足 x²+y²=r²，且与(a,b)同向。"
+    },
+    {
+      "id": "9.8:M06:V02",
+      "parentId": "M06",
+      "slot": 2,
+      "params": {
+        "a": 4,
+        "b": 3,
+        "c": 6,
+        "r": 2
+      },
+      "skill": "lagrange-coordinate",
+      "type": "number",
+      "stem": "在约束 x²+y²=4 下，用拉格朗日乘数法求使 4x+3y 取得最大值的点的 x 坐标。",
+      "options": [],
+      "answer": "8/5",
+      "hints": [
+        "最大点沿约束圆的外法向梯度方向。",
+        "将单位方向乘以半径 r。"
+      ],
+      "solution": [
+        "最大点=(r a/|∇f|, r b/|∇f|)。",
+        "x=8/5。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "6/5",
+          "why": "把 y 方向梯度分量当成 x 坐标。"
+        },
+        {
+          "wrong": "2",
+          "why": "在半径缩放后的 x 分子上多加1。"
+        }
+      ],
+      "pet": "先找驻点，再看 Hessian；有约束时比较梯度与约束法向。",
+      "check": "独立验算：点的坐标满足 x²+y²=r²，且与(a,b)同向。"
+    },
+    {
+      "id": "9.8:M06:V03",
+      "parentId": "M06",
+      "slot": 3,
+      "params": {
+        "a": 5,
+        "b": 12,
+        "c": 7,
+        "r": 1
+      },
+      "skill": "lagrange-coordinate",
+      "type": "number",
+      "stem": "在约束 x²+y²=1 下，用拉格朗日乘数法求使 5x+12y 取得最大值的点的 x 坐标。",
+      "options": [],
+      "answer": "5/13",
+      "hints": [
+        "最大点沿约束圆的外法向梯度方向。",
+        "将单位方向乘以半径 r。"
+      ],
+      "solution": [
+        "最大点=(r a/|∇f|, r b/|∇f|)。",
+        "x=5/13。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "12/13",
+          "why": "把 y 方向梯度分量当成 x 坐标。"
+        },
+        {
+          "wrong": "7/13",
+          "why": "在半径缩放后的 x 分子上多加1。"
+        }
+      ],
+      "pet": "先找驻点，再看 Hessian；有约束时比较梯度与约束法向。",
+      "check": "独立验算：点的坐标满足 x²+y²=r²，且与(a,b)同向。"
+    },
+    {
+      "id": "9.8:M06:V04",
+      "parentId": "M06",
+      "slot": 4,
+      "params": {
+        "a": 12,
+        "b": 5,
+        "c": 8,
+        "r": 2
+      },
+      "skill": "lagrange-coordinate",
+      "type": "number",
+      "stem": "在约束 x²+y²=4 下，用拉格朗日乘数法求使 12x+5y 取得最大值的点的 x 坐标。",
+      "options": [],
+      "answer": "24/13",
+      "hints": [
+        "最大点沿约束圆的外法向梯度方向。",
+        "将单位方向乘以半径 r。"
+      ],
+      "solution": [
+        "最大点=(r a/|∇f|, r b/|∇f|)。",
+        "x=24/13。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "10/13",
+          "why": "把 y 方向梯度分量当成 x 坐标。"
+        },
+        {
+          "wrong": "2",
+          "why": "在半径缩放后的 x 分子上多加1。"
+        }
+      ],
+      "pet": "先找驻点，再看 Hessian；有约束时比较梯度与约束法向。",
+      "check": "独立验算：点的坐标满足 x²+y²=r²，且与(a,b)同向。"
+    },
+    {
+      "id": "9.8:M06:V05",
+      "parentId": "M06",
+      "slot": 5,
+      "params": {
+        "a": 8,
+        "b": 15,
+        "c": 9,
+        "r": 1
+      },
+      "skill": "lagrange-coordinate",
+      "type": "number",
+      "stem": "在约束 x²+y²=1 下，用拉格朗日乘数法求使 8x+15y 取得最大值的点的 x 坐标。",
+      "options": [],
+      "answer": "8/17",
+      "hints": [
+        "最大点沿约束圆的外法向梯度方向。",
+        "将单位方向乘以半径 r。"
+      ],
+      "solution": [
+        "最大点=(r a/|∇f|, r b/|∇f|)。",
+        "x=8/17。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "15/17",
+          "why": "把 y 方向梯度分量当成 x 坐标。"
+        },
+        {
+          "wrong": "10/17",
+          "why": "在半径缩放后的 x 分子上多加1。"
+        }
+      ],
+      "pet": "先找驻点，再看 Hessian；有约束时比较梯度与约束法向。",
+      "check": "独立验算：点的坐标满足 x²+y²=r²，且与(a,b)同向。"
+    },
+    {
+      "id": "9.8:M06:V06",
+      "parentId": "M06",
+      "slot": 6,
+      "params": {
+        "a": 15,
+        "b": 8,
+        "c": 10,
+        "r": 2
+      },
+      "skill": "lagrange-coordinate",
+      "type": "number",
+      "stem": "在约束 x²+y²=4 下，用拉格朗日乘数法求使 15x+8y 取得最大值的点的 x 坐标。",
+      "options": [],
+      "answer": "30/17",
+      "hints": [
+        "最大点沿约束圆的外法向梯度方向。",
+        "将单位方向乘以半径 r。"
+      ],
+      "solution": [
+        "最大点=(r a/|∇f|, r b/|∇f|)。",
+        "x=30/17。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "16/17",
+          "why": "把 y 方向梯度分量当成 x 坐标。"
+        },
+        {
+          "wrong": "32/17",
+          "why": "在半径缩放后的 x 分子上多加1。"
+        }
+      ],
+      "pet": "先找驻点，再看 Hessian；有约束时比较梯度与约束法向。",
+      "check": "独立验算：点的坐标满足 x²+y²=r²，且与(a,b)同向。"
+    }
+  ]
+}

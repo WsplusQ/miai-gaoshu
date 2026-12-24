@@ -1,0 +1,468 @@
+{
+  "sectionId": "9.2",
+  "questions": [
+    {
+      "id": "N11",
+      "category": "易错辨析",
+      "level": "L2",
+      "skill": "partial-exist-not-continuous",
+      "requires": [
+        "N01",
+        "N09"
+      ],
+      "type": "choice",
+      "stem": "设f(x,y)=xy/(x²+y²)（(x,y)≠(0,0)），且f(0,0)=0。关于它在(0,0)的偏导数与连续性，正确的是哪项？",
+      "options": [
+        {
+          "text": "f_x(0,0)=f_y(0,0)=0，但f在(0,0)不连续",
+          "why": "对：按定义沿坐标轴f恒为0，所以两个偏导都为0；但沿y=x极限1/2≠0，故不连续。"
+        },
+        {
+          "text": "f_x(0,0)=f_y(0,0)=0，且f在(0,0)连续",
+          "why": "错：偏导存在为0，但沿y=x极限1/2，不连续。"
+        },
+        {
+          "text": "两个偏导数都不存在，所以不连续",
+          "why": "错：按定义沿x轴f(h,0)=0，差商0，偏导都存在。"
+        },
+        {
+          "text": "两个偏导数都存在为1，且连续",
+          "why": "错：偏导值为0，且不连续。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "用定义：f(h,0)=0，f(0,k)=0。",
+        "再沿y=x看二重极限是否等于0。"
+      ],
+      "solution": [
+        "f_x(0,0)=lim[f(h,0)−f(0,0)]/h=lim 0=0；同理f_y(0,0)=0。",
+        "但沿y=x，f=x²/(2x²)=1/2→1/2≠f(0,0)。",
+        "所以偏导存在但不连续，第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "偏导存在必连续",
+          "why": "多元函数中不成立。"
+        },
+        {
+          "wrong": "偏导不存在",
+          "why": "沿坐标轴差商恒0。"
+        }
+      ],
+      "pet": "沿坐标轴差商为0所以偏导存在，但沿y=x极限1/2，说明不连续。",
+      "check": "独立验证：f(h,0)=0，f(0,k)=0得偏导0；沿y=x极限1/2，不连续，第一项吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §9.2 偏导存在与连续的关系（PDF p.70–75 / 书页63–68）",
+        "solutionRef": "教材偏导定义与连续性",
+        "solutionMode": "依据教材方法独立辨析并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N12",
+      "category": "基础题",
+      "level": "L1",
+      "skill": "partial-exp-product-point",
+      "requires": [
+        "N02"
+      ],
+      "type": "number",
+      "stem": "设f(x,y)=e^{xy}，求f_x(0,1)。",
+      "options": [],
+      "answer": "1",
+      "hints": [
+        "对x求偏导，y是常数，链式因子为y。",
+        "f_x=y e^{xy}，代入(0,1)。"
+      ],
+      "solution": [
+        "f_x=y e^{xy}。",
+        "代入x=0，y=1：1×e^0=1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "0",
+          "why": "漏掉链式因子y=1；结果为1。"
+        },
+        {
+          "wrong": "e",
+          "why": "把xy在(0,1)误算成1；xy=0，e^0=1。"
+        }
+      ],
+      "pet": "f_x=y e^{xy}，代(0,1)得1。",
+      "check": "独立验证：f_x=y e^{xy}，在(0,1)等于1，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §9.2 指数复合偏导（PDF p.70–75 / 书页63–68）",
+        "solutionRef": "教材偏导数计算方法",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N13",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "partial-arctan-quotient",
+      "requires": [
+        "N10"
+      ],
+      "type": "number",
+      "stem": "设f(x,y)=arctan(y/x)（x>0），求f_x(1,1)。",
+      "options": [],
+      "answer": "-1/2",
+      "hints": [
+        "令u=y/x，则u_x=−y/x²。",
+        "(arctan u)_x=u_x/(1+u²)。"
+      ],
+      "solution": [
+        "f_x=[−y/x²]/[1+y²/x²]=−y/(x²+y²)。",
+        "代入(1,1)：−1/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/2",
+          "why": "漏掉u_x中的负号；结果为−1/2。"
+        },
+        {
+          "wrong": "-1",
+          "why": "分母忘记x²+y²=2；结果为−1/2。"
+        }
+      ],
+      "pet": "u=y/x，u_x=−y/x²；f_x=−y/(x²+y²)，代(1,1)得−1/2。",
+      "check": "独立验证：f_x=−y/(x²+y²)，在(1,1)为−1/2，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §9.2 反三角复合偏导（PDF p.70–75 / 书页63–68）",
+        "solutionRef": "教材偏导数计算方法",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N14",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "partial-mixed-power-exp",
+      "requires": [
+        "N12"
+      ],
+      "type": "number",
+      "stem": "设f(x,y)=x³e^y，求f_xy(1,0)（先对x再对y）。",
+      "options": [],
+      "answer": "3",
+      "hints": [
+        "f_x=3x²e^y。",
+        "再对y求导：f_xy=3x²e^y。"
+      ],
+      "solution": [
+        "f_x=3x²e^y。",
+        "f_xy=3x²e^y。",
+        "代入(1,0)：3×1×1=3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "0",
+          "why": "e^0=1而非0；结果为3。"
+        },
+        {
+          "wrong": "6",
+          "why": "多乘了x；3x²在x=1为3。"
+        }
+      ],
+      "pet": "f_xy=3x²e^y，在(1,0)得3。",
+      "check": "独立验证：f_xy=3x²e^y，代入(1,0)=3，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §9.2 二阶混合偏导（PDF p.70–75 / 书页63–68）",
+        "solutionRef": "教材混合偏导计算",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N15",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "partial-third-order-power",
+      "requires": [
+        "N14"
+      ],
+      "type": "number",
+      "stem": "设f(x,y)=x⁴y³，求f_xxy(1,1)（先对x连续求两次，再对y求一次）。",
+      "options": [],
+      "answer": "36",
+      "hints": [
+        "f_x=4x³y³。",
+        "f_xx=12x²y³，再对y得36x²y²。"
+      ],
+      "solution": [
+        "f_x=4x³y³。",
+        "f_xx=12x²y³。",
+        "f_xxy=36x²y²，代入(1,1)得36。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "12",
+          "why": "只求到f_xx；还须对y求一次，多乘3y。"
+        },
+        {
+          "wrong": "24",
+          "why": "系数算错；12×3=36。"
+        }
+      ],
+      "pet": "逐次求导：4→12→36，x²y²在(1,1)为1，答案36。",
+      "check": "独立验证：f_xxy=36x²y²，在(1,1)为36，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §9.2 高阶偏导数（PDF p.70–75 / 书页63–68）",
+        "solutionRef": "教材高阶偏导计算",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N16",
+      "category": "概念辨析",
+      "level": "L1",
+      "skill": "mixed-partial-condition-counterexample",
+      "requires": [
+        "N08"
+      ],
+      "type": "choice",
+      "stem": "关于f_xy(x₀,y₀)与f_yx(x₀,y₀)，下列说法正确的是哪项？",
+      "options": [
+        {
+          "text": "即使两个混合偏导都存在，它们也可能不相等",
+          "why": "对：只有再加上混合偏导连续等条件，才能保证相等。"
+        },
+        {
+          "text": "只要两个混合偏导都存在，就必定相等",
+          "why": "错：存在而不相等的反例确实存在，缺少连续性等条件。"
+        },
+        {
+          "text": "只要其中一个存在，另一个就相等",
+          "why": "错：另一个甚至未必存在。"
+        },
+        {
+          "text": "混合偏导的定义对称，所以永远相等",
+          "why": "错：先x后y与先y后x是不同极限过程，不一定相等。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "回顾混合偏导相等定理的充分条件。",
+        "存在不等于连续。"
+      ],
+      "solution": [
+        "混合偏导相等需要充分条件（如f_xy,f_yx连续）。",
+        "仅都有定义不能保证相等。",
+        "第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "无条件交换",
+          "why": "缺少充分条件。"
+        },
+        {
+          "wrong": "存在即相等",
+          "why": "存在性不足。"
+        }
+      ],
+      "pet": "两个混合偏导都存在也不一定相等；要连续才保险。",
+      "check": "独立验证：混合偏导定理要求连续，仅存在不足以推出相等，第一项吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §9.2 混合偏导相等条件（PDF p.70–75 / 书页63–68）",
+        "solutionRef": "教材混合偏导定理",
+        "solutionMode": "依据教材定理独立辨析并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N17",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "partial-mixed-poly-trig",
+      "requires": [
+        "N14",
+        "N15"
+      ],
+      "type": "number",
+      "stem": "设f(x,y)=x²sin y+y²cos x，求f_xy(1,0)（先对x再对y）。",
+      "options": [],
+      "answer": "2",
+      "hints": [
+        "先f_x=2x sin y−y² sin x。",
+        "再对y求导：f_xy=2x cos y−2y sin x。"
+      ],
+      "solution": [
+        "f_x=2x sin y−y² sin x。",
+        "f_xy=2x cos y−2y sin x。",
+        "代入(1,0)：2×1×1−0=2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "0",
+          "why": "sin0=0但第一项是2x cos0=2；结果为2。"
+        },
+        {
+          "wrong": "-2",
+          "why": "第二项含y=0为0，不会产生负号；结果2。"
+        }
+      ],
+      "pet": "f_xy=2x cos y−2y sin x，代(1,0)得2。",
+      "check": "独立验证：f_y=x²cos y+2ycos x，再对x得2x cos y−2y sin x，代(1,0)=2，与先x后y一致，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §9.2 混合偏导计算（PDF p.70–75 / 书页63–68）",
+        "solutionRef": "教材混合偏导计算",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N18",
+      "category": "概念辨析",
+      "level": "L1",
+      "skill": "partial-geometric-meaning",
+      "requires": [
+        "N01"
+      ],
+      "type": "choice",
+      "stem": "f_x(x₀,y₀)的几何意义是什么？",
+      "options": [
+        {
+          "text": "曲面z=f(x,y)与平面y=y₀的交线在点(x₀,y₀,f(x₀,y₀))处切线的斜率（关于x方向）",
+          "why": "对：固定y=y₀截曲线，沿x方向切线斜率就是f_x。"
+        },
+        {
+          "text": "曲面在点(x₀,y₀,f)处切平面的法向量长度",
+          "why": "错：与法向量无关。"
+        },
+        {
+          "text": "曲面与平面x=x₀的交线切线斜率",
+          "why": "错：那是f_y的几何意义。"
+        },
+        {
+          "text": "函数在点(x₀,y₀)的最大值",
+          "why": "错：偏导是变化率，不是最值。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "偏导f_x固定y=y₀。",
+        "平面y=y₀去截曲面得到一条曲线。"
+      ],
+      "solution": [
+        "固定y=y₀，截线方程为z=f(x,y₀), y=y₀。",
+        "它对x的导数f_x就是该截线切线斜率。",
+        "第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "与f_y混淆",
+          "why": "f_y对应固定x=x₀的截线。"
+        },
+        {
+          "wrong": "当成法向量",
+          "why": "法向量涉及两个偏导。"
+        }
+      ],
+      "pet": "f_x是平面y=y₀截曲面所得曲线的切线斜率。",
+      "check": "独立验证：固定y=y₀后截线对x导数即f_x，符合几何意义，第一项吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §9.2 偏导数的几何意义（PDF p.70–75 / 书页63–68）",
+        "solutionRef": "教材偏导几何意义",
+        "solutionMode": "依据教材定义独立辨析并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N19",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "partial-mixed-quotient",
+      "requires": [
+        "N10"
+      ],
+      "type": "number",
+      "stem": "设f(x,y)=y/x（x>0），求f_xy(1,2)（先对x再对y）。",
+      "options": [],
+      "answer": "-1",
+      "hints": [
+        "f_x=−y/x²。",
+        "再对y求导：f_xy=−1/x²。"
+      ],
+      "solution": [
+        "f_x=−y/x²。",
+        "f_xy=−1/x²。",
+        "代入x=1：−1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/2",
+          "why": "把y=2代入f_xy后仍带y；对y求导后已无y，结果为−1。"
+        },
+        {
+          "wrong": "-2",
+          "why": "最后忘记再对y求导；f_xy=−1/x²=−1。"
+        }
+      ],
+      "pet": "f_x=−y/x²，再对y得−1/x²，代x=1得−1。",
+      "check": "独立验证：f_y=1/x，对x求导−1/x²，在(1,2)为−1，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §9.2 商式混合偏导（PDF p.70–75 / 书页63–68）",
+        "solutionRef": "教材混合偏导计算",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N20",
+      "category": "综合应用",
+      "level": "L3",
+      "skill": "partial-parameter-mixed-condition",
+      "requires": [
+        "N15",
+        "N17"
+      ],
+      "type": "number",
+      "stem": "设f(x,y)=x³y+a x²y²，若f_xy(1,1)=f_xx(1,1)，求常数a。",
+      "options": [],
+      "answer": "3/2",
+      "hints": [
+        "f_xx=6xy+2a y²，f_xy=3x²+4a x y。",
+        "在(1,1)分别得6+2a和3+4a，列方程。"
+      ],
+      "solution": [
+        "f_x=3x²y+2a x y²。",
+        "f_xx=6xy+2a y²，在(1,1)得6+2a。",
+        "f_xy=3x²+4a x y，在(1,1)得3+4a。",
+        "令3+4a=6+2a，得2a=3，a=3/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "3",
+          "why": "忘记除以2；2a=3得a=3/2。"
+        },
+        {
+          "wrong": "-3/2",
+          "why": "移项符号错；4a−2a=6−3，a=3/2。"
+        }
+      ],
+      "pet": "分别求f_xx和f_xy在(1,1)的值：6+2a与3+4a，相等解得a=3/2。",
+      "check": "独立验证：a=3/2时f_xy(1,1)=3+6=9，f_xx(1,1)=6+3=9，相等，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §9.2 二阶偏导与参数（PDF p.70–75 / 书页63–68）",
+        "solutionRef": "教材二阶偏导计算",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    }
+  ]
+}

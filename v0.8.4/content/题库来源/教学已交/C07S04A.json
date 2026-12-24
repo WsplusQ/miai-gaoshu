@@ -1,0 +1,449 @@
+{
+  "sectionId": "7.4",
+  "questions": [
+    {
+      "id": "N01",
+      "category": "概念辨析",
+      "level": "L1",
+      "skill": "ode-linear1-standard-form-factor",
+      "requires": [],
+      "type": "choice",
+      "stem": "关于一阶线性微分方程，下列说法正确的是哪一项？",
+      "options": [
+        {
+          "text": "标准形式为 y′+P(x)y=Q(x)；积分因子为 μ=e^{∫P dx}，乘后左边成为(μy)′",
+          "why": "对：一阶线性方程先化成标准形，乘以积分因子e^{∫Pdx}，左边恰好是(μy)′，再积分。"
+        },
+        {
+          "text": "标准形式是 y′+P(x)y=Q(x)，积分因子为 μ=e^{−∫P dx}",
+          "why": "错：应取e^{∫Pdx}；取负号乘后左边不是(μy)′。"
+        },
+        {
+          "text": "一阶线性方程的通解中不含任意常数",
+          "why": "错：一阶方程通解含1个任意常数C。"
+        },
+        {
+          "text": "所谓“线性”是指y可以是任意次幂",
+          "why": "错：线性指y和y′都是一次且不出现y·y′等非线性项。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "想一想(μy)′=μy′+μP y需要μ′=μP。",
+        "解μ′=Pμ得μ=e^{∫Pdx}。"
+      ],
+      "solution": [
+        "标准形y′+P(x)y=Q(x)。",
+        "取μ=e^{∫Pdx}，则μ′=Pμ，所以(μy)′=μy′+Pμy=μQ。",
+        "积分得μy=∫μQdx+C，第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "积分因子带负号",
+          "why": "乘积求导会产生+Pμ，需要μ′=Pμ。"
+        },
+        {
+          "wrong": "通解无常数",
+          "why": "一阶通解含1个任意常数。"
+        }
+      ],
+      "pet": "一阶线性：y′+Py=Q，μ=e^{∫Pdx}；乘μ后左边=(μy)′，再积分。",
+      "check": "独立验证：y′+2y=0取P=2，μ=e^{2x}，(e^{2x}y)′=0得y=Ce^{−2x}，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §7.4 一阶线性微分方程（PDF p.324–329 / 书页307–312）",
+        "solutionRef": "教材积分因子法",
+        "solutionMode": "依据教材定义独立改写并实例验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N02",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "ode-linear1-homogeneous-decay",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "微分方程 y′+2y=0 满足 y(0)=3，求 y(ln 2)。",
+      "options": [],
+      "answer": "3/4",
+      "hints": [
+        "齐次线性方程通解y=Ce^{−2x}。",
+        "y(0)=3定C=3；e^{−2ln2}=1/4。"
+      ],
+      "solution": [
+        "方程可分离或乘μ=e^{2x}得(e^{2x}y)′=0，所以y=Ce^{−2x}。",
+        "y(0)=3⇒C=3，y=3e^{−2x}。",
+        "y(ln2)=3e^{−2ln2}=3×1/4=3/4。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "12",
+          "why": "把指数负号丢掉；e^{−2ln2}=1/4，结果3/4。"
+        },
+        {
+          "wrong": "3/2",
+          "why": "把e^{−2ln2}误算1/2；应为1/4，结果3/4。"
+        }
+      ],
+      "pet": "y=3e^{−2x}；e^{−2ln2}=e^{ln(1/4)}=1/4，所以y(ln2)=3/4。",
+      "check": "独立验证：y=3e^{−2x}，y′+2y=−6e^{−2x}+6e^{−2x}=0，y(0)=3，y(ln2)=3/4，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §7.4 一阶线性齐次方程（PDF p.324–329 / 书页307–312）",
+        "solutionRef": "教材一阶线性方程解法",
+        "solutionMode": "依据教材方法独立求解并代回验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N03",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "ode-linear1-ivp-exp",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "微分方程 y′+y=e^x 满足 y(0)=1，求 y(ln 2)。",
+      "options": [],
+      "answer": "5/4",
+      "hints": [
+        "P=1，积分因子μ=e^x；乘后(e^x y)′=e^{2x}。",
+        "积分得e^x y=e^{2x}/2+C，y=e^x/2+Ce^{−x}；代y(0)=1定C。"
+      ],
+      "solution": [
+        "μ=e^x，(e^x y)′=e^{2x}，积分e^x y=e^{2x}/2+C。",
+        "y=e^x/2+Ce^{−x}；y(0)=1⇒1=1/2+C⇒C=1/2。",
+        "y(ln2)=2/2+(1/2)×(1/2)=1+1/4=5/4。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/2",
+          "why": "只算e^x/2项漏C项；y(ln2)=1+1/4=5/4。"
+        },
+        {
+          "wrong": "3/4",
+          "why": "把C项算成1/4后漏加前面的1；正确5/4。"
+        }
+      ],
+      "pet": "μ=e^x得y=e^x/2+Ce^{−x}；y(0)=1给C=1/2，y(ln2)=1+1/4=5/4。",
+      "check": "独立验证：y=e^x/2+e^{−x}/2，y′+y=e^x，y(0)=1，y(ln2)=1+1/4=5/4，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §7.4 一阶线性方程与初值（PDF p.324–329 / 书页307–312）",
+        "solutionRef": "教材积分因子法",
+        "solutionMode": "依据教材方法独立求解并代回验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N04",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "ode-linear1-mixed-exp",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "微分方程 y′+2y=e^{−x} 满足 y(0)=0，求 y(ln 2)。",
+      "options": [],
+      "answer": "1/4",
+      "hints": [
+        "P=2，μ=e^{2x}；乘后(e^{2x}y)′=e^x。",
+        "积分e^{2x}y=e^x+C，y=e^{−x}+Ce^{−2x}；y(0)=0定C。"
+      ],
+      "solution": [
+        "μ=e^{2x}，(e^{2x}y)′=e^{2x}e^{−x}=e^x。",
+        "积分e^{2x}y=e^x+C⇒y=e^{−x}+Ce^{−2x}。",
+        "y(0)=0⇒1+C=0⇒C=−1。",
+        "y(ln2)=1/2−1/4=1/4。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "3/4",
+          "why": "把C算成+1；y(0)=0要求C=−1，结果1/4。"
+        },
+        {
+          "wrong": "1/2",
+          "why": "漏了C项−1/4；正确1/4。"
+        }
+      ],
+      "pet": "μ=e^{2x}得y=e^{−x}+Ce^{−2x}；y(0)=0给C=−1，y(ln2)=1/2−1/4=1/4。",
+      "check": "独立验证：y=e^{−x}−e^{−2x}，y′+2y=(−e^{−x}+2e^{−2x})+(2e^{−x}−2e^{−2x})=e^{−x}，y(0)=0，y(ln2)=1/4，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §7.4 一阶线性方程（PDF p.324–329 / 书页307–312）",
+        "solutionRef": "教材积分因子法",
+        "solutionMode": "依据教材方法独立求解并代回验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N05",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "ode-linear1-minus-y",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "微分方程 y′−y=e^{2x} 满足 y(0)=0，求 y(ln 2)。",
+      "options": [],
+      "answer": "2",
+      "hints": [
+        "P=−1，μ=e^{−x}；乘后(e^{−x}y)′=e^x。",
+        "积分e^{−x}y=e^x+C，y=e^{2x}+Ce^x；y(0)=0定C=−1。"
+      ],
+      "solution": [
+        "μ=e^{−x}，(e^{−x}y)′=e^{−x}e^{2x}=e^x。",
+        "积分e^{−x}y=e^x+C⇒y=e^{2x}+Ce^x。",
+        "y(0)=0⇒1+C=0⇒C=−1。",
+        "y(ln2)=4−2=2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "6",
+          "why": "把C算成+1；y(0)=0应C=−1，结果4−2=2。"
+        },
+        {
+          "wrong": "4",
+          "why": "漏了齐次部分Ce^x；正确2。"
+        }
+      ],
+      "pet": "μ=e^{−x}得y=e^{2x}+Ce^x；y(0)=0给C=−1，y(ln2)=4−2=2。",
+      "check": "独立验证：y=e^{2x}−e^x，y′−y=(2e^{2x}−e^x)−(e^{2x}−e^x)=e^{2x}，y(0)=0，y(ln2)=4−2=2，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §7.4 一阶线性方程（PDF p.324–329 / 书页307–312）",
+        "solutionRef": "教材积分因子法",
+        "solutionMode": "依据教材方法独立求解并代回验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N06",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "ode-linear1-product-rule-poly",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "在 x>0 上，微分方程 x y′+y=3x² 满足 y(1)=2，求 y(2)。",
+      "options": [],
+      "answer": "9/2",
+      "hints": [
+        "左边正好是(xy)′，方程化为(xy)′=3x²。",
+        "积分xy=x³+C，y=x²+C/x；y(1)=2定C。"
+      ],
+      "solution": [
+        "(xy)′=3x²，积分xy=x³+C。",
+        "y=x²+C/x；y(1)=2⇒1+C=2⇒C=1。",
+        "y(2)=4+1/2=9/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "4",
+          "why": "漏掉C/x项；C=1，y(2)=9/2。"
+        },
+        {
+          "wrong": "7/2",
+          "why": "把C算错或代错x；y(2)=4+1/2=9/2。"
+        }
+      ],
+      "pet": "(xy)′=3x²→y=x²+C/x；y(1)=2给C=1，y(2)=4+1/2=9/2。",
+      "check": "独立验证：y=x²+1/x，xy′+y=x(2x−1/x²)+(x²+1/x)=2x²−1/x+x²+1/x=3x²，y(1)=2，y(2)=9/2，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §7.4 一阶线性方程（PDF p.324–329 / 书页307–312）",
+        "solutionRef": "教材积分因子法",
+        "solutionMode": "依据教材方法独立求解并求导代回验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N07",
+      "category": "概念辨析",
+      "level": "L2",
+      "skill": "ode-linear1-solution-structure-choice",
+      "requires": [
+        "N01"
+      ],
+      "type": "choice",
+      "stem": "关于 y′+P(x)y=Q(x) 的通解结构，下列说法正确的是哪一项？",
+      "options": [
+        {
+          "text": "通解=对应齐次方程通解 Ce^{−∫Pdx} 加上一个非齐次特解 y*；即y=e^{−∫Pdx}(∫Qe^{∫Pdx}dx+C)",
+          "why": "对：一阶线性非齐次通解等于齐次通解加一个特解，括号内积分加C。"
+        },
+        {
+          "text": "通解就是 Ce^{−∫Pdx}，非齐次项Q不影响解",
+          "why": "错：Ce^{−∫Pdx}只是齐次通解，Q≠0时需加非齐次特解。"
+        },
+        {
+          "text": "通解中任意常数C在积分号外面还是里面都一样，可写成∫Qe^{∫Pdx}dx+C e^{−∫Pdx}但不乘e^{−∫Pdx}",
+          "why": "错：括号整体要乘e^{−∫Pdx}，漏乘会把齐次部分和特解都写错。"
+        },
+        {
+          "text": "非齐次方程的通解等于两个非齐次特解之差",
+          "why": "错：两个非齐次特解之差对应齐次解，非齐次通解需要加特解再加齐次通解。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "齐次通解e^{−∫Pdx}乘以C。",
+        "非齐次特解由积分∫Qe^{∫Pdx}dx再乘e^{−∫Pdx}得到。"
+      ],
+      "solution": [
+        "齐次方程y′+Py=0通解为Ce^{−∫Pdx}。",
+        "非齐次通过积分因子得μy=∫μQdx+C，μ=e^{∫Pdx}。",
+        "所以y=e^{−∫Pdx}(∫Qe^{∫Pdx}dx+C)，第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "只写齐次通解",
+          "why": "Q≠0时漏掉特解。"
+        },
+        {
+          "wrong": "忘记最外层e^{−∫P}",
+          "why": "要乘回积分因子倒数。"
+        }
+      ],
+      "pet": "非齐次通解=齐次通解Ce^{−∫P}+特解；公式y=e^{−∫P}(∫Qe^{∫P}dx+C)。",
+      "check": "独立验证：y′+y=e^x中P=1,Q=e^x，公式给e^{−x}(∫e^{2x}dx+C)=e^x/2+Ce^{−x}，与N03一致，第一项吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §7.4 一阶线性方程通解结构（PDF p.324–329 / 书页307–312）",
+        "solutionRef": "教材通解公式",
+        "solutionMode": "依据教材公式独立辨析并实例验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N08",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "ode-linear1-ratio-force-x",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "在 x>0 上，微分方程 y′+y/x=x 满足 y(1)=1，求 y(3)。",
+      "options": [],
+      "answer": "29/9",
+      "hints": [
+        "x>0时μ=x，乘x得(xy)′=x²。",
+        "积分xy=x³/3+C，y=x²/3+C/x；y(1)=1定C=2/3。"
+      ],
+      "solution": [
+        "方程乘x得(xy)′=x²，积分xy=x³/3+C。",
+        "y=x²/3+C/x；y(1)=1⇒1/3+C=1⇒C=2/3。",
+        "y(3)=9/3+(2/3)/3=3+2/9=29/9。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "3",
+          "why": "漏掉C/x项；C=2/3，y(3)=29/9。"
+        },
+        {
+          "wrong": "28/9",
+          "why": "把(2/3)/3算错；应为2/9，总和29/9。"
+        }
+      ],
+      "pet": "(xy)′=x²→y=x²/3+C/x；y(1)=1给C=2/3，y(3)=3+2/9=29/9。",
+      "check": "独立验证：y=x²/3+2/(3x)，y′=2x/3−2/(3x²)，y/x=x/3+2/(3x²)，二者和为x；y(1)=1，y(3)=29/9，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §7.4 一阶线性方程（PDF p.324–329 / 书页307–312）",
+        "solutionRef": "教材积分因子法",
+        "solutionMode": "依据教材方法独立求解并求导代回验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N09",
+      "category": "基础题",
+      "level": "L1",
+      "skill": "ode-linear1-simple-constant",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "微分方程 y′+y=1 满足 y(0)=0，求 y(ln 2)。",
+      "options": [],
+      "answer": "1/2",
+      "hints": [
+        "μ=e^x，乘得(e^x y)′=e^x。",
+        "积分e^x y=e^x+C，y=1+Ce^{−x}；y(0)=0定C=−1。"
+      ],
+      "solution": [
+        "μ=e^x得(e^x y)′=e^x，积分e^x y=e^x+C。",
+        "y=1+Ce^{−x}；y(0)=0⇒1+C=0⇒C=−1。",
+        "y=1−e^{−x}，y(ln2)=1−1/2=1/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/2错写成−1/2",
+          "why": "漏掉常数1；y=1−e^{−x}，结果1/2。"
+        },
+        {
+          "wrong": "1",
+          "why": "漏掉齐次项−e^{−x}；y(ln2)=1/2。"
+        }
+      ],
+      "pet": "y=1−e^{−x}；e^{−ln2}=1/2，y(ln2)=1/2。",
+      "check": "独立验证：y=1−e^{−x}，y′+y=e^{−x}+1−e^{−x}=1，y(0)=0，y(ln2)=1/2，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §7.4 一阶线性方程（PDF p.324–329 / 书页307–312）",
+        "solutionRef": "教材积分因子法",
+        "solutionMode": "依据教材方法独立求解并代回验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N10",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "ode-linear1-constant-force",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "微分方程 y′+2y=4 满足 y(0)=0，求 y(ln 2)。",
+      "options": [],
+      "answer": "3/2",
+      "hints": [
+        "μ=e^{2x}，(e^{2x}y)′=4e^{2x}。",
+        "积分e^{2x}y=2e^{2x}+C，y=2+Ce^{−2x}；y(0)=0定C=−2。"
+      ],
+      "solution": [
+        "e^{2x}y的导数=4e^{2x}，积分e^{2x}y=2e^{2x}+C。",
+        "y=2+Ce^{−2x}；y(0)=0⇒2+C=0⇒C=−2。",
+        "y=2−2e^{−2x}，y(ln2)=2−2×(1/4)=2−1/2=3/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/2",
+          "why": "只算−2e^{−2x}项漏了2；正确3/2。"
+        },
+        {
+          "wrong": "1",
+          "why": "把e^{−2ln2}当1/2；应为1/4，y=3/2。"
+        }
+      ],
+      "pet": "μ=e^{2x}得y=2+Ce^{−2x}；y(0)=0给C=−2，y(ln2)=2−1/2=3/2。",
+      "check": "独立验证：y=2−2e^{−2x}，y′+2y=4e^{−2x}+4−4e^{−2x}=4，y(0)=0，y(ln2)=3/2，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §7.4 一阶线性方程（PDF p.324–329 / 书页307–312）",
+        "solutionRef": "教材积分因子法",
+        "solutionMode": "依据教材方法独立求解并代回验证",
+        "verified": true
+      }
+    }
+  ]
+}

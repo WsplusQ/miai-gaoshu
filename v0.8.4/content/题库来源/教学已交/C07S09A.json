@@ -1,0 +1,368 @@
+{
+  "sectionId": "7.9",
+  "questions": [
+    {
+      "id": "N01",
+      "category": "概念辨析",
+      "level": "L1",
+      "skill": "euler-standard-form-identify",
+      "requires": [],
+      "type": "choice",
+      "stem": "下列哪一个方程是二阶欧拉方程的标准形式？",
+      "options": [
+        {
+          "text": "x²y″+x y″",
+          "why": "错：含y″的系数和项写错，且没有y和y′项。"
+        },
+        {
+          "text": "x²y″+p x y′+q y=f(x)",
+          "why": "对：二阶欧拉方程的标准形式是x²y″+p x y′+q y=f(x)，其中p,q为常数。"
+        },
+        {
+          "text": "x y″+p y′+q y=f(x)",
+          "why": "错：欧拉方程要求y″前是x²、y′前是x，两者次数递减一阶。"
+        },
+        {
+          "text": "y″+p y′+q y=0",
+          "why": "错：那是常系数线性方程，不含变系数x。"
+        }
+      ],
+      "answer": 1,
+      "hints": [
+        "看y″、y′、y前x的次数：x²、x、x⁰。",
+        "欧拉方程各项关于x的次数要齐。"
+      ],
+      "solution": [
+        "二阶欧拉方程标准形为x²y″+p x y′+q y=f(x)。",
+        "y″配x²、y′配x、y配常数系数的x⁰，所以第二项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "选y″+py′+qy=0",
+          "why": "那是常系数线性方程。"
+        },
+        {
+          "wrong": "选xy″+py′+qy",
+          "why": "系数幂次不匹配。"
+        }
+      ],
+      "pet": "欧拉方程认准x²y″+p x y′+q y=f(x)，三个系数像x²、x、1这样配。",
+      "check": "独立核对：教材标准形x²y″+p x y′+q y=f(x)，第二项逐项吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §7.9 欧拉方程的形式（PDF p.363–364 / 书页346–347）",
+        "solutionRef": "教材欧拉方程定义",
+        "solutionMode": "依据教材定义独立辨析",
+        "verified": true
+      }
+    },
+    {
+      "id": "N02",
+      "category": "基础题",
+      "level": "L1",
+      "skill": "euler-power-solution-basic",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "x>0时，y=x³是微分方程 x²y″−4x y′+b y=0 的解，求 b。",
+      "options": [],
+      "answer": "6",
+      "hints": [
+        "算y′和y″：y′=3x²，y″=6x。",
+        "代入得6x³−12x³+b x³=0，提公因式。"
+      ],
+      "solution": [
+        "y′=3x²，y″=6x。",
+        "代入：x²·6x−4x·3x²+b x³=(6−12+b)x³=0。",
+        "b−6=0⇒b=6。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "12",
+          "why": "负号或系数算错；6−12+b=0得b=6。"
+        },
+        {
+          "wrong": "−6",
+          "why": "符号错；6−12+b=0得b=6。"
+        }
+      ],
+      "pet": "y=x³代入：6−12+b=0，b=6。",
+      "check": "独立验证：b=6，y=x³，y′=3x²，y″=6x；x²·6x−4x·3x²+6x³=6−12+6=0，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §7.9 欧拉方程的幂函数试探（PDF p.363–364 / 书页346–347）",
+        "solutionRef": "教材r(r−1)+pr+q公式",
+        "solutionMode": "依据教材方法独立求解并代回验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N03",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "euler-indicial-roots-sum",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "x>0时，用y=x^r试探微分方程 x²y″+3x y′−4y=0，求所得特征方程两根之和。",
+      "options": [],
+      "answer": "-2",
+      "hints": [
+        "y=x^r代入得r(r−1)+3r−4=0。",
+        "整理成r²+2r−4=0，两根和是−2。"
+      ],
+      "solution": [
+        "y′=r x^{r−1}，y″=r(r−1)x^{r−2}。",
+        "代入约去x^r：r(r−1)+3r−4=r²+2r−4=0。",
+        "由韦达定理两根之和=−2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "2",
+          "why": "符号错；r²+2r−4=0两根和为−2。"
+        },
+        {
+          "wrong": "4",
+          "why": "把常数项当和；和为−2。"
+        }
+      ],
+      "pet": "y=x^r代入得r(r−1)+3r−4=r²+2r−4=0，两根和−2。",
+      "check": "独立验证：根为−1±√5，和为−2，积−4，与r²+2r−4=0吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §7.9 欧拉方程的特征方程（PDF p.363–364 / 书页346–347）",
+        "solutionRef": "教材幂函数试探法",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N04",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "euler-indicial-roots-product",
+      "requires": [
+        "N01",
+        "N03"
+      ],
+      "type": "number",
+      "stem": "x>0时，求欧拉方程 x²y″+2x y′−6y=0 的特征方程两根之积。",
+      "options": [],
+      "answer": "-6",
+      "hints": [
+        "令y=x^r，得r(r−1)+2r−6=0。",
+        "整理r²+r−6=0，常数项就是两根之积。"
+      ],
+      "solution": [
+        "代入y=x^r：r(r−1)+2r−6=0。",
+        "化简r²+r−6=0，即(r+3)(r−2)=0。",
+        "两根为−3和2，积=−6。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "6",
+          "why": "符号错；r²+r−6=0常数项为−6。"
+        },
+        {
+          "wrong": "1",
+          "why": "把一次项系数当积；积为−6。"
+        }
+      ],
+      "pet": "r(r−1)+2r−6=r²+r−6=(r+3)(r−2)，根−3,2，积−6。",
+      "check": "独立验证：(r+3)(r−2)=r²+r−6，两根−3,2，积−6，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §7.9 欧拉方程的特征方程（PDF p.363–364 / 书页346–347）",
+        "solutionRef": "教材幂函数试探法",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N05",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "euler-log-transform-coeff-sum",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "在x>0上令t=ln x，y(x)=u(t)，欧拉方程 x²y″+8x y′+12y=0 化为 u″+A u′+B u=0，求A+B。",
+      "options": [],
+      "answer": "19",
+      "hints": [
+        "x²y″+p x y′+q y=0 化为u″+(p−1)u′+q u=0。",
+        "这里p=8，q=12，所以A=7，B=12。"
+      ],
+      "solution": [
+        "由代换公式：A=p−1=8−1=7，B=q=12。",
+        "所以u″+7u′+12u=0。",
+        "A+B=7+12=19。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "20",
+          "why": "漏减1；A=8−1=7，和19。"
+        },
+        {
+          "wrong": "18",
+          "why": "少加了常数项或算错；7+12=19。"
+        }
+      ],
+      "pet": "x=e^t代换：u″+(p−1)u′+q u=0，p=8,q=12→A=7,B=12，A+B=19。",
+      "check": "独立验证：由y=x^r=r变为u=e^{rt}，特征r²+8r+12=0对应u对t特征r²+7r+12=0，A=7,B=12，和19吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §7.9 x=e^t代换（PDF p.363–364 / 书页346–347）",
+        "solutionRef": "教材欧拉方程代换法",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N06",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "euler-inverse-transform-coeff",
+      "requires": [
+        "N01",
+        "N05"
+      ],
+      "type": "number",
+      "stem": "在x>0上令t=ln x，某欧拉方程 x²y″+a x y′+b y=0 化为 u″−3u′+2u=0，求a+b。",
+      "options": [],
+      "answer": "0",
+      "hints": [
+        "对比公式u″+(a−1)u′+b u=0。",
+        "a−1=−3，b=2，再算a+b。"
+      ],
+      "solution": [
+        "由u″+(a−1)u′+b u=0与u″−3u′+2u=0比较。",
+        "a−1=−3⇒a=−2；b=2。",
+        "a+b=−2+2=0。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "−2",
+          "why": "只算a；a+b=−2+2=0。"
+        },
+        {
+          "wrong": "2",
+          "why": "只算b；和应为0。"
+        }
+      ],
+      "pet": "a−1=−3→a=−2，b=2，所以a+b=0。",
+      "check": "独立验证：a=−2,b=2时x²y″−2xy′+2y化为u″−3u′+2u，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §7.9 欧拉方程与常系数方程互化（PDF p.363–364 / 书页346–347）",
+        "solutionRef": "教材x=e^t代换",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N07",
+      "category": "概念辨析",
+      "level": "L2",
+      "skill": "euler-repeated-root-solutions",
+      "requires": [
+        "N01"
+      ],
+      "type": "choice",
+      "stem": "x>0时，欧拉方程 x²y″−x y′+y=0 的基本解组是哪一个？",
+      "options": [
+        {
+          "text": "x 与 x²",
+          "why": "错：x²代入左边得(4−2+1)x²=3x²≠0，不是解。"
+        },
+        {
+          "text": "x 与 x ln x",
+          "why": "对：特征方程r(r−1)−r+1=(r−1)²=0有二重根r=1，基本解组为x和xlnx。"
+        },
+        {
+          "text": "1 与 x",
+          "why": "错：常数1代入左边得1≠0，不是解。"
+        },
+        {
+          "text": "x ln x 与 x² ln x",
+          "why": "错：x²lnx不是这个二重根对应的解，基本解组是x和xlnx。"
+        }
+      ],
+      "answer": 1,
+      "hints": [
+        "令y=x^r，特征方程r(r−1)−r+1=0。",
+        "二重根r=1时第二解要在x^r前乘lnx。"
+      ],
+      "solution": [
+        "代入y=x^r：r(r−1)−r+1=r²−2r+1=(r−1)²=0。",
+        "二重根r=1，基本解组x和xlnx。",
+        "验证xlnx：y′=lnx+1，y″=1/x，x²/x−x(lnx+1)+xlnx=0。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "x和x²",
+          "why": "x²不满足方程。"
+        },
+        {
+          "wrong": "1和x",
+          "why": "1不是解，x是解。"
+        }
+      ],
+      "pet": "r²−2r+1=0二重根1，解x和xlnx；x²、1都不满足。",
+      "check": "独立验证：x满足x²·0−x·1+x=0；xlnx满足x−xlnx−x+xlnx=0，两者线性无关，第二项吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §7.9 欧拉方程重根情形（PDF p.363–364 / 书页346–347）",
+        "solutionRef": "教材欧拉方程求解",
+        "solutionMode": "依据教材方法独立求解并代回验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N08",
+      "category": "综合应用",
+      "level": "L3",
+      "skill": "euler-ivp-power",
+      "requires": [
+        "N01",
+        "N04"
+      ],
+      "type": "number",
+      "stem": "x>0时，微分方程 x²y″−2y=0 满足 y(1)=1，y′(1)=0，求 y(2)。",
+      "options": [],
+      "answer": "5/3",
+      "hints": [
+        "令y=x^r，r(r−1)−2=0⇒r=2或r=−1，通解C₁x²+C₂x^{−1}。",
+        "由y(1)=1,y′(1)=0解C₁=1/3,C₂=2/3，再代x=2。"
+      ],
+      "solution": [
+        "特征方程r(r−1)−2=r²−r−2=(r−2)(r+1)=0，通解y=C₁x²+C₂x^{−1}。",
+        "y′ =2C₁x−C₂x^{−2}；y(1)=C₁+C₂=1，y′(1)=2C₁−C₂=0。",
+        "解得C₁=1/3，C₂=2/3。",
+        "y(2)=1/3×4+2/3×1/2=4/3+1/3=5/3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "4/3",
+          "why": "漏了C₂x^{−1}项；完整值5/3。"
+        },
+        {
+          "wrong": "2",
+          "why": "初值或化简错；正确5/3。"
+        }
+      ],
+      "pet": "通解C₁x²+C₂/x；y(1)=1、y′(1)=0→C₁=1/3,C₂=2/3；y(2)=5/3。",
+      "check": "独立验证：y=(1/3)x²+(2/3)x^{−1}；y(1)=1；y′=2/3x−2/3x^{−2}，y′(1)=0；y″=2/3+4/3x^{−3}，x²y″−2y=(2/3x²+4/3x^{−1})−(2/3x²+4/3x^{−1})=0，吻合；y(2)=5/3。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §7.9 欧拉方程初值问题（PDF p.363–364 / 书页346–347）",
+        "solutionRef": "教材欧拉方程求解",
+        "solutionMode": "依据教材方法独立求解并代回验证",
+        "verified": true
+      }
+    }
+  ]
+}

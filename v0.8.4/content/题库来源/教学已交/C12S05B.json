@@ -1,0 +1,342 @@
+{
+  "sectionId": "12.5",
+  "questions": [
+    {
+      "id": "N10",
+      "category": "基础题",
+      "level": "L1",
+      "skill": "series-limit-exp-minus-linear",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "用幂级数求lim_{x→0}(e^x−1−x)/x²。",
+      "options": [],
+      "answer": "1/2",
+      "hints": [
+        "e^x=1+x+x²/2+x³/6+…。",
+        "减去1+x后主项x²/2。"
+      ],
+      "solution": [
+        "e^x−1−x=x²/2+…。",
+        "除以x²极限1/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1",
+          "why": "漏二次项系数1/2。"
+        },
+        {
+          "wrong": "0",
+          "why": "展开不足，只到一次项会得0。"
+        }
+      ],
+      "pet": "e^x−1−x∼x²/2，极限1/2。",
+      "check": "独立验证：泰勒展开得1/2，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §12.5 用幂级数求极限（PDF p.285–292 / 书页278–285）",
+        "solutionRef": "教材e^x展开式",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N11",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "series-limit-binomial-sqrt",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "用幂级数求lim_{x→0}[√(1+x)−1−x/2]/x²。",
+      "options": [],
+      "answer": "-1/8",
+      "hints": [
+        "√(1+x)=1+x/2−x²/8+…。",
+        "减去前两项后主项−x²/8。"
+      ],
+      "solution": [
+        "分子∼−x²/8。",
+        "除以x²极限−1/8。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/8",
+          "why": "漏−x²/8的负号。"
+        },
+        {
+          "wrong": "−1/4",
+          "why": "把二项系数算成−1/4；正确−1/8。"
+        }
+      ],
+      "pet": "√(1+x)展开二次项−x²/8，极限−1/8。",
+      "check": "独立验证：−1/8，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §12.5 用幂级数求极限（PDF p.285–292 / 书页278–285）",
+        "solutionRef": "教材二项展开式",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N12",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "series-limit-sin-fifth",
+      "requires": [
+        "N02"
+      ],
+      "type": "number",
+      "stem": "用幂级数求lim_{x→0}(sin x−x+x³/6)/x^5。",
+      "options": [],
+      "answer": "1/120",
+      "hints": [
+        "sin x=x−x³/6+x^5/120−…。",
+        "前两项相消后剩x^5/120。"
+      ],
+      "solution": [
+        "分子∼x^5/120。",
+        "除以x^5极限1/120。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "−1/120",
+          "why": "x^5项符号为正。"
+        },
+        {
+          "wrong": "1/20",
+          "why": "分母阶乘5!=120，不是20。"
+        }
+      ],
+      "pet": "sin展开x^5系数1/120，极限1/120。",
+      "check": "独立验证：1/120，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §12.5 用幂级数求极限（PDF p.285–292 / 书页278–285）",
+        "solutionRef": "教材sin展开式",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N13",
+      "category": "基础题",
+      "level": "L1",
+      "skill": "series-limit-x-minus-sin",
+      "requires": [
+        "N02"
+      ],
+      "type": "number",
+      "stem": "用幂级数求lim_{x→0}(x−sin x)/x³。",
+      "options": [],
+      "answer": "1/6",
+      "hints": [
+        "x−sin x=x−(x−x³/6+…)。",
+        "主项x³/6。"
+      ],
+      "solution": [
+        "x−sin x∼x³/6。",
+        "极限1/6。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "−1/6",
+          "why": "符号反；x−sin x为正。"
+        },
+        {
+          "wrong": "0",
+          "why": "只取sin≈x会得0，展开不够。"
+        }
+      ],
+      "pet": "x−sin x∼x³/6，极限1/6。",
+      "check": "独立验证：1/6，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §12.5 用幂级数求极限（PDF p.285–292 / 书页278–285）",
+        "solutionRef": "教材sin展开式",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N14",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "series-approx-sin-one-error",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "用sin1≈1−1/3!按交错级数误差估计，误差绝对值不超过1/k，求k。",
+      "options": [],
+      "answer": "120",
+      "hints": [
+        "sin1=1−1/3!+1/5!−…。",
+        "首个舍弃项为1/5!。"
+      ],
+      "solution": [
+        "误差≤1/5!。",
+        "5!=120，所以k=120。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "24",
+          "why": "误取4!；sin是奇次项，下一项是5!。"
+        },
+        {
+          "wrong": "6",
+          "why": "取了已保留项的阶乘3!；误差界来自下一个。"
+        }
+      ],
+      "pet": "sin1交错，首个舍弃项1/5!=1/120，k=120。",
+      "check": "独立验证：5!=120，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §12.5 交错级数误差估计（PDF p.285–292 / 书页278–285）",
+        "solutionRef": "教材余项估计",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N15",
+      "category": "错因诊断",
+      "level": "L2",
+      "skill": "series-error-bound-misuse",
+      "requires": [
+        "N01"
+      ],
+      "type": "choice",
+      "stem": "有同学对任意级数都用“误差不超过第一个舍弃项”来估计，错误在哪里？",
+      "options": [
+        {
+          "text": "该估计只对满足莱布尼茨条件的交错级数成立，正项级数不适用",
+          "why": "对：交错级数余项估计依赖符号交错和单调条件。"
+        },
+        {
+          "text": "任何级数都可以这样估计",
+          "why": "错：命题不成立。"
+        },
+        {
+          "text": "正项级数误差一定小于0",
+          "why": "错：正项级数余项为正。"
+        },
+        {
+          "text": "交错级数不收敛",
+          "why": "错：满足条件的交错级数收敛。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "误差界来自交错余项相消。",
+        "正项级数余项累加，不用首项界。"
+      ],
+      "solution": [
+        "莱布尼茨型交错级数才可用首舍弃项作误差上界。",
+        "第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "任意级数可估",
+          "why": "正项级数无此保证。"
+        },
+        {
+          "wrong": "交错不收敛",
+          "why": "满足条件收敛。"
+        }
+      ],
+      "pet": "首舍弃项误差界只用于莱布尼茨交错级数。",
+      "check": "独立验证：调和正项级数余项远大于首项，第一项吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §12.5 误差估计适用条件（PDF p.285–292 / 书页278–285）",
+        "solutionRef": "教材交错级数余项估计",
+        "solutionMode": "依据教材条件独立辨析并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N16",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "series-approx-geometric-integral",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "用1/(1+t)=1−t+…计算∫_0^{1/2}1/(1+t)dt，只取前两项1−t，积分近似值是多少？",
+      "options": [],
+      "answer": "3/8",
+      "hints": [
+        "∫0^{1/2}(1−t)dt。",
+        "=t−t²/2代入上下限。"
+      ],
+      "solution": [
+        "原函数t−t²/2，在1/2处得1/2−1/8。",
+        "=3/8。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/2",
+          "why": "只积常数1，漏−t项。"
+        },
+        {
+          "wrong": "5/8",
+          "why": "把−t积分符号弄反；减1/8。"
+        }
+      ],
+      "pet": "∫0^{1/2}(1−t)=1/2−1/8=3/8。",
+      "check": "独立验证：3/8，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §12.5 定积分近似计算（PDF p.285–292 / 书页278–285）",
+        "solutionRef": "教材逐项积分近似",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N17",
+      "category": "迁移练习",
+      "level": "L2",
+      "skill": "series-limit-cos-fourth",
+      "requires": [
+        "N03"
+      ],
+      "type": "number",
+      "stem": "用幂级数求lim_{x→0}(cos x−1+x²/2)/x^4。",
+      "options": [],
+      "answer": "1/24",
+      "hints": [
+        "cos x=1−x²/2+x^4/24−…。",
+        "相消后剩x^4/24。"
+      ],
+      "solution": [
+        "分子∼x^4/24。",
+        "极限1/24。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "−1/24",
+          "why": "x^4项符号为正。"
+        },
+        {
+          "wrong": "1/12",
+          "why": "4!=24不是12。"
+        }
+      ],
+      "pet": "cos展开x^4系数1/24，极限1/24。",
+      "check": "独立验证：1/24，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §12.5 用幂级数求极限（PDF p.285–292 / 书页278–285）",
+        "solutionRef": "教材cos展开式",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    }
+  ]
+}

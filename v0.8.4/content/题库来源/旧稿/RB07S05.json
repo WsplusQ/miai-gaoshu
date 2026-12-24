@@ -1,0 +1,49 @@
+{
+  "sectionId": "7.5",
+  "questions": [
+    {
+      "id": "mx-c07-s05-01",
+      "type": "number",
+      "stem": "若 y″=4，y′(0)=2，y(0)=1，求 y(1)。",
+      "options": [],
+      "answer": "5",
+      "origin": "练习场同 ID，采用在用版本",
+      "details": {
+        "id": "mx-c07-s05-01",
+        "sectionId": "7.5",
+        "skillId": "lower-order",
+        "role": "基础题",
+        "level": 1,
+        "kind": "numeric",
+        "prompt": "若 y″=4，y′(0)=2，y(0)=1，求 y(1)。",
+        "answer": {
+          "type": "number",
+          "value": "5"
+        },
+        "hints": [
+          "令 p=y′，先降一阶。",
+          "每积分一次就用一次对应的初值。"
+        ],
+        "solution": [
+          "由 p′=4 与 p(0)=2，得 p=4x+2。再次积分得 y=2x²+2x+C。",
+          "初值得 C=1，故 y(1)=2+2+1=5。",
+          "自查：把所得函数分别代回 y(0) 和 y′(0)，两个条件都要满足。"
+        ],
+        "commonErrors": [
+          {
+            "wrong": "只保留一个积分常数",
+            "why": "把所得函数分别代回 y(0) 和 y′(0)，两个条件都要满足。"
+          }
+        ],
+        "source": {
+          "type": "original",
+          "ref": "咪爱高数 · 离线规则 v1 · B07 · lower-order · k=2",
+          "url": "",
+          "verified": false
+        },
+        "work": "y''=4\\Rightarrow y'=4x+2;\\quad y=\\frac{4}{2}x^2+2x+1;\\quad y(1)=\\frac{4}{2}+3=5",
+        "key": "7.5:arena-mx-c07-s05-01"
+      }
+    }
+  ]
+}

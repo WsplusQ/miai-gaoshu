@@ -1,0 +1,1267 @@
+{
+  "sectionId": "12.4",
+  "methods": [
+    {
+      "id": "M01",
+      "skill": "geometric-coefficient",
+      "source": "几何展开系数；函数展开成幂级数。",
+      "boundary": "使用标准麦克劳林展开式并保持收敛条件。"
+    },
+    {
+      "id": "M02",
+      "skill": "exp-coefficient",
+      "source": "指数展开系数；函数展开成幂级数。",
+      "boundary": "使用标准麦克劳林展开式并保持收敛条件。"
+    },
+    {
+      "id": "M03",
+      "skill": "sin-coefficient",
+      "source": "正弦展开系数；函数展开成幂级数。",
+      "boundary": "使用标准麦克劳林展开式并保持收敛条件。"
+    },
+    {
+      "id": "M04",
+      "skill": "cos-coefficient",
+      "source": "余弦展开系数；函数展开成幂级数。",
+      "boundary": "使用标准麦克劳林展开式并保持收敛条件。"
+    },
+    {
+      "id": "M05",
+      "skill": "log-coefficient",
+      "source": "对数展开系数；函数展开成幂级数。",
+      "boundary": "使用标准麦克劳林展开式并保持收敛条件。"
+    },
+    {
+      "id": "M06",
+      "skill": "atan-coefficient",
+      "source": "反正切展开系数；函数展开成幂级数。",
+      "boundary": "使用标准麦克劳林展开式并保持收敛条件。"
+    }
+  ],
+  "variants": [
+    {
+      "id": "12.4:M01:V01",
+      "parentId": "M01",
+      "slot": 1,
+      "params": {
+        "a": 1,
+        "b": 2
+      },
+      "skill": "geometric-coefficient",
+      "type": "number",
+      "stem": "求1/(1+1x)展开式中x^2的系数。",
+      "options": [],
+      "answer": "1",
+      "hints": [
+        "1/(1+t)=Σ(-t)^n。",
+        "令t=ax。"
+      ],
+      "solution": [
+        "1/(1+1x)=Σ(-1x)^n。",
+        "x^2系数为1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "2",
+          "why": "漏掉交错符号。"
+        },
+        {
+          "wrong": "-1",
+          "why": "把符号取反。"
+        }
+      ],
+      "pet": "先写标准展开式，再对照幂次定位系数；注意符号和阶乘。",
+      "check": "直接取几何展开第b项。"
+    },
+    {
+      "id": "12.4:M01:V02",
+      "parentId": "M01",
+      "slot": 2,
+      "params": {
+        "a": 2,
+        "b": 3
+      },
+      "skill": "geometric-coefficient",
+      "type": "number",
+      "stem": "求1/(1+2x)展开式中x^3的系数。",
+      "options": [],
+      "answer": "-8",
+      "hints": [
+        "1/(1+t)=Σ(-t)^n。",
+        "令t=ax。"
+      ],
+      "solution": [
+        "1/(1+2x)=Σ(-2x)^n。",
+        "x^3系数为-8。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "8",
+          "why": "漏掉交错符号。"
+        },
+        {
+          "wrong": "-9",
+          "why": "把符号取反。"
+        }
+      ],
+      "pet": "先写标准展开式，再对照幂次定位系数；注意符号和阶乘。",
+      "check": "直接取几何展开第b项。"
+    },
+    {
+      "id": "12.4:M01:V03",
+      "parentId": "M01",
+      "slot": 3,
+      "params": {
+        "a": 3,
+        "b": 1
+      },
+      "skill": "geometric-coefficient",
+      "type": "number",
+      "stem": "求1/(1+3x)展开式中x^1的系数。",
+      "options": [],
+      "answer": "-3",
+      "hints": [
+        "1/(1+t)=Σ(-t)^n。",
+        "令t=ax。"
+      ],
+      "solution": [
+        "1/(1+3x)=Σ(-3x)^n。",
+        "x^1系数为-3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "3",
+          "why": "漏掉交错符号。"
+        },
+        {
+          "wrong": "-4",
+          "why": "把符号取反。"
+        }
+      ],
+      "pet": "先写标准展开式，再对照幂次定位系数；注意符号和阶乘。",
+      "check": "直接取几何展开第b项。"
+    },
+    {
+      "id": "12.4:M01:V04",
+      "parentId": "M01",
+      "slot": 4,
+      "params": {
+        "a": 1,
+        "b": 3
+      },
+      "skill": "geometric-coefficient",
+      "type": "number",
+      "stem": "求1/(1+1x)展开式中x^3的系数。",
+      "options": [],
+      "answer": "-1",
+      "hints": [
+        "1/(1+t)=Σ(-t)^n。",
+        "令t=ax。"
+      ],
+      "solution": [
+        "1/(1+1x)=Σ(-1x)^n。",
+        "x^3系数为-1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1",
+          "why": "漏掉交错符号。"
+        },
+        {
+          "wrong": "-2",
+          "why": "把符号取反。"
+        }
+      ],
+      "pet": "先写标准展开式，再对照幂次定位系数；注意符号和阶乘。",
+      "check": "直接取几何展开第b项。"
+    },
+    {
+      "id": "12.4:M01:V05",
+      "parentId": "M01",
+      "slot": 5,
+      "params": {
+        "a": 2,
+        "b": 2
+      },
+      "skill": "geometric-coefficient",
+      "type": "number",
+      "stem": "求1/(1+2x)展开式中x^2的系数。",
+      "options": [],
+      "answer": "4",
+      "hints": [
+        "1/(1+t)=Σ(-t)^n。",
+        "令t=ax。"
+      ],
+      "solution": [
+        "1/(1+2x)=Σ(-2x)^n。",
+        "x^2系数为4。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "5",
+          "why": "漏掉交错符号。"
+        },
+        {
+          "wrong": "-4",
+          "why": "把符号取反。"
+        }
+      ],
+      "pet": "先写标准展开式，再对照幂次定位系数；注意符号和阶乘。",
+      "check": "直接取几何展开第b项。"
+    },
+    {
+      "id": "12.4:M01:V06",
+      "parentId": "M01",
+      "slot": 6,
+      "params": {
+        "a": 3,
+        "b": 2
+      },
+      "skill": "geometric-coefficient",
+      "type": "number",
+      "stem": "求1/(1+3x)展开式中x^2的系数。",
+      "options": [],
+      "answer": "9",
+      "hints": [
+        "1/(1+t)=Σ(-t)^n。",
+        "令t=ax。"
+      ],
+      "solution": [
+        "1/(1+3x)=Σ(-3x)^n。",
+        "x^2系数为9。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "10",
+          "why": "漏掉交错符号。"
+        },
+        {
+          "wrong": "-9",
+          "why": "把符号取反。"
+        }
+      ],
+      "pet": "先写标准展开式，再对照幂次定位系数；注意符号和阶乘。",
+      "check": "直接取几何展开第b项。"
+    },
+    {
+      "id": "12.4:M02:V01",
+      "parentId": "M02",
+      "slot": 1,
+      "params": {
+        "a": 1,
+        "b": 2
+      },
+      "skill": "exp-coefficient",
+      "type": "number",
+      "stem": "求e^(1x)展开式中x^2的系数。",
+      "options": [],
+      "answer": "1/2",
+      "hints": [
+        "e^t=Σt^n/n!。",
+        "令t=ax。"
+      ],
+      "solution": [
+        "e^(1x)=Σ(1x)^n/n!。",
+        "系数=1/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1",
+          "why": "遗漏n!。"
+        },
+        {
+          "wrong": "1/6",
+          "why": "阶乘多取一阶。"
+        }
+      ],
+      "pet": "先写标准展开式，再对照幂次定位系数；注意符号和阶乘。",
+      "check": "按泰勒系数f^(b)(0)/b!复核。"
+    },
+    {
+      "id": "12.4:M02:V02",
+      "parentId": "M02",
+      "slot": 2,
+      "params": {
+        "a": 2,
+        "b": 3
+      },
+      "skill": "exp-coefficient",
+      "type": "number",
+      "stem": "求e^(2x)展开式中x^3的系数。",
+      "options": [],
+      "answer": "4/3",
+      "hints": [
+        "e^t=Σt^n/n!。",
+        "令t=ax。"
+      ],
+      "solution": [
+        "e^(2x)=Σ(2x)^n/n!。",
+        "系数=4/3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "8",
+          "why": "遗漏n!。"
+        },
+        {
+          "wrong": "1/3",
+          "why": "阶乘多取一阶。"
+        }
+      ],
+      "pet": "先写标准展开式，再对照幂次定位系数；注意符号和阶乘。",
+      "check": "按泰勒系数f^(b)(0)/b!复核。"
+    },
+    {
+      "id": "12.4:M02:V03",
+      "parentId": "M02",
+      "slot": 3,
+      "params": {
+        "a": 3,
+        "b": 1
+      },
+      "skill": "exp-coefficient",
+      "type": "number",
+      "stem": "求e^(3x)展开式中x^1的系数。",
+      "options": [],
+      "answer": "3",
+      "hints": [
+        "e^t=Σt^n/n!。",
+        "令t=ax。"
+      ],
+      "solution": [
+        "e^(3x)=Σ(3x)^n/n!。",
+        "系数=3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "4",
+          "why": "遗漏n!。"
+        },
+        {
+          "wrong": "3/2",
+          "why": "阶乘多取一阶。"
+        }
+      ],
+      "pet": "先写标准展开式，再对照幂次定位系数；注意符号和阶乘。",
+      "check": "按泰勒系数f^(b)(0)/b!复核。"
+    },
+    {
+      "id": "12.4:M02:V04",
+      "parentId": "M02",
+      "slot": 4,
+      "params": {
+        "a": 1,
+        "b": 3
+      },
+      "skill": "exp-coefficient",
+      "type": "number",
+      "stem": "求e^(1x)展开式中x^3的系数。",
+      "options": [],
+      "answer": "1/6",
+      "hints": [
+        "e^t=Σt^n/n!。",
+        "令t=ax。"
+      ],
+      "solution": [
+        "e^(1x)=Σ(1x)^n/n!。",
+        "系数=1/6。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1",
+          "why": "遗漏n!。"
+        },
+        {
+          "wrong": "1/24",
+          "why": "阶乘多取一阶。"
+        }
+      ],
+      "pet": "先写标准展开式，再对照幂次定位系数；注意符号和阶乘。",
+      "check": "按泰勒系数f^(b)(0)/b!复核。"
+    },
+    {
+      "id": "12.4:M02:V05",
+      "parentId": "M02",
+      "slot": 5,
+      "params": {
+        "a": 2,
+        "b": 2
+      },
+      "skill": "exp-coefficient",
+      "type": "number",
+      "stem": "求e^(2x)展开式中x^2的系数。",
+      "options": [],
+      "answer": "2",
+      "hints": [
+        "e^t=Σt^n/n!。",
+        "令t=ax。"
+      ],
+      "solution": [
+        "e^(2x)=Σ(2x)^n/n!。",
+        "系数=2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "4",
+          "why": "遗漏n!。"
+        },
+        {
+          "wrong": "2/3",
+          "why": "阶乘多取一阶。"
+        }
+      ],
+      "pet": "先写标准展开式，再对照幂次定位系数；注意符号和阶乘。",
+      "check": "按泰勒系数f^(b)(0)/b!复核。"
+    },
+    {
+      "id": "12.4:M02:V06",
+      "parentId": "M02",
+      "slot": 6,
+      "params": {
+        "a": 3,
+        "b": 2
+      },
+      "skill": "exp-coefficient",
+      "type": "number",
+      "stem": "求e^(3x)展开式中x^2的系数。",
+      "options": [],
+      "answer": "9/2",
+      "hints": [
+        "e^t=Σt^n/n!。",
+        "令t=ax。"
+      ],
+      "solution": [
+        "e^(3x)=Σ(3x)^n/n!。",
+        "系数=9/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "9",
+          "why": "遗漏n!。"
+        },
+        {
+          "wrong": "3/2",
+          "why": "阶乘多取一阶。"
+        }
+      ],
+      "pet": "先写标准展开式，再对照幂次定位系数；注意符号和阶乘。",
+      "check": "按泰勒系数f^(b)(0)/b!复核。"
+    },
+    {
+      "id": "12.4:M03:V01",
+      "parentId": "M03",
+      "slot": 1,
+      "params": {
+        "a": 1,
+        "b": 2
+      },
+      "skill": "sin-coefficient",
+      "type": "number",
+      "stem": "求sin(1x)展开式中x^5的系数。",
+      "options": [],
+      "answer": "1/120",
+      "hints": [
+        "sin t=Σ(-1)^k t^(2k+1)/(2k+1)!。",
+        "令2k+1=5。"
+      ],
+      "solution": [
+        "k=2。",
+        "系数=1/120。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1.0083333333333333",
+          "why": "漏掉交错符号。"
+        },
+        {
+          "wrong": "-1/120",
+          "why": "把符号按下一项处理。"
+        }
+      ],
+      "pet": "先写标准展开式，再对照幂次定位系数；注意符号和阶乘。",
+      "check": "用sin导数循环复核。"
+    },
+    {
+      "id": "12.4:M03:V02",
+      "parentId": "M03",
+      "slot": 2,
+      "params": {
+        "a": 2,
+        "b": 3
+      },
+      "skill": "sin-coefficient",
+      "type": "number",
+      "stem": "求sin(2x)展开式中x^7的系数。",
+      "options": [],
+      "answer": "-8/315",
+      "hints": [
+        "sin t=Σ(-1)^k t^(2k+1)/(2k+1)!。",
+        "令2k+1=7。"
+      ],
+      "solution": [
+        "k=3。",
+        "系数=-8/315。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "8/315",
+          "why": "漏掉交错符号。"
+        },
+        {
+          "wrong": "-1.0253968253968253",
+          "why": "把符号按下一项处理。"
+        }
+      ],
+      "pet": "先写标准展开式，再对照幂次定位系数；注意符号和阶乘。",
+      "check": "用sin导数循环复核。"
+    },
+    {
+      "id": "12.4:M03:V03",
+      "parentId": "M03",
+      "slot": 3,
+      "params": {
+        "a": 3,
+        "b": 1
+      },
+      "skill": "sin-coefficient",
+      "type": "number",
+      "stem": "求sin(3x)展开式中x^3的系数。",
+      "options": [],
+      "answer": "-9/2",
+      "hints": [
+        "sin t=Σ(-1)^k t^(2k+1)/(2k+1)!。",
+        "令2k+1=3。"
+      ],
+      "solution": [
+        "k=1。",
+        "系数=-9/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "9/2",
+          "why": "漏掉交错符号。"
+        },
+        {
+          "wrong": "-5.5",
+          "why": "把符号按下一项处理。"
+        }
+      ],
+      "pet": "先写标准展开式，再对照幂次定位系数；注意符号和阶乘。",
+      "check": "用sin导数循环复核。"
+    },
+    {
+      "id": "12.4:M03:V04",
+      "parentId": "M03",
+      "slot": 4,
+      "params": {
+        "a": 1,
+        "b": 3
+      },
+      "skill": "sin-coefficient",
+      "type": "number",
+      "stem": "求sin(1x)展开式中x^7的系数。",
+      "options": [],
+      "answer": "-1/5040",
+      "hints": [
+        "sin t=Σ(-1)^k t^(2k+1)/(2k+1)!。",
+        "令2k+1=7。"
+      ],
+      "solution": [
+        "k=3。",
+        "系数=-1/5040。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/5040",
+          "why": "漏掉交错符号。"
+        },
+        {
+          "wrong": "-1.0001984126984127",
+          "why": "把符号按下一项处理。"
+        }
+      ],
+      "pet": "先写标准展开式，再对照幂次定位系数；注意符号和阶乘。",
+      "check": "用sin导数循环复核。"
+    },
+    {
+      "id": "12.4:M03:V05",
+      "parentId": "M03",
+      "slot": 5,
+      "params": {
+        "a": 2,
+        "b": 2
+      },
+      "skill": "sin-coefficient",
+      "type": "number",
+      "stem": "求sin(2x)展开式中x^5的系数。",
+      "options": [],
+      "answer": "4/15",
+      "hints": [
+        "sin t=Σ(-1)^k t^(2k+1)/(2k+1)!。",
+        "令2k+1=5。"
+      ],
+      "solution": [
+        "k=2。",
+        "系数=4/15。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1.2666666666666666",
+          "why": "漏掉交错符号。"
+        },
+        {
+          "wrong": "-4/15",
+          "why": "把符号按下一项处理。"
+        }
+      ],
+      "pet": "先写标准展开式，再对照幂次定位系数；注意符号和阶乘。",
+      "check": "用sin导数循环复核。"
+    },
+    {
+      "id": "12.4:M03:V06",
+      "parentId": "M03",
+      "slot": 6,
+      "params": {
+        "a": 3,
+        "b": 2
+      },
+      "skill": "sin-coefficient",
+      "type": "number",
+      "stem": "求sin(3x)展开式中x^5的系数。",
+      "options": [],
+      "answer": "81/40",
+      "hints": [
+        "sin t=Σ(-1)^k t^(2k+1)/(2k+1)!。",
+        "令2k+1=5。"
+      ],
+      "solution": [
+        "k=2。",
+        "系数=81/40。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "3.025",
+          "why": "漏掉交错符号。"
+        },
+        {
+          "wrong": "-81/40",
+          "why": "把符号按下一项处理。"
+        }
+      ],
+      "pet": "先写标准展开式，再对照幂次定位系数；注意符号和阶乘。",
+      "check": "用sin导数循环复核。"
+    },
+    {
+      "id": "12.4:M04:V01",
+      "parentId": "M04",
+      "slot": 1,
+      "params": {
+        "a": 1,
+        "b": 2
+      },
+      "skill": "cos-coefficient",
+      "type": "number",
+      "stem": "求cos(1x)展开式中x^4的系数。",
+      "options": [],
+      "answer": "1/24",
+      "hints": [
+        "cos t=Σ(-1)^k t^(2k)/(2k)!。",
+        "令2k=4。"
+      ],
+      "solution": [
+        "k=2。",
+        "系数=1/24。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1.0416666666666667",
+          "why": "漏掉交错符号。"
+        },
+        {
+          "wrong": "-1/24",
+          "why": "把符号按下一项处理。"
+        }
+      ],
+      "pet": "先写标准展开式，再对照幂次定位系数；注意符号和阶乘。",
+      "check": "用cos导数循环复核。"
+    },
+    {
+      "id": "12.4:M04:V02",
+      "parentId": "M04",
+      "slot": 2,
+      "params": {
+        "a": 2,
+        "b": 3
+      },
+      "skill": "cos-coefficient",
+      "type": "number",
+      "stem": "求cos(2x)展开式中x^6的系数。",
+      "options": [],
+      "answer": "-4/45",
+      "hints": [
+        "cos t=Σ(-1)^k t^(2k)/(2k)!。",
+        "令2k=6。"
+      ],
+      "solution": [
+        "k=3。",
+        "系数=-4/45。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "4/45",
+          "why": "漏掉交错符号。"
+        },
+        {
+          "wrong": "-1.0888888888888888",
+          "why": "把符号按下一项处理。"
+        }
+      ],
+      "pet": "先写标准展开式，再对照幂次定位系数；注意符号和阶乘。",
+      "check": "用cos导数循环复核。"
+    },
+    {
+      "id": "12.4:M04:V03",
+      "parentId": "M04",
+      "slot": 3,
+      "params": {
+        "a": 3,
+        "b": 1
+      },
+      "skill": "cos-coefficient",
+      "type": "number",
+      "stem": "求cos(3x)展开式中x^2的系数。",
+      "options": [],
+      "answer": "-9/2",
+      "hints": [
+        "cos t=Σ(-1)^k t^(2k)/(2k)!。",
+        "令2k=2。"
+      ],
+      "solution": [
+        "k=1。",
+        "系数=-9/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "9/2",
+          "why": "漏掉交错符号。"
+        },
+        {
+          "wrong": "-5.5",
+          "why": "把符号按下一项处理。"
+        }
+      ],
+      "pet": "先写标准展开式，再对照幂次定位系数；注意符号和阶乘。",
+      "check": "用cos导数循环复核。"
+    },
+    {
+      "id": "12.4:M04:V04",
+      "parentId": "M04",
+      "slot": 4,
+      "params": {
+        "a": 1,
+        "b": 3
+      },
+      "skill": "cos-coefficient",
+      "type": "number",
+      "stem": "求cos(1x)展开式中x^6的系数。",
+      "options": [],
+      "answer": "-1/720",
+      "hints": [
+        "cos t=Σ(-1)^k t^(2k)/(2k)!。",
+        "令2k=6。"
+      ],
+      "solution": [
+        "k=3。",
+        "系数=-1/720。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/720",
+          "why": "漏掉交错符号。"
+        },
+        {
+          "wrong": "-1.0013888888888889",
+          "why": "把符号按下一项处理。"
+        }
+      ],
+      "pet": "先写标准展开式，再对照幂次定位系数；注意符号和阶乘。",
+      "check": "用cos导数循环复核。"
+    },
+    {
+      "id": "12.4:M04:V05",
+      "parentId": "M04",
+      "slot": 5,
+      "params": {
+        "a": 2,
+        "b": 2
+      },
+      "skill": "cos-coefficient",
+      "type": "number",
+      "stem": "求cos(2x)展开式中x^4的系数。",
+      "options": [],
+      "answer": "2/3",
+      "hints": [
+        "cos t=Σ(-1)^k t^(2k)/(2k)!。",
+        "令2k=4。"
+      ],
+      "solution": [
+        "k=2。",
+        "系数=2/3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1.6666666666666665",
+          "why": "漏掉交错符号。"
+        },
+        {
+          "wrong": "-2/3",
+          "why": "把符号按下一项处理。"
+        }
+      ],
+      "pet": "先写标准展开式，再对照幂次定位系数；注意符号和阶乘。",
+      "check": "用cos导数循环复核。"
+    },
+    {
+      "id": "12.4:M04:V06",
+      "parentId": "M04",
+      "slot": 6,
+      "params": {
+        "a": 3,
+        "b": 2
+      },
+      "skill": "cos-coefficient",
+      "type": "number",
+      "stem": "求cos(3x)展开式中x^4的系数。",
+      "options": [],
+      "answer": "27/8",
+      "hints": [
+        "cos t=Σ(-1)^k t^(2k)/(2k)!。",
+        "令2k=4。"
+      ],
+      "solution": [
+        "k=2。",
+        "系数=27/8。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "4.375",
+          "why": "漏掉交错符号。"
+        },
+        {
+          "wrong": "-27/8",
+          "why": "把符号按下一项处理。"
+        }
+      ],
+      "pet": "先写标准展开式，再对照幂次定位系数；注意符号和阶乘。",
+      "check": "用cos导数循环复核。"
+    },
+    {
+      "id": "12.4:M05:V01",
+      "parentId": "M05",
+      "slot": 1,
+      "params": {
+        "a": 1,
+        "b": 2
+      },
+      "skill": "log-coefficient",
+      "type": "number",
+      "stem": "求ln(1+1x)展开式中x^2的系数。",
+      "options": [],
+      "answer": "-1/2",
+      "hints": [
+        "ln(1+t)=Σ(-1)^(n−1)t^n/n。",
+        "令t=ax。"
+      ],
+      "solution": [
+        "第2项系数=(-1)^(2-1)1^2/2。",
+        "结果=-1/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/2",
+          "why": "漏掉1/n。"
+        },
+        {
+          "wrong": "-1.5",
+          "why": "符号错位一项。"
+        }
+      ],
+      "pet": "先写标准展开式，再对照幂次定位系数；注意符号和阶乘。",
+      "check": "求导后与几何级数比较。"
+    },
+    {
+      "id": "12.4:M05:V02",
+      "parentId": "M05",
+      "slot": 2,
+      "params": {
+        "a": 2,
+        "b": 3
+      },
+      "skill": "log-coefficient",
+      "type": "number",
+      "stem": "求ln(1+2x)展开式中x^3的系数。",
+      "options": [],
+      "answer": "8/3",
+      "hints": [
+        "ln(1+t)=Σ(-1)^(n−1)t^n/n。",
+        "令t=ax。"
+      ],
+      "solution": [
+        "第3项系数=(-1)^(3-1)2^3/3。",
+        "结果=8/3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "3.6666666666666665",
+          "why": "漏掉1/n。"
+        },
+        {
+          "wrong": "-8/3",
+          "why": "符号错位一项。"
+        }
+      ],
+      "pet": "先写标准展开式，再对照幂次定位系数；注意符号和阶乘。",
+      "check": "求导后与几何级数比较。"
+    },
+    {
+      "id": "12.4:M05:V03",
+      "parentId": "M05",
+      "slot": 3,
+      "params": {
+        "a": 3,
+        "b": 1
+      },
+      "skill": "log-coefficient",
+      "type": "number",
+      "stem": "求ln(1+3x)展开式中x^1的系数。",
+      "options": [],
+      "answer": "3",
+      "hints": [
+        "ln(1+t)=Σ(-1)^(n−1)t^n/n。",
+        "令t=ax。"
+      ],
+      "solution": [
+        "第1项系数=(-1)^(1-1)3^1/1。",
+        "结果=3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "4",
+          "why": "漏掉1/n。"
+        },
+        {
+          "wrong": "-3",
+          "why": "符号错位一项。"
+        }
+      ],
+      "pet": "先写标准展开式，再对照幂次定位系数；注意符号和阶乘。",
+      "check": "求导后与几何级数比较。"
+    },
+    {
+      "id": "12.4:M05:V04",
+      "parentId": "M05",
+      "slot": 4,
+      "params": {
+        "a": 1,
+        "b": 3
+      },
+      "skill": "log-coefficient",
+      "type": "number",
+      "stem": "求ln(1+1x)展开式中x^3的系数。",
+      "options": [],
+      "answer": "1/3",
+      "hints": [
+        "ln(1+t)=Σ(-1)^(n−1)t^n/n。",
+        "令t=ax。"
+      ],
+      "solution": [
+        "第3项系数=(-1)^(3-1)1^3/3。",
+        "结果=1/3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1.3333333333333333",
+          "why": "漏掉1/n。"
+        },
+        {
+          "wrong": "-1/3",
+          "why": "符号错位一项。"
+        }
+      ],
+      "pet": "先写标准展开式，再对照幂次定位系数；注意符号和阶乘。",
+      "check": "求导后与几何级数比较。"
+    },
+    {
+      "id": "12.4:M05:V05",
+      "parentId": "M05",
+      "slot": 5,
+      "params": {
+        "a": 2,
+        "b": 2
+      },
+      "skill": "log-coefficient",
+      "type": "number",
+      "stem": "求ln(1+2x)展开式中x^2的系数。",
+      "options": [],
+      "answer": "-2",
+      "hints": [
+        "ln(1+t)=Σ(-1)^(n−1)t^n/n。",
+        "令t=ax。"
+      ],
+      "solution": [
+        "第2项系数=(-1)^(2-1)2^2/2。",
+        "结果=-2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "2",
+          "why": "漏掉1/n。"
+        },
+        {
+          "wrong": "-3",
+          "why": "符号错位一项。"
+        }
+      ],
+      "pet": "先写标准展开式，再对照幂次定位系数；注意符号和阶乘。",
+      "check": "求导后与几何级数比较。"
+    },
+    {
+      "id": "12.4:M05:V06",
+      "parentId": "M05",
+      "slot": 6,
+      "params": {
+        "a": 3,
+        "b": 2
+      },
+      "skill": "log-coefficient",
+      "type": "number",
+      "stem": "求ln(1+3x)展开式中x^2的系数。",
+      "options": [],
+      "answer": "-9/2",
+      "hints": [
+        "ln(1+t)=Σ(-1)^(n−1)t^n/n。",
+        "令t=ax。"
+      ],
+      "solution": [
+        "第2项系数=(-1)^(2-1)3^2/2。",
+        "结果=-9/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "9/2",
+          "why": "漏掉1/n。"
+        },
+        {
+          "wrong": "-5.5",
+          "why": "符号错位一项。"
+        }
+      ],
+      "pet": "先写标准展开式，再对照幂次定位系数；注意符号和阶乘。",
+      "check": "求导后与几何级数比较。"
+    },
+    {
+      "id": "12.4:M06:V01",
+      "parentId": "M06",
+      "slot": 1,
+      "params": {
+        "a": 1,
+        "b": 2
+      },
+      "skill": "atan-coefficient",
+      "type": "number",
+      "stem": "求arctan(1x)展开式中x^5的系数。",
+      "options": [],
+      "answer": "1/5",
+      "hints": [
+        "arctan t=Σ(-1)^k t^(2k+1)/(2k+1)。",
+        "令2k+1=5。"
+      ],
+      "solution": [
+        "k=2。",
+        "系数=1/5。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1.2",
+          "why": "漏掉交错符号。"
+        },
+        {
+          "wrong": "-1/5",
+          "why": "把分母阶数写错。"
+        }
+      ],
+      "pet": "先写标准展开式，再对照幂次定位系数；注意符号和阶乘。",
+      "check": "求导后得到1/(1+a²x²)复核。"
+    },
+    {
+      "id": "12.4:M06:V02",
+      "parentId": "M06",
+      "slot": 2,
+      "params": {
+        "a": 2,
+        "b": 3
+      },
+      "skill": "atan-coefficient",
+      "type": "number",
+      "stem": "求arctan(2x)展开式中x^7的系数。",
+      "options": [],
+      "answer": "-128/7",
+      "hints": [
+        "arctan t=Σ(-1)^k t^(2k+1)/(2k+1)。",
+        "令2k+1=7。"
+      ],
+      "solution": [
+        "k=3。",
+        "系数=-128/7。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "128/7",
+          "why": "漏掉交错符号。"
+        },
+        {
+          "wrong": "-19.285714285714285",
+          "why": "把分母阶数写错。"
+        }
+      ],
+      "pet": "先写标准展开式，再对照幂次定位系数；注意符号和阶乘。",
+      "check": "求导后得到1/(1+a²x²)复核。"
+    },
+    {
+      "id": "12.4:M06:V03",
+      "parentId": "M06",
+      "slot": 3,
+      "params": {
+        "a": 3,
+        "b": 1
+      },
+      "skill": "atan-coefficient",
+      "type": "number",
+      "stem": "求arctan(3x)展开式中x^3的系数。",
+      "options": [],
+      "answer": "-9",
+      "hints": [
+        "arctan t=Σ(-1)^k t^(2k+1)/(2k+1)。",
+        "令2k+1=3。"
+      ],
+      "solution": [
+        "k=1。",
+        "系数=-9。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "9",
+          "why": "漏掉交错符号。"
+        },
+        {
+          "wrong": "-10",
+          "why": "把分母阶数写错。"
+        }
+      ],
+      "pet": "先写标准展开式，再对照幂次定位系数；注意符号和阶乘。",
+      "check": "求导后得到1/(1+a²x²)复核。"
+    },
+    {
+      "id": "12.4:M06:V04",
+      "parentId": "M06",
+      "slot": 4,
+      "params": {
+        "a": 1,
+        "b": 3
+      },
+      "skill": "atan-coefficient",
+      "type": "number",
+      "stem": "求arctan(1x)展开式中x^7的系数。",
+      "options": [],
+      "answer": "-1/7",
+      "hints": [
+        "arctan t=Σ(-1)^k t^(2k+1)/(2k+1)。",
+        "令2k+1=7。"
+      ],
+      "solution": [
+        "k=3。",
+        "系数=-1/7。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/7",
+          "why": "漏掉交错符号。"
+        },
+        {
+          "wrong": "-1.1428571428571428",
+          "why": "把分母阶数写错。"
+        }
+      ],
+      "pet": "先写标准展开式，再对照幂次定位系数；注意符号和阶乘。",
+      "check": "求导后得到1/(1+a²x²)复核。"
+    },
+    {
+      "id": "12.4:M06:V05",
+      "parentId": "M06",
+      "slot": 5,
+      "params": {
+        "a": 2,
+        "b": 2
+      },
+      "skill": "atan-coefficient",
+      "type": "number",
+      "stem": "求arctan(2x)展开式中x^5的系数。",
+      "options": [],
+      "answer": "32/5",
+      "hints": [
+        "arctan t=Σ(-1)^k t^(2k+1)/(2k+1)。",
+        "令2k+1=5。"
+      ],
+      "solution": [
+        "k=2。",
+        "系数=32/5。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "7.4",
+          "why": "漏掉交错符号。"
+        },
+        {
+          "wrong": "-32/5",
+          "why": "把分母阶数写错。"
+        }
+      ],
+      "pet": "先写标准展开式，再对照幂次定位系数；注意符号和阶乘。",
+      "check": "求导后得到1/(1+a²x²)复核。"
+    },
+    {
+      "id": "12.4:M06:V06",
+      "parentId": "M06",
+      "slot": 6,
+      "params": {
+        "a": 3,
+        "b": 2
+      },
+      "skill": "atan-coefficient",
+      "type": "number",
+      "stem": "求arctan(3x)展开式中x^5的系数。",
+      "options": [],
+      "answer": "243/5",
+      "hints": [
+        "arctan t=Σ(-1)^k t^(2k+1)/(2k+1)。",
+        "令2k+1=5。"
+      ],
+      "solution": [
+        "k=2。",
+        "系数=243/5。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "49.6",
+          "why": "漏掉交错符号。"
+        },
+        {
+          "wrong": "-243/5",
+          "why": "把分母阶数写错。"
+        }
+      ],
+      "pet": "先写标准展开式，再对照幂次定位系数；注意符号和阶乘。",
+      "check": "求导后得到1/(1+a²x²)复核。"
+    }
+  ]
+}

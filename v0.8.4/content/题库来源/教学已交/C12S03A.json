@@ -1,0 +1,431 @@
+{
+  "sectionId": "12.3",
+  "questions": [
+    {
+      "id": "N01",
+      "category": "概念辨析",
+      "level": "L1",
+      "skill": "power-series-definition",
+      "requires": [],
+      "type": "choice",
+      "stem": "关于幂级数∑_{n=0}∞ a_n(x−x_0)^n，下列说法正确的是哪项？",
+      "options": [
+        {
+          "text": "它以x_0为中心，每一项都是常数乘(x−x_0)的幂",
+          "why": "对：这是中心为x_0的幂级数标准形式。"
+        },
+        {
+          "text": "所有幂级数的收敛域都是全体实数",
+          "why": "错：有的只在一点或有限区间收敛。"
+        },
+        {
+          "text": "幂级数的收敛区间一定包含端点",
+          "why": "错：端点需单独判断。"
+        },
+        {
+          "text": "系数a_n必须都非零",
+          "why": "错：部分系数可为0。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "标准形式以(x−x_0)为底。",
+        "收敛性围绕中心x_0展开。"
+      ],
+      "solution": [
+        "∑a_n(x−x_0)^n是中心为x_0的幂级数。",
+        "第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "处处收敛",
+          "why": "如∑x^n仅在(-1,1)内收敛。"
+        },
+        {
+          "wrong": "端点必括",
+          "why": "端点需代值判敛散。"
+        }
+      ],
+      "pet": "幂级数：∑a_n(x−x0)^n，中心x0。",
+      "check": "独立验证：∑x^n中心0，仅在|x|<1收敛，第一项吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §12.3 幂级数概念（PDF p.269–276 / 书页262–269）",
+        "solutionRef": "教材幂级数定义",
+        "solutionMode": "依据教材定义独立辨析并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N02",
+      "category": "概念辨析",
+      "level": "L1",
+      "skill": "power-series-abel-theorem",
+      "requires": [
+        "N01"
+      ],
+      "type": "choice",
+      "stem": "关于幂级数∑a_n x^n的收敛半径R与收敛性，阿贝尔定理给出哪项结论？",
+      "options": [
+        {
+          "text": "|x|<R时绝对收敛，|x|>R时发散",
+          "why": "对：收敛半径内绝对收敛，半径外发散。"
+        },
+        {
+          "text": "|x|<R时条件收敛",
+          "why": "错：收敛半径内是绝对收敛。"
+        },
+        {
+          "text": "|x|>R时条件收敛",
+          "why": "错：半径外发散。"
+        },
+        {
+          "text": "在x=±R处一定都收敛",
+          "why": "错：端点需单独判断。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "收敛半径内强于普通收敛。",
+        "半径外通项不趋0。"
+      ],
+      "solution": [
+        "|x|<R时幂级数绝对收敛，|x|>R时发散。",
+        "端点x=±R需单独判别，第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "内条件收敛",
+          "why": "阿贝尔定理给绝对收敛。"
+        },
+        {
+          "wrong": "端点必收敛",
+          "why": "端点不一定。"
+        }
+      ],
+      "pet": "半径内绝对收敛，半径外发散，端点单独看。",
+      "check": "独立验证：∑x^n/n，R=1，|x|<1绝对收敛，第一项吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §12.3 阿贝尔定理（PDF p.269–276 / 书页262–269）",
+        "solutionRef": "教材阿贝尔定理",
+        "solutionMode": "依据教材定理独立辨析并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N03",
+      "category": "基础题",
+      "level": "L1",
+      "skill": "power-series-radius-four",
+      "requires": [
+        "N02"
+      ],
+      "type": "number",
+      "stem": "求幂级数∑_{n=0}∞ x^n/4^n的收敛半径R。",
+      "options": [],
+      "answer": "4",
+      "hints": [
+        "系数a_n=1/4^n。",
+        "用比值法求R=lim|a_n/a_{n+1}|。"
+      ],
+      "solution": [
+        "|a_n/a_{n+1}|=4^{n+1}/4^n=4。",
+        "所以R=4。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/4",
+          "why": "把R取成系数比值倒数；R=4。"
+        },
+        {
+          "wrong": "1",
+          "why": "无视公比分母4。"
+        }
+      ],
+      "pet": "1/4^n半径R=4。",
+      "check": "独立验证：|x|<4绝对收敛，R=4，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §12.3 收敛半径（PDF p.269–276 / 书页262–269）",
+        "solutionRef": "教材收敛半径公式",
+        "solutionMode": "依据教材公式独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N04",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "power-series-domain-length-quadratic",
+      "requires": [
+        "N02"
+      ],
+      "type": "number",
+      "stem": "幂级数∑_{n=1}∞ x^n/n²的收敛域是一个区间，求该区间的长度。",
+      "options": [],
+      "answer": "2",
+      "hints": [
+        "先求R=1，候选区间(-1,1)。",
+        "端点x=±1分别代入看∑1/n²。"
+      ],
+      "solution": [
+        "R=lim n²/(n+1)²=1。",
+        "x=1和x=−1都给出∑1/n²收敛，收敛域[-1,1]，长度2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "0",
+          "why": "误以为端点不括；两端都收敛。"
+        },
+        {
+          "wrong": "1",
+          "why": "只算半径R=1，区间长度是2R=2。"
+        }
+      ],
+      "pet": "R=1，两端都收敛，长度2。",
+      "check": "独立验证：[-1,1]长度2，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §12.3 收敛域（PDF p.269–276 / 书页262–269）",
+        "solutionRef": "教材收敛半径与端点判别",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N05",
+      "category": "概念辨析",
+      "level": "L1",
+      "skill": "power-series-factorial-radius-infinite",
+      "requires": [
+        "N03"
+      ],
+      "type": "choice",
+      "stem": "幂级数∑_{n=0}∞ x^n/n!的收敛半径R是多少？",
+      "options": [
+        {
+          "text": "R=+∞，在整个实数轴上收敛",
+          "why": "对：系数比1/(n+1)→0，收敛半径无穷。"
+        },
+        {
+          "text": "R=1",
+          "why": "错：比值极限0，半径无穷。"
+        },
+        {
+          "text": "R=0",
+          "why": "错：那是n!x^n型。"
+        },
+        {
+          "text": "R=e",
+          "why": "错：半径无穷，不是e。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "a_n=1/n!，系数比为1/(n+1)。",
+        "|a_n/a_{n+1}|=1/(n+1)→0。"
+      ],
+      "solution": [
+        "|a_n/a_{n+1}|=1/(n+1)→0。",
+        "所以R=+∞，第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "R=1",
+          "why": "混淆e^x级数收敛半径；实际无穷。"
+        },
+        {
+          "wrong": "R=0",
+          "why": "把分母阶乘当成分子。"
+        }
+      ],
+      "pet": "∑x^n/n!半径无穷，处处收敛。",
+      "check": "独立验证：比值极限0，R=+∞，第一项吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §12.3 收敛半径（PDF p.269–276 / 书页262–269）",
+        "solutionRef": "教材收敛半径公式",
+        "solutionMode": "依据教材公式独立辨析并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N06",
+      "category": "基础题",
+      "level": "L1",
+      "skill": "power-series-radius-n-square",
+      "requires": [
+        "N03"
+      ],
+      "type": "number",
+      "stem": "求幂级数∑_{n=0}∞ n² x^n的收敛半径R。",
+      "options": [],
+      "answer": "1",
+      "hints": [
+        "a_n=n²。",
+        "R=lim n²/(n+1)²。"
+      ],
+      "solution": [
+        "比值→1。",
+        "所以R=1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "0",
+          "why": "n²是多项式增长，不使半径变0。"
+        },
+        {
+          "wrong": "∞",
+          "why": "系数不趋0足够快，半径有限1。"
+        }
+      ],
+      "pet": "多项式系数不改变半径，R=1。",
+      "check": "独立验证：lim(n/(n+1))²=1，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §12.3 收敛半径（PDF p.269–276 / 书页262–269）",
+        "solutionRef": "教材收敛半径公式",
+        "solutionMode": "依据教材公式独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N07",
+      "category": "基础题",
+      "level": "L1",
+      "skill": "power-series-geometric-value",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "设S(x)=∑_{n=0}∞ x^n（|x|<1），求S(1/2)。",
+      "options": [],
+      "answer": "2",
+      "hints": [
+        "∑_{n=0}∞ x^n=1/(1−x)。",
+        "代入x=1/2。"
+      ],
+      "solution": [
+        "S(1/2)=1/(1−1/2)。",
+        "=2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1",
+          "why": "只算n=0项；无穷和2。"
+        },
+        {
+          "wrong": "1/2",
+          "why": "用从n=1起算的q/(1−q)=1；从n=0是2。"
+        }
+      ],
+      "pet": "1/(1−1/2)=2。",
+      "check": "独立验证：1+1/2+1/4+…=2，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §12.3 幂级数和函数（PDF p.269–276 / 书页262–269）",
+        "solutionRef": "教材几何级数求和",
+        "solutionMode": "依据教材公式独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N08",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "power-series-log-derivative",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "设S(x)=∑_{n=1}∞ x^n/n（|x|<1），求S'(0)。",
+      "options": [],
+      "answer": "1",
+      "hints": [
+        "逐项求导得S'(x)=∑_{n=1}∞ x^{n−1}=1/(1−x)。",
+        "也可以直接用S(x)=−ln(1−x)。"
+      ],
+      "solution": [
+        "S'(0)=∑首项1，其余x幂为0。",
+        "=1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "0",
+          "why": "漏n=1项x^0=1；导数为1。"
+        },
+        {
+          "wrong": "2",
+          "why": "把S(x)当几何1/(1−x)；那是∑x^n。"
+        }
+      ],
+      "pet": "逐项求导后常数项1，S'(0)=1。",
+      "check": "独立验证：S=−ln(1−x)，S'=1/(1−x)，在0为1，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §12.3 逐项求导（PDF p.269–276 / 书页262–269）",
+        "solutionRef": "教材逐项求导性质",
+        "solutionMode": "依据教材性质独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N09",
+      "category": "概念辨析",
+      "level": "L2",
+      "skill": "power-series-integration-log-form",
+      "requires": [
+        "N01"
+      ],
+      "type": "choice",
+      "stem": "幂级数∑_{n=0}∞ x^n/(n+1)在|x|<1内的和函数是哪项？",
+      "options": [
+        {
+          "text": "−ln(1−x)/x（x≠0），且x=0时为1",
+          "why": "对：xS(x)=−ln(1−x)，所以S(x)=−ln(1−x)/x。"
+        },
+        {
+          "text": "ln(1−x)/x",
+          "why": "错：缺负号。"
+        },
+        {
+          "text": "1/(1−x)",
+          "why": "错：那是∑x^n。"
+        },
+        {
+          "text": "−ln(1−x)",
+          "why": "错：漏除以x。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "xS(x)=∑x^{n+1}/(n+1)。",
+        "求导得[xS(x)]'=∑x^n=1/(1−x)。"
+      ],
+      "solution": [
+        "xS(x)=∫0ˣ1/(1−t)dt=−ln(1−x)。",
+        "所以S(x)=−ln(1−x)/x，第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "漏负号",
+          "why": "ln(1−x)导数为−1/(1−x)。"
+        },
+        {
+          "wrong": "漏除x",
+          "why": "xS是−ln(1−x)。"
+        }
+      ],
+      "pet": "∑x^n/(n+1)=−ln(1−x)/x。",
+      "check": "独立验证：x→0时−ln(1−x)/x→1，第一项吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §12.3 逐项积分与和函数（PDF p.269–276 / 书页262–269）",
+        "solutionRef": "教材逐项积分法",
+        "solutionMode": "依据教材方法独立辨析并验证",
+        "verified": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,370 @@
+{
+  "sectionId": "3.3",
+  "questions": [
+    {
+      "id": "N18",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "taylor-tan-third-coeff",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "函数 tan x 的麦克劳林展开式中，x³ 的系数是多少？",
+      "options": [],
+      "answer": "1/3",
+      "hints": [
+        "把 tan x 写成 sin x/cos x，分别展开 sinx=x−x³/6、cosx=1−x²/2。",
+        "用 (x−x³/6)/(1−x²/2) 乘到 x³，或记住 tanx=x+x³/3+…。"
+      ],
+      "solution": [
+        "tan x=sin x/cos x=(x−x³/6+…)/(1−x²/2+…)。",
+        "用 1/(1−x²/2)=1+x²/2+…，乘得 tanx=(x−x³/6)(1+x²/2)+…=x+(1/2−1/6)x³+…=x+x³/3+…。",
+        "所以 x³ 的系数是 1/3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/6",
+          "why": "只取 sin 的 −x³/6 项而漏了分母 cos 的贡献 +x³/2；合起来 1/2−1/6=1/3。"
+        },
+        {
+          "wrong": "-1/3",
+          "why": "符号错；tanx 的 x³ 系数为正 1/3。"
+        }
+      ],
+      "pet": "tanx=sinx/cosx 展开到三阶，系数 1/2−1/6=1/3；也可用 (tanx)′… 但乘式最快。",
+      "check": "独立验证：tanx 三阶麦克劳林系数为 1/3；取 x=0.1，tan0.1≈0.1003347，x+x³/3=0.1+0.0003333=0.1003333，接近，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §3.3 常用麦克劳林展开式 tan x（PDF p.151–156 / 书页134–139）",
+        "solutionRef": "教材 tan x 展开或 sin/cos 相除",
+        "solutionMode": "依据教材展开式独立推导并数值复核",
+        "verified": true
+      }
+    },
+    {
+      "id": "N19",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "taylor-tan-minus-sin",
+      "requires": [
+        "N18"
+      ],
+      "type": "number",
+      "stem": "求极限 lim_{x→0}(tan x−sin x)/x³。",
+      "options": [],
+      "answer": "1/2",
+      "hints": [
+        "分别展开到三阶：tanx=x+x³/3+o(x³)，sinx=x−x³/6+o(x³)。",
+        "相减：x³/3+x³/6=x³/2；除以 x³。"
+      ],
+      "solution": [
+        "tanx=x+x³/3+o(x³)，sinx=x−x³/6+o(x³)。",
+        "tanx−sinx=(1/3+1/6)x³+o(x³)=x³/2+o(x³)。",
+        "除以 x³ 得极限 1/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/3",
+          "why": "只减了 tan 的 x³/3 而把 sin 的三阶当 0；sin 有 −x³/6，减去它变 +1/6，合计1/2。"
+        },
+        {
+          "wrong": "1/6",
+          "why": "符号搞错或只留一个三阶项；1/3+1/6=1/2。"
+        }
+      ],
+      "pet": "tan=x+x³/3，sin=x−x³/6，差掉 x 后三阶系数 1/3+1/6=1/2。",
+      "check": "独立验算：tanx−sinx=sinx(1/cosx−1)=sinx(1−cosx)/cosx~(x·x²/2)=x³/2，除 x³→1/2，吻合。",
+      "source": {
+        "type": "original",
+        "ref": "《高等数学》第八版上册 §3.3 用泰勒公式求极限（PDF p.151–156 / 书页134–139）；原创题",
+        "solutionRef": "依据教材 tan x、sin x 展开独立推导并恒等变形复核",
+        "solutionMode": "原创：正切减正弦三阶极限并三角恒等验算",
+        "verified": true
+      }
+    },
+    {
+      "id": "N20",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "taylor-binomial-third-coeff",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "函数 √(1+x) 的麦克劳林展开式中，x³ 的系数是多少？",
+      "options": [],
+      "answer": "1/16",
+      "hints": [
+        "(1+x)^α 的 x³ 系数为 α(α−1)(α−2)/3!。",
+        "代入 α=1/2：分子 (1/2)(−1/2)(−3/2)，分母 6。"
+      ],
+      "solution": [
+        "(1+x)^α 的三次项系数=α(α−1)(α−2)/6。",
+        "代入 α=1/2：分子为 (1/2)(−1/2)(−3/2)=3/8。",
+        "除以 6 得 (3/8)/6=3/48=1/16。",
+        "所以 x³ 的系数是 1/16。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-1/16",
+          "why": "符号错；两个负因子相乘为正，系数 +1/16。"
+        },
+        {
+          "wrong": "1/8",
+          "why": "漏除以 3!=6 或只乘两项；应为 (3/8)/6=1/16。"
+        }
+      ],
+      "pet": "二项展开 x³ 系数 α(α−1)(α−2)/6：α=1/2 得 (1/2)(−1/2)(−3/2)/6=1/16。",
+      "check": "独立验证：f=√(1+x)，f'''=3/(8(1+x)^{5/2})，f'''(0)=3/8；系数=(3/8)/6=1/16，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §3.3 常用麦克劳林展开式 (1+x)^α（PDF p.151–156 / 书页134–139）",
+        "solutionRef": "教材二项式展开公式",
+        "solutionMode": "依据教材公式独立推导并用三阶导复核",
+        "verified": true
+      }
+    },
+    {
+      "id": "N21",
+      "category": "综合应用",
+      "level": "L2",
+      "skill": "taylor-log-cos-limit",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "求极限 lim_{x→0} ln(cos x)/x²。",
+      "options": [],
+      "answer": "-1/2",
+      "hints": [
+        "先展开 cosx=1−x²/2+o(x²)，令 u=cosx−1→0。",
+        "ln(1+u)=u+o(u)=u+…，所以 ln(cosx)=−x²/2+o(x²)。"
+      ],
+      "solution": [
+        "cos x=1−x²/2+o(x²)，所以 cos x−1=−x²/2+o(x²)。",
+        "由 ln(1+u)=u+o(u)，ln(cos x)=ln(1+(cosx−1))=−x²/2+o(x²)。",
+        "除以 x² 得极限 −1/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/2",
+          "why": "符号错；cosx−1≈−x²/2，ln 后仍负，极限 −1/2。"
+        },
+        {
+          "wrong": "0",
+          "why": "把 ln(cos0)=ln1=0 直接当极限，忽略 0/0 比值；正确 −1/2。"
+        }
+      ],
+      "pet": "ln(cosx)=ln(1+(cosx−1))≈cosx−1≈−x²/2，除以 x² 得 −1/2。",
+      "check": "独立验证：洛必达 lim (−sinx/cosx)/(2x)=−(1/2)(tanx/x)→−1/2，吻合。",
+      "source": {
+        "type": "original",
+        "ref": "《高等数学》第八版上册 §3.3 用泰勒公式求极限与复合展开（PDF p.151–156 / 书页134–139）；原创题",
+        "solutionRef": "依据教材 cos x 与 ln(1+u) 展开独立推导并洛必达复核",
+        "solutionMode": "原创：对数余弦二阶极限复合展开并求导验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N22",
+      "category": "易错辨析",
+      "level": "L2",
+      "skill": "taylor-shift-center-error",
+      "requires": [
+        "N01"
+      ],
+      "type": "choice",
+      "stem": "小苏求 ln x 在 x=1 处的二阶泰勒多项式，直接写成 x−x²/2。错在哪里？",
+      "options": [
+        {
+          "text": "应在 x0=1 处按 (x−1) 展开：ln x=(x−1)−(x−1)²/2+o((x−1)²)",
+          "why": "对：麦克劳林式只适用于 x0=0；在 x=1 处要令 t=x−1，lnx=ln(1+t)=t−t²/2+…=(x−1)−(x−1)²/2+…。"
+        },
+        {
+          "text": "ln x 在 x=1 处不可导，所以不能展开",
+          "why": "错：ln x 在 x=1 附近光滑，f′(1)=1、f″(1)=−1，当然可以展开。"
+        },
+        {
+          "text": "直接写 x−x²/2 是对的，不需要改",
+          "why": "错：x−x²/2 在 x→0 才近似 ln(1+x) 的变体；在 x=1 附近它不匹配 lnx 的函数值（在1处为1/2≠0）。"
+        },
+        {
+          "text": "应写成 1+x−x²/2",
+          "why": "错：常数项应为 f(1)=0，不是1；正确展开变量是 (x−1)。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "泰勒公式的中心是 x0：x0=1 时每一项都是 (x−1) 的幂，不是 x 的幂。",
+        "令 t=x−1，则 x=1+t，lnx=ln(1+t)=t−t²/2+…。"
+      ],
+      "solution": [
+        "在 x0=1 处展开，设 t=x−1→0，则 ln x=ln(1+t)=t−t²/2+o(t²)。",
+        "回代 t=x−1：lnx=(x−1)−(x−1)²/2+o((x−1)²)。",
+        "小苏把中心当成0，误用了麦克劳林式；故选第一项。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "直接x−x²/2",
+          "why": "混淆中心0与中心1；在 x=1 处多项式应满足值为0、导数为1、二阶导为−1。"
+        },
+        {
+          "wrong": "不可导",
+          "why": "lnx 在x=1处各阶可导。"
+        }
+      ],
+      "pet": "中心 x0=1 就用 (x−1) 展开：lnx=(x−1)−(x−1)²/2+…；别把 x0=0 的公式原样搬来。",
+      "check": "独立验证：P(x)=(x−1)−(x−1)²/2 在 x=1 处 P(1)=0=ln1，P′(1)=1=1/1，P″(1)=−1=−1/1²，三条件都匹配，正确。",
+      "source": {
+        "type": "original",
+        "ref": "《高等数学》第八版上册 §3.3 一般点泰勒公式与中心选择（PDF p.151–156 / 书页134–139）；原创题",
+        "solutionRef": "依据教材泰勒公式定义与 ln(1+t) 展开独立推导",
+        "solutionMode": "原创：泰勒中心错位诊断并按导数匹配验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N23",
+      "category": "综合应用",
+      "level": "L2",
+      "skill": "taylor-parameter-cosine",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "已知极限 lim_{x→0}(cos x−1+a x²)/x⁴=1/24，求常数 a。",
+      "options": [],
+      "answer": "1/2",
+      "hints": [
+        "展开 cosx=1−x²/2+x⁴/24+o(x⁴)，代入分子。",
+        "分子=(a−1/2)x²+x⁴/24+o(x⁴)；要使除以 x⁴ 极限存在有限，x² 项系数必须为0。"
+      ],
+      "solution": [
+        "cosx=1−x²/2+x⁴/24+o(x⁴)。",
+        "分子 cosx−1+a x²=(a−1/2)x²+x⁴/24+o(x⁴)。",
+        "若 a−1/2≠0，则分子～(a−1/2)x²，除以 x⁴ 发散；故必须 a−1/2=0，a=1/2。",
+        "此时分子=x⁴/24+o(x⁴)，极限=1/24，符合题设。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-1/2",
+          "why": "符号反了；要让 −x²/2+a x² 抵消，a=+1/2。"
+        },
+        {
+          "wrong": "1/24",
+          "why": "把极限值当成 a；a 是消去 x² 项的系数 1/2。"
+        }
+      ],
+      "pet": "分母 x⁴ 而极限有限 ⇒ 分子 x² 项必须消掉：a−1/2=0，a=1/2；此时剩 x⁴/24，极限正好1/24。",
+      "check": "独立验算：代入 a=1/2 得原式 (cosx−1+x²/2)/x⁴，与已知练习场题一致，极限 1/24；吻合。",
+      "source": {
+        "type": "original",
+        "ref": "《高等数学》第八版上册 §3.3 泰勒公式与参数确定（PDF p.151–156 / 书页134–139）；原创题，衔接练习场 (cosx−1+x²/2)/x⁴",
+        "solutionRef": "依据教材 cos x 展开与极限存在条件独立推导",
+        "solutionMode": "原创：由有限极限条件求系数并回代验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N24",
+      "category": "综合应用",
+      "level": "L3",
+      "skill": "power-cos-limit",
+      "requires": [
+        "N01"
+      ],
+      "type": "choice",
+      "stem": "极限 lim_{x→0}(cos x)^{1/x²} 等于哪一项？",
+      "options": [
+        {
+          "text": "e^{−1/2}",
+          "why": "对：这是 1^∞ 型，取对数 ln y=ln(cosx)/x²；由 ln(cosx)~−x²/2 得极限 −1/2，所以 y→e^{−1/2}。"
+        },
+        {
+          "text": "e^{1/2}",
+          "why": "错：符号反了；ln(cosx)~cosx−1~−x²/2，指数极限 −1/2。"
+        },
+        {
+          "text": "1",
+          "why": "错：底数趋于1但指数趋于∞，是 1^∞ 未定式；不能把底数先取1，结果 e^{−1/2}。"
+        },
+        {
+          "text": "e^{−1}",
+          "why": "错：漏了 1/2 因子；lncosx~−x²/2，除以 x² 是 −1/2 不是 −1。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "1^∞ 型先取对数：令 y=(cosx)^{1/x²}，则 ln y=ln(cosx)/x²。",
+        "用泰勒 ln(cosx)=ln(1+(cosx−1))~cosx−1~−x²/2。"
+      ],
+      "solution": [
+        "设 y=(cosx)^{1/x²}，取对数：ln y=ln(cosx)/x²。",
+        "cosx−1~−x²/2，ln(cosx)=ln(1+(cosx−1))~−x²/2，所以 ln y→−1/2。",
+        "由指数函数连续性，y→e^{−1/2}。故选第一项。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "e^{1/2}",
+          "why": "符号错；cosx<1，lncosx<0，指数极限 −1/2。"
+        },
+        {
+          "wrong": "1",
+          "why": "忽略 1^∞ 未定式；应先取对数求极限。"
+        }
+      ],
+      "pet": "1^∞ 取对数：ln(cosx)/x²~(−x²/2)/x²=−1/2，所以极限 e^{−1/2}。",
+      "check": "独立验证：lncosx 求导 −tanx，洛必达 lncosx/x²→(−tanx)/(2x)→−1/2；取指数 e^{−1/2}，吻合。",
+      "source": {
+        "type": "original",
+        "ref": "《高等数学》第八版上册 §3.3 泰勒公式与 1^∞ 型极限（PDF p.151–156 / 书页134–139）；原创题",
+        "solutionRef": "依据教材对数恒等变形与泰勒展开独立推导",
+        "solutionMode": "原创：余弦幂指极限取对数并洛必达验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N25",
+      "category": "综合应用",
+      "level": "L2",
+      "skill": "taylor-reciprocal-exp-limit",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "求极限 lim_{x→∞} x(e^{1/x}−1)。",
+      "options": [],
+      "answer": "1",
+      "hints": [
+        "令 t=1/x，当 x→∞ 时 t→0⁺；原式变为 (e^t−1)/t。",
+        "展开 e^t−1=t+o(t)，除以 t 得 1。"
+      ],
+      "solution": [
+        "令 t=1/x，则 x→∞ 对应 t→0⁺，原式=(e^t−1)/t。",
+        "e^t=1+t+o(t)，所以 e^t−1=t+o(t)。",
+        "(e^t−1)/t=1+o(1)→1。",
+        "所以原极限为 1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "0",
+          "why": "误以为 e^{1/x}→1 且 x 乘 0 得0；展开 e^{1/x}−1~1/x，乘 x 得1。"
+        },
+        {
+          "wrong": "e",
+          "why": "把 e^{1/x}−1 当成 (1+1/x)^x 型；这里是一次展开，结果1。"
+        }
+      ],
+      "pet": "换元 t=1/x，(e^t−1)/t→1；等价无穷小 e^t−1~t。",
+      "check": "独立验证：取 x=1000，1000(e^{0.001}−1)≈1000(0.0010005)=1.0005→1；吻合。",
+      "source": {
+        "type": "original",
+        "ref": "《高等数学》第八版上册 §3.3 泰勒公式与无穷远极限（PDF p.151–156 / 书页134–139）；原创题",
+        "solutionRef": "依据教材换元与 e^t 展开独立推导并数值验证",
+        "solutionMode": "原创：倒数换元指数差极限并数值复核",
+        "verified": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "sectionId": "5.5",
+  "questions": [
+    {
+      "id": "mx-c05-s05-01",
+      "type": "number",
+      "stem": "求从 0 到正无穷的积分 ∫ x² exp(−8x) dx。",
+      "options": [],
+      "answer": "1/256",
+      "origin": "练习场同 ID，采用在用版本",
+      "details": {
+        "id": "mx-c05-s05-01",
+        "sectionId": "5.5",
+        "skillId": "gamma-scale",
+        "role": "基础题",
+        "level": 1,
+        "kind": "numeric",
+        "prompt": "求从 0 到正无穷的积分 ∫ x² exp(−8x) dx。",
+        "answer": {
+          "type": "number",
+          "value": "1/256"
+        },
+        "hints": [
+          "先把指数标准化。",
+          "令 t=8x，分别换掉 x² 和 dx。"
+        ],
+        "solution": [
+          "换元后 x² dx=t² dt/512，上下限不变，剩下 Γ(3)。",
+          "Γ(3)=2!=2，所以积分为 2/512，化简得 1/256。",
+          "自查：平方项贡献两个 1/8，微分还要再贡献一个。"
+        ],
+        "commonErrors": [
+          {
+            "wrong": "忘记换 dx",
+            "why": "平方项贡献两个 1/8，微分还要再贡献一个。"
+          }
+        ],
+        "source": {
+          "type": "original",
+          "ref": "咪爱高数 · 离线规则 v1 · B05 · gamma-scale · k=8",
+          "url": "",
+          "verified": false
+        },
+        "work": "t=8x,\\ dx=\\frac{dt}{8};\\quad \\int_0^{+\\infty}x^2e^{-8x}dx=\\frac{1}{8^3}\\int_0^{+\\infty}t^2e^{-t}dt=\\frac{\\Gamma(3)}{8^3}=\\frac{2!}{8^3}=\\frac{1}{256}",
+        "key": "5.5:arena-mx-c05-s05-01"
+      }
+    },
+    {
+      "id": "mx-c05-s05-02",
+      "type": "number",
+      "stem": "对整数 n=1,…,5，从 1 到正无穷的积分 ∫dx/(1+xⁿ) 中有几个收敛？",
+      "options": [],
+      "answer": "4",
+      "origin": "练习场同 ID，采用在用版本",
+      "details": {
+        "id": "mx-c05-s05-02",
+        "sectionId": "5.5",
+        "skillId": "tail-p-test",
+        "role": "变式题",
+        "level": 2,
+        "kind": "numeric",
+        "prompt": "对整数 n=1,…,5，从 1 到正无穷的积分 ∫dx/(1+xⁿ) 中有几个收敛？",
+        "answer": {
+          "type": "number",
+          "value": "4"
+        },
+        "hints": [
+          "无穷远处和哪个幂函数同阶？",
+          "把被积函数与 x^(−n) 作比。"
+        ],
+        "solution": [
+          "比值 xⁿ/(1+xⁿ) 趋于 1。两者为正，极限比较法说明敛散性相同。",
+          "幂积分要求 n>1，因此 n 从 2 到 5，共 4 个。",
+          "自查：n=1 时原函数 ln(1+x) 没有有限的极限。"
+        ],
+        "commonErrors": [
+          {
+            "wrong": "把临界指数也算进去",
+            "why": "n=1 时原函数 ln(1+x) 没有有限的极限。"
+          }
+        ],
+        "source": {
+          "type": "original",
+          "ref": "咪爱高数 · 离线规则 v1 · B05 · tail-p-test · k=5",
+          "url": "",
+          "verified": false
+        },
+        "work": "n=1:\\ \\int_1^{+\\infty}\\frac{dx}{1+x}\\text{ 发散};\\quad n\\ge2:\\ 0<\\frac{1}{1+x^n}<\\frac{1}{x^n},\\ p=n>1\\Rightarrow\\text{收敛};\\quad n=2,\\dots,5\\text{ 共 }4\\text{ 个}=4",
+        "key": "5.5:arena-mx-c05-s05-02"
+      }
+    }
+  ]
+}

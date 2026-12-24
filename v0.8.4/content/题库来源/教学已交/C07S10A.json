@@ -1,0 +1,326 @@
+{
+  "sectionId": "7.10",
+  "questions": [
+    {
+      "id": "N01",
+      "category": "概念辨析",
+      "level": "L1",
+      "skill": "ode-system-elimination-method",
+      "requires": [],
+      "type": "choice",
+      "stem": "解常系数线性微分方程组（如 x′=a₁x+b₁y，y′=a₂x+b₂y）时，消元法的基本思路是哪一项？",
+      "options": [
+        {
+          "text": "先由其中一个方程解出或求导消去一个未知函数，得到一个高阶常系数线性方程，解出后再回代求另一个函数",
+          "why": "对：消元法把两个一阶方程化成一个二阶常系数方程，解出x后回代求y，并保持常数个数一致。"
+        },
+        {
+          "text": "把两个方程相加后直接积分一次就结束，不需要回代",
+          "why": "错：相加常能简化（如求x+y），但还需要另一个独立关系或回代才能分别求出x和y。"
+        },
+        {
+          "text": "分别把x和y当作互不相关的未知量单独求解",
+          "why": "错：x与y通过方程组耦合，不能各自独立求解。"
+        },
+        {
+          "text": "只能直接套用一阶线性方程的通解公式，无需消元",
+          "why": "错：这是方程组，含两个未知函数，标准解法是消元化为高阶方程。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "目标是化成一个只含x（或只含y）的方程。",
+        "常用做法：从一式表示y，再求导代入另一式。"
+      ],
+      "solution": [
+        "由x′=a₁x+b₁y可表示y=(x′−a₁x)/b₁（b₁≠0时）。",
+        "求导代入y′方程，得到只含x的二阶常系数线性方程。",
+        "解出x后回代求y，第一项概括了消元法。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "认为相加一次就结束",
+          "why": "只得到x+y的组合，还需另一独立组合或回代。"
+        },
+        {
+          "wrong": "分别独立求解",
+          "why": "两方程耦合，不能拆开各自解。"
+        }
+      ],
+      "pet": "方程组消元：用一式表示y，求导代入另一式，得到只含x的二阶方程，解完回代。",
+      "check": "独立验证：以x′=y，y′=x为例，由y=x′代入y′=x得x″=x，解出x后y=x′，第一项吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §7.10 消元法步骤（PDF p.365–368 / 书页348–351）",
+        "solutionRef": "教材消元法",
+        "solutionMode": "依据教材方法独立辨析并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N02",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "ode-system-eliminate-characteristic-product",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "方程组 x′=y，y′=x+y 消去y后得到 x″−x′−x=0，求其特征方程两根之积。",
+      "options": [],
+      "answer": "-1",
+      "hints": [
+        "x′=y，所以x″=y′。",
+        "y′=x+y代入y=x′、y′=x″，得x″=x+x′。"
+      ],
+      "solution": [
+        "由x′=y得x″=y′；又y′=x+y=x+x′。",
+        "所以x″−x′−x=0，特征方程r²−r−1=0。",
+        "两根之积为常数项−1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1",
+          "why": "符号错；方程为r²−r−1=0，积−1。"
+        },
+        {
+          "wrong": "−2",
+          "why": "把一次项系数当积；积为−1。"
+        }
+      ],
+      "pet": "x′=y代入y′=x+y得x″=x+x′，即r²−r−1=0，两根积−1。",
+      "check": "独立验证：r=φ和1−φ满足r²−r−1=0，φ(1−φ)=−1，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §7.10 消元法化高阶方程（PDF p.365–368 / 书页348–351）",
+        "solutionRef": "教材消元法",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N03",
+      "category": "基础题",
+      "level": "L1",
+      "skill": "ode-system-forcing-ivp",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "微分方程组 x′=y，y′=2 满足 x(0)=0，y(0)=0，求 x(1)+y(1)。",
+      "options": [],
+      "answer": "3",
+      "hints": [
+        "先由y′=2和y(0)=0得y=2t。",
+        "再由x′=y=2t和x(0)=0积分得x=t²。"
+      ],
+      "solution": [
+        "y′=2⇒y=2t+C，y(0)=0⇒C=0，y=2t。",
+        "x′=2t⇒x=t²+C，x(0)=0⇒x=t²。",
+        "x(1)+y(1)=1+2=3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1",
+          "why": "只算x(1)；还要加y(1)=2。"
+        },
+        {
+          "wrong": "2",
+          "why": "只算y(1)；x(1)=1，总和3。"
+        }
+      ],
+      "pet": "y′=2且y(0)=0→y=2t；x′=2t且x(0)=0→x=t²；t=1总和3。",
+      "check": "独立验证：x=t²,y=2t；x′=2t=y，y′=2，x(0)=y(0)=0，和为3，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §7.10 含常数项方程组的消元与初值（PDF p.365–368 / 书页348–351）",
+        "solutionRef": "教材消元与逐次积分",
+        "solutionMode": "依据教材方法独立求解并代回验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N04",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "ode-system-hyperbolic-ivp",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "方程组 x′=y，y′=x 满足 x(0)=2，y(0)=0，求 y(ln 2)。",
+      "options": [],
+      "answer": "3/2",
+      "hints": [
+        "消去y得x″=x，通解x=C₁e^t+C₂e^{−t}；回代y=x′=C₁e^t−C₂e^{−t}。",
+        "x(0)=C₁+C₂=2，y(0)=C₁−C₂=0，所以C₁=C₂=1。"
+      ],
+      "solution": [
+        "由y=x′得x″=y′=x，x=C₁e^t+C₂e^{−t}，y=C₁e^t−C₂e^{−t}。",
+        "初值：C₁+C₂=2，C₁−C₂=0⇒C₁=C₂=1。",
+        "y=e^t−e^{−t}，y(ln2)=2−1/2=3/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/2",
+          "why": "符号或代入错；2−1/2=3/2。"
+        },
+        {
+          "wrong": "5/2",
+          "why": "那是x(ln2)；y(ln2)=3/2。"
+        }
+      ],
+      "pet": "x″=x→x=C1e^t+C2e^{−t}，y=x′=C1e^t−C2e^{−t}；初值C1=C2=1，y(ln2)=3/2。",
+      "check": "独立验证：x=e^t+e^{−t}，y=e^t−e^{−t}；x′=y、y′=x成立，初值x(0)=2,y(0)=0；y(ln2)=2−1/2=3/2，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §7.10 消元法、回代与初值（PDF p.365–368 / 书页348–351）",
+        "solutionRef": "教材消元法与初值定常数",
+        "solutionMode": "依据教材方法独立求解并代回验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N05",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "ode-system-eliminate-coeff-sum",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "方程组 x′=2x+y，y′=x+2y，消去y后得x的二阶方程 x″+p x′+q x=0，求p+q。",
+      "options": [],
+      "answer": "-1",
+      "hints": [
+        "由x′=2x+y得y=x′−2x。",
+        "求导：y′=x″−2x′；又y′=x+2y，代入y=x′−2x。"
+      ],
+      "solution": [
+        "y=x′−2x，y′=x″−2x′。",
+        "又y′=x+2(x′−2x)=2x′−3x。",
+        "所以x″−2x′=2x′−3x⇒x″−4x′+3x=0，p+q=−4+3=−1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1",
+          "why": "符号错；p=−4,q=3，和−1。"
+        },
+        {
+          "wrong": "−7",
+          "why": "q符号错；应为+3，和−1。"
+        }
+      ],
+      "pet": "y=x′−2x，y′=x″−2x′；又y′=2x′−3x，得x″−4x′+3x=0，p+q=−1。",
+      "check": "独立验证：特征r²−4r+3=(r−1)(r−3)，x=e^t时y=x′−2x=−e^t，代回x′=e^t=2e^t−e^t，y′=−e^t=e^t−2e^t，吻合，p+q=−1。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §7.10 消去一个未知函数（PDF p.365–368 / 书页348–351）",
+        "solutionRef": "教材消元法",
+        "solutionMode": "依据教材方法独立求解并代回验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N06",
+      "category": "概念辨析",
+      "level": "L2",
+      "skill": "ode-system-backsub-constants",
+      "requires": [
+        "N01",
+        "N04"
+      ],
+      "type": "choice",
+      "stem": "解方程组 x′=y，y′=x 时，由x″=x解得x=C₁e^t+C₂e^{−t}，再用x′=y回代得y=C₁e^t−C₂e^{−t}。回代求y时为什么不再另加一个新常数C₃？",
+      "options": [
+        {
+          "text": "因为y由一阶方程y=x′直接求导确定，C₁、C₂已经包含全部独立常数，再加C₃会超出一阶方程组应有的常数个数",
+          "why": "对：一阶方程组有两个未知函数，通解恰含两个独立任意常数；回代y=x′不再积分，不添新常数。"
+        },
+        {
+          "text": "因为原本的C₁、C₂可以吸收C₃，所以随便加也行",
+          "why": "错：y=x′直接确定，不是靠积分，随意加会改变方程组的解。"
+        },
+        {
+          "text": "因为回代时必须令C₃=0才成立",
+          "why": "错：不是令C₃=0的问题，而是回代过程根本不产生新常数。"
+        },
+        {
+          "text": "因为y也必须满足二阶方程，所以只能有两个常数但可以任意替换",
+          "why": "错：常数是被x′=y确定的同一个C₁、C₂，不能任意替换。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "一阶方程组有两个未知函数，通解应含两个独立任意常数。",
+        "回代用的是代数关系y=x′，不是又积分一次。"
+      ],
+      "solution": [
+        "两个一阶方程的一般解应含2个独立常数。",
+        "x的表达式已有C₁,C₂；y=x′直接求导得到，没有积分步骤。",
+        "所以不添C₃，第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "认为可加C₃",
+          "why": "多出的常数会使y′=x不成立。"
+        },
+        {
+          "wrong": "认为要令C₃=0",
+          "why": "回代本就不产生C₃。"
+        }
+      ],
+      "pet": "回代y=x′靠求导，不靠积分，所以不添新常数；总共只留两个独立常数C₁,C₂。",
+      "check": "独立验证：若硬加C₃，y=C₁e^t−C₂e^{−t}+C₃，则y′=C₁e^t+C₂e^{−t}≠x，方程被破坏，第一项吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §7.10 回代与积分常数个数（PDF p.365–368 / 书页348–351）",
+        "solutionRef": "教材消元法",
+        "solutionMode": "依据教材方法独立辨析并代回验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N07",
+      "category": "综合应用",
+      "level": "L3",
+      "skill": "ode-system-harmonic-ivp",
+      "requires": [
+        "N01",
+        "N04"
+      ],
+      "type": "number",
+      "stem": "方程组 x′=y，y′=−4x 满足 x(0)=1，y(0)=0，求 y(π/4)。",
+      "options": [],
+      "answer": "-2",
+      "hints": [
+        "y=x′，所以x″=y′=−4x，x=C₁cos2t+C₂sin2t。",
+        "回代y=x′=−2C₁sin2t+2C₂cos2t；初值给C₁=1,C₂=0。"
+      ],
+      "solution": [
+        "x″+4x=0，x=C₁cos2t+C₂sin2t。",
+        "y=x′=−2C₁sin2t+2C₂cos2t；y(0)=2C₂=0⇒C₂=0，x(0)=C₁=1。",
+        "y=−2sin2t，y(π/4)=−2sin(π/2)=−2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "2",
+          "why": "符号错；y=−2sin2t，在π/4得−2。"
+        },
+        {
+          "wrong": "0",
+          "why": "代错点；π/4时2t=π/2，sin=1，得−2。"
+        }
+      ],
+      "pet": "x″+4x=0→x=cos2t，y=x′=−2sin2t；t=π/4时y=−2。",
+      "check": "独立验证：x=cos2t，y=−2sin2t；x′=−2sin2t=y，y′=−4cos2t=−4x，初值x(0)=1,y(0)=0；y(π/4)=−2，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §7.10 消元法解方程组与初值（PDF p.365–368 / 书页348–351）",
+        "solutionRef": "教材消元法与初值定常数",
+        "solutionMode": "依据教材方法独立求解并代回验证",
+        "verified": true
+      }
+    }
+  ]
+}

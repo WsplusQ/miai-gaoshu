@@ -1,0 +1,190 @@
+{
+  "contract": "miai.lab.082.1",
+  "lessons": [
+    {
+      "section": "1.3",
+      "name": "函数的极限",
+      "goal": "分别看左右两侧的靠近趋势，再区分邻近行为与点值。",
+      "skip": "不解 |x|/x 在 0 处的双侧极限，也不解 §1.5 的分式例题。"
+    },
+    {
+      "section": "2.1",
+      "name": "导数概念",
+      "goal": "从割线斜率过渡到差商极限，比较左右方向。",
+      "skip": "不解原题 f(x)=x² 在 x=2 处的导数。"
+    },
+    {
+      "section": "5.1",
+      "name": "定积分的概念与性质",
+      "goal": "从矩形和过渡到定积分，辨别带符号累积量与几何面积。",
+      "skip": "不推导原题 ∫₀¹ x dx 的右端点和，不用后面才学的原函数解题。"
+    }
+  ],
+  "families": {
+    "L": {
+      "inputs": "d 为两侧到 1 的水平距离，0.01 ≤ d ≤ 1。at 为点值，只能是 null、0、3，null 表示空缺。",
+      "labels": {
+        "left": "f(1−d)",
+        "right": "f(1+d)",
+        "gap": "两读数差的绝对值",
+        "point": "f(1)，空缺用 null",
+        "limit": "有限双侧极限，不存在用 null"
+      }
+    },
+    "D": {
+      "inputs": "固定点横坐标 a=1。h 是有正负的水平增量，0.01 ≤ |h| ≤ 1。界面允许左右切换，永不取 0。",
+      "labels": {
+        "base": "f(1)",
+        "x": "1+h",
+        "y": "f(1+h)",
+        "slope": "割线斜率",
+        "derivative": "f 在 1 处的导数，不存在用 null"
+      }
+    },
+    "I": {
+      "inputs": "区间 [0,1] 等分。n 为 1 至 128 的整数。pick 取 left、mid、right，对应左端、中点、右端。",
+      "labels": {
+        "width": "每份宽度",
+        "sum": "带符号矩形和",
+        "absoluteSum": "矩形面积绝对值之和",
+        "integral": "定积分的准确值",
+        "area": "几何面积的准确值",
+        "error": "带符号矩形和与定积分准确值之差的绝对值"
+      }
+    }
+  },
+  "scenes": [
+    {
+      "id": "L1",
+      "section": "1.3",
+      "title": "把一个点搬走",
+      "rule": "x≠1 时 f(x)=x+2，x=1 时按 at 设置。",
+      "action": "先靠近，再单独改变点值。",
+      "start": {
+        "d": 1,
+        "at": 3
+      },
+      "first": {
+        "d": 0.05,
+        "at": 3
+      },
+      "second": {
+        "d": 0.05,
+        "at": 0
+      },
+      "read": [
+        "left",
+        "point"
+      ]
+    },
+    {
+      "id": "L2",
+      "section": "1.3",
+      "title": "两边走向不同的高度",
+      "rule": "x<1 时 f(x)=x+2，x>1 时 f(x)=x+4，x=1 时按 at 设置。",
+      "action": "缩小距离，再尝试用点值补上跳跃。",
+      "start": {
+        "d": 1,
+        "at": null
+      },
+      "first": {
+        "d": 0.01,
+        "at": null
+      },
+      "second": {
+        "d": 0.01,
+        "at": 3
+      },
+      "read": [
+        "right",
+        "gap"
+      ]
+    },
+    {
+      "id": "D1",
+      "section": "2.1",
+      "title": "让割线转向切线",
+      "rule": "f(x)=x²+x。",
+      "action": "先从右靠近，再从左看，区分差商与导数。",
+      "start": {
+        "h": 1
+      },
+      "first": {
+        "h": 0.05
+      },
+      "second": {
+        "h": -0.05
+      },
+      "read": [
+        "slope",
+        "slope"
+      ]
+    },
+    {
+      "id": "D2",
+      "section": "2.1",
+      "title": "尖点处的两条割线",
+      "rule": "f(x)=|x−1|。",
+      "action": "先缩小正增量再切到左侧，检验连续是否足以保证可导。",
+      "start": {
+        "h": 0.8
+      },
+      "first": {
+        "h": 0.02
+      },
+      "second": {
+        "h": -0.02
+      },
+      "read": [
+        "slope",
+        "slope"
+      ]
+    },
+    {
+      "id": "I1",
+      "section": "5.1",
+      "title": "矩形怎样贴近曲线",
+      "rule": "f(x)=x²。",
+      "action": "先只增加等分数，再保持分割不变改取样点，区分和与极限。",
+      "start": {
+        "n": 4,
+        "pick": "left"
+      },
+      "first": {
+        "n": 32,
+        "pick": "left"
+      },
+      "second": {
+        "n": 32,
+        "pick": "right"
+      },
+      "read": [
+        "sum",
+        "sum"
+      ]
+    },
+    {
+      "id": "I2",
+      "section": "5.1",
+      "title": "相互抵消的面积",
+      "rule": "f(x)=x−1/2。",
+      "action": "先固定分割改为中点，再加密分割，比较带符号总量与几何面积。",
+      "start": {
+        "n": 4,
+        "pick": "right"
+      },
+      "first": {
+        "n": 4,
+        "pick": "mid"
+      },
+      "second": {
+        "n": 32,
+        "pick": "mid"
+      },
+      "read": [
+        "sum",
+        "absoluteSum"
+      ]
+    }
+  ]
+}

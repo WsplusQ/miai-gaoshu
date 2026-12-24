@@ -1,0 +1,1369 @@
+{
+  "sectionId": "8.6",
+  "methods": [
+    {
+      "id": "M01",
+      "skill": "space-curve-parametric-coordinate",
+      "source": "由空间曲线参数方程求指定参数处的坐标。",
+      "boundary": "参数为整数。"
+    },
+    {
+      "id": "M02",
+      "skill": "space-curve-eliminate-parameter",
+      "source": "由参数方程消去参数并求对应坐标。",
+      "boundary": "参数 t 非负，给定 y 值唯一确定 t。"
+    },
+    {
+      "id": "M03",
+      "skill": "space-curve-two-planes-direction-component",
+      "source": "由两平面交线求方向向量的指定坐标。",
+      "boundary": "两平面不平行且所求叉积分量非零。"
+    },
+    {
+      "id": "M04",
+      "skill": "space-curve-projection-quadratic-coefficient",
+      "source": "由参数曲线在坐标面上的投影求二次项系数。",
+      "boundary": "投影方程化为此处给定形式。"
+    },
+    {
+      "id": "M05",
+      "skill": "helix-radius-from-parametric-equation",
+      "source": "由螺线参数方程求螺线半径。",
+      "boundary": "半径参数为非零整数。"
+    },
+    {
+      "id": "M06",
+      "skill": "curve-projection-cylinder-coefficient",
+      "source": "由曲面交线在坐标面上的投影柱面求系数。",
+      "boundary": "平面与柱面方程中的相关参数非零。"
+    }
+  ],
+  "variants": [
+    {
+      "id": "8.6:M01:V01",
+      "parentId": "M01",
+      "slot": 1,
+      "params": {
+        "P": [
+          1,
+          2,
+          3
+        ],
+        "v": [
+          2,
+          -1,
+          4
+        ],
+        "t": 2
+      },
+      "skill": "space-curve-parametric-coordinate",
+      "type": "number",
+      "stem": "空间曲线 L 的参数方程为 (x,y,z)=(1, 2, 3)+t(2, -1, 4)。求 t=2 时曲线的 z 坐标。",
+      "options": [],
+      "answer": "11",
+      "hints": [
+        "参数方程的 z 坐标为 z=z₀+t·v_z。",
+        "将给定参数代入。"
+      ],
+      "solution": [
+        "z=3+(2)·(4)。",
+        "所以 z=11。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-5",
+          "why": "代入参数时把乘法项符号写反。"
+        },
+        {
+          "wrong": "7",
+          "why": "代入参数时漏乘了 t。"
+        }
+      ],
+      "pet": "空间曲线参数方程的三个坐标必须使用同一个参数值。",
+      "check": "独立验算：z₀+t·v_z=3+2·4=11。"
+    },
+    {
+      "id": "8.6:M01:V02",
+      "parentId": "M01",
+      "slot": 2,
+      "params": {
+        "P": [
+          -1,
+          3,
+          2
+        ],
+        "v": [
+          -2,
+          1,
+          3
+        ],
+        "t": -2
+      },
+      "skill": "space-curve-parametric-coordinate",
+      "type": "number",
+      "stem": "空间曲线 L 的参数方程为 (x,y,z)=(-1, 3, 2)+t(-2, 1, 3)。求 t=-2 时曲线的 z 坐标。",
+      "options": [],
+      "answer": "-4",
+      "hints": [
+        "参数方程的 z 坐标为 z=z₀+t·v_z。",
+        "将给定参数代入。"
+      ],
+      "solution": [
+        "z=2+(-2)·(3)。",
+        "所以 z=-4。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "8",
+          "why": "代入参数时把乘法项符号写反。"
+        },
+        {
+          "wrong": "5",
+          "why": "代入参数时漏乘了 t。"
+        }
+      ],
+      "pet": "空间曲线参数方程的三个坐标必须使用同一个参数值。",
+      "check": "独立验算：z₀+t·v_z=2+-2·3=-4。"
+    },
+    {
+      "id": "8.6:M01:V03",
+      "parentId": "M01",
+      "slot": 3,
+      "params": {
+        "P": [
+          2,
+          -2,
+          1
+        ],
+        "v": [
+          3,
+          2,
+          2
+        ],
+        "t": 3
+      },
+      "skill": "space-curve-parametric-coordinate",
+      "type": "number",
+      "stem": "空间曲线 L 的参数方程为 (x,y,z)=(2, -2, 1)+t(3, 2, 2)。求 t=3 时曲线的 z 坐标。",
+      "options": [],
+      "answer": "7",
+      "hints": [
+        "参数方程的 z 坐标为 z=z₀+t·v_z。",
+        "将给定参数代入。"
+      ],
+      "solution": [
+        "z=1+(3)·(2)。",
+        "所以 z=7。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-5",
+          "why": "代入参数时把乘法项符号写反。"
+        },
+        {
+          "wrong": "3",
+          "why": "代入参数时漏乘了 t。"
+        }
+      ],
+      "pet": "空间曲线参数方程的三个坐标必须使用同一个参数值。",
+      "check": "独立验算：z₀+t·v_z=1+3·2=7。"
+    },
+    {
+      "id": "8.6:M01:V04",
+      "parentId": "M01",
+      "slot": 4,
+      "params": {
+        "P": [
+          2,
+          1,
+          -1
+        ],
+        "v": [
+          -2,
+          3,
+          4
+        ],
+        "t": -3
+      },
+      "skill": "space-curve-parametric-coordinate",
+      "type": "number",
+      "stem": "空间曲线 L 的参数方程为 (x,y,z)=(2, 1, -1)+t(-2, 3, 4)。求 t=-3 时曲线的 z 坐标。",
+      "options": [],
+      "answer": "-13",
+      "hints": [
+        "参数方程的 z 坐标为 z=z₀+t·v_z。",
+        "将给定参数代入。"
+      ],
+      "solution": [
+        "z=-1+(-3)·(4)。",
+        "所以 z=-13。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "11",
+          "why": "代入参数时把乘法项符号写反。"
+        },
+        {
+          "wrong": "3",
+          "why": "代入参数时漏乘了 t。"
+        }
+      ],
+      "pet": "空间曲线参数方程的三个坐标必须使用同一个参数值。",
+      "check": "独立验算：z₀+t·v_z=-1+-3·4=-13。"
+    },
+    {
+      "id": "8.6:M01:V05",
+      "parentId": "M01",
+      "slot": 5,
+      "params": {
+        "P": [
+          3,
+          -1,
+          2
+        ],
+        "v": [
+          1,
+          -2,
+          3
+        ],
+        "t": 4
+      },
+      "skill": "space-curve-parametric-coordinate",
+      "type": "number",
+      "stem": "空间曲线 L 的参数方程为 (x,y,z)=(3, -1, 2)+t(1, -2, 3)。求 t=4 时曲线的 z 坐标。",
+      "options": [],
+      "answer": "14",
+      "hints": [
+        "参数方程的 z 坐标为 z=z₀+t·v_z。",
+        "将给定参数代入。"
+      ],
+      "solution": [
+        "z=2+(4)·(3)。",
+        "所以 z=14。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-10",
+          "why": "代入参数时把乘法项符号写反。"
+        },
+        {
+          "wrong": "5",
+          "why": "代入参数时漏乘了 t。"
+        }
+      ],
+      "pet": "空间曲线参数方程的三个坐标必须使用同一个参数值。",
+      "check": "独立验算：z₀+t·v_z=2+4·3=14。"
+    },
+    {
+      "id": "8.6:M01:V06",
+      "parentId": "M01",
+      "slot": 6,
+      "params": {
+        "P": [
+          -2,
+          2,
+          3
+        ],
+        "v": [
+          4,
+          1,
+          -2
+        ],
+        "t": -2
+      },
+      "skill": "space-curve-parametric-coordinate",
+      "type": "number",
+      "stem": "空间曲线 L 的参数方程为 (x,y,z)=(-2, 2, 3)+t(4, 1, -2)。求 t=-2 时曲线的 z 坐标。",
+      "options": [],
+      "answer": "7",
+      "hints": [
+        "参数方程的 z 坐标为 z=z₀+t·v_z。",
+        "将给定参数代入。"
+      ],
+      "solution": [
+        "z=3+(-2)·(-2)。",
+        "所以 z=7。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-1",
+          "why": "代入参数时把乘法项符号写反。"
+        },
+        {
+          "wrong": "1",
+          "why": "代入参数时漏乘了 t。"
+        }
+      ],
+      "pet": "空间曲线参数方程的三个坐标必须使用同一个参数值。",
+      "check": "独立验算：z₀+t·v_z=3+-2·-2=7。"
+    },
+    {
+      "id": "8.6:M02:V01",
+      "parentId": "M02",
+      "slot": 1,
+      "params": {
+        "t": 1,
+        "y": 2
+      },
+      "skill": "space-curve-eliminate-parameter",
+      "type": "number",
+      "stem": "空间曲线 L 的参数方程为 x=t，y=t²+1，z=t³−2（t≥0）。求 L 上满足 y=2 的点的 z 坐标。",
+      "options": [],
+      "answer": "-1",
+      "hints": [
+        "由 y=t²+1 且 t≥0，得 t=√(y−1)。",
+        "将 t 代入 z=t³−2。"
+      ],
+      "solution": [
+        "t=√(2−1)=1。",
+        "z=(1)³−2=-1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-3",
+          "why": "消去参数时把 t³ 的符号写反。"
+        },
+        {
+          "wrong": "3",
+          "why": "代入 z=t³−2 时把常数项的符号写错。"
+        }
+      ],
+      "pet": "消去参数时要注意参数范围，否则可能把平方根的正负支遗漏。",
+      "check": "独立验算：t²+1=2，t³−2=-1。"
+    },
+    {
+      "id": "8.6:M02:V02",
+      "parentId": "M02",
+      "slot": 2,
+      "params": {
+        "t": 2,
+        "y": 5
+      },
+      "skill": "space-curve-eliminate-parameter",
+      "type": "number",
+      "stem": "空间曲线 L 的参数方程为 x=t，y=t²+1，z=t³−2（t≥0）。求 L 上满足 y=5 的点的 z 坐标。",
+      "options": [],
+      "answer": "6",
+      "hints": [
+        "由 y=t²+1 且 t≥0，得 t=√(y−1)。",
+        "将 t 代入 z=t³−2。"
+      ],
+      "solution": [
+        "t=√(5−1)=2。",
+        "z=(2)³−2=6。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-10",
+          "why": "消去参数时把 t³ 的符号写反。"
+        },
+        {
+          "wrong": "10",
+          "why": "代入 z=t³−2 时把常数项的符号写错。"
+        }
+      ],
+      "pet": "消去参数时要注意参数范围，否则可能把平方根的正负支遗漏。",
+      "check": "独立验算：t²+1=5，t³−2=6。"
+    },
+    {
+      "id": "8.6:M02:V03",
+      "parentId": "M02",
+      "slot": 3,
+      "params": {
+        "t": 3,
+        "y": 10
+      },
+      "skill": "space-curve-eliminate-parameter",
+      "type": "number",
+      "stem": "空间曲线 L 的参数方程为 x=t，y=t²+1，z=t³−2（t≥0）。求 L 上满足 y=10 的点的 z 坐标。",
+      "options": [],
+      "answer": "25",
+      "hints": [
+        "由 y=t²+1 且 t≥0，得 t=√(y−1)。",
+        "将 t 代入 z=t³−2。"
+      ],
+      "solution": [
+        "t=√(10−1)=3。",
+        "z=(3)³−2=25。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-29",
+          "why": "消去参数时把 t³ 的符号写反。"
+        },
+        {
+          "wrong": "29",
+          "why": "代入 z=t³−2 时把常数项的符号写错。"
+        }
+      ],
+      "pet": "消去参数时要注意参数范围，否则可能把平方根的正负支遗漏。",
+      "check": "独立验算：t²+1=10，t³−2=25。"
+    },
+    {
+      "id": "8.6:M02:V04",
+      "parentId": "M02",
+      "slot": 4,
+      "params": {
+        "t": 4,
+        "y": 17
+      },
+      "skill": "space-curve-eliminate-parameter",
+      "type": "number",
+      "stem": "空间曲线 L 的参数方程为 x=t，y=t²+1，z=t³−2（t≥0）。求 L 上满足 y=17 的点的 z 坐标。",
+      "options": [],
+      "answer": "62",
+      "hints": [
+        "由 y=t²+1 且 t≥0，得 t=√(y−1)。",
+        "将 t 代入 z=t³−2。"
+      ],
+      "solution": [
+        "t=√(17−1)=4。",
+        "z=(4)³−2=62。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-66",
+          "why": "消去参数时把 t³ 的符号写反。"
+        },
+        {
+          "wrong": "66",
+          "why": "代入 z=t³−2 时把常数项的符号写错。"
+        }
+      ],
+      "pet": "消去参数时要注意参数范围，否则可能把平方根的正负支遗漏。",
+      "check": "独立验算：t²+1=17，t³−2=62。"
+    },
+    {
+      "id": "8.6:M02:V05",
+      "parentId": "M02",
+      "slot": 5,
+      "params": {
+        "t": 5,
+        "y": 26
+      },
+      "skill": "space-curve-eliminate-parameter",
+      "type": "number",
+      "stem": "空间曲线 L 的参数方程为 x=t，y=t²+1，z=t³−2（t≥0）。求 L 上满足 y=26 的点的 z 坐标。",
+      "options": [],
+      "answer": "123",
+      "hints": [
+        "由 y=t²+1 且 t≥0，得 t=√(y−1)。",
+        "将 t 代入 z=t³−2。"
+      ],
+      "solution": [
+        "t=√(26−1)=5。",
+        "z=(5)³−2=123。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-127",
+          "why": "消去参数时把 t³ 的符号写反。"
+        },
+        {
+          "wrong": "127",
+          "why": "代入 z=t³−2 时把常数项的符号写错。"
+        }
+      ],
+      "pet": "消去参数时要注意参数范围，否则可能把平方根的正负支遗漏。",
+      "check": "独立验算：t²+1=26，t³−2=123。"
+    },
+    {
+      "id": "8.6:M02:V06",
+      "parentId": "M02",
+      "slot": 6,
+      "params": {
+        "t": 6,
+        "y": 37
+      },
+      "skill": "space-curve-eliminate-parameter",
+      "type": "number",
+      "stem": "空间曲线 L 的参数方程为 x=t，y=t²+1，z=t³−2（t≥0）。求 L 上满足 y=37 的点的 z 坐标。",
+      "options": [],
+      "answer": "214",
+      "hints": [
+        "由 y=t²+1 且 t≥0，得 t=√(y−1)。",
+        "将 t 代入 z=t³−2。"
+      ],
+      "solution": [
+        "t=√(37−1)=6。",
+        "z=(6)³−2=214。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-218",
+          "why": "消去参数时把 t³ 的符号写反。"
+        },
+        {
+          "wrong": "218",
+          "why": "代入 z=t³−2 时把常数项的符号写错。"
+        }
+      ],
+      "pet": "消去参数时要注意参数范围，否则可能把平方根的正负支遗漏。",
+      "check": "独立验算：t²+1=37，t³−2=214。"
+    },
+    {
+      "id": "8.6:M03:V01",
+      "parentId": "M03",
+      "slot": 1,
+      "params": {
+        "n1": [
+          1,
+          2,
+          3
+        ],
+        "n2": [
+          4,
+          5,
+          6
+        ]
+      },
+      "skill": "space-curve-two-planes-direction-component",
+      "type": "number",
+      "stem": "空间曲线 L 是两平面 n₁·X=0 与 n₂·X=0 的交线，其中 n₁=(1, 2, 3)、n₂=(4, 5, 6)。取 L 的方向向量为 n₁×n₂，求其 y 坐标。",
+      "options": [],
+      "answer": "6",
+      "hints": [
+        "两平面交线的方向向量同时垂直于两法向量。",
+        "方向向量可取 n₁×n₂，其 y 坐标为 n₁_z·n₂_x−n₁_x·n₂_z。"
+      ],
+      "solution": [
+        "n₁×n₂=(-3, 6, -3)。",
+        "所以方向向量的 y 坐标为 6。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-6",
+          "why": "把两个法向量的叉积顺序写反，导致方向向量变号。"
+        },
+        {
+          "wrong": "-3",
+          "why": "把叉积的 x 坐标误当成 y 坐标。"
+        }
+      ],
+      "pet": "两平面交线的方向向量可用两平面法向量的叉积求得。",
+      "check": "独立验算：n₁×n₂ 的 y 坐标为 6。"
+    },
+    {
+      "id": "8.6:M03:V02",
+      "parentId": "M03",
+      "slot": 2,
+      "params": {
+        "n1": [
+          2,
+          -1,
+          3
+        ],
+        "n2": [
+          1,
+          4,
+          -2
+        ]
+      },
+      "skill": "space-curve-two-planes-direction-component",
+      "type": "number",
+      "stem": "空间曲线 L 是两平面 n₁·X=0 与 n₂·X=0 的交线，其中 n₁=(2, -1, 3)、n₂=(1, 4, -2)。取 L 的方向向量为 n₁×n₂，求其 y 坐标。",
+      "options": [],
+      "answer": "7",
+      "hints": [
+        "两平面交线的方向向量同时垂直于两法向量。",
+        "方向向量可取 n₁×n₂，其 y 坐标为 n₁_z·n₂_x−n₁_x·n₂_z。"
+      ],
+      "solution": [
+        "n₁×n₂=(-10, 7, 9)。",
+        "所以方向向量的 y 坐标为 7。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-7",
+          "why": "把两个法向量的叉积顺序写反，导致方向向量变号。"
+        },
+        {
+          "wrong": "-10",
+          "why": "把叉积的 x 坐标误当成 y 坐标。"
+        }
+      ],
+      "pet": "两平面交线的方向向量可用两平面法向量的叉积求得。",
+      "check": "独立验算：n₁×n₂ 的 y 坐标为 7。"
+    },
+    {
+      "id": "8.6:M03:V03",
+      "parentId": "M03",
+      "slot": 3,
+      "params": {
+        "n1": [
+          -1,
+          3,
+          2
+        ],
+        "n2": [
+          2,
+          1,
+          5
+        ]
+      },
+      "skill": "space-curve-two-planes-direction-component",
+      "type": "number",
+      "stem": "空间曲线 L 是两平面 n₁·X=0 与 n₂·X=0 的交线，其中 n₁=(-1, 3, 2)、n₂=(2, 1, 5)。取 L 的方向向量为 n₁×n₂，求其 y 坐标。",
+      "options": [],
+      "answer": "9",
+      "hints": [
+        "两平面交线的方向向量同时垂直于两法向量。",
+        "方向向量可取 n₁×n₂，其 y 坐标为 n₁_z·n₂_x−n₁_x·n₂_z。"
+      ],
+      "solution": [
+        "n₁×n₂=(13, 9, -7)。",
+        "所以方向向量的 y 坐标为 9。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-9",
+          "why": "把两个法向量的叉积顺序写反，导致方向向量变号。"
+        },
+        {
+          "wrong": "13",
+          "why": "把叉积的 x 坐标误当成 y 坐标。"
+        }
+      ],
+      "pet": "两平面交线的方向向量可用两平面法向量的叉积求得。",
+      "check": "独立验算：n₁×n₂ 的 y 坐标为 9。"
+    },
+    {
+      "id": "8.6:M03:V04",
+      "parentId": "M03",
+      "slot": 4,
+      "params": {
+        "n1": [
+          3,
+          2,
+          -1
+        ],
+        "n2": [
+          -2,
+          5,
+          4
+        ]
+      },
+      "skill": "space-curve-two-planes-direction-component",
+      "type": "number",
+      "stem": "空间曲线 L 是两平面 n₁·X=0 与 n₂·X=0 的交线，其中 n₁=(3, 2, -1)、n₂=(-2, 5, 4)。取 L 的方向向量为 n₁×n₂，求其 y 坐标。",
+      "options": [],
+      "answer": "-10",
+      "hints": [
+        "两平面交线的方向向量同时垂直于两法向量。",
+        "方向向量可取 n₁×n₂，其 y 坐标为 n₁_z·n₂_x−n₁_x·n₂_z。"
+      ],
+      "solution": [
+        "n₁×n₂=(13, -10, 19)。",
+        "所以方向向量的 y 坐标为 -10。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "10",
+          "why": "把两个法向量的叉积顺序写反，导致方向向量变号。"
+        },
+        {
+          "wrong": "13",
+          "why": "把叉积的 x 坐标误当成 y 坐标。"
+        }
+      ],
+      "pet": "两平面交线的方向向量可用两平面法向量的叉积求得。",
+      "check": "独立验算：n₁×n₂ 的 y 坐标为 -10。"
+    },
+    {
+      "id": "8.6:M03:V05",
+      "parentId": "M03",
+      "slot": 5,
+      "params": {
+        "n1": [
+          1,
+          4,
+          5
+        ],
+        "n2": [
+          2,
+          -2,
+          1
+        ]
+      },
+      "skill": "space-curve-two-planes-direction-component",
+      "type": "number",
+      "stem": "空间曲线 L 是两平面 n₁·X=0 与 n₂·X=0 的交线，其中 n₁=(1, 4, 5)、n₂=(2, -2, 1)。取 L 的方向向量为 n₁×n₂，求其 y 坐标。",
+      "options": [],
+      "answer": "9",
+      "hints": [
+        "两平面交线的方向向量同时垂直于两法向量。",
+        "方向向量可取 n₁×n₂，其 y 坐标为 n₁_z·n₂_x−n₁_x·n₂_z。"
+      ],
+      "solution": [
+        "n₁×n₂=(14, 9, -10)。",
+        "所以方向向量的 y 坐标为 9。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-9",
+          "why": "把两个法向量的叉积顺序写反，导致方向向量变号。"
+        },
+        {
+          "wrong": "14",
+          "why": "把叉积的 x 坐标误当成 y 坐标。"
+        }
+      ],
+      "pet": "两平面交线的方向向量可用两平面法向量的叉积求得。",
+      "check": "独立验算：n₁×n₂ 的 y 坐标为 9。"
+    },
+    {
+      "id": "8.6:M03:V06",
+      "parentId": "M03",
+      "slot": 6,
+      "params": {
+        "n1": [
+          2,
+          5,
+          -3
+        ],
+        "n2": [
+          4,
+          1,
+          2
+        ]
+      },
+      "skill": "space-curve-two-planes-direction-component",
+      "type": "number",
+      "stem": "空间曲线 L 是两平面 n₁·X=0 与 n₂·X=0 的交线，其中 n₁=(2, 5, -3)、n₂=(4, 1, 2)。取 L 的方向向量为 n₁×n₂，求其 y 坐标。",
+      "options": [],
+      "answer": "-16",
+      "hints": [
+        "两平面交线的方向向量同时垂直于两法向量。",
+        "方向向量可取 n₁×n₂，其 y 坐标为 n₁_z·n₂_x−n₁_x·n₂_z。"
+      ],
+      "solution": [
+        "n₁×n₂=(13, -16, -18)。",
+        "所以方向向量的 y 坐标为 -16。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "16",
+          "why": "把两个法向量的叉积顺序写反，导致方向向量变号。"
+        },
+        {
+          "wrong": "13",
+          "why": "把叉积的 x 坐标误当成 y 坐标。"
+        }
+      ],
+      "pet": "两平面交线的方向向量可用两平面法向量的叉积求得。",
+      "check": "独立验算：n₁×n₂ 的 y 坐标为 -16。"
+    },
+    {
+      "id": "8.6:M04:V01",
+      "parentId": "M04",
+      "slot": 1,
+      "params": {
+        "a": 4,
+        "b": 1
+      },
+      "skill": "space-curve-projection-quadratic-coefficient",
+      "type": "number",
+      "stem": "空间曲线 L 的参数方程为 x=t，y=2t+1，z=4t²+1。L 在 yOz 平面上的投影方程可写成 z=k(y−1)²+1，求 k。",
+      "options": [],
+      "answer": "1",
+      "hints": [
+        "由 y=2t+1 得 t=(y−1)/2。",
+        "代入 z=a·t²+b，比较 (y−1)² 的系数。"
+      ],
+      "solution": [
+        "z=4·[(y−1)/2]²+1。",
+        "所以 k=4/4=1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "2",
+          "why": "消去参数时只除以 2，漏掉了平方产生的分母 4。"
+        },
+        {
+          "wrong": "4",
+          "why": "比较系数时完全漏除了 4。"
+        }
+      ],
+      "pet": "参数曲线在坐标面上的投影，只需消去该坐标并保留另外两个坐标。",
+      "check": "独立验算：t=(y−1)/2，故 z=(a/4)(y−1)²+b，k=1。"
+    },
+    {
+      "id": "8.6:M04:V02",
+      "parentId": "M04",
+      "slot": 2,
+      "params": {
+        "a": 8,
+        "b": -2
+      },
+      "skill": "space-curve-projection-quadratic-coefficient",
+      "type": "number",
+      "stem": "空间曲线 L 的参数方程为 x=t，y=2t+1，z=8t²−2。L 在 yOz 平面上的投影方程可写成 z=k(y−1)²−2，求 k。",
+      "options": [],
+      "answer": "2",
+      "hints": [
+        "由 y=2t+1 得 t=(y−1)/2。",
+        "代入 z=a·t²+b，比较 (y−1)² 的系数。"
+      ],
+      "solution": [
+        "z=8·[(y−1)/2]²−2。",
+        "所以 k=8/4=2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "4",
+          "why": "消去参数时只除以 2，漏掉了平方产生的分母 4。"
+        },
+        {
+          "wrong": "8",
+          "why": "比较系数时完全漏除了 4。"
+        }
+      ],
+      "pet": "参数曲线在坐标面上的投影，只需消去该坐标并保留另外两个坐标。",
+      "check": "独立验算：t=(y−1)/2，故 z=(a/4)(y−1)²+b，k=2。"
+    },
+    {
+      "id": "8.6:M04:V03",
+      "parentId": "M04",
+      "slot": 3,
+      "params": {
+        "a": 12,
+        "b": 3
+      },
+      "skill": "space-curve-projection-quadratic-coefficient",
+      "type": "number",
+      "stem": "空间曲线 L 的参数方程为 x=t，y=2t+1，z=12t²+3。L 在 yOz 平面上的投影方程可写成 z=k(y−1)²+3，求 k。",
+      "options": [],
+      "answer": "3",
+      "hints": [
+        "由 y=2t+1 得 t=(y−1)/2。",
+        "代入 z=a·t²+b，比较 (y−1)² 的系数。"
+      ],
+      "solution": [
+        "z=12·[(y−1)/2]²+3。",
+        "所以 k=12/4=3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "6",
+          "why": "消去参数时只除以 2，漏掉了平方产生的分母 4。"
+        },
+        {
+          "wrong": "12",
+          "why": "比较系数时完全漏除了 4。"
+        }
+      ],
+      "pet": "参数曲线在坐标面上的投影，只需消去该坐标并保留另外两个坐标。",
+      "check": "独立验算：t=(y−1)/2，故 z=(a/4)(y−1)²+b，k=3。"
+    },
+    {
+      "id": "8.6:M04:V04",
+      "parentId": "M04",
+      "slot": 4,
+      "params": {
+        "a": -8,
+        "b": 4
+      },
+      "skill": "space-curve-projection-quadratic-coefficient",
+      "type": "number",
+      "stem": "空间曲线 L 的参数方程为 x=t，y=2t+1，z=-8t²+4。L 在 yOz 平面上的投影方程可写成 z=k(y−1)²+4，求 k。",
+      "options": [],
+      "answer": "-2",
+      "hints": [
+        "由 y=2t+1 得 t=(y−1)/2。",
+        "代入 z=a·t²+b，比较 (y−1)² 的系数。"
+      ],
+      "solution": [
+        "z=-8·[(y−1)/2]²+4。",
+        "所以 k=-8/4=-2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-4",
+          "why": "消去参数时只除以 2，漏掉了平方产生的分母 4。"
+        },
+        {
+          "wrong": "-8",
+          "why": "比较系数时完全漏除了 4。"
+        }
+      ],
+      "pet": "参数曲线在坐标面上的投影，只需消去该坐标并保留另外两个坐标。",
+      "check": "独立验算：t=(y−1)/2，故 z=(a/4)(y−1)²+b，k=-2。"
+    },
+    {
+      "id": "8.6:M04:V05",
+      "parentId": "M04",
+      "slot": 5,
+      "params": {
+        "a": 20,
+        "b": -5
+      },
+      "skill": "space-curve-projection-quadratic-coefficient",
+      "type": "number",
+      "stem": "空间曲线 L 的参数方程为 x=t，y=2t+1，z=20t²−5。L 在 yOz 平面上的投影方程可写成 z=k(y−1)²−5，求 k。",
+      "options": [],
+      "answer": "5",
+      "hints": [
+        "由 y=2t+1 得 t=(y−1)/2。",
+        "代入 z=a·t²+b，比较 (y−1)² 的系数。"
+      ],
+      "solution": [
+        "z=20·[(y−1)/2]²−5。",
+        "所以 k=20/4=5。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "10",
+          "why": "消去参数时只除以 2，漏掉了平方产生的分母 4。"
+        },
+        {
+          "wrong": "20",
+          "why": "比较系数时完全漏除了 4。"
+        }
+      ],
+      "pet": "参数曲线在坐标面上的投影，只需消去该坐标并保留另外两个坐标。",
+      "check": "独立验算：t=(y−1)/2，故 z=(a/4)(y−1)²+b，k=5。"
+    },
+    {
+      "id": "8.6:M04:V06",
+      "parentId": "M04",
+      "slot": 6,
+      "params": {
+        "a": -12,
+        "b": 6
+      },
+      "skill": "space-curve-projection-quadratic-coefficient",
+      "type": "number",
+      "stem": "空间曲线 L 的参数方程为 x=t，y=2t+1，z=-12t²+6。L 在 yOz 平面上的投影方程可写成 z=k(y−1)²+6，求 k。",
+      "options": [],
+      "answer": "-3",
+      "hints": [
+        "由 y=2t+1 得 t=(y−1)/2。",
+        "代入 z=a·t²+b，比较 (y−1)² 的系数。"
+      ],
+      "solution": [
+        "z=-12·[(y−1)/2]²+6。",
+        "所以 k=-12/4=-3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-6",
+          "why": "消去参数时只除以 2，漏掉了平方产生的分母 4。"
+        },
+        {
+          "wrong": "-12",
+          "why": "比较系数时完全漏除了 4。"
+        }
+      ],
+      "pet": "参数曲线在坐标面上的投影，只需消去该坐标并保留另外两个坐标。",
+      "check": "独立验算：t=(y−1)/2，故 z=(a/4)(y−1)²+b，k=-3。"
+    },
+    {
+      "id": "8.6:M05:V01",
+      "parentId": "M05",
+      "slot": 1,
+      "params": {
+        "R": 3,
+        "c": 2
+      },
+      "skill": "helix-radius-from-parametric-equation",
+      "type": "number",
+      "stem": "螺线 L 的参数方程为 x=3cos t，y=3sin t，z=2t。求螺线 L 的半径。",
+      "options": [],
+      "answer": "3",
+      "hints": [
+        "x²+y²=R²，说明螺线绕 z 轴旋转。",
+        "螺线半径等于 x、y 两坐标振幅的绝对值。"
+      ],
+      "solution": [
+        "x²+y²=9(cos²t+sin²t)=9。",
+        "所以螺线半径为 3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "9",
+          "why": "把半径误写成了半径的平方。"
+        },
+        {
+          "wrong": "6",
+          "why": "把螺线直径误当成了半径。"
+        }
+      ],
+      "pet": "螺线参数方程中 x、y 的振幅决定螺线半径，z 中 t 的系数决定螺距。",
+      "check": "独立验算：√(x²+y²)=|R|=3。"
+    },
+    {
+      "id": "8.6:M05:V02",
+      "parentId": "M05",
+      "slot": 2,
+      "params": {
+        "R": 4,
+        "c": -3
+      },
+      "skill": "helix-radius-from-parametric-equation",
+      "type": "number",
+      "stem": "螺线 L 的参数方程为 x=4cos t，y=4sin t，z=-3t。求螺线 L 的半径。",
+      "options": [],
+      "answer": "4",
+      "hints": [
+        "x²+y²=R²，说明螺线绕 z 轴旋转。",
+        "螺线半径等于 x、y 两坐标振幅的绝对值。"
+      ],
+      "solution": [
+        "x²+y²=16(cos²t+sin²t)=16。",
+        "所以螺线半径为 4。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "16",
+          "why": "把半径误写成了半径的平方。"
+        },
+        {
+          "wrong": "8",
+          "why": "把螺线直径误当成了半径。"
+        }
+      ],
+      "pet": "螺线参数方程中 x、y 的振幅决定螺线半径，z 中 t 的系数决定螺距。",
+      "check": "独立验算：√(x²+y²)=|R|=4。"
+    },
+    {
+      "id": "8.6:M05:V03",
+      "parentId": "M05",
+      "slot": 3,
+      "params": {
+        "R": 5,
+        "c": 4
+      },
+      "skill": "helix-radius-from-parametric-equation",
+      "type": "number",
+      "stem": "螺线 L 的参数方程为 x=5cos t，y=5sin t，z=4t。求螺线 L 的半径。",
+      "options": [],
+      "answer": "5",
+      "hints": [
+        "x²+y²=R²，说明螺线绕 z 轴旋转。",
+        "螺线半径等于 x、y 两坐标振幅的绝对值。"
+      ],
+      "solution": [
+        "x²+y²=25(cos²t+sin²t)=25。",
+        "所以螺线半径为 5。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "25",
+          "why": "把半径误写成了半径的平方。"
+        },
+        {
+          "wrong": "10",
+          "why": "把螺线直径误当成了半径。"
+        }
+      ],
+      "pet": "螺线参数方程中 x、y 的振幅决定螺线半径，z 中 t 的系数决定螺距。",
+      "check": "独立验算：√(x²+y²)=|R|=5。"
+    },
+    {
+      "id": "8.6:M05:V04",
+      "parentId": "M05",
+      "slot": 4,
+      "params": {
+        "R": 6,
+        "c": -5
+      },
+      "skill": "helix-radius-from-parametric-equation",
+      "type": "number",
+      "stem": "螺线 L 的参数方程为 x=6cos t，y=6sin t，z=-5t。求螺线 L 的半径。",
+      "options": [],
+      "answer": "6",
+      "hints": [
+        "x²+y²=R²，说明螺线绕 z 轴旋转。",
+        "螺线半径等于 x、y 两坐标振幅的绝对值。"
+      ],
+      "solution": [
+        "x²+y²=36(cos²t+sin²t)=36。",
+        "所以螺线半径为 6。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "36",
+          "why": "把半径误写成了半径的平方。"
+        },
+        {
+          "wrong": "12",
+          "why": "把螺线直径误当成了半径。"
+        }
+      ],
+      "pet": "螺线参数方程中 x、y 的振幅决定螺线半径，z 中 t 的系数决定螺距。",
+      "check": "独立验算：√(x²+y²)=|R|=6。"
+    },
+    {
+      "id": "8.6:M05:V05",
+      "parentId": "M05",
+      "slot": 5,
+      "params": {
+        "R": 7,
+        "c": 6
+      },
+      "skill": "helix-radius-from-parametric-equation",
+      "type": "number",
+      "stem": "螺线 L 的参数方程为 x=7cos t，y=7sin t，z=6t。求螺线 L 的半径。",
+      "options": [],
+      "answer": "7",
+      "hints": [
+        "x²+y²=R²，说明螺线绕 z 轴旋转。",
+        "螺线半径等于 x、y 两坐标振幅的绝对值。"
+      ],
+      "solution": [
+        "x²+y²=49(cos²t+sin²t)=49。",
+        "所以螺线半径为 7。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "49",
+          "why": "把半径误写成了半径的平方。"
+        },
+        {
+          "wrong": "14",
+          "why": "把螺线直径误当成了半径。"
+        }
+      ],
+      "pet": "螺线参数方程中 x、y 的振幅决定螺线半径，z 中 t 的系数决定螺距。",
+      "check": "独立验算：√(x²+y²)=|R|=7。"
+    },
+    {
+      "id": "8.6:M05:V06",
+      "parentId": "M05",
+      "slot": 6,
+      "params": {
+        "R": 8,
+        "c": -7
+      },
+      "skill": "helix-radius-from-parametric-equation",
+      "type": "number",
+      "stem": "螺线 L 的参数方程为 x=8cos t，y=8sin t，z=-7t。求螺线 L 的半径。",
+      "options": [],
+      "answer": "8",
+      "hints": [
+        "x²+y²=R²，说明螺线绕 z 轴旋转。",
+        "螺线半径等于 x、y 两坐标振幅的绝对值。"
+      ],
+      "solution": [
+        "x²+y²=64(cos²t+sin²t)=64。",
+        "所以螺线半径为 8。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "64",
+          "why": "把半径误写成了半径的平方。"
+        },
+        {
+          "wrong": "16",
+          "why": "把螺线直径误当成了半径。"
+        }
+      ],
+      "pet": "螺线参数方程中 x、y 的振幅决定螺线半径，z 中 t 的系数决定螺距。",
+      "check": "独立验算：√(x²+y²)=|R|=8。"
+    },
+    {
+      "id": "8.6:M06:V01",
+      "parentId": "M06",
+      "slot": 1,
+      "params": {
+        "R": 2,
+        "k": 1
+      },
+      "skill": "curve-projection-cylinder-coefficient",
+      "type": "number",
+      "stem": "空间曲线 L 是圆柱面 x²+y²=4 与平面 z=x+1y 的交线。L 在 xOz 平面上的投影柱面方程可写成 (k²+1)x²−2xz+z²=4。求其中 x² 的系数。",
+      "options": [],
+      "answer": "2",
+      "hints": [
+        "由平面方程得 y=(z−x)/k。",
+        "代入圆柱面方程并乘以 k²，比较 x² 的系数。"
+      ],
+      "solution": [
+        "x²+(z−x)²/1=4。",
+        "乘以 1 后 x² 的系数为 2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "0",
+          "why": "合并 x² 项时把 +x² 误写成 −x²。"
+        },
+        {
+          "wrong": "3",
+          "why": "合并 x² 项时把 k²x² 误写成 2k²x²。"
+        }
+      ],
+      "pet": "求交线在坐标面上的投影柱面，可从一个曲面解出垂直该坐标面的变量，再代入另一个曲面。",
+      "check": "独立验算：k²x²+(z−x)² 中 x² 的系数为 k²+1=2。"
+    },
+    {
+      "id": "8.6:M06:V02",
+      "parentId": "M06",
+      "slot": 2,
+      "params": {
+        "R": 3,
+        "k": 2
+      },
+      "skill": "curve-projection-cylinder-coefficient",
+      "type": "number",
+      "stem": "空间曲线 L 是圆柱面 x²+y²=9 与平面 z=x+2y 的交线。L 在 xOz 平面上的投影柱面方程可写成 (k²+1)x²−2xz+z²=36。求其中 x² 的系数。",
+      "options": [],
+      "answer": "5",
+      "hints": [
+        "由平面方程得 y=(z−x)/k。",
+        "代入圆柱面方程并乘以 k²，比较 x² 的系数。"
+      ],
+      "solution": [
+        "x²+(z−x)²/4=9。",
+        "乘以 4 后 x² 的系数为 5。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "3",
+          "why": "合并 x² 项时把 +x² 误写成 −x²。"
+        },
+        {
+          "wrong": "9",
+          "why": "合并 x² 项时把 k²x² 误写成 2k²x²。"
+        }
+      ],
+      "pet": "求交线在坐标面上的投影柱面，可从一个曲面解出垂直该坐标面的变量，再代入另一个曲面。",
+      "check": "独立验算：k²x²+(z−x)² 中 x² 的系数为 k²+1=5。"
+    },
+    {
+      "id": "8.6:M06:V03",
+      "parentId": "M06",
+      "slot": 3,
+      "params": {
+        "R": 4,
+        "k": 3
+      },
+      "skill": "curve-projection-cylinder-coefficient",
+      "type": "number",
+      "stem": "空间曲线 L 是圆柱面 x²+y²=16 与平面 z=x+3y 的交线。L 在 xOz 平面上的投影柱面方程可写成 (k²+1)x²−2xz+z²=144。求其中 x² 的系数。",
+      "options": [],
+      "answer": "10",
+      "hints": [
+        "由平面方程得 y=(z−x)/k。",
+        "代入圆柱面方程并乘以 k²，比较 x² 的系数。"
+      ],
+      "solution": [
+        "x²+(z−x)²/9=16。",
+        "乘以 9 后 x² 的系数为 10。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "8",
+          "why": "合并 x² 项时把 +x² 误写成 −x²。"
+        },
+        {
+          "wrong": "19",
+          "why": "合并 x² 项时把 k²x² 误写成 2k²x²。"
+        }
+      ],
+      "pet": "求交线在坐标面上的投影柱面，可从一个曲面解出垂直该坐标面的变量，再代入另一个曲面。",
+      "check": "独立验算：k²x²+(z−x)² 中 x² 的系数为 k²+1=10。"
+    },
+    {
+      "id": "8.6:M06:V04",
+      "parentId": "M06",
+      "slot": 4,
+      "params": {
+        "R": 5,
+        "k": 4
+      },
+      "skill": "curve-projection-cylinder-coefficient",
+      "type": "number",
+      "stem": "空间曲线 L 是圆柱面 x²+y²=25 与平面 z=x+4y 的交线。L 在 xOz 平面上的投影柱面方程可写成 (k²+1)x²−2xz+z²=400。求其中 x² 的系数。",
+      "options": [],
+      "answer": "17",
+      "hints": [
+        "由平面方程得 y=(z−x)/k。",
+        "代入圆柱面方程并乘以 k²，比较 x² 的系数。"
+      ],
+      "solution": [
+        "x²+(z−x)²/16=25。",
+        "乘以 16 后 x² 的系数为 17。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "15",
+          "why": "合并 x² 项时把 +x² 误写成 −x²。"
+        },
+        {
+          "wrong": "33",
+          "why": "合并 x² 项时把 k²x² 误写成 2k²x²。"
+        }
+      ],
+      "pet": "求交线在坐标面上的投影柱面，可从一个曲面解出垂直该坐标面的变量，再代入另一个曲面。",
+      "check": "独立验算：k²x²+(z−x)² 中 x² 的系数为 k²+1=17。"
+    },
+    {
+      "id": "8.6:M06:V05",
+      "parentId": "M06",
+      "slot": 5,
+      "params": {
+        "R": 6,
+        "k": 5
+      },
+      "skill": "curve-projection-cylinder-coefficient",
+      "type": "number",
+      "stem": "空间曲线 L 是圆柱面 x²+y²=36 与平面 z=x+5y 的交线。L 在 xOz 平面上的投影柱面方程可写成 (k²+1)x²−2xz+z²=900。求其中 x² 的系数。",
+      "options": [],
+      "answer": "26",
+      "hints": [
+        "由平面方程得 y=(z−x)/k。",
+        "代入圆柱面方程并乘以 k²，比较 x² 的系数。"
+      ],
+      "solution": [
+        "x²+(z−x)²/25=36。",
+        "乘以 25 后 x² 的系数为 26。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "24",
+          "why": "合并 x² 项时把 +x² 误写成 −x²。"
+        },
+        {
+          "wrong": "51",
+          "why": "合并 x² 项时把 k²x² 误写成 2k²x²。"
+        }
+      ],
+      "pet": "求交线在坐标面上的投影柱面，可从一个曲面解出垂直该坐标面的变量，再代入另一个曲面。",
+      "check": "独立验算：k²x²+(z−x)² 中 x² 的系数为 k²+1=26。"
+    },
+    {
+      "id": "8.6:M06:V06",
+      "parentId": "M06",
+      "slot": 6,
+      "params": {
+        "R": 7,
+        "k": 6
+      },
+      "skill": "curve-projection-cylinder-coefficient",
+      "type": "number",
+      "stem": "空间曲线 L 是圆柱面 x²+y²=49 与平面 z=x+6y 的交线。L 在 xOz 平面上的投影柱面方程可写成 (k²+1)x²−2xz+z²=1764。求其中 x² 的系数。",
+      "options": [],
+      "answer": "37",
+      "hints": [
+        "由平面方程得 y=(z−x)/k。",
+        "代入圆柱面方程并乘以 k²，比较 x² 的系数。"
+      ],
+      "solution": [
+        "x²+(z−x)²/36=49。",
+        "乘以 36 后 x² 的系数为 37。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "35",
+          "why": "合并 x² 项时把 +x² 误写成 −x²。"
+        },
+        {
+          "wrong": "73",
+          "why": "合并 x² 项时把 k²x² 误写成 2k²x²。"
+        }
+      ],
+      "pet": "求交线在坐标面上的投影柱面，可从一个曲面解出垂直该坐标面的变量，再代入另一个曲面。",
+      "check": "独立验算：k²x²+(z−x)² 中 x² 的系数为 k²+1=37。"
+    }
+  ]
+}

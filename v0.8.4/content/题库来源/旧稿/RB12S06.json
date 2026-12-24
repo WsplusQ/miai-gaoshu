@@ -1,0 +1,49 @@
+{
+  "sectionId": "11.6",
+  "questions": [
+    {
+      "id": "mx-c11-s06-01",
+      "type": "number",
+      "stem": "求向量场 F=(6x,y,z) 通过长方体 [0,2]×[0,1]×[0,1] 整个外表面的外向通量。",
+      "options": [],
+      "answer": "16",
+      "origin": "练习场同 ID，采用在用版本",
+      "details": {
+        "id": "mx-c11-s06-01",
+        "sectionId": "11.6",
+        "skillId": "gauss-box",
+        "role": "基础题",
+        "level": 1,
+        "kind": "numeric",
+        "prompt": "求向量场 F=(6x,y,z) 通过长方体 [0,2]×[0,1]×[0,1] 整个外表面的外向通量。",
+        "answer": {
+          "type": "number",
+          "value": "16"
+        },
+        "hints": [
+          "闭合外表面适用哪个公式？",
+          "先把三个对应偏导数相加。"
+        ],
+        "solution": [
+          "场处处光滑。由高斯公式，外向通量等于散度的体积分，散度为 6+1+1=8。",
+          "长方体体积为 2，故通量为 2×8=16。",
+          "自查：直接按面核对，三个非零面的通量分别为 12、2、2。"
+        ],
+        "commonErrors": [
+          {
+            "wrong": "只乘一个面的面积",
+            "why": "直接按面核对，三个非零面的通量分别为 12、2、2。"
+          }
+        ],
+        "source": {
+          "type": "original",
+          "ref": "咪爱高数 · 离线规则 v1 · B12 · gauss-box · k=6",
+          "url": "",
+          "verified": false
+        },
+        "work": "\\nabla\\cdot\\mathbf F=6+1+1=8,\\quad V=2\\cdot1\\cdot1=2;\\quad \\Phi=\\iiint_V\\nabla\\cdot\\mathbf F\\,dV=8\\cdot2=16",
+        "key": "11.6:arena-mx-c11-s06-01"
+      }
+    }
+  ]
+}

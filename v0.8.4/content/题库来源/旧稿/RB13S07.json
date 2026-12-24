@@ -1,0 +1,49 @@
+{
+  "sectionId": "12.7",
+  "questions": [
+    {
+      "id": "mx-c12-s07-01",
+      "type": "number",
+      "stem": "2π 周期函数在 (−π,0) 上为 1，在 (0,π) 上为 6，端点及 0 处取 0。求其傅里叶级数在 0 处的和。",
+      "options": [],
+      "answer": "7/2",
+      "origin": "练习场同 ID，采用在用版本",
+      "details": {
+        "id": "mx-c12-s07-01",
+        "sectionId": "12.7",
+        "skillId": "fourier-jump",
+        "role": "基础题",
+        "level": 1,
+        "kind": "numeric",
+        "prompt": "2π 周期函数在 (−π,0) 上为 1，在 (0,π) 上为 6，端点及 0 处取 0。求其傅里叶级数在 0 处的和。",
+        "answer": {
+          "type": "number",
+          "value": "7/2"
+        },
+        "hints": [
+          "间断点处级数和由什么决定？",
+          "分别写出左右极限。"
+        ],
+        "solution": [
+          "函数分段光滑，在跳跃点傅里叶级数收敛到左右极限的平均值。这里左极限为 1，右极限为 6。",
+          "因此级数和为 (1+6)/2=7/2。",
+          "自查：改变单个点的函数值不影响积分得到的傅里叶系数。"
+        ],
+        "commonErrors": [
+          {
+            "wrong": "直接读取 f(0)",
+            "why": "改变单个点的函数值不影响积分得到的傅里叶系数。"
+          }
+        ],
+        "source": {
+          "type": "original",
+          "ref": "咪爱高数 · 离线规则 v1 · B13 · fourier-jump · k=6",
+          "url": "",
+          "verified": false
+        },
+        "work": "f(0^-)=1,\\quad f(0^+)=6;\\quad S(0)=\\frac{f(0^-)+f(0^+)}2=\\frac{1+6}2=\\frac{7}{2}",
+        "key": "12.7:arena-mx-c12-s07-01"
+      }
+    }
+  ]
+}

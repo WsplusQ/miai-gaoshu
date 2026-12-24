@@ -1,0 +1,1273 @@
+{
+  "sectionId": "4.3",
+  "methods": [
+    {
+      "id": "M01",
+      "skill": "parts-polynomial-exponential-coefficient",
+      "source": "由分部积分确定多项式指数函数原函数项系数。",
+      "boundary": "b≠0，n 为非负整数。"
+    },
+    {
+      "id": "M02",
+      "skill": "parts-polynomial-log-squared-coefficient",
+      "source": "由分部积分确定 x ln²x 的原函数项系数。",
+      "boundary": "x>0，a 为实数。"
+    },
+    {
+      "id": "M03",
+      "skill": "parts-polynomial-arctan-coefficient",
+      "source": "由分部积分确定 x arctan(bx) 的原函数项系数。",
+      "boundary": "b≠0，在 arctan 的定义域内成立。"
+    },
+    {
+      "id": "M04",
+      "skill": "parts-polynomial-arcsin-coefficient",
+      "source": "由分部积分确定 x arcsin(bx) 的原函数项系数。",
+      "boundary": "b≠0，定义域 |bx|<1。"
+    },
+    {
+      "id": "M05",
+      "skill": "parts-cyclic-exponential-cosine-coefficient",
+      "source": "由循环分部积分确定指数余弦原函数项系数。",
+      "boundary": "b、c 不同时为 0。"
+    },
+    {
+      "id": "M06",
+      "skill": "parts-reduction-sine-coefficient",
+      "source": "由两次分部积分建立正弦矩降阶关系。",
+      "boundary": "a≠0，n≥2。"
+    }
+  ],
+  "variants": [
+    {
+      "id": "4.3:M01:V01",
+      "parentId": "M01",
+      "slot": 1,
+      "params": {
+        "a": 2,
+        "b": 1,
+        "n": 1
+      },
+      "skill": "parts-polynomial-exponential-coefficient",
+      "type": "number",
+      "stem": "求不定积分 ∫ (2)x^1e^((1)x) dx 的一个原函数中 x^1e^((1)x) 项的系数。",
+      "options": [],
+      "answer": "2",
+      "hints": [
+        "取 u=a xⁿ，dv=e^(bx)dx，则 v=e^(bx)/b。",
+        "分部积分后，含 xⁿe^(bx) 的项系数为 a/b。"
+      ],
+      "solution": [
+        "∫a xⁿe^(bx)dx=(a/b)xⁿe^(bx)−(an/b)∫x^(n−1)e^(bx)dx。",
+        "所求系数为 a/b=2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "3",
+          "why": "分部积分取 dv 时漏掉 1/b。"
+        },
+        {
+          "wrong": "3",
+          "why": "把除以 b 误写成乘以 b。"
+        }
+      ],
+      "pet": "分部积分的首项系数，由 dv 的原函数决定。",
+      "check": "独立验算：对首项求导后，xⁿe^(bx) 项系数还原为 a，故原系数为 a/b。"
+    },
+    {
+      "id": "4.3:M01:V02",
+      "parentId": "M01",
+      "slot": 2,
+      "params": {
+        "a": -1,
+        "b": 2,
+        "n": 2
+      },
+      "skill": "parts-polynomial-exponential-coefficient",
+      "type": "number",
+      "stem": "求不定积分 ∫ (-1)x^2e^((2)x) dx 的一个原函数中 x^2e^((2)x) 项的系数。",
+      "options": [],
+      "answer": "-1/2",
+      "hints": [
+        "取 u=a xⁿ，dv=e^(bx)dx，则 v=e^(bx)/b。",
+        "分部积分后，含 xⁿe^(bx) 的项系数为 a/b。"
+      ],
+      "solution": [
+        "∫a xⁿe^(bx)dx=(a/b)xⁿe^(bx)−(an/b)∫x^(n−1)e^(bx)dx。",
+        "所求系数为 a/b=-1/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-1",
+          "why": "分部积分取 dv 时漏掉 1/b。"
+        },
+        {
+          "wrong": "-2",
+          "why": "把除以 b 误写成乘以 b。"
+        }
+      ],
+      "pet": "分部积分的首项系数，由 dv 的原函数决定。",
+      "check": "独立验算：对首项求导后，xⁿe^(bx) 项系数还原为 a，故原系数为 a/b。"
+    },
+    {
+      "id": "4.3:M01:V03",
+      "parentId": "M01",
+      "slot": 3,
+      "params": {
+        "a": 3,
+        "b": -1,
+        "n": 3
+      },
+      "skill": "parts-polynomial-exponential-coefficient",
+      "type": "number",
+      "stem": "求不定积分 ∫ (3)x^3e^((-1)x) dx 的一个原函数中 x^3e^((-1)x) 项的系数。",
+      "options": [],
+      "answer": "-3",
+      "hints": [
+        "取 u=a xⁿ，dv=e^(bx)dx，则 v=e^(bx)/b。",
+        "分部积分后，含 xⁿe^(bx) 的项系数为 a/b。"
+      ],
+      "solution": [
+        "∫a xⁿe^(bx)dx=(a/b)xⁿe^(bx)−(an/b)∫x^(n−1)e^(bx)dx。",
+        "所求系数为 a/b=-3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "3",
+          "why": "分部积分取 dv 时漏掉 1/b。"
+        },
+        {
+          "wrong": "-2",
+          "why": "把除以 b 误写成乘以 b。"
+        }
+      ],
+      "pet": "分部积分的首项系数，由 dv 的原函数决定。",
+      "check": "独立验算：对首项求导后，xⁿe^(bx) 项系数还原为 a，故原系数为 a/b。"
+    },
+    {
+      "id": "4.3:M01:V04",
+      "parentId": "M01",
+      "slot": 4,
+      "params": {
+        "a": "1/2",
+        "b": 4,
+        "n": 2
+      },
+      "skill": "parts-polynomial-exponential-coefficient",
+      "type": "number",
+      "stem": "求不定积分 ∫ (1/2)x^2e^((4)x) dx 的一个原函数中 x^2e^((4)x) 项的系数。",
+      "options": [],
+      "answer": "1/8",
+      "hints": [
+        "取 u=a xⁿ，dv=e^(bx)dx，则 v=e^(bx)/b。",
+        "分部积分后，含 xⁿe^(bx) 的项系数为 a/b。"
+      ],
+      "solution": [
+        "∫a xⁿe^(bx)dx=(a/b)xⁿe^(bx)−(an/b)∫x^(n−1)e^(bx)dx。",
+        "所求系数为 a/b=1/8。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/2",
+          "why": "分部积分取 dv 时漏掉 1/b。"
+        },
+        {
+          "wrong": "2",
+          "why": "把除以 b 误写成乘以 b。"
+        }
+      ],
+      "pet": "分部积分的首项系数，由 dv 的原函数决定。",
+      "check": "独立验算：对首项求导后，xⁿe^(bx) 项系数还原为 a，故原系数为 a/b。"
+    },
+    {
+      "id": "4.3:M01:V05",
+      "parentId": "M01",
+      "slot": 5,
+      "params": {
+        "a": -2,
+        "b": "1/2",
+        "n": 4
+      },
+      "skill": "parts-polynomial-exponential-coefficient",
+      "type": "number",
+      "stem": "求不定积分 ∫ (-2)x^4e^((1/2)x) dx 的一个原函数中 x^4e^((1/2)x) 项的系数。",
+      "options": [],
+      "answer": "-4",
+      "hints": [
+        "取 u=a xⁿ，dv=e^(bx)dx，则 v=e^(bx)/b。",
+        "分部积分后，含 xⁿe^(bx) 的项系数为 a/b。"
+      ],
+      "solution": [
+        "∫a xⁿe^(bx)dx=(a/b)xⁿe^(bx)−(an/b)∫x^(n−1)e^(bx)dx。",
+        "所求系数为 a/b=-4。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-2",
+          "why": "分部积分取 dv 时漏掉 1/b。"
+        },
+        {
+          "wrong": "-1",
+          "why": "把除以 b 误写成乘以 b。"
+        }
+      ],
+      "pet": "分部积分的首项系数，由 dv 的原函数决定。",
+      "check": "独立验算：对首项求导后，xⁿe^(bx) 项系数还原为 a，故原系数为 a/b。"
+    },
+    {
+      "id": "4.3:M01:V06",
+      "parentId": "M01",
+      "slot": 6,
+      "params": {
+        "a": 4,
+        "b": 2,
+        "n": 1
+      },
+      "skill": "parts-polynomial-exponential-coefficient",
+      "type": "number",
+      "stem": "求不定积分 ∫ (4)x^1e^((2)x) dx 的一个原函数中 x^1e^((2)x) 项的系数。",
+      "options": [],
+      "answer": "2",
+      "hints": [
+        "取 u=a xⁿ，dv=e^(bx)dx，则 v=e^(bx)/b。",
+        "分部积分后，含 xⁿe^(bx) 的项系数为 a/b。"
+      ],
+      "solution": [
+        "∫a xⁿe^(bx)dx=(a/b)xⁿe^(bx)−(an/b)∫x^(n−1)e^(bx)dx。",
+        "所求系数为 a/b=2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "4",
+          "why": "分部积分取 dv 时漏掉 1/b。"
+        },
+        {
+          "wrong": "8",
+          "why": "把除以 b 误写成乘以 b。"
+        }
+      ],
+      "pet": "分部积分的首项系数，由 dv 的原函数决定。",
+      "check": "独立验算：对首项求导后，xⁿe^(bx) 项系数还原为 a，故原系数为 a/b。"
+    },
+    {
+      "id": "4.3:M02:V01",
+      "parentId": "M02",
+      "slot": 1,
+      "params": {
+        "a": 2
+      },
+      "skill": "parts-polynomial-log-squared-coefficient",
+      "type": "number",
+      "stem": "在 x>0 上，∫ (2)x(ln x)² dx=x²(A(ln x)²+B ln x+D)+C，求 A。",
+      "options": [],
+      "answer": "1",
+      "hints": [
+        "取 u=a(ln x)²，dv=x dx，则 v=x²/2。",
+        "首项为 (a/2)x²(ln x)²。"
+      ],
+      "solution": [
+        "分部积分首项为 (a/2)x²(ln x)²。",
+        "因此 A=a/2=1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "2",
+          "why": "取 dv=x dx 时漏掉 v=x²/2 中的 1/2。"
+        },
+        {
+          "wrong": "4",
+          "why": "把 a/2 误写成 2a。"
+        }
+      ],
+      "pet": "对数幂次不变时，先把多项式部分放进 dv。",
+      "check": "独立验算：首项系数为 a/2，且求导后最高次对数项还原为 a x(ln x)²。"
+    },
+    {
+      "id": "4.3:M02:V02",
+      "parentId": "M02",
+      "slot": 2,
+      "params": {
+        "a": -1
+      },
+      "skill": "parts-polynomial-log-squared-coefficient",
+      "type": "number",
+      "stem": "在 x>0 上，∫ (-1)x(ln x)² dx=x²(A(ln x)²+B ln x+D)+C，求 A。",
+      "options": [],
+      "answer": "-1/2",
+      "hints": [
+        "取 u=a(ln x)²，dv=x dx，则 v=x²/2。",
+        "首项为 (a/2)x²(ln x)²。"
+      ],
+      "solution": [
+        "分部积分首项为 (a/2)x²(ln x)²。",
+        "因此 A=a/2=-1/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-1",
+          "why": "取 dv=x dx 时漏掉 v=x²/2 中的 1/2。"
+        },
+        {
+          "wrong": "-2",
+          "why": "把 a/2 误写成 2a。"
+        }
+      ],
+      "pet": "对数幂次不变时，先把多项式部分放进 dv。",
+      "check": "独立验算：首项系数为 a/2，且求导后最高次对数项还原为 a x(ln x)²。"
+    },
+    {
+      "id": "4.3:M02:V03",
+      "parentId": "M02",
+      "slot": 3,
+      "params": {
+        "a": 3
+      },
+      "skill": "parts-polynomial-log-squared-coefficient",
+      "type": "number",
+      "stem": "在 x>0 上，∫ (3)x(ln x)² dx=x²(A(ln x)²+B ln x+D)+C，求 A。",
+      "options": [],
+      "answer": "3/2",
+      "hints": [
+        "取 u=a(ln x)²，dv=x dx，则 v=x²/2。",
+        "首项为 (a/2)x²(ln x)²。"
+      ],
+      "solution": [
+        "分部积分首项为 (a/2)x²(ln x)²。",
+        "因此 A=a/2=3/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "3",
+          "why": "取 dv=x dx 时漏掉 v=x²/2 中的 1/2。"
+        },
+        {
+          "wrong": "6",
+          "why": "把 a/2 误写成 2a。"
+        }
+      ],
+      "pet": "对数幂次不变时，先把多项式部分放进 dv。",
+      "check": "独立验算：首项系数为 a/2，且求导后最高次对数项还原为 a x(ln x)²。"
+    },
+    {
+      "id": "4.3:M02:V04",
+      "parentId": "M02",
+      "slot": 4,
+      "params": {
+        "a": "1/2"
+      },
+      "skill": "parts-polynomial-log-squared-coefficient",
+      "type": "number",
+      "stem": "在 x>0 上，∫ (1/2)x(ln x)² dx=x²(A(ln x)²+B ln x+D)+C，求 A。",
+      "options": [],
+      "answer": "1/4",
+      "hints": [
+        "取 u=a(ln x)²，dv=x dx，则 v=x²/2。",
+        "首项为 (a/2)x²(ln x)²。"
+      ],
+      "solution": [
+        "分部积分首项为 (a/2)x²(ln x)²。",
+        "因此 A=a/2=1/4。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/2",
+          "why": "取 dv=x dx 时漏掉 v=x²/2 中的 1/2。"
+        },
+        {
+          "wrong": "1",
+          "why": "把 a/2 误写成 2a。"
+        }
+      ],
+      "pet": "对数幂次不变时，先把多项式部分放进 dv。",
+      "check": "独立验算：首项系数为 a/2，且求导后最高次对数项还原为 a x(ln x)²。"
+    },
+    {
+      "id": "4.3:M02:V05",
+      "parentId": "M02",
+      "slot": 5,
+      "params": {
+        "a": -2
+      },
+      "skill": "parts-polynomial-log-squared-coefficient",
+      "type": "number",
+      "stem": "在 x>0 上，∫ (-2)x(ln x)² dx=x²(A(ln x)²+B ln x+D)+C，求 A。",
+      "options": [],
+      "answer": "-1",
+      "hints": [
+        "取 u=a(ln x)²，dv=x dx，则 v=x²/2。",
+        "首项为 (a/2)x²(ln x)²。"
+      ],
+      "solution": [
+        "分部积分首项为 (a/2)x²(ln x)²。",
+        "因此 A=a/2=-1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-2",
+          "why": "取 dv=x dx 时漏掉 v=x²/2 中的 1/2。"
+        },
+        {
+          "wrong": "-4",
+          "why": "把 a/2 误写成 2a。"
+        }
+      ],
+      "pet": "对数幂次不变时，先把多项式部分放进 dv。",
+      "check": "独立验算：首项系数为 a/2，且求导后最高次对数项还原为 a x(ln x)²。"
+    },
+    {
+      "id": "4.3:M02:V06",
+      "parentId": "M02",
+      "slot": 6,
+      "params": {
+        "a": "3/2"
+      },
+      "skill": "parts-polynomial-log-squared-coefficient",
+      "type": "number",
+      "stem": "在 x>0 上，∫ (3/2)x(ln x)² dx=x²(A(ln x)²+B ln x+D)+C，求 A。",
+      "options": [],
+      "answer": "3/4",
+      "hints": [
+        "取 u=a(ln x)²，dv=x dx，则 v=x²/2。",
+        "首项为 (a/2)x²(ln x)²。"
+      ],
+      "solution": [
+        "分部积分首项为 (a/2)x²(ln x)²。",
+        "因此 A=a/2=3/4。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "3/2",
+          "why": "取 dv=x dx 时漏掉 v=x²/2 中的 1/2。"
+        },
+        {
+          "wrong": "3",
+          "why": "把 a/2 误写成 2a。"
+        }
+      ],
+      "pet": "对数幂次不变时，先把多项式部分放进 dv。",
+      "check": "独立验算：首项系数为 a/2，且求导后最高次对数项还原为 a x(ln x)²。"
+    },
+    {
+      "id": "4.3:M03:V01",
+      "parentId": "M03",
+      "slot": 1,
+      "params": {
+        "a": 2,
+        "b": 1
+      },
+      "skill": "parts-polynomial-arctan-coefficient",
+      "type": "number",
+      "stem": "∫ (2)x arctan((1)x) dx=A x² arctan((1)x)+B ln(1+(1)x²)+C，求 A。",
+      "options": [],
+      "answer": "1",
+      "hints": [
+        "取 u=a arctan(bx)，dv=x dx。",
+        "首项为 a/(2b)·x²arctan(bx)。"
+      ],
+      "solution": [
+        "分部积分首项为 (a/(2b))x²arctan(bx)。",
+        "所以 A=a/(2b)=1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "2",
+          "why": "漏掉 dv=x dx 对应的系数 1/2。"
+        },
+        {
+          "wrong": "2",
+          "why": "把 1/b 误写成 b，且遗漏 1/2。"
+        }
+      ],
+      "pet": "反三角留在 u，多项式放进 dv，首项最好算。",
+      "check": "独立验算：对 A x²arctan(bx) 求导，含 arctan 的项为 2A x arctan(bx)，故 A=a/(2b)。"
+    },
+    {
+      "id": "4.3:M03:V02",
+      "parentId": "M03",
+      "slot": 2,
+      "params": {
+        "a": -1,
+        "b": 2
+      },
+      "skill": "parts-polynomial-arctan-coefficient",
+      "type": "number",
+      "stem": "∫ (-1)x arctan((2)x) dx=A x² arctan((2)x)+B ln(1+(4)x²)+C，求 A。",
+      "options": [],
+      "answer": "-1/4",
+      "hints": [
+        "取 u=a arctan(bx)，dv=x dx。",
+        "首项为 a/(2b)·x²arctan(bx)。"
+      ],
+      "solution": [
+        "分部积分首项为 (a/(2b))x²arctan(bx)。",
+        "所以 A=a/(2b)=-1/4。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-1/2",
+          "why": "漏掉 dv=x dx 对应的系数 1/2。"
+        },
+        {
+          "wrong": "-2",
+          "why": "把 1/b 误写成 b，且遗漏 1/2。"
+        }
+      ],
+      "pet": "反三角留在 u，多项式放进 dv，首项最好算。",
+      "check": "独立验算：对 A x²arctan(bx) 求导，含 arctan 的项为 2A x arctan(bx)，故 A=a/(2b)。"
+    },
+    {
+      "id": "4.3:M03:V03",
+      "parentId": "M03",
+      "slot": 3,
+      "params": {
+        "a": 3,
+        "b": -1
+      },
+      "skill": "parts-polynomial-arctan-coefficient",
+      "type": "number",
+      "stem": "∫ (3)x arctan((-1)x) dx=A x² arctan((-1)x)+B ln(1+(1)x²)+C，求 A。",
+      "options": [],
+      "answer": "-3/2",
+      "hints": [
+        "取 u=a arctan(bx)，dv=x dx。",
+        "首项为 a/(2b)·x²arctan(bx)。"
+      ],
+      "solution": [
+        "分部积分首项为 (a/(2b))x²arctan(bx)。",
+        "所以 A=a/(2b)=-3/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-3",
+          "why": "漏掉 dv=x dx 对应的系数 1/2。"
+        },
+        {
+          "wrong": "-3",
+          "why": "把 1/b 误写成 b，且遗漏 1/2。"
+        }
+      ],
+      "pet": "反三角留在 u，多项式放进 dv，首项最好算。",
+      "check": "独立验算：对 A x²arctan(bx) 求导，含 arctan 的项为 2A x arctan(bx)，故 A=a/(2b)。"
+    },
+    {
+      "id": "4.3:M03:V04",
+      "parentId": "M03",
+      "slot": 4,
+      "params": {
+        "a": "1/2",
+        "b": 4
+      },
+      "skill": "parts-polynomial-arctan-coefficient",
+      "type": "number",
+      "stem": "∫ (1/2)x arctan((4)x) dx=A x² arctan((4)x)+B ln(1+(16)x²)+C，求 A。",
+      "options": [],
+      "answer": "1/16",
+      "hints": [
+        "取 u=a arctan(bx)，dv=x dx。",
+        "首项为 a/(2b)·x²arctan(bx)。"
+      ],
+      "solution": [
+        "分部积分首项为 (a/(2b))x²arctan(bx)。",
+        "所以 A=a/(2b)=1/16。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/8",
+          "why": "漏掉 dv=x dx 对应的系数 1/2。"
+        },
+        {
+          "wrong": "2",
+          "why": "把 1/b 误写成 b，且遗漏 1/2。"
+        }
+      ],
+      "pet": "反三角留在 u，多项式放进 dv，首项最好算。",
+      "check": "独立验算：对 A x²arctan(bx) 求导，含 arctan 的项为 2A x arctan(bx)，故 A=a/(2b)。"
+    },
+    {
+      "id": "4.3:M03:V05",
+      "parentId": "M03",
+      "slot": 5,
+      "params": {
+        "a": -2,
+        "b": "1/2"
+      },
+      "skill": "parts-polynomial-arctan-coefficient",
+      "type": "number",
+      "stem": "∫ (-2)x arctan((1/2)x) dx=A x² arctan((1/2)x)+B ln(1+(1/4)x²)+C，求 A。",
+      "options": [],
+      "answer": "-2",
+      "hints": [
+        "取 u=a arctan(bx)，dv=x dx。",
+        "首项为 a/(2b)·x²arctan(bx)。"
+      ],
+      "solution": [
+        "分部积分首项为 (a/(2b))x²arctan(bx)。",
+        "所以 A=a/(2b)=-2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-4",
+          "why": "漏掉 dv=x dx 对应的系数 1/2。"
+        },
+        {
+          "wrong": "-1",
+          "why": "把 1/b 误写成 b，且遗漏 1/2。"
+        }
+      ],
+      "pet": "反三角留在 u，多项式放进 dv，首项最好算。",
+      "check": "独立验算：对 A x²arctan(bx) 求导，含 arctan 的项为 2A x arctan(bx)，故 A=a/(2b)。"
+    },
+    {
+      "id": "4.3:M03:V06",
+      "parentId": "M03",
+      "slot": 6,
+      "params": {
+        "a": 4,
+        "b": 2
+      },
+      "skill": "parts-polynomial-arctan-coefficient",
+      "type": "number",
+      "stem": "∫ (4)x arctan((2)x) dx=A x² arctan((2)x)+B ln(1+(4)x²)+C，求 A。",
+      "options": [],
+      "answer": "1",
+      "hints": [
+        "取 u=a arctan(bx)，dv=x dx。",
+        "首项为 a/(2b)·x²arctan(bx)。"
+      ],
+      "solution": [
+        "分部积分首项为 (a/(2b))x²arctan(bx)。",
+        "所以 A=a/(2b)=1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "2",
+          "why": "漏掉 dv=x dx 对应的系数 1/2。"
+        },
+        {
+          "wrong": "8",
+          "why": "把 1/b 误写成 b，且遗漏 1/2。"
+        }
+      ],
+      "pet": "反三角留在 u，多项式放进 dv，首项最好算。",
+      "check": "独立验算：对 A x²arctan(bx) 求导，含 arctan 的项为 2A x arctan(bx)，故 A=a/(2b)。"
+    },
+    {
+      "id": "4.3:M04:V01",
+      "parentId": "M04",
+      "slot": 1,
+      "params": {
+        "a": 2,
+        "b": 1
+      },
+      "skill": "parts-polynomial-arcsin-coefficient",
+      "type": "number",
+      "stem": "在 |(1)x|<1 上，∫ (2)x arcsin((1)x) dx=A x² arcsin((1)x)+B√(1−(1)x²)+C，求 A。",
+      "options": [],
+      "answer": "1",
+      "hints": [
+        "取 u=a arcsin(bx)，dv=x dx。",
+        "首项为 a/(2b)·x²arcsin(bx)。"
+      ],
+      "solution": [
+        "分部积分首项为 (a/(2b))x²arcsin(bx)。",
+        "所以 A=a/(2b)=1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "2",
+          "why": "漏掉多项式积分产生的系数 1/2。"
+        },
+        {
+          "wrong": "2",
+          "why": "把 1/b 误写成 b。"
+        }
+      ],
+      "pet": "反三角与多项式搭配时，先写首项就能锁定系数。",
+      "check": "独立验算：对 A x²arcsin(bx) 求导，含 arcsin 的项为 2A x arcsin(bx)，故 A=a/(2b)。"
+    },
+    {
+      "id": "4.3:M04:V02",
+      "parentId": "M04",
+      "slot": 2,
+      "params": {
+        "a": -1,
+        "b": 2
+      },
+      "skill": "parts-polynomial-arcsin-coefficient",
+      "type": "number",
+      "stem": "在 |(2)x|<1 上，∫ (-1)x arcsin((2)x) dx=A x² arcsin((2)x)+B√(1−(4)x²)+C，求 A。",
+      "options": [],
+      "answer": "-1/4",
+      "hints": [
+        "取 u=a arcsin(bx)，dv=x dx。",
+        "首项为 a/(2b)·x²arcsin(bx)。"
+      ],
+      "solution": [
+        "分部积分首项为 (a/(2b))x²arcsin(bx)。",
+        "所以 A=a/(2b)=-1/4。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-1/2",
+          "why": "漏掉多项式积分产生的系数 1/2。"
+        },
+        {
+          "wrong": "-2",
+          "why": "把 1/b 误写成 b。"
+        }
+      ],
+      "pet": "反三角与多项式搭配时，先写首项就能锁定系数。",
+      "check": "独立验算：对 A x²arcsin(bx) 求导，含 arcsin 的项为 2A x arcsin(bx)，故 A=a/(2b)。"
+    },
+    {
+      "id": "4.3:M04:V03",
+      "parentId": "M04",
+      "slot": 3,
+      "params": {
+        "a": 3,
+        "b": -1
+      },
+      "skill": "parts-polynomial-arcsin-coefficient",
+      "type": "number",
+      "stem": "在 |(-1)x|<1 上，∫ (3)x arcsin((-1)x) dx=A x² arcsin((-1)x)+B√(1−(1)x²)+C，求 A。",
+      "options": [],
+      "answer": "-3/2",
+      "hints": [
+        "取 u=a arcsin(bx)，dv=x dx。",
+        "首项为 a/(2b)·x²arcsin(bx)。"
+      ],
+      "solution": [
+        "分部积分首项为 (a/(2b))x²arcsin(bx)。",
+        "所以 A=a/(2b)=-3/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-3",
+          "why": "漏掉多项式积分产生的系数 1/2。"
+        },
+        {
+          "wrong": "-3",
+          "why": "把 1/b 误写成 b。"
+        }
+      ],
+      "pet": "反三角与多项式搭配时，先写首项就能锁定系数。",
+      "check": "独立验算：对 A x²arcsin(bx) 求导，含 arcsin 的项为 2A x arcsin(bx)，故 A=a/(2b)。"
+    },
+    {
+      "id": "4.3:M04:V04",
+      "parentId": "M04",
+      "slot": 4,
+      "params": {
+        "a": "1/2",
+        "b": 4
+      },
+      "skill": "parts-polynomial-arcsin-coefficient",
+      "type": "number",
+      "stem": "在 |(4)x|<1 上，∫ (1/2)x arcsin((4)x) dx=A x² arcsin((4)x)+B√(1−(16)x²)+C，求 A。",
+      "options": [],
+      "answer": "1/16",
+      "hints": [
+        "取 u=a arcsin(bx)，dv=x dx。",
+        "首项为 a/(2b)·x²arcsin(bx)。"
+      ],
+      "solution": [
+        "分部积分首项为 (a/(2b))x²arcsin(bx)。",
+        "所以 A=a/(2b)=1/16。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/8",
+          "why": "漏掉多项式积分产生的系数 1/2。"
+        },
+        {
+          "wrong": "2",
+          "why": "把 1/b 误写成 b。"
+        }
+      ],
+      "pet": "反三角与多项式搭配时，先写首项就能锁定系数。",
+      "check": "独立验算：对 A x²arcsin(bx) 求导，含 arcsin 的项为 2A x arcsin(bx)，故 A=a/(2b)。"
+    },
+    {
+      "id": "4.3:M04:V05",
+      "parentId": "M04",
+      "slot": 5,
+      "params": {
+        "a": -2,
+        "b": "1/2"
+      },
+      "skill": "parts-polynomial-arcsin-coefficient",
+      "type": "number",
+      "stem": "在 |(1/2)x|<1 上，∫ (-2)x arcsin((1/2)x) dx=A x² arcsin((1/2)x)+B√(1−(1/4)x²)+C，求 A。",
+      "options": [],
+      "answer": "-2",
+      "hints": [
+        "取 u=a arcsin(bx)，dv=x dx。",
+        "首项为 a/(2b)·x²arcsin(bx)。"
+      ],
+      "solution": [
+        "分部积分首项为 (a/(2b))x²arcsin(bx)。",
+        "所以 A=a/(2b)=-2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-4",
+          "why": "漏掉多项式积分产生的系数 1/2。"
+        },
+        {
+          "wrong": "-1",
+          "why": "把 1/b 误写成 b。"
+        }
+      ],
+      "pet": "反三角与多项式搭配时，先写首项就能锁定系数。",
+      "check": "独立验算：对 A x²arcsin(bx) 求导，含 arcsin 的项为 2A x arcsin(bx)，故 A=a/(2b)。"
+    },
+    {
+      "id": "4.3:M04:V06",
+      "parentId": "M04",
+      "slot": 6,
+      "params": {
+        "a": 4,
+        "b": 2
+      },
+      "skill": "parts-polynomial-arcsin-coefficient",
+      "type": "number",
+      "stem": "在 |(2)x|<1 上，∫ (4)x arcsin((2)x) dx=A x² arcsin((2)x)+B√(1−(4)x²)+C，求 A。",
+      "options": [],
+      "answer": "1",
+      "hints": [
+        "取 u=a arcsin(bx)，dv=x dx。",
+        "首项为 a/(2b)·x²arcsin(bx)。"
+      ],
+      "solution": [
+        "分部积分首项为 (a/(2b))x²arcsin(bx)。",
+        "所以 A=a/(2b)=1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "2",
+          "why": "漏掉多项式积分产生的系数 1/2。"
+        },
+        {
+          "wrong": "8",
+          "why": "把 1/b 误写成 b。"
+        }
+      ],
+      "pet": "反三角与多项式搭配时，先写首项就能锁定系数。",
+      "check": "独立验算：对 A x²arcsin(bx) 求导，含 arcsin 的项为 2A x arcsin(bx)，故 A=a/(2b)。"
+    },
+    {
+      "id": "4.3:M05:V01",
+      "parentId": "M05",
+      "slot": 1,
+      "params": {
+        "a": 2,
+        "b": 1,
+        "c": 1
+      },
+      "skill": "parts-cyclic-exponential-cosine-coefficient",
+      "type": "number",
+      "stem": "∫ (2)e^((1)x)cos((1)x) dx=e^((1)x)[A cos((1)x)+B sin((1)x)]+C，求 A。",
+      "options": [],
+      "answer": "1",
+      "hints": [
+        "两次分部积分后把同一积分移项。",
+        "余弦项的系数为 ab/(b²+c²)。"
+      ],
+      "solution": [
+        "设 I 为原积分，循环分部得 (b²+c²)I=a e^(bx)(b cos cx+c sin cx)。",
+        "因此 A=ab/(b²+c²)=1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "2",
+          "why": "分子漏掉指数系数 b。"
+        },
+        {
+          "wrong": "2",
+          "why": "把余弦项系数与正弦项系数混淆。"
+        }
+      ],
+      "pet": "循环积分移项时，余弦与正弦系数要分别配对。",
+      "check": "独立验算：对 e^(bx)(A cos cx+B sin cx) 求导并比较余弦项，可得 A(b²+c²)=ab。"
+    },
+    {
+      "id": "4.3:M05:V02",
+      "parentId": "M05",
+      "slot": 2,
+      "params": {
+        "a": -1,
+        "b": 2,
+        "c": 1
+      },
+      "skill": "parts-cyclic-exponential-cosine-coefficient",
+      "type": "number",
+      "stem": "∫ (-1)e^((2)x)cos((1)x) dx=e^((2)x)[A cos((1)x)+B sin((1)x)]+C，求 A。",
+      "options": [],
+      "answer": "-2/5",
+      "hints": [
+        "两次分部积分后把同一积分移项。",
+        "余弦项的系数为 ab/(b²+c²)。"
+      ],
+      "solution": [
+        "设 I 为原积分，循环分部得 (b²+c²)I=a e^(bx)(b cos cx+c sin cx)。",
+        "因此 A=ab/(b²+c²)=-2/5。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-1/5",
+          "why": "分子漏掉指数系数 b。"
+        },
+        {
+          "wrong": "-1/5",
+          "why": "把余弦项系数与正弦项系数混淆。"
+        }
+      ],
+      "pet": "循环积分移项时，余弦与正弦系数要分别配对。",
+      "check": "独立验算：对 e^(bx)(A cos cx+B sin cx) 求导并比较余弦项，可得 A(b²+c²)=ab。"
+    },
+    {
+      "id": "4.3:M05:V03",
+      "parentId": "M05",
+      "slot": 3,
+      "params": {
+        "a": 3,
+        "b": -1,
+        "c": 2
+      },
+      "skill": "parts-cyclic-exponential-cosine-coefficient",
+      "type": "number",
+      "stem": "∫ (3)e^((-1)x)cos((2)x) dx=e^((-1)x)[A cos((2)x)+B sin((2)x)]+C，求 A。",
+      "options": [],
+      "answer": "-3/5",
+      "hints": [
+        "两次分部积分后把同一积分移项。",
+        "余弦项的系数为 ab/(b²+c²)。"
+      ],
+      "solution": [
+        "设 I 为原积分，循环分部得 (b²+c²)I=a e^(bx)(b cos cx+c sin cx)。",
+        "因此 A=ab/(b²+c²)=-3/5。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "3/5",
+          "why": "分子漏掉指数系数 b。"
+        },
+        {
+          "wrong": "6/5",
+          "why": "把余弦项系数与正弦项系数混淆。"
+        }
+      ],
+      "pet": "循环积分移项时，余弦与正弦系数要分别配对。",
+      "check": "独立验算：对 e^(bx)(A cos cx+B sin cx) 求导并比较余弦项，可得 A(b²+c²)=ab。"
+    },
+    {
+      "id": "4.3:M05:V04",
+      "parentId": "M05",
+      "slot": 4,
+      "params": {
+        "a": "1/2",
+        "b": 4,
+        "c": "1/2"
+      },
+      "skill": "parts-cyclic-exponential-cosine-coefficient",
+      "type": "number",
+      "stem": "∫ (1/2)e^((4)x)cos((1/2)x) dx=e^((4)x)[A cos((1/2)x)+B sin((1/2)x)]+C，求 A。",
+      "options": [],
+      "answer": "8/65",
+      "hints": [
+        "两次分部积分后把同一积分移项。",
+        "余弦项的系数为 ab/(b²+c²)。"
+      ],
+      "solution": [
+        "设 I 为原积分，循环分部得 (b²+c²)I=a e^(bx)(b cos cx+c sin cx)。",
+        "因此 A=ab/(b²+c²)=8/65。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "2/65",
+          "why": "分子漏掉指数系数 b。"
+        },
+        {
+          "wrong": "1/65",
+          "why": "把余弦项系数与正弦项系数混淆。"
+        }
+      ],
+      "pet": "循环积分移项时，余弦与正弦系数要分别配对。",
+      "check": "独立验算：对 e^(bx)(A cos cx+B sin cx) 求导并比较余弦项，可得 A(b²+c²)=ab。"
+    },
+    {
+      "id": "4.3:M05:V05",
+      "parentId": "M05",
+      "slot": 5,
+      "params": {
+        "a": -2,
+        "b": "1/2",
+        "c": 3
+      },
+      "skill": "parts-cyclic-exponential-cosine-coefficient",
+      "type": "number",
+      "stem": "∫ (-2)e^((1/2)x)cos((3)x) dx=e^((1/2)x)[A cos((3)x)+B sin((3)x)]+C，求 A。",
+      "options": [],
+      "answer": "-4/37",
+      "hints": [
+        "两次分部积分后把同一积分移项。",
+        "余弦项的系数为 ab/(b²+c²)。"
+      ],
+      "solution": [
+        "设 I 为原积分，循环分部得 (b²+c²)I=a e^(bx)(b cos cx+c sin cx)。",
+        "因此 A=ab/(b²+c²)=-4/37。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-8/37",
+          "why": "分子漏掉指数系数 b。"
+        },
+        {
+          "wrong": "-24/37",
+          "why": "把余弦项系数与正弦项系数混淆。"
+        }
+      ],
+      "pet": "循环积分移项时，余弦与正弦系数要分别配对。",
+      "check": "独立验算：对 e^(bx)(A cos cx+B sin cx) 求导并比较余弦项，可得 A(b²+c²)=ab。"
+    },
+    {
+      "id": "4.3:M05:V06",
+      "parentId": "M05",
+      "slot": 6,
+      "params": {
+        "a": 4,
+        "b": 2,
+        "c": -1
+      },
+      "skill": "parts-cyclic-exponential-cosine-coefficient",
+      "type": "number",
+      "stem": "∫ (4)e^((2)x)cos((-1)x) dx=e^((2)x)[A cos((-1)x)+B sin((-1)x)]+C，求 A。",
+      "options": [],
+      "answer": "8/5",
+      "hints": [
+        "两次分部积分后把同一积分移项。",
+        "余弦项的系数为 ab/(b²+c²)。"
+      ],
+      "solution": [
+        "设 I 为原积分，循环分部得 (b²+c²)I=a e^(bx)(b cos cx+c sin cx)。",
+        "因此 A=ab/(b²+c²)=8/5。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "4/5",
+          "why": "分子漏掉指数系数 b。"
+        },
+        {
+          "wrong": "-4/5",
+          "why": "把余弦项系数与正弦项系数混淆。"
+        }
+      ],
+      "pet": "循环积分移项时，余弦与正弦系数要分别配对。",
+      "check": "独立验算：对 e^(bx)(A cos cx+B sin cx) 求导并比较余弦项，可得 A(b²+c²)=ab。"
+    },
+    {
+      "id": "4.3:M06:V01",
+      "parentId": "M06",
+      "slot": 1,
+      "params": {
+        "a": 1,
+        "n": 2
+      },
+      "skill": "parts-reduction-sine-coefficient",
+      "type": "number",
+      "stem": "设 I_n=∫x^2sin((1)x)dx。连续两次分部积分可得 I_n=边界项+K I_(n−2)，求 K。",
+      "options": [],
+      "answer": "-2",
+      "hints": [
+        "第一次取 u=xⁿ，dv=sin(ax)dx。",
+        "第二次对 ∫x^(n−1)cos(ax)dx 分部积分，注意负号。"
+      ],
+      "solution": [
+        "I_n=−xⁿcos(ax)/a+(n/a)∫x^(n−1)cos(ax)dx。",
+        "继续分部得 I_n=边界项−n(n−1)/a²·I_(n−2)，故 K=-2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "2",
+          "why": "第二次分部积分的负号丢失。"
+        },
+        {
+          "wrong": "-1",
+          "why": "把 n(n−1) 误写成 n，且分母次数错误。"
+        }
+      ],
+      "pet": "降阶时盯住第二次分部积分的负号与 n−1。",
+      "check": "独立验算：按两次分部积分公式，I_(n−2) 的系数为 −n(n−1)/a²。"
+    },
+    {
+      "id": "4.3:M06:V02",
+      "parentId": "M06",
+      "slot": 2,
+      "params": {
+        "a": 2,
+        "n": 3
+      },
+      "skill": "parts-reduction-sine-coefficient",
+      "type": "number",
+      "stem": "设 I_n=∫x^3sin((2)x)dx。连续两次分部积分可得 I_n=边界项+K I_(n−2)，求 K。",
+      "options": [],
+      "answer": "-3/2",
+      "hints": [
+        "第一次取 u=xⁿ，dv=sin(ax)dx。",
+        "第二次对 ∫x^(n−1)cos(ax)dx 分部积分，注意负号。"
+      ],
+      "solution": [
+        "I_n=−xⁿcos(ax)/a+(n/a)∫x^(n−1)cos(ax)dx。",
+        "继续分部得 I_n=边界项−n(n−1)/a²·I_(n−2)，故 K=-3/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "3/2",
+          "why": "第二次分部积分的负号丢失。"
+        },
+        {
+          "wrong": "-1/2",
+          "why": "把 n(n−1) 误写成 n，且分母次数错误。"
+        }
+      ],
+      "pet": "降阶时盯住第二次分部积分的负号与 n−1。",
+      "check": "独立验算：按两次分部积分公式，I_(n−2) 的系数为 −n(n−1)/a²。"
+    },
+    {
+      "id": "4.3:M06:V03",
+      "parentId": "M06",
+      "slot": 3,
+      "params": {
+        "a": -1,
+        "n": 4
+      },
+      "skill": "parts-reduction-sine-coefficient",
+      "type": "number",
+      "stem": "设 I_n=∫x^4sin((-1)x)dx。连续两次分部积分可得 I_n=边界项+K I_(n−2)，求 K。",
+      "options": [],
+      "answer": "-12",
+      "hints": [
+        "第一次取 u=xⁿ，dv=sin(ax)dx。",
+        "第二次对 ∫x^(n−1)cos(ax)dx 分部积分，注意负号。"
+      ],
+      "solution": [
+        "I_n=−xⁿcos(ax)/a+(n/a)∫x^(n−1)cos(ax)dx。",
+        "继续分部得 I_n=边界项−n(n−1)/a²·I_(n−2)，故 K=-12。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "12",
+          "why": "第二次分部积分的负号丢失。"
+        },
+        {
+          "wrong": "4",
+          "why": "把 n(n−1) 误写成 n，且分母次数错误。"
+        }
+      ],
+      "pet": "降阶时盯住第二次分部积分的负号与 n−1。",
+      "check": "独立验算：按两次分部积分公式，I_(n−2) 的系数为 −n(n−1)/a²。"
+    },
+    {
+      "id": "4.3:M06:V04",
+      "parentId": "M06",
+      "slot": 4,
+      "params": {
+        "a": "1/2",
+        "n": 5
+      },
+      "skill": "parts-reduction-sine-coefficient",
+      "type": "number",
+      "stem": "设 I_n=∫x^5sin((1/2)x)dx。连续两次分部积分可得 I_n=边界项+K I_(n−2)，求 K。",
+      "options": [],
+      "answer": "-80",
+      "hints": [
+        "第一次取 u=xⁿ，dv=sin(ax)dx。",
+        "第二次对 ∫x^(n−1)cos(ax)dx 分部积分，注意负号。"
+      ],
+      "solution": [
+        "I_n=−xⁿcos(ax)/a+(n/a)∫x^(n−1)cos(ax)dx。",
+        "继续分部得 I_n=边界项−n(n−1)/a²·I_(n−2)，故 K=-80。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "80",
+          "why": "第二次分部积分的负号丢失。"
+        },
+        {
+          "wrong": "-10",
+          "why": "把 n(n−1) 误写成 n，且分母次数错误。"
+        }
+      ],
+      "pet": "降阶时盯住第二次分部积分的负号与 n−1。",
+      "check": "独立验算：按两次分部积分公式，I_(n−2) 的系数为 −n(n−1)/a²。"
+    },
+    {
+      "id": "4.3:M06:V05",
+      "parentId": "M06",
+      "slot": 5,
+      "params": {
+        "a": -2,
+        "n": 2
+      },
+      "skill": "parts-reduction-sine-coefficient",
+      "type": "number",
+      "stem": "设 I_n=∫x^2sin((-2)x)dx。连续两次分部积分可得 I_n=边界项+K I_(n−2)，求 K。",
+      "options": [],
+      "answer": "-1/2",
+      "hints": [
+        "第一次取 u=xⁿ，dv=sin(ax)dx。",
+        "第二次对 ∫x^(n−1)cos(ax)dx 分部积分，注意负号。"
+      ],
+      "solution": [
+        "I_n=−xⁿcos(ax)/a+(n/a)∫x^(n−1)cos(ax)dx。",
+        "继续分部得 I_n=边界项−n(n−1)/a²·I_(n−2)，故 K=-1/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/2",
+          "why": "第二次分部积分的负号丢失。"
+        },
+        {
+          "wrong": "1",
+          "why": "把 n(n−1) 误写成 n，且分母次数错误。"
+        }
+      ],
+      "pet": "降阶时盯住第二次分部积分的负号与 n−1。",
+      "check": "独立验算：按两次分部积分公式，I_(n−2) 的系数为 −n(n−1)/a²。"
+    },
+    {
+      "id": "4.3:M06:V06",
+      "parentId": "M06",
+      "slot": 6,
+      "params": {
+        "a": "3/2",
+        "n": 6
+      },
+      "skill": "parts-reduction-sine-coefficient",
+      "type": "number",
+      "stem": "设 I_n=∫x^6sin((3/2)x)dx。连续两次分部积分可得 I_n=边界项+K I_(n−2)，求 K。",
+      "options": [],
+      "answer": "-40/3",
+      "hints": [
+        "第一次取 u=xⁿ，dv=sin(ax)dx。",
+        "第二次对 ∫x^(n−1)cos(ax)dx 分部积分，注意负号。"
+      ],
+      "solution": [
+        "I_n=−xⁿcos(ax)/a+(n/a)∫x^(n−1)cos(ax)dx。",
+        "继续分部得 I_n=边界项−n(n−1)/a²·I_(n−2)，故 K=-40/3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "40/3",
+          "why": "第二次分部积分的负号丢失。"
+        },
+        {
+          "wrong": "-4",
+          "why": "把 n(n−1) 误写成 n，且分母次数错误。"
+        }
+      ],
+      "pet": "降阶时盯住第二次分部积分的负号与 n−1。",
+      "check": "独立验算：按两次分部积分公式，I_(n−2) 的系数为 −n(n−1)/a²。"
+    }
+  ]
+}

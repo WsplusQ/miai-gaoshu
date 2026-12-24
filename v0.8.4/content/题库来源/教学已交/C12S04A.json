@@ -1,0 +1,414 @@
+{
+  "sectionId": "12.4",
+  "questions": [
+    {
+      "id": "N01",
+      "category": "概念辨析",
+      "level": "L1",
+      "skill": "taylor-maclaurin-coefficient",
+      "requires": [],
+      "type": "choice",
+      "stem": "函数f(x)在x=0处的麦克劳林级数∑a_n x^n中，系数a_n等于什么？",
+      "options": [
+        {
+          "text": "f^{(n)}(0)/n!",
+          "why": "对：由泰勒公式系数公式得出。"
+        },
+        {
+          "text": "f^{(n)}(0)",
+          "why": "错：漏除n!。"
+        },
+        {
+          "text": "f^{(n)}(0)·n!",
+          "why": "错：应除而不是乘。"
+        },
+        {
+          "text": "f(0)/n!",
+          "why": "错：不是各阶导数都等于f(0)。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "泰勒级数系数是f^{(n)}(0)/n!。",
+        "看e^x展开系数1/n!验证。"
+      ],
+      "solution": [
+        "麦克劳林级数系数a_n=f^{(n)}(0)/n!。",
+        "第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "不除n!",
+          "why": "会把x^n项系数放大。"
+        },
+        {
+          "wrong": "用f(0)",
+          "why": "需n阶导数在0值。"
+        }
+      ],
+      "pet": "a_n=f^{(n)}(0)/n!。",
+      "check": "独立验证：e^x各阶导数均为1，系数1/n!，第一项吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §12.4 泰勒级数（PDF p.277–284 / 书页270–277）",
+        "solutionRef": "教材麦克劳林系数公式",
+        "solutionMode": "依据教材公式独立辨析并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N02",
+      "category": "概念辨析",
+      "level": "L1",
+      "skill": "exp-maclaurin-formula",
+      "requires": [
+        "N01"
+      ],
+      "type": "choice",
+      "stem": "e^x的麦克劳林展开式是哪项？",
+      "options": [
+        {
+          "text": "∑_{n=0}∞ x^n/n!",
+          "why": "对：e^x各阶导数在0都为1，系数1/n!。"
+        },
+        {
+          "text": "∑_{n=0}∞ x^n",
+          "why": "错：那是1/(1−x)的展开。"
+        },
+        {
+          "text": "∑_{n=0}∞ (−1)^n x^n/n!",
+          "why": "错：那是e^{−x}。"
+        },
+        {
+          "text": "∑_{n=0}∞ x^{2n}/(2n)!",
+          "why": "错：那是cosh x的一部分，不是e^x全部。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "e^x导数还是e^x，在0值为1。",
+        "系数=1/n!。"
+      ],
+      "solution": [
+        "e^x=∑x^n/n!，n从0开始。",
+        "第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "交错",
+          "why": "e^{−x}才有(−1)^n。"
+        },
+        {
+          "wrong": "几何",
+          "why": "e^x系数含阶乘。"
+        }
+      ],
+      "pet": "e^x=∑x^n/n!。",
+      "check": "独立验证：a_0=1,a_1=1,a_2=1/2，第一项吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §12.4 常用麦克劳林级数（PDF p.277–284 / 书页270–277）",
+        "solutionRef": "教材e^x展开式",
+        "solutionMode": "依据教材公式独立辨析并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N03",
+      "category": "基础题",
+      "level": "L1",
+      "skill": "exp-negative-coefficient",
+      "requires": [
+        "N02"
+      ],
+      "type": "number",
+      "stem": "求e^{−x}的麦克劳林展开式中x³的系数。",
+      "options": [],
+      "answer": "-1/6",
+      "hints": [
+        "用e^t展开，令t=−x。",
+        "x³项为(−x)³/3!。"
+      ],
+      "solution": [
+        "e^{−x}=∑(−x)^n/n!。",
+        "x³系数=−1/6。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/6",
+          "why": "漏(−1)^3负号；系数−1/6。"
+        },
+        {
+          "wrong": "−1/3",
+          "why": "漏阶乘3!=6。"
+        }
+      ],
+      "pet": "(−1)^3/3!=−1/6。",
+      "check": "独立验证：−1/6，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §12.4 间接展开法（PDF p.277–284 / 书页270–277）",
+        "solutionRef": "教材e^x展开式",
+        "solutionMode": "依据教材公式独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N04",
+      "category": "基础题",
+      "level": "L1",
+      "skill": "sin-coefficient-fifth",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "求sin x的麦克劳林展开式中x^5的系数。",
+      "options": [],
+      "answer": "1/120",
+      "hints": [
+        "sin x=∑(−1)^n x^{2n+1}/(2n+1)!。",
+        "x^5对应2n+1=5，n=2。"
+      ],
+      "solution": [
+        "系数=(−1)^2/5!。",
+        "=1/120。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "−1/120",
+          "why": "x^5项符号为+；x^7才负。"
+        },
+        {
+          "wrong": "1/24",
+          "why": "把5!当4!；5!=120。"
+        }
+      ],
+      "pet": "x^5系数+1/5!=1/120。",
+      "check": "独立验证：sin x=x−x³/6+x^5/120−…，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §12.4 常用展开式（PDF p.277–284 / 书页270–277）",
+        "solutionRef": "教材sin x展开式",
+        "solutionMode": "依据教材公式独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N05",
+      "category": "基础题",
+      "level": "L1",
+      "skill": "cos-coefficient-fourth",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "求cos x的麦克劳林展开式中x^4的系数。",
+      "options": [],
+      "answer": "1/24",
+      "hints": [
+        "cos x=∑(−1)^n x^{2n}/(2n)!。",
+        "x^4对应n=2。"
+      ],
+      "solution": [
+        "系数=(−1)^2/4!。",
+        "=1/24。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "−1/24",
+          "why": "x^4项符号为正。"
+        },
+        {
+          "wrong": "1/12",
+          "why": "4!=24不是12。"
+        }
+      ],
+      "pet": "x^4系数1/4!=1/24。",
+      "check": "独立验证：cos x=1−x²/2+x^4/24−…，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §12.4 常用展开式（PDF p.277–284 / 书页270–277）",
+        "solutionRef": "教材cos x展开式",
+        "solutionMode": "依据教材公式独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N06",
+      "category": "基础题",
+      "level": "L1",
+      "skill": "ln-coefficient-third",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "求ln(1+x)的麦克劳林展开式中x³的系数。",
+      "options": [],
+      "answer": "1/3",
+      "hints": [
+        "ln(1+x)=∑_{n=1}∞ (−1)^{n−1}x^n/n。",
+        "n=3时符号为正。"
+      ],
+      "solution": [
+        "系数=(−1)^2/3。",
+        "=1/3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "−1/3",
+          "why": "x³项符号为正。"
+        },
+        {
+          "wrong": "1/2",
+          "why": "把n=3误当2；系数1/3。"
+        }
+      ],
+      "pet": "ln(1+x)=x−x²/2+x³/3−…，x³系数1/3。",
+      "check": "独立验证：系数+1/3，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §12.4 常用展开式（PDF p.277–284 / 书页270–277）",
+        "solutionRef": "教材ln(1+x)展开式",
+        "solutionMode": "依据教材公式独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N07",
+      "category": "基础题",
+      "level": "L1",
+      "skill": "geometric-one-minus-coefficient",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "求1/(1−x)的麦克劳林展开式中x^4的系数。",
+      "options": [],
+      "answer": "1",
+      "hints": [
+        "1/(1−x)=∑x^n。",
+        "所有系数都是1。"
+      ],
+      "solution": [
+        "1/(1−x)=∑_{n=0}∞x^n。",
+        "x^4项为x^4，系数1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "0",
+          "why": "几何展开每项系数都是1。"
+        },
+        {
+          "wrong": "−1",
+          "why": "负号那是1/(1+x)。"
+        }
+      ],
+      "pet": "1/(1−x)=1+x+x²+…，系数1。",
+      "check": "独立验证：系数1，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §12.4 几何展开式（PDF p.277–284 / 书页270–277）",
+        "solutionRef": "教材几何级数展开",
+        "solutionMode": "依据教材公式独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N08",
+      "category": "基础题",
+      "level": "L1",
+      "skill": "geometric-one-plus-coefficient",
+      "requires": [
+        "N07"
+      ],
+      "type": "number",
+      "stem": "求1/(1+x)的麦克劳林展开式中x³的系数。",
+      "options": [],
+      "answer": "-1",
+      "hints": [
+        "1/(1+x)=∑(−1)^n x^n。",
+        "n=3符号为−。"
+      ],
+      "solution": [
+        "1/(1+x)=∑_{n=0}∞(−1)^n x^n。",
+        "x³系数=(−1)^3=−1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1",
+          "why": "漏交错负号；系数−1。"
+        },
+        {
+          "wrong": "−3",
+          "why": "没有系数3；公式是(−1)^n。"
+        }
+      ],
+      "pet": "1/(1+x)=1−x+x²−x³+…，x³系数−1。",
+      "check": "独立验证：系数−1，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §12.4 几何展开式（PDF p.277–284 / 书页270–277）",
+        "solutionRef": "教材几何级数展开",
+        "solutionMode": "依据教材公式独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N09",
+      "category": "概念辨析",
+      "level": "L1",
+      "skill": "exp-convergence-range",
+      "requires": [
+        "N02"
+      ],
+      "type": "choice",
+      "stem": "e^x的麦克劳林级数收敛范围是什么？",
+      "options": [
+        {
+          "text": "(-∞,+∞)",
+          "why": "对：e^x展开式对一切实数收敛。"
+        },
+        {
+          "text": "(-1,1)",
+          "why": "错：那是几何展开的范围。"
+        },
+        {
+          "text": "[-1,1]",
+          "why": "错：阶乘分母使半径无穷。"
+        },
+        {
+          "text": "(0,+∞)",
+          "why": "错：负数也收敛。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "系数1/n!使收敛半径R=+∞。",
+        "e^x对任何x都有定义。"
+      ],
+      "solution": [
+        "e^x展开式收敛半径无穷。",
+        "收敛范围为(-∞,+∞)，第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "(-1,1)",
+          "why": "套用几何级数。"
+        },
+        {
+          "wrong": "仅正数",
+          "why": "x为负也绝对收敛。"
+        }
+      ],
+      "pet": "e^x级数处处收敛。",
+      "check": "独立验证：R=∞，第一项吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §12.4 展开式收敛范围（PDF p.277–284 / 书页270–277）",
+        "solutionRef": "教材e^x展开式",
+        "solutionMode": "依据教材结论独立辨析并验证",
+        "verified": true
+      }
+    }
+  ]
+}

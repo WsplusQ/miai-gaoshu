@@ -1,0 +1,362 @@
+{
+  "sectionId": "12.7",
+  "questions": [
+    {
+      "id": "N19",
+      "category": "提高题",
+      "level": "L2",
+      "skill": "fourier-x2-basel-sum",
+      "requires": [
+        "N12"
+      ],
+      "type": "number",
+      "stem": "利用x²在(-π,π)上的傅里叶级数，若∑_{n=1}^∞ 1/n²=kπ²，求k。",
+      "options": [],
+      "answer": "1/6",
+      "hints": [
+        "x²=π²/3+4∑(−1)^n cos nx/n²。",
+        "令x=π，cos nπ=(−1)^n，负号抵消。"
+      ],
+      "solution": [
+        "x²的级数为π²/3+4∑(−1)^n cos nx/n²。",
+        "x=π时π²=π²/3+4∑1/n²。",
+        "∑1/n²=π²/6，k=1/6。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/3",
+          "why": "忘除4；4∑=2π²/3。"
+        },
+        {
+          "wrong": "1/12",
+          "why": "那是交错和∑(−1)^{n+1}/n²。"
+        }
+      ],
+      "pet": "x²级数在π处给出π²/6。",
+      "check": "独立验证：∑1/n²=1.6449，π²/6=1.6449，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §12.7 傅里叶级数求和（PDF p.301–313 / 书页294–306）",
+        "solutionRef": "教材x²傅里叶展开及数项级数求和",
+        "solutionMode": "依据教材展开独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N20",
+      "category": "提高题",
+      "level": "L2",
+      "skill": "fourier-x-leibniz-sum",
+      "requires": [
+        "N13"
+      ],
+      "type": "number",
+      "stem": "利用x在(-π,π)上的傅里叶级数，若1−1/3+1/5−1/7+…=kπ，求k。",
+      "options": [],
+      "answer": "1/4",
+      "hints": [
+        "x=2∑(−1)^{n+1}sin nx/n。",
+        "令x=π/2，sin(nπ/2)只留奇数项并交替。"
+      ],
+      "solution": [
+        "x=2∑(−1)^{n+1}sin nx/n。",
+        "x=π/2时π/2=2(1−1/3+1/5−…)。",
+        "和=π/4，k=1/4。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/2",
+          "why": "漏右边系数2；π/2除以2得π/4。"
+        },
+        {
+          "wrong": "1/8",
+          "why": "系数算错。"
+        }
+      ],
+      "pet": "x级数在π/2给莱布尼茨级数和π/4。",
+      "check": "独立验证：1−1/3+1/5−…=0.7854=π/4，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §12.7 傅里叶级数求和（PDF p.301–313 / 书页294–306）",
+        "solutionRef": "教材x的傅里叶展开",
+        "solutionMode": "依据教材展开独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N21",
+      "category": "概念辨析",
+      "level": "L2",
+      "skill": "fourier-point-value-irrelevant",
+      "requires": [
+        "N06"
+      ],
+      "type": "choice",
+      "stem": "改变周期函数f在个别点的函数值，关于其傅里叶级数，下列说法正确的是哪项？",
+      "options": [
+        {
+          "text": "傅里叶系数不变，间断点处级数的和仍由左右极限的平均决定",
+          "why": "对：积分不因有限个点改变；收敛值取极限平均。"
+        },
+        {
+          "text": "傅里叶系数会改变",
+          "why": "错：有限个点不影响定积分。"
+        },
+        {
+          "text": "级数在改点处会收敛到新的函数值",
+          "why": "错：狄利克雷定理不取该点人为定义值。"
+        },
+        {
+          "text": "级数处处发散",
+          "why": "错：分段光滑仍收敛。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "积分对个别点不敏感。",
+        "收敛值看左右极限，不看该点取值。"
+      ],
+      "solution": [
+        "傅里叶系数是积分，改有限个点不改变积分。",
+        "级数和在跳跃点仍为左右极限平均，第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "系数改变",
+          "why": "积分不变。"
+        },
+        {
+          "wrong": "收敛到新值",
+          "why": "间断点不取定义值。"
+        }
+      ],
+      "pet": "傅里叶级数只认左右极限，不认那一点硬填的值。",
+      "check": "独立验证：mx-c12-s07-01端点填0，级数和仍按左右段平均，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §12.7 狄利克雷定理（PDF p.301–313 / 书页294–306）",
+        "solutionRef": "教材收敛定理与积分性质",
+        "solutionMode": "依据教材定理独立辨析并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N22",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "fourier-triangle-a0",
+      "requires": [
+        "N10"
+      ],
+      "type": "number",
+      "stem": "设f(x)=1−|x|/π（-π≤x≤π，周期2π），求其傅里叶系数a0。",
+      "options": [],
+      "answer": "1",
+      "hints": [
+        "f为偶函数，a0=(2/π)∫0π(1−x/π)dx。",
+        "∫0πx dx=π²/2。"
+      ],
+      "solution": [
+        "∫0π(1−x/π)dx=π−π/2=π/2。",
+        "a0=(2/π)×π/2=1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "2",
+          "why": "漏函数为三角形不是常数1；平均值1/2，a0=1。"
+        },
+        {
+          "wrong": "1/2",
+          "why": "1/2是平均值即a0/2，按本题约定a0为1。"
+        }
+      ],
+      "pet": "a0=(2/π)×π/2=1。",
+      "check": "独立验证：a0=2×平均值=1，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §12.7 傅里叶系数（PDF p.301–313 / 书页294–306）",
+        "solutionRef": "教材傅里叶系数计算",
+        "solutionMode": "依据教材公式独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N23",
+      "category": "提高题",
+      "level": "L2",
+      "skill": "fourier-sine-expansion-b1",
+      "requires": [
+        "N04"
+      ],
+      "type": "number",
+      "stem": "将f(x)=x(π−x)（0<x<π）展开为正弦级数∑b_n sin nx，若b1=k/π，求k。",
+      "options": [],
+      "answer": "8",
+      "hints": [
+        "正弦级数b_n=(2/π)∫0π(πx−x²)sin nx dx。",
+        "∫0πx sinx dx=π，∫0πx² sinx dx=π²−4。"
+      ],
+      "solution": [
+        "b1=(2/π)∫0π(πx−x²)sinx dx。",
+        "∫0πx sinx=π，∫0πx²sinx=π²−4。",
+        "b1=(2/π)×4=8/π，k=8。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "4",
+          "why": "漏公式前因子2/π中的2；k=8。"
+        },
+        {
+          "wrong": "2",
+          "why": "误用f=x的b1；f不同系数不同。"
+        }
+      ],
+      "pet": "b1=(2/π)×4=8/π，k=8。",
+      "check": "独立验证：b1=8/π，k=8吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §12.7 正弦级数（PDF p.301–313 / 书页294–306）",
+        "solutionRef": "教材正弦展开公式与分部积分",
+        "solutionMode": "依据教材公式独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N24",
+      "category": "概念辨析",
+      "level": "L1",
+      "skill": "fourier-coeff-limit-zero",
+      "requires": [
+        "N01"
+      ],
+      "type": "choice",
+      "stem": "若f是以2π为周期的分段光滑函数，其傅里叶系数a_n、b_n当n趋于无穷时满足什么？",
+      "options": [
+        {
+          "text": "a_n与b_n都趋于0",
+          "why": "对：黎曼引理保证可积函数的傅里叶系数趋于0。"
+        },
+        {
+          "text": "a_n趋于1",
+          "why": "错：不是恒定极限。"
+        },
+        {
+          "text": "b_n趋于无穷",
+          "why": "错：系数有界且趋0。"
+        },
+        {
+          "text": "a_n与b_n都不一定趋于0",
+          "why": "错：分段光滑下必趋0。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "傅里叶系数是高频振荡函数积分。",
+        "黎曼引理：可积函数系数趋0。"
+      ],
+      "solution": [
+        "分段光滑函数可积，由黎曼引理，a_n、b_n均趋于0。",
+        "第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "趋于无穷",
+          "why": "傅里叶系数趋于0而不是发散。"
+        },
+        {
+          "wrong": "不一定",
+          "why": "可积条件足够。"
+        }
+      ],
+      "pet": "高次谐波系数越来越小，a_n、b_n趋于0。",
+      "check": "独立验证：方波b_n=4/(nπ)奇数项趋0，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §12.7 傅里叶系数性质（PDF p.301–313 / 书页294–306）",
+        "solutionRef": "教材傅里叶系数性质",
+        "solutionMode": "依据教材性质独立辨析并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N25",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "fourier-shift-a0",
+      "requires": [
+        "N03"
+      ],
+      "type": "number",
+      "stem": "设f(x)=2+cos x（周期2π），按a0=(1/π)∫_{-π}^{π}f(x)dx，求a0。",
+      "options": [],
+      "answer": "4",
+      "hints": [
+        "∫cos x积分0，只剩常数2。",
+        "a0=(1/π)×2×2π。"
+      ],
+      "solution": [
+        "a0=(1/π)∫_{-π}π(2+cosx)dx。",
+        "=(1/π)×4π=4。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "2",
+          "why": "2是常数项a0/2，a0要乘2得4。"
+        },
+        {
+          "wrong": "1",
+          "why": "漏常数部分；余弦积分为0但常数不为0。"
+        }
+      ],
+      "pet": "常数项整体抬升，a0=(1/π)×4π=4。",
+      "check": "独立验证：f=2+cosx，常数项2=a0/2，a0=4吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §12.7 傅里叶系数（PDF p.301–313 / 书页294–306）",
+        "solutionRef": "教材傅里叶系数公式",
+        "solutionMode": "依据教材公式独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N26",
+      "category": "提高题",
+      "level": "L3",
+      "skill": "fourier-x2-alt-sum",
+      "requires": [
+        "N19"
+      ],
+      "type": "number",
+      "stem": "利用x²在(-π,π)上的傅里叶级数，若∑_{n=1}^∞ (−1)^{n+1}/n²=kπ²，求k。",
+      "options": [],
+      "answer": "1/12",
+      "hints": [
+        "令x=0，cos0=1，级数中出现∑(−1)^n/n²。",
+        "0=π²/3+4∑(−1)^n/n²。"
+      ],
+      "solution": [
+        "x=0代入x²的级数：0=π²/3+4∑(−1)^n/n²。",
+        "∑(−1)^{n+1}/n²=π²/12，k=1/12。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/6",
+          "why": "那是∑1/n²；交错和是π²/12。"
+        },
+        {
+          "wrong": "1/4",
+          "why": "符号或系数处理错。"
+        }
+      ],
+      "pet": "x=0处得交错平方倒数和π²/12。",
+      "check": "独立验证：∑(−1)^{n+1}/n²=0.822467，π²/12=0.822467，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §12.7 傅里叶级数求和（PDF p.301–313 / 书页294–306）",
+        "solutionRef": "教材x²展开",
+        "solutionMode": "依据教材展开独立求解并验证",
+        "verified": true
+      }
+    }
+  ]
+}

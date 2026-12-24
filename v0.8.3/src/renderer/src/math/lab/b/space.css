@@ -1,0 +1,25 @@
+.lab .spatial{padding:0;overflow:hidden}
+.lab .viewport{position:relative;overflow:hidden}
+.lab .viewport canvas.solid{display:block;width:100%;height:auto;aspect-ratio:620/264;touch-action:none;cursor:grab;background:radial-gradient(ellipse at 50% 75%,#76a6e41a,transparent 60%)}
+.lab .viewport canvas:active{cursor:grabbing}
+.lab .viewport canvas:focus-visible{outline:2px solid var(--ocean);outline-offset:-2px}
+.lab .scene-key{position:absolute;left:12px;top:12px;display:grid;gap:6px;font-size:12px;pointer-events:none}
+.lab .scene-key span{display:flex;align-items:center;gap:5px;color:var(--mi-text);background:var(--plot);border-radius:5px;padding:1px 4px}
+.lab .scene-key i{width:9px;height:9px;border-radius:50%}
+.lab .viewport .pad{position:absolute;right:9px;top:10px;display:grid;gap:4px}
+.lab .pad button{height:27px;width:28px;font-size:16px;background:var(--mi-card);border:1px solid var(--rule);padding:0}
+.lab .compass{position:absolute;bottom:6%;right:2%;width:14%;cursor:crosshair;touch-action:none}
+.lab .compass.locked{pointer-events:none;opacity:.75}
+.lab .climber{position:absolute;pointer-events:none;transform:translate(-50%,-100%) scale(.73);transform-origin:center bottom;filter:drop-shadow(0 2px 3px #19295238)}
+.lab .cam-tools,.lab .walk-row,.lab .cam-tools label,.lab .walk-row label{display:flex;justify-content:center;align-items:center;gap:9px;font-size:12px;flex-wrap:wrap}
+.lab .cam-tools,.lab .walk-row{padding:5px 7px;line-height:1.45}
+.lab .cam-tools{border-top:1px solid var(--rule);color:var(--mi-text-3)}
+.lab .cam-tools button,.lab .walk-row button,.lab .siblings button{font-size:13px;line-height:1.5;padding:3px 8px}
+.lab .cam-tools input,.lab .walk-row input{width:96px;height:18px;accent-color:var(--ocean);border:none;padding:0}
+.lab .siblings{margin:-4px 0 8px;background:var(--soft);padding:1px 10px;border-radius:8px}
+.lab .siblings button{color:var(--mi-blue-ink)}
+.lab .lab-bits{max-width:100%;gap:2px}
+.lab .lab-bits i{width:7px}
+.lab.lobby .labnav button{font-size:13px;padding:6px 3px}
+.lab.workshop .adjust{min-width:min(252px,100%)}
+@container(max-width:520px){.lab .scene-key{left:2px;top:3px;gap:1px;font-size:10px}.lab .cam-tools>span{display:none}.lab .climber{transform:translate(-50%,-100%) scale(.52)}}

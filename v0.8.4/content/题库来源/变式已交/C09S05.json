@@ -1,0 +1,1321 @@
+{
+  "sectionId": "9.5",
+  "methods": [
+    {
+      "id": "M01",
+      "skill": "implicit-one-equation-first-derivative",
+      "source": "对一个方程直接求导。",
+      "boundary": "隐函数点满足原方程且 F_y≠0。"
+    },
+    {
+      "id": "M02",
+      "skill": "implicit-quadratic-curve-slope",
+      "source": "由二次曲线的隐式方程求切线斜率。",
+      "boundary": "a、y₀ 均非零且点在曲线上。"
+    },
+    {
+      "id": "M03",
+      "skill": "implicit-second-derivative",
+      "source": "对隐函数一阶导数再次求导。",
+      "boundary": "圆上点 y₀≠0。"
+    },
+    {
+      "id": "M04",
+      "skill": "implicit-tangent-line-value",
+      "source": "先求隐式曲线切线，再求切线上指定点的函数值。",
+      "boundary": "切点处 F_y≠0。"
+    },
+    {
+      "id": "M05",
+      "skill": "implicit-jacobian-determinant",
+      "source": "用雅可比行列式计算线性变量变换的导数。",
+      "boundary": "行列式非零。"
+    },
+    {
+      "id": "M06",
+      "skill": "implicit-system-derivative",
+      "source": "对方程组求导并解线性方程组。",
+      "boundary": "系数主行列式非零。"
+    }
+  ],
+  "variants": [
+    {
+      "id": "9.5:M01:V01",
+      "parentId": "M01",
+      "slot": 1,
+      "params": {
+        "a": 2,
+        "x0": 1,
+        "y0": 1
+      },
+      "skill": "implicit-one-equation-first-derivative",
+      "type": "number",
+      "stem": "曲线 2x+y²=3 过点 (1,1)。求该点的 dy/dx。",
+      "options": [],
+      "answer": "-1",
+      "hints": [
+        "两边对 x 求导，y 视为 y(x)。",
+        "2+2y·y′=0。"
+      ],
+      "solution": [
+        "2+2y·y′=0。",
+        "y′=−2/(2y₀)=-1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1",
+          "why": "把移项后的符号写反。"
+        },
+        {
+          "wrong": "0",
+          "why": "误把 y 当作常数，漏掉隐函数导数。"
+        }
+      ],
+      "pet": "隐函数求导先确认点满足原方程，再检查分母或行列式不为零。",
+      "check": "独立验算：y′=−F_x/F_y=−2/(2·1)=-1。"
+    },
+    {
+      "id": "9.5:M01:V02",
+      "parentId": "M01",
+      "slot": 2,
+      "params": {
+        "a": 3,
+        "x0": -1,
+        "y0": 2
+      },
+      "skill": "implicit-one-equation-first-derivative",
+      "type": "number",
+      "stem": "曲线 3x+y²=1 过点 (-1,2)。求该点的 dy/dx。",
+      "options": [],
+      "answer": "-3/4",
+      "hints": [
+        "两边对 x 求导，y 视为 y(x)。",
+        "3+2y·y′=0。"
+      ],
+      "solution": [
+        "3+2y·y′=0。",
+        "y′=−3/(2y₀)=-3/4。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "3/4",
+          "why": "把移项后的符号写反。"
+        },
+        {
+          "wrong": "0",
+          "why": "误把 y 当作常数，漏掉隐函数导数。"
+        }
+      ],
+      "pet": "隐函数求导先确认点满足原方程，再检查分母或行列式不为零。",
+      "check": "独立验算：y′=−F_x/F_y=−3/(2·2)=-3/4。"
+    },
+    {
+      "id": "9.5:M01:V03",
+      "parentId": "M01",
+      "slot": 3,
+      "params": {
+        "a": -2,
+        "x0": 2,
+        "y0": 1
+      },
+      "skill": "implicit-one-equation-first-derivative",
+      "type": "number",
+      "stem": "曲线 -2x+y²=-3 过点 (2,1)。求该点的 dy/dx。",
+      "options": [],
+      "answer": "1",
+      "hints": [
+        "两边对 x 求导，y 视为 y(x)。",
+        "-2+2y·y′=0。"
+      ],
+      "solution": [
+        "-2+2y·y′=0。",
+        "y′=−-2/(2y₀)=1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-1",
+          "why": "把移项后的符号写反。"
+        },
+        {
+          "wrong": "0",
+          "why": "误把 y 当作常数，漏掉隐函数导数。"
+        }
+      ],
+      "pet": "隐函数求导先确认点满足原方程，再检查分母或行列式不为零。",
+      "check": "独立验算：y′=−F_x/F_y=−-2/(2·1)=1。"
+    },
+    {
+      "id": "9.5:M01:V04",
+      "parentId": "M01",
+      "slot": 4,
+      "params": {
+        "a": 5,
+        "x0": 0,
+        "y0": -1
+      },
+      "skill": "implicit-one-equation-first-derivative",
+      "type": "number",
+      "stem": "曲线 5x+y²=1 过点 (0,-1)。求该点的 dy/dx。",
+      "options": [],
+      "answer": "5/2",
+      "hints": [
+        "两边对 x 求导，y 视为 y(x)。",
+        "5+2y·y′=0。"
+      ],
+      "solution": [
+        "5+2y·y′=0。",
+        "y′=−5/(2y₀)=5/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-5/2",
+          "why": "把移项后的符号写反。"
+        },
+        {
+          "wrong": "0",
+          "why": "误把 y 当作常数，漏掉隐函数导数。"
+        }
+      ],
+      "pet": "隐函数求导先确认点满足原方程，再检查分母或行列式不为零。",
+      "check": "独立验算：y′=−F_x/F_y=−5/(2·-1)=5/2。"
+    },
+    {
+      "id": "9.5:M01:V05",
+      "parentId": "M01",
+      "slot": 5,
+      "params": {
+        "a": -3,
+        "x0": -2,
+        "y0": -1
+      },
+      "skill": "implicit-one-equation-first-derivative",
+      "type": "number",
+      "stem": "曲线 -3x+y²=7 过点 (-2,-1)。求该点的 dy/dx。",
+      "options": [],
+      "answer": "-3/2",
+      "hints": [
+        "两边对 x 求导，y 视为 y(x)。",
+        "-3+2y·y′=0。"
+      ],
+      "solution": [
+        "-3+2y·y′=0。",
+        "y′=−-3/(2y₀)=-3/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "3/2",
+          "why": "把移项后的符号写反。"
+        },
+        {
+          "wrong": "0",
+          "why": "误把 y 当作常数，漏掉隐函数导数。"
+        }
+      ],
+      "pet": "隐函数求导先确认点满足原方程，再检查分母或行列式不为零。",
+      "check": "独立验算：y′=−F_x/F_y=−-3/(2·-1)=-3/2。"
+    },
+    {
+      "id": "9.5:M01:V06",
+      "parentId": "M01",
+      "slot": 6,
+      "params": {
+        "a": 4,
+        "x0": 3,
+        "y0": 2
+      },
+      "skill": "implicit-one-equation-first-derivative",
+      "type": "number",
+      "stem": "曲线 4x+y²=16 过点 (3,2)。求该点的 dy/dx。",
+      "options": [],
+      "answer": "-1",
+      "hints": [
+        "两边对 x 求导，y 视为 y(x)。",
+        "4+2y·y′=0。"
+      ],
+      "solution": [
+        "4+2y·y′=0。",
+        "y′=−4/(2y₀)=-1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1",
+          "why": "把移项后的符号写反。"
+        },
+        {
+          "wrong": "0",
+          "why": "误把 y 当作常数，漏掉隐函数导数。"
+        }
+      ],
+      "pet": "隐函数求导先确认点满足原方程，再检查分母或行列式不为零。",
+      "check": "独立验算：y′=−F_x/F_y=−4/(2·2)=-1。"
+    },
+    {
+      "id": "9.5:M02:V01",
+      "parentId": "M02",
+      "slot": 1,
+      "params": {
+        "a": 1,
+        "x0": 1,
+        "y0": 2
+      },
+      "skill": "implicit-quadratic-curve-slope",
+      "type": "number",
+      "stem": "曲线 x²+1y²=5 过点 (1,2)。求该点的 dy/dx。",
+      "options": [],
+      "answer": "-1/2",
+      "hints": [
+        "分别对 x² 和 ay² 求导。",
+        "2x+2ay·y′=0。"
+      ],
+      "solution": [
+        "2x+2ay·y′=0。",
+        "y′=−x/(ay)=-1/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/2",
+          "why": "隐式移项时漏写负号。"
+        },
+        {
+          "wrong": "-1/4",
+          "why": "漏掉 y² 项导数中的系数 a。"
+        }
+      ],
+      "pet": "隐函数求导先确认点满足原方程，再检查分母或行列式不为零。",
+      "check": "独立验算：y′=−x₀/(a y₀)=-1/2。"
+    },
+    {
+      "id": "9.5:M02:V02",
+      "parentId": "M02",
+      "slot": 2,
+      "params": {
+        "a": 2,
+        "x0": 2,
+        "y0": 1
+      },
+      "skill": "implicit-quadratic-curve-slope",
+      "type": "number",
+      "stem": "曲线 x²+2y²=6 过点 (2,1)。求该点的 dy/dx。",
+      "options": [],
+      "answer": "-1",
+      "hints": [
+        "分别对 x² 和 ay² 求导。",
+        "2x+2ay·y′=0。"
+      ],
+      "solution": [
+        "2x+2ay·y′=0。",
+        "y′=−x/(ay)=-1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1",
+          "why": "隐式移项时漏写负号。"
+        },
+        {
+          "wrong": "-1/2",
+          "why": "漏掉 y² 项导数中的系数 a。"
+        }
+      ],
+      "pet": "隐函数求导先确认点满足原方程，再检查分母或行列式不为零。",
+      "check": "独立验算：y′=−x₀/(a y₀)=-1。"
+    },
+    {
+      "id": "9.5:M02:V03",
+      "parentId": "M02",
+      "slot": 3,
+      "params": {
+        "a": 3,
+        "x0": -3,
+        "y0": 2
+      },
+      "skill": "implicit-quadratic-curve-slope",
+      "type": "number",
+      "stem": "曲线 x²+3y²=21 过点 (-3,2)。求该点的 dy/dx。",
+      "options": [],
+      "answer": "1/2",
+      "hints": [
+        "分别对 x² 和 ay² 求导。",
+        "2x+2ay·y′=0。"
+      ],
+      "solution": [
+        "2x+2ay·y′=0。",
+        "y′=−x/(ay)=1/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-1/2",
+          "why": "隐式移项时漏写负号。"
+        },
+        {
+          "wrong": "1/4",
+          "why": "漏掉 y² 项导数中的系数 a。"
+        }
+      ],
+      "pet": "隐函数求导先确认点满足原方程，再检查分母或行列式不为零。",
+      "check": "独立验算：y′=−x₀/(a y₀)=1/2。"
+    },
+    {
+      "id": "9.5:M02:V04",
+      "parentId": "M02",
+      "slot": 4,
+      "params": {
+        "a": -1,
+        "x0": 2,
+        "y0": -1
+      },
+      "skill": "implicit-quadratic-curve-slope",
+      "type": "number",
+      "stem": "曲线 x²+-1y²=3 过点 (2,-1)。求该点的 dy/dx。",
+      "options": [],
+      "answer": "-2",
+      "hints": [
+        "分别对 x² 和 ay² 求导。",
+        "2x+2ay·y′=0。"
+      ],
+      "solution": [
+        "2x+2ay·y′=0。",
+        "y′=−x/(ay)=-2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "2",
+          "why": "隐式移项时漏写负号。"
+        },
+        {
+          "wrong": "-1",
+          "why": "漏掉 y² 项导数中的系数 a。"
+        }
+      ],
+      "pet": "隐函数求导先确认点满足原方程，再检查分母或行列式不为零。",
+      "check": "独立验算：y′=−x₀/(a y₀)=-2。"
+    },
+    {
+      "id": "9.5:M02:V05",
+      "parentId": "M02",
+      "slot": 5,
+      "params": {
+        "a": 4,
+        "x0": -2,
+        "y0": 3
+      },
+      "skill": "implicit-quadratic-curve-slope",
+      "type": "number",
+      "stem": "曲线 x²+4y²=40 过点 (-2,3)。求该点的 dy/dx。",
+      "options": [],
+      "answer": "1/6",
+      "hints": [
+        "分别对 x² 和 ay² 求导。",
+        "2x+2ay·y′=0。"
+      ],
+      "solution": [
+        "2x+2ay·y′=0。",
+        "y′=−x/(ay)=1/6。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-1/6",
+          "why": "隐式移项时漏写负号。"
+        },
+        {
+          "wrong": "1/12",
+          "why": "漏掉 y² 项导数中的系数 a。"
+        }
+      ],
+      "pet": "隐函数求导先确认点满足原方程，再检查分母或行列式不为零。",
+      "check": "独立验算：y′=−x₀/(a y₀)=1/6。"
+    },
+    {
+      "id": "9.5:M02:V06",
+      "parentId": "M02",
+      "slot": 6,
+      "params": {
+        "a": -2,
+        "x0": 3,
+        "y0": -2
+      },
+      "skill": "implicit-quadratic-curve-slope",
+      "type": "number",
+      "stem": "曲线 x²+-2y²=1 过点 (3,-2)。求该点的 dy/dx。",
+      "options": [],
+      "answer": "-3/4",
+      "hints": [
+        "分别对 x² 和 ay² 求导。",
+        "2x+2ay·y′=0。"
+      ],
+      "solution": [
+        "2x+2ay·y′=0。",
+        "y′=−x/(ay)=-3/4。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "3/4",
+          "why": "隐式移项时漏写负号。"
+        },
+        {
+          "wrong": "-3/8",
+          "why": "漏掉 y² 项导数中的系数 a。"
+        }
+      ],
+      "pet": "隐函数求导先确认点满足原方程，再检查分母或行列式不为零。",
+      "check": "独立验算：y′=−x₀/(a y₀)=-3/4。"
+    },
+    {
+      "id": "9.5:M03:V01",
+      "parentId": "M03",
+      "slot": 1,
+      "params": {
+        "R": 5,
+        "x0": 3,
+        "y0": 4
+      },
+      "skill": "implicit-second-derivative",
+      "type": "number",
+      "stem": "圆 x²+y²=25 上点 (3,4) 处，求 y″。",
+      "options": [],
+      "answer": "-25/64",
+      "hints": [
+        "先由 x+y·y′=0 求 y′。",
+        "再次求导并代入 x₀²+y₀²=R²。"
+      ],
+      "solution": [
+        "y′=−x/y。",
+        "y″=−(x²+y²)/y³=−R²/y₀³=-25/64。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "25/64",
+          "why": "二阶导数再次移项时符号错误。"
+        },
+        {
+          "wrong": "-1/4",
+          "why": "把 x²+y²=R² 误当成 y′的分母关系。"
+        }
+      ],
+      "pet": "隐函数求导先确认点满足原方程，再检查分母或行列式不为零。",
+      "check": "独立验算：y″=−R²/y₀³=-25/64。"
+    },
+    {
+      "id": "9.5:M03:V02",
+      "parentId": "M03",
+      "slot": 2,
+      "params": {
+        "R": 5,
+        "x0": 4,
+        "y0": 3
+      },
+      "skill": "implicit-second-derivative",
+      "type": "number",
+      "stem": "圆 x²+y²=25 上点 (4,3) 处，求 y″。",
+      "options": [],
+      "answer": "-25/27",
+      "hints": [
+        "先由 x+y·y′=0 求 y′。",
+        "再次求导并代入 x₀²+y₀²=R²。"
+      ],
+      "solution": [
+        "y′=−x/y。",
+        "y″=−(x²+y²)/y³=−R²/y₀³=-25/27。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "25/27",
+          "why": "二阶导数再次移项时符号错误。"
+        },
+        {
+          "wrong": "-1/3",
+          "why": "把 x²+y²=R² 误当成 y′的分母关系。"
+        }
+      ],
+      "pet": "隐函数求导先确认点满足原方程，再检查分母或行列式不为零。",
+      "check": "独立验算：y″=−R²/y₀³=-25/27。"
+    },
+    {
+      "id": "9.5:M03:V03",
+      "parentId": "M03",
+      "slot": 3,
+      "params": {
+        "R": 5,
+        "x0": -3,
+        "y0": 4
+      },
+      "skill": "implicit-second-derivative",
+      "type": "number",
+      "stem": "圆 x²+y²=25 上点 (-3,4) 处，求 y″。",
+      "options": [],
+      "answer": "-25/64",
+      "hints": [
+        "先由 x+y·y′=0 求 y′。",
+        "再次求导并代入 x₀²+y₀²=R²。"
+      ],
+      "solution": [
+        "y′=−x/y。",
+        "y″=−(x²+y²)/y³=−R²/y₀³=-25/64。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "25/64",
+          "why": "二阶导数再次移项时符号错误。"
+        },
+        {
+          "wrong": "-1/4",
+          "why": "把 x²+y²=R² 误当成 y′的分母关系。"
+        }
+      ],
+      "pet": "隐函数求导先确认点满足原方程，再检查分母或行列式不为零。",
+      "check": "独立验算：y″=−R²/y₀³=-25/64。"
+    },
+    {
+      "id": "9.5:M03:V04",
+      "parentId": "M03",
+      "slot": 4,
+      "params": {
+        "R": 5,
+        "x0": -4,
+        "y0": 3
+      },
+      "skill": "implicit-second-derivative",
+      "type": "number",
+      "stem": "圆 x²+y²=25 上点 (-4,3) 处，求 y″。",
+      "options": [],
+      "answer": "-25/27",
+      "hints": [
+        "先由 x+y·y′=0 求 y′。",
+        "再次求导并代入 x₀²+y₀²=R²。"
+      ],
+      "solution": [
+        "y′=−x/y。",
+        "y″=−(x²+y²)/y³=−R²/y₀³=-25/27。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "25/27",
+          "why": "二阶导数再次移项时符号错误。"
+        },
+        {
+          "wrong": "-1/3",
+          "why": "把 x²+y²=R² 误当成 y′的分母关系。"
+        }
+      ],
+      "pet": "隐函数求导先确认点满足原方程，再检查分母或行列式不为零。",
+      "check": "独立验算：y″=−R²/y₀³=-25/27。"
+    },
+    {
+      "id": "9.5:M03:V05",
+      "parentId": "M03",
+      "slot": 5,
+      "params": {
+        "R": 13,
+        "x0": 5,
+        "y0": 12
+      },
+      "skill": "implicit-second-derivative",
+      "type": "number",
+      "stem": "圆 x²+y²=169 上点 (5,12) 处，求 y″。",
+      "options": [],
+      "answer": "-169/1728",
+      "hints": [
+        "先由 x+y·y′=0 求 y′。",
+        "再次求导并代入 x₀²+y₀²=R²。"
+      ],
+      "solution": [
+        "y′=−x/y。",
+        "y″=−(x²+y²)/y³=−R²/y₀³=-169/1728。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "169/1728",
+          "why": "二阶导数再次移项时符号错误。"
+        },
+        {
+          "wrong": "-1/12",
+          "why": "把 x²+y²=R² 误当成 y′的分母关系。"
+        }
+      ],
+      "pet": "隐函数求导先确认点满足原方程，再检查分母或行列式不为零。",
+      "check": "独立验算：y″=−R²/y₀³=-169/1728。"
+    },
+    {
+      "id": "9.5:M03:V06",
+      "parentId": "M03",
+      "slot": 6,
+      "params": {
+        "R": 13,
+        "x0": 12,
+        "y0": 5
+      },
+      "skill": "implicit-second-derivative",
+      "type": "number",
+      "stem": "圆 x²+y²=169 上点 (12,5) 处，求 y″。",
+      "options": [],
+      "answer": "-169/125",
+      "hints": [
+        "先由 x+y·y′=0 求 y′。",
+        "再次求导并代入 x₀²+y₀²=R²。"
+      ],
+      "solution": [
+        "y′=−x/y。",
+        "y″=−(x²+y²)/y³=−R²/y₀³=-169/125。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "169/125",
+          "why": "二阶导数再次移项时符号错误。"
+        },
+        {
+          "wrong": "-1/5",
+          "why": "把 x²+y²=R² 误当成 y′的分母关系。"
+        }
+      ],
+      "pet": "隐函数求导先确认点满足原方程，再检查分母或行列式不为零。",
+      "check": "独立验算：y″=−R²/y₀³=-169/125。"
+    },
+    {
+      "id": "9.5:M04:V01",
+      "parentId": "M04",
+      "slot": 1,
+      "params": {
+        "a": 2,
+        "x0": 1,
+        "y0": 1,
+        "x1": 3
+      },
+      "skill": "implicit-tangent-line-value",
+      "type": "number",
+      "stem": "曲线 2x+y²=3 在点 (1,1) 的切线上，求 x=3 时的 y 近似值。",
+      "options": [],
+      "answer": "-1",
+      "hints": [
+        "先求切线斜率 m=−a/(2y₀)。",
+        "使用 y−y₀=m(x−x₀)。"
+      ],
+      "solution": [
+        "m=−a/(2y₀)。",
+        "y≈y₀+m(x₁−x₀)=-1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "3",
+          "why": "切线增量的方向符号写反。"
+        },
+        {
+          "wrong": "-2",
+          "why": "只计算了斜率产生的增量，漏加切点纵坐标 y₀。"
+        }
+      ],
+      "pet": "隐函数求导先确认点满足原方程，再检查分母或行列式不为零。",
+      "check": "独立验算：线性近似 y₀−a(x₁−x₀)/(2y₀)=-1。"
+    },
+    {
+      "id": "9.5:M04:V02",
+      "parentId": "M04",
+      "slot": 2,
+      "params": {
+        "a": 3,
+        "x0": -1,
+        "y0": 2,
+        "x1": 2
+      },
+      "skill": "implicit-tangent-line-value",
+      "type": "number",
+      "stem": "曲线 3x+y²=1 在点 (-1,2) 的切线上，求 x=2 时的 y 近似值。",
+      "options": [],
+      "answer": "-1/4",
+      "hints": [
+        "先求切线斜率 m=−a/(2y₀)。",
+        "使用 y−y₀=m(x−x₀)。"
+      ],
+      "solution": [
+        "m=−a/(2y₀)。",
+        "y≈y₀+m(x₁−x₀)=-1/4。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "17/4",
+          "why": "切线增量的方向符号写反。"
+        },
+        {
+          "wrong": "-9/4",
+          "why": "只计算了斜率产生的增量，漏加切点纵坐标 y₀。"
+        }
+      ],
+      "pet": "隐函数求导先确认点满足原方程，再检查分母或行列式不为零。",
+      "check": "独立验算：线性近似 y₀−a(x₁−x₀)/(2y₀)=-1/4。"
+    },
+    {
+      "id": "9.5:M04:V03",
+      "parentId": "M04",
+      "slot": 3,
+      "params": {
+        "a": -2,
+        "x0": 2,
+        "y0": 1,
+        "x1": -1
+      },
+      "skill": "implicit-tangent-line-value",
+      "type": "number",
+      "stem": "曲线 -2x+y²=-3 在点 (2,1) 的切线上，求 x=-1 时的 y 近似值。",
+      "options": [],
+      "answer": "-2",
+      "hints": [
+        "先求切线斜率 m=−a/(2y₀)。",
+        "使用 y−y₀=m(x−x₀)。"
+      ],
+      "solution": [
+        "m=−a/(2y₀)。",
+        "y≈y₀+m(x₁−x₀)=-2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "4",
+          "why": "切线增量的方向符号写反。"
+        },
+        {
+          "wrong": "-3",
+          "why": "只计算了斜率产生的增量，漏加切点纵坐标 y₀。"
+        }
+      ],
+      "pet": "隐函数求导先确认点满足原方程，再检查分母或行列式不为零。",
+      "check": "独立验算：线性近似 y₀−a(x₁−x₀)/(2y₀)=-2。"
+    },
+    {
+      "id": "9.5:M04:V04",
+      "parentId": "M04",
+      "slot": 4,
+      "params": {
+        "a": 5,
+        "x0": 0,
+        "y0": -1,
+        "x1": 4
+      },
+      "skill": "implicit-tangent-line-value",
+      "type": "number",
+      "stem": "曲线 5x+y²=1 在点 (0,-1) 的切线上，求 x=4 时的 y 近似值。",
+      "options": [],
+      "answer": "9",
+      "hints": [
+        "先求切线斜率 m=−a/(2y₀)。",
+        "使用 y−y₀=m(x−x₀)。"
+      ],
+      "solution": [
+        "m=−a/(2y₀)。",
+        "y≈y₀+m(x₁−x₀)=9。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-11",
+          "why": "切线增量的方向符号写反。"
+        },
+        {
+          "wrong": "10",
+          "why": "只计算了斜率产生的增量，漏加切点纵坐标 y₀。"
+        }
+      ],
+      "pet": "隐函数求导先确认点满足原方程，再检查分母或行列式不为零。",
+      "check": "独立验算：线性近似 y₀−a(x₁−x₀)/(2y₀)=9。"
+    },
+    {
+      "id": "9.5:M04:V05",
+      "parentId": "M04",
+      "slot": 5,
+      "params": {
+        "a": -3,
+        "x0": -2,
+        "y0": -1,
+        "x1": 1
+      },
+      "skill": "implicit-tangent-line-value",
+      "type": "number",
+      "stem": "曲线 -3x+y²=7 在点 (-2,-1) 的切线上，求 x=1 时的 y 近似值。",
+      "options": [],
+      "answer": "-11/2",
+      "hints": [
+        "先求切线斜率 m=−a/(2y₀)。",
+        "使用 y−y₀=m(x−x₀)。"
+      ],
+      "solution": [
+        "m=−a/(2y₀)。",
+        "y≈y₀+m(x₁−x₀)=-11/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "7/2",
+          "why": "切线增量的方向符号写反。"
+        },
+        {
+          "wrong": "-9/2",
+          "why": "只计算了斜率产生的增量，漏加切点纵坐标 y₀。"
+        }
+      ],
+      "pet": "隐函数求导先确认点满足原方程，再检查分母或行列式不为零。",
+      "check": "独立验算：线性近似 y₀−a(x₁−x₀)/(2y₀)=-11/2。"
+    },
+    {
+      "id": "9.5:M04:V06",
+      "parentId": "M04",
+      "slot": 6,
+      "params": {
+        "a": 4,
+        "x0": 3,
+        "y0": 2,
+        "x1": -2
+      },
+      "skill": "implicit-tangent-line-value",
+      "type": "number",
+      "stem": "曲线 4x+y²=16 在点 (3,2) 的切线上，求 x=-2 时的 y 近似值。",
+      "options": [],
+      "answer": "7",
+      "hints": [
+        "先求切线斜率 m=−a/(2y₀)。",
+        "使用 y−y₀=m(x−x₀)。"
+      ],
+      "solution": [
+        "m=−a/(2y₀)。",
+        "y≈y₀+m(x₁−x₀)=7。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-3",
+          "why": "切线增量的方向符号写反。"
+        },
+        {
+          "wrong": "5",
+          "why": "只计算了斜率产生的增量，漏加切点纵坐标 y₀。"
+        }
+      ],
+      "pet": "隐函数求导先确认点满足原方程，再检查分母或行列式不为零。",
+      "check": "独立验算：线性近似 y₀−a(x₁−x₀)/(2y₀)=7。"
+    },
+    {
+      "id": "9.5:M05:V01",
+      "parentId": "M05",
+      "slot": 1,
+      "params": {
+        "a": 1,
+        "b": 2,
+        "c": 3,
+        "d": 5
+      },
+      "skill": "implicit-jacobian-determinant",
+      "type": "number",
+      "stem": "设 u=1x+2y，v=3x+5y。求 ∂(u,v)/∂(x,y)。",
+      "options": [],
+      "answer": "-1",
+      "hints": [
+        "写出二阶行列式。",
+        "按主对角线乘积减副对角线乘积。"
+      ],
+      "solution": [
+        "∂(u,v)/∂(x,y)=|1 2; 3 5|。",
+        "=1·5−2·3=-1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "11",
+          "why": "把行列式的减法写成加法。"
+        },
+        {
+          "wrong": "1",
+          "why": "交换了行列式两项的顺序。"
+        }
+      ],
+      "pet": "隐函数求导先确认点满足原方程，再检查分母或行列式不为零。",
+      "check": "独立验算：ad−bc=-1，且行列式非零。"
+    },
+    {
+      "id": "9.5:M05:V02",
+      "parentId": "M05",
+      "slot": 2,
+      "params": {
+        "a": 2,
+        "b": -1,
+        "c": 4,
+        "d": 3
+      },
+      "skill": "implicit-jacobian-determinant",
+      "type": "number",
+      "stem": "设 u=2x−y，v=4x+3y。求 ∂(u,v)/∂(x,y)。",
+      "options": [],
+      "answer": "10",
+      "hints": [
+        "写出二阶行列式。",
+        "按主对角线乘积减副对角线乘积。"
+      ],
+      "solution": [
+        "∂(u,v)/∂(x,y)=|2 -1; 4 3|。",
+        "=2·3−-1·4=10。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "2",
+          "why": "把行列式的减法写成加法。"
+        },
+        {
+          "wrong": "-10",
+          "why": "交换了行列式两项的顺序。"
+        }
+      ],
+      "pet": "隐函数求导先确认点满足原方程，再检查分母或行列式不为零。",
+      "check": "独立验算：ad−bc=10，且行列式非零。"
+    },
+    {
+      "id": "9.5:M05:V03",
+      "parentId": "M05",
+      "slot": 3,
+      "params": {
+        "a": -1,
+        "b": 3,
+        "c": 2,
+        "d": 1
+      },
+      "skill": "implicit-jacobian-determinant",
+      "type": "number",
+      "stem": "设 u=-1x+3y，v=2x+y。求 ∂(u,v)/∂(x,y)。",
+      "options": [],
+      "answer": "-7",
+      "hints": [
+        "写出二阶行列式。",
+        "按主对角线乘积减副对角线乘积。"
+      ],
+      "solution": [
+        "∂(u,v)/∂(x,y)=|-1 3; 2 1|。",
+        "=-1·1−3·2=-7。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "5",
+          "why": "把行列式的减法写成加法。"
+        },
+        {
+          "wrong": "7",
+          "why": "交换了行列式两项的顺序。"
+        }
+      ],
+      "pet": "隐函数求导先确认点满足原方程，再检查分母或行列式不为零。",
+      "check": "独立验算：ad−bc=-7，且行列式非零。"
+    },
+    {
+      "id": "9.5:M05:V04",
+      "parentId": "M05",
+      "slot": 4,
+      "params": {
+        "a": 3,
+        "b": 1,
+        "c": -2,
+        "d": 4
+      },
+      "skill": "implicit-jacobian-determinant",
+      "type": "number",
+      "stem": "设 u=3x+y，v=-2x+4y。求 ∂(u,v)/∂(x,y)。",
+      "options": [],
+      "answer": "14",
+      "hints": [
+        "写出二阶行列式。",
+        "按主对角线乘积减副对角线乘积。"
+      ],
+      "solution": [
+        "∂(u,v)/∂(x,y)=|3 1; -2 4|。",
+        "=3·4−1·-2=14。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "10",
+          "why": "把行列式的减法写成加法。"
+        },
+        {
+          "wrong": "-14",
+          "why": "交换了行列式两项的顺序。"
+        }
+      ],
+      "pet": "隐函数求导先确认点满足原方程，再检查分母或行列式不为零。",
+      "check": "独立验算：ad−bc=14，且行列式非零。"
+    },
+    {
+      "id": "9.5:M05:V05",
+      "parentId": "M05",
+      "slot": 5,
+      "params": {
+        "a": 2,
+        "b": 5,
+        "c": -1,
+        "d": 2
+      },
+      "skill": "implicit-jacobian-determinant",
+      "type": "number",
+      "stem": "设 u=2x+5y，v=-1x+2y。求 ∂(u,v)/∂(x,y)。",
+      "options": [],
+      "answer": "9",
+      "hints": [
+        "写出二阶行列式。",
+        "按主对角线乘积减副对角线乘积。"
+      ],
+      "solution": [
+        "∂(u,v)/∂(x,y)=|2 5; -1 2|。",
+        "=2·2−5·-1=9。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-1",
+          "why": "把行列式的减法写成加法。"
+        },
+        {
+          "wrong": "-9",
+          "why": "交换了行列式两项的顺序。"
+        }
+      ],
+      "pet": "隐函数求导先确认点满足原方程，再检查分母或行列式不为零。",
+      "check": "独立验算：ad−bc=9，且行列式非零。"
+    },
+    {
+      "id": "9.5:M05:V06",
+      "parentId": "M05",
+      "slot": 6,
+      "params": {
+        "a": -2,
+        "b": 1,
+        "c": 3,
+        "d": -4
+      },
+      "skill": "implicit-jacobian-determinant",
+      "type": "number",
+      "stem": "设 u=-2x+y，v=3x−4y。求 ∂(u,v)/∂(x,y)。",
+      "options": [],
+      "answer": "5",
+      "hints": [
+        "写出二阶行列式。",
+        "按主对角线乘积减副对角线乘积。"
+      ],
+      "solution": [
+        "∂(u,v)/∂(x,y)=|-2 1; 3 -4|。",
+        "=-2·-4−1·3=5。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "11",
+          "why": "把行列式的减法写成加法。"
+        },
+        {
+          "wrong": "-5",
+          "why": "交换了行列式两项的顺序。"
+        }
+      ],
+      "pet": "隐函数求导先确认点满足原方程，再检查分母或行列式不为零。",
+      "check": "独立验算：ad−bc=5，且行列式非零。"
+    },
+    {
+      "id": "9.5:M06:V01",
+      "parentId": "M06",
+      "slot": 1,
+      "params": {
+        "a": 1,
+        "b": 2,
+        "d": 3,
+        "e": 5
+      },
+      "skill": "implicit-system-derivative",
+      "type": "number",
+      "stem": "方程组 x+1y+2z=C₁、x+3y+5z=C₂ 确定 y,z 为 x 的函数。求 z′。",
+      "options": [],
+      "answer": "-2",
+      "hints": [
+        "对 x 求导，常数右端导数为 0。",
+        "用消元或克拉默法则解 y′、z′。"
+      ],
+      "solution": [
+        "1y′+2z′=-1，3y′+5z′=-3。",
+        "z′=(d−a)/(ae−bd)=-2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "2",
+          "why": "解线性方程组时把 z′ 的分子顺序写反。"
+        },
+        {
+          "wrong": "2/11",
+          "why": "把主行列式误写成两项相加。"
+        }
+      ],
+      "pet": "隐函数求导先确认点满足原方程，再检查分母或行列式不为零。",
+      "check": "独立验算：消元得 (ae−bd)z′=d−a，故 z′=-2。"
+    },
+    {
+      "id": "9.5:M06:V02",
+      "parentId": "M06",
+      "slot": 2,
+      "params": {
+        "a": 2,
+        "b": 1,
+        "d": 4,
+        "e": 3
+      },
+      "skill": "implicit-system-derivative",
+      "type": "number",
+      "stem": "方程组 x+2y+1z=C₁、x+4y+3z=C₂ 确定 y,z 为 x 的函数。求 z′。",
+      "options": [],
+      "answer": "1",
+      "hints": [
+        "对 x 求导，常数右端导数为 0。",
+        "用消元或克拉默法则解 y′、z′。"
+      ],
+      "solution": [
+        "2y′+1z′=-2，4y′+3z′=-4。",
+        "z′=(d−a)/(ae−bd)=1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-1",
+          "why": "解线性方程组时把 z′ 的分子顺序写反。"
+        },
+        {
+          "wrong": "1/5",
+          "why": "把主行列式误写成两项相加。"
+        }
+      ],
+      "pet": "隐函数求导先确认点满足原方程，再检查分母或行列式不为零。",
+      "check": "独立验算：消元得 (ae−bd)z′=d−a，故 z′=1。"
+    },
+    {
+      "id": "9.5:M06:V03",
+      "parentId": "M06",
+      "slot": 3,
+      "params": {
+        "a": 3,
+        "b": -1,
+        "d": 2,
+        "e": 4
+      },
+      "skill": "implicit-system-derivative",
+      "type": "number",
+      "stem": "方程组 x+3y+-1z=C₁、x+2y+4z=C₂ 确定 y,z 为 x 的函数。求 z′。",
+      "options": [],
+      "answer": "-1/14",
+      "hints": [
+        "对 x 求导，常数右端导数为 0。",
+        "用消元或克拉默法则解 y′、z′。"
+      ],
+      "solution": [
+        "3y′+-1z′=-3，2y′+4z′=-2。",
+        "z′=(d−a)/(ae−bd)=-1/14。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/14",
+          "why": "解线性方程组时把 z′ 的分子顺序写反。"
+        },
+        {
+          "wrong": "-1/10",
+          "why": "把主行列式误写成两项相加。"
+        }
+      ],
+      "pet": "隐函数求导先确认点满足原方程，再检查分母或行列式不为零。",
+      "check": "独立验算：消元得 (ae−bd)z′=d−a，故 z′=-1/14。"
+    },
+    {
+      "id": "9.5:M06:V04",
+      "parentId": "M06",
+      "slot": 4,
+      "params": {
+        "a": -1,
+        "b": 2,
+        "d": 3,
+        "e": 1
+      },
+      "skill": "implicit-system-derivative",
+      "type": "number",
+      "stem": "方程组 x+-1y+2z=C₁、x+3y+1z=C₂ 确定 y,z 为 x 的函数。求 z′。",
+      "options": [],
+      "answer": "-4/7",
+      "hints": [
+        "对 x 求导，常数右端导数为 0。",
+        "用消元或克拉默法则解 y′、z′。"
+      ],
+      "solution": [
+        "-1y′+2z′=--1，3y′+1z′=-3。",
+        "z′=(d−a)/(ae−bd)=-4/7。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "4/7",
+          "why": "解线性方程组时把 z′ 的分子顺序写反。"
+        },
+        {
+          "wrong": "4/5",
+          "why": "把主行列式误写成两项相加。"
+        }
+      ],
+      "pet": "隐函数求导先确认点满足原方程，再检查分母或行列式不为零。",
+      "check": "独立验算：消元得 (ae−bd)z′=d−a，故 z′=-4/7。"
+    },
+    {
+      "id": "9.5:M06:V05",
+      "parentId": "M06",
+      "slot": 5,
+      "params": {
+        "a": 4,
+        "b": 3,
+        "d": -2,
+        "e": 5
+      },
+      "skill": "implicit-system-derivative",
+      "type": "number",
+      "stem": "方程组 x+4y+3z=C₁、x+-2y+5z=C₂ 确定 y,z 为 x 的函数。求 z′。",
+      "options": [],
+      "answer": "-3/13",
+      "hints": [
+        "对 x 求导，常数右端导数为 0。",
+        "用消元或克拉默法则解 y′、z′。"
+      ],
+      "solution": [
+        "4y′+3z′=-4，-2y′+5z′=--2。",
+        "z′=(d−a)/(ae−bd)=-3/13。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "3/13",
+          "why": "解线性方程组时把 z′ 的分子顺序写反。"
+        },
+        {
+          "wrong": "-3/7",
+          "why": "把主行列式误写成两项相加。"
+        }
+      ],
+      "pet": "隐函数求导先确认点满足原方程，再检查分母或行列式不为零。",
+      "check": "独立验算：消元得 (ae−bd)z′=d−a，故 z′=-3/13。"
+    },
+    {
+      "id": "9.5:M06:V06",
+      "parentId": "M06",
+      "slot": 6,
+      "params": {
+        "a": 2,
+        "b": -3,
+        "d": 1,
+        "e": 4
+      },
+      "skill": "implicit-system-derivative",
+      "type": "number",
+      "stem": "方程组 x+2y+-3z=C₁、x+1y+4z=C₂ 确定 y,z 为 x 的函数。求 z′。",
+      "options": [],
+      "answer": "-1/11",
+      "hints": [
+        "对 x 求导，常数右端导数为 0。",
+        "用消元或克拉默法则解 y′、z′。"
+      ],
+      "solution": [
+        "2y′+-3z′=-2，1y′+4z′=-1。",
+        "z′=(d−a)/(ae−bd)=-1/11。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/11",
+          "why": "解线性方程组时把 z′ 的分子顺序写反。"
+        },
+        {
+          "wrong": "-1/5",
+          "why": "把主行列式误写成两项相加。"
+        }
+      ],
+      "pet": "隐函数求导先确认点满足原方程，再检查分母或行列式不为零。",
+      "check": "独立验算：消元得 (ae−bd)z′=d−a，故 z′=-1/11。"
+    }
+  ]
+}

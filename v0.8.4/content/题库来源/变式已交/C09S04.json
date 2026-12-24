@@ -1,0 +1,1309 @@
+{
+  "sectionId": "9.4",
+  "methods": [
+    {
+      "id": "M01",
+      "skill": "chain-rule-product-linear-branches",
+      "source": "对复合乘积函数应用多元链式法则。",
+      "boundary": "中间变量为线性函数。"
+    },
+    {
+      "id": "M02",
+      "skill": "chain-rule-log-quadratic-branch",
+      "source": "对对数复合函数应用链式法则求偏导。",
+      "boundary": "对数真数为正。"
+    },
+    {
+      "id": "M03",
+      "skill": "total-derivative-polynomial-branches",
+      "source": "对一元复合函数应用全导数公式。",
+      "boundary": "中间变量均为多项式。"
+    },
+    {
+      "id": "M04",
+      "skill": "abstract-chain-first-partial",
+      "source": "由抽象函数偏导数值应用一般链式法则。",
+      "boundary": "f 具有一阶连续偏导数。"
+    },
+    {
+      "id": "M05",
+      "skill": "abstract-chain-second-partial",
+      "source": "对一元抽象复合函数求二阶偏导。",
+      "boundary": "f 具有二阶连续导数。"
+    },
+    {
+      "id": "M06",
+      "skill": "abstract-chain-mixed-partial",
+      "source": "对二元抽象复合函数求二阶混合偏导。",
+      "boundary": "f 具有二阶连续偏导数。"
+    }
+  ],
+  "variants": [
+    {
+      "id": "9.4:M01:V01",
+      "parentId": "M01",
+      "slot": 1,
+      "params": {
+        "a": 1,
+        "c": 2,
+        "x0": 1,
+        "y0": 1
+      },
+      "skill": "chain-rule-product-linear-branches",
+      "type": "number",
+      "stem": "设 z=uv，u=x+y，v=x+2y。求 z_x 在点 (1,1) 处的值。",
+      "options": [],
+      "answer": "5",
+      "hints": [
+        "z_x=u_x·v+u·v_x=v+u。",
+        "先计算该点的 u、v，再相加。"
+      ],
+      "solution": [
+        "u=2，v=3。",
+        "z_x=v+u=5。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1",
+          "why": "使用乘积求导法则时把第一项符号写反。"
+        },
+        {
+          "wrong": "6",
+          "why": "只计算了 2v，漏掉了 u 对 x 的贡献。"
+        }
+      ],
+      "pet": "多元链式法则与乘积求导法则结合时，要逐项检查中间变量的偏导。",
+      "check": "独立验算：z_x=v+u=3+2=5。"
+    },
+    {
+      "id": "9.4:M01:V02",
+      "parentId": "M01",
+      "slot": 2,
+      "params": {
+        "a": 2,
+        "c": -1,
+        "x0": 2,
+        "y0": 1
+      },
+      "skill": "chain-rule-product-linear-branches",
+      "type": "number",
+      "stem": "设 z=uv，u=x+2y，v=x−y。求 z_x 在点 (2,1) 处的值。",
+      "options": [],
+      "answer": "5",
+      "hints": [
+        "z_x=u_x·v+u·v_x=v+u。",
+        "先计算该点的 u、v，再相加。"
+      ],
+      "solution": [
+        "u=4，v=1。",
+        "z_x=v+u=5。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-3",
+          "why": "使用乘积求导法则时把第一项符号写反。"
+        },
+        {
+          "wrong": "2",
+          "why": "只计算了 2v，漏掉了 u 对 x 的贡献。"
+        }
+      ],
+      "pet": "多元链式法则与乘积求导法则结合时，要逐项检查中间变量的偏导。",
+      "check": "独立验算：z_x=v+u=1+4=5。"
+    },
+    {
+      "id": "9.4:M01:V03",
+      "parentId": "M01",
+      "slot": 3,
+      "params": {
+        "a": -1,
+        "c": 3,
+        "x0": 1,
+        "y0": 2
+      },
+      "skill": "chain-rule-product-linear-branches",
+      "type": "number",
+      "stem": "设 z=uv，u=x−y，v=x+3y。求 z_x 在点 (1,2) 处的值。",
+      "options": [],
+      "answer": "6",
+      "hints": [
+        "z_x=u_x·v+u·v_x=v+u。",
+        "先计算该点的 u、v，再相加。"
+      ],
+      "solution": [
+        "u=-1，v=7。",
+        "z_x=v+u=6。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "8",
+          "why": "使用乘积求导法则时把第一项符号写反。"
+        },
+        {
+          "wrong": "14",
+          "why": "只计算了 2v，漏掉了 u 对 x 的贡献。"
+        }
+      ],
+      "pet": "多元链式法则与乘积求导法则结合时，要逐项检查中间变量的偏导。",
+      "check": "独立验算：z_x=v+u=7+-1=6。"
+    },
+    {
+      "id": "9.4:M01:V04",
+      "parentId": "M01",
+      "slot": 4,
+      "params": {
+        "a": 3,
+        "c": 1,
+        "x0": -1,
+        "y0": 2
+      },
+      "skill": "chain-rule-product-linear-branches",
+      "type": "number",
+      "stem": "设 z=uv，u=x+3y，v=x+y。求 z_x 在点 (-1,2) 处的值。",
+      "options": [],
+      "answer": "6",
+      "hints": [
+        "z_x=u_x·v+u·v_x=v+u。",
+        "先计算该点的 u、v，再相加。"
+      ],
+      "solution": [
+        "u=5，v=1。",
+        "z_x=v+u=6。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-4",
+          "why": "使用乘积求导法则时把第一项符号写反。"
+        },
+        {
+          "wrong": "2",
+          "why": "只计算了 2v，漏掉了 u 对 x 的贡献。"
+        }
+      ],
+      "pet": "多元链式法则与乘积求导法则结合时，要逐项检查中间变量的偏导。",
+      "check": "独立验算：z_x=v+u=1+5=6。"
+    },
+    {
+      "id": "9.4:M01:V05",
+      "parentId": "M01",
+      "slot": 5,
+      "params": {
+        "a": -2,
+        "c": -3,
+        "x0": 2,
+        "y0": -1
+      },
+      "skill": "chain-rule-product-linear-branches",
+      "type": "number",
+      "stem": "设 z=uv，u=x−2y，v=x−3y。求 z_x 在点 (2,-1) 处的值。",
+      "options": [],
+      "answer": "9",
+      "hints": [
+        "z_x=u_x·v+u·v_x=v+u。",
+        "先计算该点的 u、v，再相加。"
+      ],
+      "solution": [
+        "u=4，v=5。",
+        "z_x=v+u=9。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1",
+          "why": "使用乘积求导法则时把第一项符号写反。"
+        },
+        {
+          "wrong": "10",
+          "why": "只计算了 2v，漏掉了 u 对 x 的贡献。"
+        }
+      ],
+      "pet": "多元链式法则与乘积求导法则结合时，要逐项检查中间变量的偏导。",
+      "check": "独立验算：z_x=v+u=5+4=9。"
+    },
+    {
+      "id": "9.4:M01:V06",
+      "parentId": "M01",
+      "slot": 6,
+      "params": {
+        "a": 2,
+        "c": 3,
+        "x0": 1,
+        "y0": -2
+      },
+      "skill": "chain-rule-product-linear-branches",
+      "type": "number",
+      "stem": "设 z=uv，u=x+2y，v=x+3y。求 z_x 在点 (1,-2) 处的值。",
+      "options": [],
+      "answer": "-8",
+      "hints": [
+        "z_x=u_x·v+u·v_x=v+u。",
+        "先计算该点的 u、v，再相加。"
+      ],
+      "solution": [
+        "u=-3，v=-5。",
+        "z_x=v+u=-8。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-2",
+          "why": "使用乘积求导法则时把第一项符号写反。"
+        },
+        {
+          "wrong": "-10",
+          "why": "只计算了 2v，漏掉了 u 对 x 的贡献。"
+        }
+      ],
+      "pet": "多元链式法则与乘积求导法则结合时，要逐项检查中间变量的偏导。",
+      "check": "独立验算：z_x=v+u=-5+-3=-8。"
+    },
+    {
+      "id": "9.4:M02:V01",
+      "parentId": "M02",
+      "slot": 1,
+      "params": {
+        "x0": 1,
+        "y0": 2
+      },
+      "skill": "chain-rule-log-quadratic-branch",
+      "type": "number",
+      "stem": "设 z=ln(1+u²)，u=xy。求 z_x 在点 (1,2) 处的值。",
+      "options": [],
+      "answer": "8/5",
+      "hints": [
+        "z_u=2u/(1+u²)，u_x=y。",
+        "由链式法则 z_x=z_u·u_x。"
+      ],
+      "solution": [
+        "u=2，u_x=2。",
+        "z_x=8/5。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "4/5",
+          "why": "计算 u_x 时误写成 1，漏掉了因子 y。"
+        },
+        {
+          "wrong": "-8/3",
+          "why": "对数求导后把真数中的加号写成减号。"
+        }
+      ],
+      "pet": "复合函数求偏导时，外层导数与内层偏导必须相乘。",
+      "check": "独立验算：z_x=[2u/(1+u²)]·y=8/5。"
+    },
+    {
+      "id": "9.4:M02:V02",
+      "parentId": "M02",
+      "slot": 2,
+      "params": {
+        "x0": 2,
+        "y0": 3
+      },
+      "skill": "chain-rule-log-quadratic-branch",
+      "type": "number",
+      "stem": "设 z=ln(1+u²)，u=xy。求 z_x 在点 (2,3) 处的值。",
+      "options": [],
+      "answer": "36/37",
+      "hints": [
+        "z_u=2u/(1+u²)，u_x=y。",
+        "由链式法则 z_x=z_u·u_x。"
+      ],
+      "solution": [
+        "u=6，u_x=3。",
+        "z_x=36/37。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "12/37",
+          "why": "计算 u_x 时误写成 1，漏掉了因子 y。"
+        },
+        {
+          "wrong": "-36/35",
+          "why": "对数求导后把真数中的加号写成减号。"
+        }
+      ],
+      "pet": "复合函数求偏导时，外层导数与内层偏导必须相乘。",
+      "check": "独立验算：z_x=[2u/(1+u²)]·y=36/37。"
+    },
+    {
+      "id": "9.4:M02:V03",
+      "parentId": "M02",
+      "slot": 3,
+      "params": {
+        "x0": -1,
+        "y0": 2
+      },
+      "skill": "chain-rule-log-quadratic-branch",
+      "type": "number",
+      "stem": "设 z=ln(1+u²)，u=xy。求 z_x 在点 (-1,2) 处的值。",
+      "options": [],
+      "answer": "-8/5",
+      "hints": [
+        "z_u=2u/(1+u²)，u_x=y。",
+        "由链式法则 z_x=z_u·u_x。"
+      ],
+      "solution": [
+        "u=-2，u_x=2。",
+        "z_x=-8/5。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-4/5",
+          "why": "计算 u_x 时误写成 1，漏掉了因子 y。"
+        },
+        {
+          "wrong": "8/3",
+          "why": "对数求导后把真数中的加号写成减号。"
+        }
+      ],
+      "pet": "复合函数求偏导时，外层导数与内层偏导必须相乘。",
+      "check": "独立验算：z_x=[2u/(1+u²)]·y=-8/5。"
+    },
+    {
+      "id": "9.4:M02:V04",
+      "parentId": "M02",
+      "slot": 4,
+      "params": {
+        "x0": 3,
+        "y0": -1
+      },
+      "skill": "chain-rule-log-quadratic-branch",
+      "type": "number",
+      "stem": "设 z=ln(1+u²)，u=xy。求 z_x 在点 (3,-1) 处的值。",
+      "options": [],
+      "answer": "3/5",
+      "hints": [
+        "z_u=2u/(1+u²)，u_x=y。",
+        "由链式法则 z_x=z_u·u_x。"
+      ],
+      "solution": [
+        "u=-3，u_x=-1。",
+        "z_x=3/5。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-3/5",
+          "why": "计算 u_x 时误写成 1，漏掉了因子 y。"
+        },
+        {
+          "wrong": "-3/4",
+          "why": "对数求导后把真数中的加号写成减号。"
+        }
+      ],
+      "pet": "复合函数求偏导时，外层导数与内层偏导必须相乘。",
+      "check": "独立验算：z_x=[2u/(1+u²)]·y=3/5。"
+    },
+    {
+      "id": "9.4:M02:V05",
+      "parentId": "M02",
+      "slot": 5,
+      "params": {
+        "x0": -2,
+        "y0": 2
+      },
+      "skill": "chain-rule-log-quadratic-branch",
+      "type": "number",
+      "stem": "设 z=ln(1+u²)，u=xy。求 z_x 在点 (-2,2) 处的值。",
+      "options": [],
+      "answer": "-16/17",
+      "hints": [
+        "z_u=2u/(1+u²)，u_x=y。",
+        "由链式法则 z_x=z_u·u_x。"
+      ],
+      "solution": [
+        "u=-4，u_x=2。",
+        "z_x=-16/17。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-8/17",
+          "why": "计算 u_x 时误写成 1，漏掉了因子 y。"
+        },
+        {
+          "wrong": "16/15",
+          "why": "对数求导后把真数中的加号写成减号。"
+        }
+      ],
+      "pet": "复合函数求偏导时，外层导数与内层偏导必须相乘。",
+      "check": "独立验算：z_x=[2u/(1+u²)]·y=-16/17。"
+    },
+    {
+      "id": "9.4:M02:V06",
+      "parentId": "M02",
+      "slot": 6,
+      "params": {
+        "x0": 2,
+        "y0": -3
+      },
+      "skill": "chain-rule-log-quadratic-branch",
+      "type": "number",
+      "stem": "设 z=ln(1+u²)，u=xy。求 z_x 在点 (2,-3) 处的值。",
+      "options": [],
+      "answer": "36/37",
+      "hints": [
+        "z_u=2u/(1+u²)，u_x=y。",
+        "由链式法则 z_x=z_u·u_x。"
+      ],
+      "solution": [
+        "u=-6，u_x=-3。",
+        "z_x=36/37。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-12/37",
+          "why": "计算 u_x 时误写成 1，漏掉了因子 y。"
+        },
+        {
+          "wrong": "-36/35",
+          "why": "对数求导后把真数中的加号写成减号。"
+        }
+      ],
+      "pet": "复合函数求偏导时，外层导数与内层偏导必须相乘。",
+      "check": "独立验算：z_x=[2u/(1+u²)]·y=36/37。"
+    },
+    {
+      "id": "9.4:M03:V01",
+      "parentId": "M03",
+      "slot": 1,
+      "params": {
+        "a": 1,
+        "b": 3,
+        "t": 1
+      },
+      "skill": "total-derivative-polynomial-branches",
+      "type": "number",
+      "stem": "设 z=u²+v，u=t²+1，v=3t。求 t=1 时的 dz/dt。",
+      "options": [],
+      "answer": "11",
+      "hints": [
+        "dz/dt=2u·u′+v′，其中 u′=2t、v′=b。",
+        "代入参数值计算。"
+      ],
+      "solution": [
+        "u=2，u′=2t=2。",
+        "dz/dt=2·2·2+(3)=11。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "5",
+          "why": "全导数公式中 v′ 的符号写反。"
+        },
+        {
+          "wrong": "7",
+          "why": "计算 2u·u′ 时漏掉了 u′ 中的因子 2。"
+        }
+      ],
+      "pet": "一元复合函数的全导数等于各分支偏导数沿路径的变化率之和。",
+      "check": "独立验算：dz/dt=4t(t²+a)+b=11。"
+    },
+    {
+      "id": "9.4:M03:V02",
+      "parentId": "M03",
+      "slot": 2,
+      "params": {
+        "a": 2,
+        "b": -1,
+        "t": 2
+      },
+      "skill": "total-derivative-polynomial-branches",
+      "type": "number",
+      "stem": "设 z=u²+v，u=t²+2，v=-1t。求 t=2 时的 dz/dt。",
+      "options": [],
+      "answer": "47",
+      "hints": [
+        "dz/dt=2u·u′+v′，其中 u′=2t、v′=b。",
+        "代入参数值计算。"
+      ],
+      "solution": [
+        "u=6，u′=2t=4。",
+        "dz/dt=2·6·4+(-1)=47。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "49",
+          "why": "全导数公式中 v′ 的符号写反。"
+        },
+        {
+          "wrong": "23",
+          "why": "计算 2u·u′ 时漏掉了 u′ 中的因子 2。"
+        }
+      ],
+      "pet": "一元复合函数的全导数等于各分支偏导数沿路径的变化率之和。",
+      "check": "独立验算：dz/dt=4t(t²+a)+b=47。"
+    },
+    {
+      "id": "9.4:M03:V03",
+      "parentId": "M03",
+      "slot": 3,
+      "params": {
+        "a": 1,
+        "b": 4,
+        "t": 1
+      },
+      "skill": "total-derivative-polynomial-branches",
+      "type": "number",
+      "stem": "设 z=u²+v，u=t²+1，v=4t。求 t=1 时的 dz/dt。",
+      "options": [],
+      "answer": "12",
+      "hints": [
+        "dz/dt=2u·u′+v′，其中 u′=2t、v′=b。",
+        "代入参数值计算。"
+      ],
+      "solution": [
+        "u=2，u′=2t=2。",
+        "dz/dt=2·2·2+(4)=12。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "4",
+          "why": "全导数公式中 v′ 的符号写反。"
+        },
+        {
+          "wrong": "8",
+          "why": "计算 2u·u′ 时漏掉了 u′ 中的因子 2。"
+        }
+      ],
+      "pet": "一元复合函数的全导数等于各分支偏导数沿路径的变化率之和。",
+      "check": "独立验算：dz/dt=4t(t²+a)+b=12。"
+    },
+    {
+      "id": "9.4:M03:V04",
+      "parentId": "M03",
+      "slot": 4,
+      "params": {
+        "a": 3,
+        "b": -2,
+        "t": -1
+      },
+      "skill": "total-derivative-polynomial-branches",
+      "type": "number",
+      "stem": "设 z=u²+v，u=t²+3，v=-2t。求 t=-1 时的 dz/dt。",
+      "options": [],
+      "answer": "-18",
+      "hints": [
+        "dz/dt=2u·u′+v′，其中 u′=2t、v′=b。",
+        "代入参数值计算。"
+      ],
+      "solution": [
+        "u=4，u′=2t=-2。",
+        "dz/dt=2·4·-2+(-2)=-18。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-14",
+          "why": "全导数公式中 v′ 的符号写反。"
+        },
+        {
+          "wrong": "-10",
+          "why": "计算 2u·u′ 时漏掉了 u′ 中的因子 2。"
+        }
+      ],
+      "pet": "一元复合函数的全导数等于各分支偏导数沿路径的变化率之和。",
+      "check": "独立验算：dz/dt=4t(t²+a)+b=-18。"
+    },
+    {
+      "id": "9.4:M03:V05",
+      "parentId": "M03",
+      "slot": 5,
+      "params": {
+        "a": -2,
+        "b": 5,
+        "t": 2
+      },
+      "skill": "total-derivative-polynomial-branches",
+      "type": "number",
+      "stem": "设 z=u²+v，u=t²−2，v=5t。求 t=2 时的 dz/dt。",
+      "options": [],
+      "answer": "21",
+      "hints": [
+        "dz/dt=2u·u′+v′，其中 u′=2t、v′=b。",
+        "代入参数值计算。"
+      ],
+      "solution": [
+        "u=2，u′=2t=4。",
+        "dz/dt=2·2·4+(5)=21。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "11",
+          "why": "全导数公式中 v′ 的符号写反。"
+        },
+        {
+          "wrong": "13",
+          "why": "计算 2u·u′ 时漏掉了 u′ 中的因子 2。"
+        }
+      ],
+      "pet": "一元复合函数的全导数等于各分支偏导数沿路径的变化率之和。",
+      "check": "独立验算：dz/dt=4t(t²+a)+b=21。"
+    },
+    {
+      "id": "9.4:M03:V06",
+      "parentId": "M03",
+      "slot": 6,
+      "params": {
+        "a": 2,
+        "b": -3,
+        "t": -2
+      },
+      "skill": "total-derivative-polynomial-branches",
+      "type": "number",
+      "stem": "设 z=u²+v，u=t²+2，v=-3t。求 t=-2 时的 dz/dt。",
+      "options": [],
+      "answer": "-51",
+      "hints": [
+        "dz/dt=2u·u′+v′，其中 u′=2t、v′=b。",
+        "代入参数值计算。"
+      ],
+      "solution": [
+        "u=6，u′=2t=-4。",
+        "dz/dt=2·6·-4+(-3)=-51。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-45",
+          "why": "全导数公式中 v′ 的符号写反。"
+        },
+        {
+          "wrong": "-27",
+          "why": "计算 2u·u′ 时漏掉了 u′ 中的因子 2。"
+        }
+      ],
+      "pet": "一元复合函数的全导数等于各分支偏导数沿路径的变化率之和。",
+      "check": "独立验算：dz/dt=4t(t²+a)+b=-51。"
+    },
+    {
+      "id": "9.4:M04:V01",
+      "parentId": "M04",
+      "slot": 1,
+      "params": {
+        "x0": 1,
+        "y0": 2,
+        "A": 3,
+        "B": 4
+      },
+      "skill": "abstract-chain-first-partial",
+      "type": "number",
+      "stem": "设 z=f(u,v)，u=xy，v=x+y，且 f 具有一阶连续偏导数。在点 (1,2) 对应的中间点 (u₀,v₀)=(x₀y₀,x₀+y₀) 处，f_u=3、f_v=4。求该点的 z_x。",
+      "options": [],
+      "answer": "10",
+      "hints": [
+        "z_x=f_u·u_x+f_v·v_x。",
+        "u_x=y、v_x=1。"
+      ],
+      "solution": [
+        "z_x=3·2+4·1。",
+        "所以 z_x=10。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "7",
+          "why": "计算 u_x 时误用了 x 而不是 y。"
+        },
+        {
+          "wrong": "2",
+          "why": "链式法则中 f_v·v_x 项的符号写反。"
+        }
+      ],
+      "pet": "抽象函数链式法则中，应先求内层函数的偏导，再代入外层偏导数值。",
+      "check": "独立验算：z_x=y·f_u+f_v=10。"
+    },
+    {
+      "id": "9.4:M04:V02",
+      "parentId": "M04",
+      "slot": 2,
+      "params": {
+        "x0": 2,
+        "y0": 1,
+        "A": -2,
+        "B": 5
+      },
+      "skill": "abstract-chain-first-partial",
+      "type": "number",
+      "stem": "设 z=f(u,v)，u=xy，v=x+y，且 f 具有一阶连续偏导数。在点 (2,1) 对应的中间点 (u₀,v₀)=(x₀y₀,x₀+y₀) 处，f_u=-2、f_v=5。求该点的 z_x。",
+      "options": [],
+      "answer": "3",
+      "hints": [
+        "z_x=f_u·u_x+f_v·v_x。",
+        "u_x=y、v_x=1。"
+      ],
+      "solution": [
+        "z_x=-2·1+5·1。",
+        "所以 z_x=3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1",
+          "why": "计算 u_x 时误用了 x 而不是 y。"
+        },
+        {
+          "wrong": "-7",
+          "why": "链式法则中 f_v·v_x 项的符号写反。"
+        }
+      ],
+      "pet": "抽象函数链式法则中，应先求内层函数的偏导，再代入外层偏导数值。",
+      "check": "独立验算：z_x=y·f_u+f_v=3。"
+    },
+    {
+      "id": "9.4:M04:V03",
+      "parentId": "M04",
+      "slot": 3,
+      "params": {
+        "x0": -1,
+        "y0": 3,
+        "A": 2,
+        "B": -1
+      },
+      "skill": "abstract-chain-first-partial",
+      "type": "number",
+      "stem": "设 z=f(u,v)，u=xy，v=x+y，且 f 具有一阶连续偏导数。在点 (-1,3) 对应的中间点 (u₀,v₀)=(x₀y₀,x₀+y₀) 处，f_u=2、f_v=-1。求该点的 z_x。",
+      "options": [],
+      "answer": "5",
+      "hints": [
+        "z_x=f_u·u_x+f_v·v_x。",
+        "u_x=y、v_x=1。"
+      ],
+      "solution": [
+        "z_x=2·3+-1·1。",
+        "所以 z_x=5。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-3",
+          "why": "计算 u_x 时误用了 x 而不是 y。"
+        },
+        {
+          "wrong": "7",
+          "why": "链式法则中 f_v·v_x 项的符号写反。"
+        }
+      ],
+      "pet": "抽象函数链式法则中，应先求内层函数的偏导，再代入外层偏导数值。",
+      "check": "独立验算：z_x=y·f_u+f_v=5。"
+    },
+    {
+      "id": "9.4:M04:V04",
+      "parentId": "M04",
+      "slot": 4,
+      "params": {
+        "x0": 3,
+        "y0": -2,
+        "A": -3,
+        "B": 4
+      },
+      "skill": "abstract-chain-first-partial",
+      "type": "number",
+      "stem": "设 z=f(u,v)，u=xy，v=x+y，且 f 具有一阶连续偏导数。在点 (3,-2) 对应的中间点 (u₀,v₀)=(x₀y₀,x₀+y₀) 处，f_u=-3、f_v=4。求该点的 z_x。",
+      "options": [],
+      "answer": "10",
+      "hints": [
+        "z_x=f_u·u_x+f_v·v_x。",
+        "u_x=y、v_x=1。"
+      ],
+      "solution": [
+        "z_x=-3·-2+4·1。",
+        "所以 z_x=10。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-5",
+          "why": "计算 u_x 时误用了 x 而不是 y。"
+        },
+        {
+          "wrong": "2",
+          "why": "链式法则中 f_v·v_x 项的符号写反。"
+        }
+      ],
+      "pet": "抽象函数链式法则中，应先求内层函数的偏导，再代入外层偏导数值。",
+      "check": "独立验算：z_x=y·f_u+f_v=10。"
+    },
+    {
+      "id": "9.4:M04:V05",
+      "parentId": "M04",
+      "slot": 5,
+      "params": {
+        "x0": -2,
+        "y0": -3,
+        "A": 1,
+        "B": 2
+      },
+      "skill": "abstract-chain-first-partial",
+      "type": "number",
+      "stem": "设 z=f(u,v)，u=xy，v=x+y，且 f 具有一阶连续偏导数。在点 (-2,-3) 对应的中间点 (u₀,v₀)=(x₀y₀,x₀+y₀) 处，f_u=1、f_v=2。求该点的 z_x。",
+      "options": [],
+      "answer": "-1",
+      "hints": [
+        "z_x=f_u·u_x+f_v·v_x。",
+        "u_x=y、v_x=1。"
+      ],
+      "solution": [
+        "z_x=1·-3+2·1。",
+        "所以 z_x=-1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "0",
+          "why": "计算 u_x 时误用了 x 而不是 y。"
+        },
+        {
+          "wrong": "-5",
+          "why": "链式法则中 f_v·v_x 项的符号写反。"
+        }
+      ],
+      "pet": "抽象函数链式法则中，应先求内层函数的偏导，再代入外层偏导数值。",
+      "check": "独立验算：z_x=y·f_u+f_v=-1。"
+    },
+    {
+      "id": "9.4:M04:V06",
+      "parentId": "M04",
+      "slot": 6,
+      "params": {
+        "x0": 4,
+        "y0": 1,
+        "A": 2,
+        "B": -1
+      },
+      "skill": "abstract-chain-first-partial",
+      "type": "number",
+      "stem": "设 z=f(u,v)，u=xy，v=x+y，且 f 具有一阶连续偏导数。在点 (4,1) 对应的中间点 (u₀,v₀)=(x₀y₀,x₀+y₀) 处，f_u=2、f_v=-1。求该点的 z_x。",
+      "options": [],
+      "answer": "1",
+      "hints": [
+        "z_x=f_u·u_x+f_v·v_x。",
+        "u_x=y、v_x=1。"
+      ],
+      "solution": [
+        "z_x=2·1+-1·1。",
+        "所以 z_x=1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "7",
+          "why": "计算 u_x 时误用了 x 而不是 y。"
+        },
+        {
+          "wrong": "3",
+          "why": "链式法则中 f_v·v_x 项的符号写反。"
+        }
+      ],
+      "pet": "抽象函数链式法则中，应先求内层函数的偏导，再代入外层偏导数值。",
+      "check": "独立验算：z_x=y·f_u+f_v=1。"
+    },
+    {
+      "id": "9.4:M05:V01",
+      "parentId": "M05",
+      "slot": 1,
+      "params": {
+        "x0": 1,
+        "y0": 2,
+        "A": 3,
+        "B": 1
+      },
+      "skill": "abstract-chain-second-partial",
+      "type": "number",
+      "stem": "设 z=f(u)，u=x²+y²，且 f 具有二阶连续导数。在对应中间变量 u₀=x₀²+y₀² 处 f′=3、f″=1。求 z_xx 在点 (1,2) 处的值。",
+      "options": [],
+      "answer": "10",
+      "hints": [
+        "z_x=f_u·2x。",
+        "z_xx=f_uu·(2x)²+f_u·2。"
+      ],
+      "solution": [
+        "z_xx=1·(2·1)²+3·2。",
+        "所以 z_xx=10。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "22",
+          "why": "二阶链式法则中误用了 y² 而不是 x²。"
+        },
+        {
+          "wrong": "2",
+          "why": "二阶链式法则中第二项符号写反。"
+        }
+      ],
+      "pet": "二阶链式法则除了外层二阶导数项，还包括外层一阶导数与内层二阶导数的乘积。",
+      "check": "独立验算：z_xx=2f_u+4x²f_uu=10。"
+    },
+    {
+      "id": "9.4:M05:V02",
+      "parentId": "M05",
+      "slot": 2,
+      "params": {
+        "x0": 2,
+        "y0": 1,
+        "A": -1,
+        "B": 2
+      },
+      "skill": "abstract-chain-second-partial",
+      "type": "number",
+      "stem": "设 z=f(u)，u=x²+y²，且 f 具有二阶连续导数。在对应中间变量 u₀=x₀²+y₀² 处 f′=-1、f″=2。求 z_xx 在点 (2,1) 处的值。",
+      "options": [],
+      "answer": "30",
+      "hints": [
+        "z_x=f_u·2x。",
+        "z_xx=f_uu·(2x)²+f_u·2。"
+      ],
+      "solution": [
+        "z_xx=2·(2·2)²+-1·2。",
+        "所以 z_xx=30。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "6",
+          "why": "二阶链式法则中误用了 y² 而不是 x²。"
+        },
+        {
+          "wrong": "-34",
+          "why": "二阶链式法则中第二项符号写反。"
+        }
+      ],
+      "pet": "二阶链式法则除了外层二阶导数项，还包括外层一阶导数与内层二阶导数的乘积。",
+      "check": "独立验算：z_xx=2f_u+4x²f_uu=30。"
+    },
+    {
+      "id": "9.4:M05:V03",
+      "parentId": "M05",
+      "slot": 3,
+      "params": {
+        "x0": -1,
+        "y0": 3,
+        "A": 2,
+        "B": -1
+      },
+      "skill": "abstract-chain-second-partial",
+      "type": "number",
+      "stem": "设 z=f(u)，u=x²+y²，且 f 具有二阶连续导数。在对应中间变量 u₀=x₀²+y₀² 处 f′=2、f″=-1。求 z_xx 在点 (-1,3) 处的值。",
+      "options": [],
+      "answer": "0",
+      "hints": [
+        "z_x=f_u·2x。",
+        "z_xx=f_uu·(2x)²+f_u·2。"
+      ],
+      "solution": [
+        "z_xx=-1·(2·-1)²+2·2。",
+        "所以 z_xx=0。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-32",
+          "why": "二阶链式法则中误用了 y² 而不是 x²。"
+        },
+        {
+          "wrong": "8",
+          "why": "二阶链式法则中第二项符号写反。"
+        }
+      ],
+      "pet": "二阶链式法则除了外层二阶导数项，还包括外层一阶导数与内层二阶导数的乘积。",
+      "check": "独立验算：z_xx=2f_u+4x²f_uu=0。"
+    },
+    {
+      "id": "9.4:M05:V04",
+      "parentId": "M05",
+      "slot": 4,
+      "params": {
+        "x0": 3,
+        "y0": -1,
+        "A": 1,
+        "B": 1
+      },
+      "skill": "abstract-chain-second-partial",
+      "type": "number",
+      "stem": "设 z=f(u)，u=x²+y²，且 f 具有二阶连续导数。在对应中间变量 u₀=x₀²+y₀² 处 f′=1、f″=1。求 z_xx 在点 (3,-1) 处的值。",
+      "options": [],
+      "answer": "38",
+      "hints": [
+        "z_x=f_u·2x。",
+        "z_xx=f_uu·(2x)²+f_u·2。"
+      ],
+      "solution": [
+        "z_xx=1·(2·3)²+1·2。",
+        "所以 z_xx=38。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "6",
+          "why": "二阶链式法则中误用了 y² 而不是 x²。"
+        },
+        {
+          "wrong": "-34",
+          "why": "二阶链式法则中第二项符号写反。"
+        }
+      ],
+      "pet": "二阶链式法则除了外层二阶导数项，还包括外层一阶导数与内层二阶导数的乘积。",
+      "check": "独立验算：z_xx=2f_u+4x²f_uu=38。"
+    },
+    {
+      "id": "9.4:M05:V05",
+      "parentId": "M05",
+      "slot": 5,
+      "params": {
+        "x0": -2,
+        "y0": 1,
+        "A": -2,
+        "B": 1
+      },
+      "skill": "abstract-chain-second-partial",
+      "type": "number",
+      "stem": "设 z=f(u)，u=x²+y²，且 f 具有二阶连续导数。在对应中间变量 u₀=x₀²+y₀² 处 f′=-2、f″=1。求 z_xx 在点 (-2,1) 处的值。",
+      "options": [],
+      "answer": "12",
+      "hints": [
+        "z_x=f_u·2x。",
+        "z_xx=f_uu·(2x)²+f_u·2。"
+      ],
+      "solution": [
+        "z_xx=1·(2·-2)²+-2·2。",
+        "所以 z_xx=12。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "0",
+          "why": "二阶链式法则中误用了 y² 而不是 x²。"
+        },
+        {
+          "wrong": "-20",
+          "why": "二阶链式法则中第二项符号写反。"
+        }
+      ],
+      "pet": "二阶链式法则除了外层二阶导数项，还包括外层一阶导数与内层二阶导数的乘积。",
+      "check": "独立验算：z_xx=2f_u+4x²f_uu=12。"
+    },
+    {
+      "id": "9.4:M05:V06",
+      "parentId": "M05",
+      "slot": 6,
+      "params": {
+        "x0": 1,
+        "y0": -3,
+        "A": 3,
+        "B": 2
+      },
+      "skill": "abstract-chain-second-partial",
+      "type": "number",
+      "stem": "设 z=f(u)，u=x²+y²，且 f 具有二阶连续导数。在对应中间变量 u₀=x₀²+y₀² 处 f′=3、f″=2。求 z_xx 在点 (1,-3) 处的值。",
+      "options": [],
+      "answer": "14",
+      "hints": [
+        "z_x=f_u·2x。",
+        "z_xx=f_uu·(2x)²+f_u·2。"
+      ],
+      "solution": [
+        "z_xx=2·(2·1)²+3·2。",
+        "所以 z_xx=14。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "78",
+          "why": "二阶链式法则中误用了 y² 而不是 x²。"
+        },
+        {
+          "wrong": "-2",
+          "why": "二阶链式法则中第二项符号写反。"
+        }
+      ],
+      "pet": "二阶链式法则除了外层二阶导数项，还包括外层一阶导数与内层二阶导数的乘积。",
+      "check": "独立验算：z_xx=2f_u+4x²f_uu=14。"
+    },
+    {
+      "id": "9.4:M06:V01",
+      "parentId": "M06",
+      "slot": 1,
+      "params": {
+        "A": 3,
+        "B": 1
+      },
+      "skill": "abstract-chain-mixed-partial",
+      "type": "number",
+      "stem": "设 z=f(u,v)，u=x+y，v=x−y，且 f 具有二阶连续偏导数。在任一点 (x₀,y₀) 对应的中间点 (u₀,v₀) 处 f_uu=3、f_vv=1。求 z_xy。",
+      "options": [],
+      "answer": "2",
+      "hints": [
+        "z_x=f_u+f_v。",
+        "再对 y 求导，混合项抵消，得 z_xy=f_uu−f_vv。"
+      ],
+      "solution": [
+        "z_xy=f_uu·u_x·u_y+f_uv·(u_xv_y+v_xu_y)+f_vv·v_xv_y。",
+        "代入 u_x=u_y=v_x=1、v_y=−1，得 z_xy=3−1=2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "4",
+          "why": "二阶混合偏导中把 −f_vv 的符号写成正号。"
+        },
+        {
+          "wrong": "-2",
+          "why": "把 f_uu−f_vv 的顺序写反。"
+        }
+      ],
+      "pet": "抽象二元复合函数的二阶混合偏导，要同时追踪两个中间变量的交叉变化。",
+      "check": "独立验算：z_xy=f_uu−f_vv=2。"
+    },
+    {
+      "id": "9.4:M06:V02",
+      "parentId": "M06",
+      "slot": 2,
+      "params": {
+        "A": -2,
+        "B": 5
+      },
+      "skill": "abstract-chain-mixed-partial",
+      "type": "number",
+      "stem": "设 z=f(u,v)，u=x+y，v=x−y，且 f 具有二阶连续偏导数。在任一点 (x₀,y₀) 对应的中间点 (u₀,v₀) 处 f_uu=-2、f_vv=5。求 z_xy。",
+      "options": [],
+      "answer": "-7",
+      "hints": [
+        "z_x=f_u+f_v。",
+        "再对 y 求导，混合项抵消，得 z_xy=f_uu−f_vv。"
+      ],
+      "solution": [
+        "z_xy=f_uu·u_x·u_y+f_uv·(u_xv_y+v_xu_y)+f_vv·v_xv_y。",
+        "代入 u_x=u_y=v_x=1、v_y=−1，得 z_xy=-2−5=-7。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "3",
+          "why": "二阶混合偏导中把 −f_vv 的符号写成正号。"
+        },
+        {
+          "wrong": "7",
+          "why": "把 f_uu−f_vv 的顺序写反。"
+        }
+      ],
+      "pet": "抽象二元复合函数的二阶混合偏导，要同时追踪两个中间变量的交叉变化。",
+      "check": "独立验算：z_xy=f_uu−f_vv=-7。"
+    },
+    {
+      "id": "9.4:M06:V03",
+      "parentId": "M06",
+      "slot": 3,
+      "params": {
+        "A": 4,
+        "B": -1
+      },
+      "skill": "abstract-chain-mixed-partial",
+      "type": "number",
+      "stem": "设 z=f(u,v)，u=x+y，v=x−y，且 f 具有二阶连续偏导数。在任一点 (x₀,y₀) 对应的中间点 (u₀,v₀) 处 f_uu=4、f_vv=-1。求 z_xy。",
+      "options": [],
+      "answer": "5",
+      "hints": [
+        "z_x=f_u+f_v。",
+        "再对 y 求导，混合项抵消，得 z_xy=f_uu−f_vv。"
+      ],
+      "solution": [
+        "z_xy=f_uu·u_x·u_y+f_uv·(u_xv_y+v_xu_y)+f_vv·v_xv_y。",
+        "代入 u_x=u_y=v_x=1、v_y=−1，得 z_xy=4−-1=5。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "3",
+          "why": "二阶混合偏导中把 −f_vv 的符号写成正号。"
+        },
+        {
+          "wrong": "-5",
+          "why": "把 f_uu−f_vv 的顺序写反。"
+        }
+      ],
+      "pet": "抽象二元复合函数的二阶混合偏导，要同时追踪两个中间变量的交叉变化。",
+      "check": "独立验算：z_xy=f_uu−f_vv=5。"
+    },
+    {
+      "id": "9.4:M06:V04",
+      "parentId": "M06",
+      "slot": 4,
+      "params": {
+        "A": -3,
+        "B": -5
+      },
+      "skill": "abstract-chain-mixed-partial",
+      "type": "number",
+      "stem": "设 z=f(u,v)，u=x+y，v=x−y，且 f 具有二阶连续偏导数。在任一点 (x₀,y₀) 对应的中间点 (u₀,v₀) 处 f_uu=-3、f_vv=-5。求 z_xy。",
+      "options": [],
+      "answer": "2",
+      "hints": [
+        "z_x=f_u+f_v。",
+        "再对 y 求导，混合项抵消，得 z_xy=f_uu−f_vv。"
+      ],
+      "solution": [
+        "z_xy=f_uu·u_x·u_y+f_uv·(u_xv_y+v_xu_y)+f_vv·v_xv_y。",
+        "代入 u_x=u_y=v_x=1、v_y=−1，得 z_xy=-3−-5=2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-8",
+          "why": "二阶混合偏导中把 −f_vv 的符号写成正号。"
+        },
+        {
+          "wrong": "-2",
+          "why": "把 f_uu−f_vv 的顺序写反。"
+        }
+      ],
+      "pet": "抽象二元复合函数的二阶混合偏导，要同时追踪两个中间变量的交叉变化。",
+      "check": "独立验算：z_xy=f_uu−f_vv=2。"
+    },
+    {
+      "id": "9.4:M06:V05",
+      "parentId": "M06",
+      "slot": 5,
+      "params": {
+        "A": 5,
+        "B": 2
+      },
+      "skill": "abstract-chain-mixed-partial",
+      "type": "number",
+      "stem": "设 z=f(u,v)，u=x+y，v=x−y，且 f 具有二阶连续偏导数。在任一点 (x₀,y₀) 对应的中间点 (u₀,v₀) 处 f_uu=5、f_vv=2。求 z_xy。",
+      "options": [],
+      "answer": "3",
+      "hints": [
+        "z_x=f_u+f_v。",
+        "再对 y 求导，混合项抵消，得 z_xy=f_uu−f_vv。"
+      ],
+      "solution": [
+        "z_xy=f_uu·u_x·u_y+f_uv·(u_xv_y+v_xu_y)+f_vv·v_xv_y。",
+        "代入 u_x=u_y=v_x=1、v_y=−1，得 z_xy=5−2=3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "7",
+          "why": "二阶混合偏导中把 −f_vv 的符号写成正号。"
+        },
+        {
+          "wrong": "-3",
+          "why": "把 f_uu−f_vv 的顺序写反。"
+        }
+      ],
+      "pet": "抽象二元复合函数的二阶混合偏导，要同时追踪两个中间变量的交叉变化。",
+      "check": "独立验算：z_xy=f_uu−f_vv=3。"
+    },
+    {
+      "id": "9.4:M06:V06",
+      "parentId": "M06",
+      "slot": 6,
+      "params": {
+        "A": -2,
+        "B": 4
+      },
+      "skill": "abstract-chain-mixed-partial",
+      "type": "number",
+      "stem": "设 z=f(u,v)，u=x+y，v=x−y，且 f 具有二阶连续偏导数。在任一点 (x₀,y₀) 对应的中间点 (u₀,v₀) 处 f_uu=-2、f_vv=4。求 z_xy。",
+      "options": [],
+      "answer": "-6",
+      "hints": [
+        "z_x=f_u+f_v。",
+        "再对 y 求导，混合项抵消，得 z_xy=f_uu−f_vv。"
+      ],
+      "solution": [
+        "z_xy=f_uu·u_x·u_y+f_uv·(u_xv_y+v_xu_y)+f_vv·v_xv_y。",
+        "代入 u_x=u_y=v_x=1、v_y=−1，得 z_xy=-2−4=-6。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "2",
+          "why": "二阶混合偏导中把 −f_vv 的符号写成正号。"
+        },
+        {
+          "wrong": "6",
+          "why": "把 f_uu−f_vv 的顺序写反。"
+        }
+      ],
+      "pet": "抽象二元复合函数的二阶混合偏导，要同时追踪两个中间变量的交叉变化。",
+      "check": "独立验算：z_xy=f_uu−f_vv=-6。"
+    }
+  ]
+}

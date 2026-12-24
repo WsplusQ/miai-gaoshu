@@ -1,0 +1,1687 @@
+{
+  "sectionId": "8.2",
+  "methods": [
+    {
+      "id": "M01",
+      "skill": "dot-product-linearity-identity",
+      "source": "利用点积的双线性性质化简 (a+b)·(a−b)。",
+      "boundary": "坐标均为整数。"
+    },
+    {
+      "id": "M02",
+      "skill": "dot-product-angle-cosine",
+      "source": "由夹角余弦公式 cosθ=(a·b)/(|a||b|) 求有理数余弦。",
+      "boundary": "两向量的模均为正有理数。"
+    },
+    {
+      "id": "M03",
+      "skill": "cross-product-linear-combination-component",
+      "source": "利用叉积的双线性性求组合向量叉积的指定坐标。",
+      "boundary": "cross_z 非零。"
+    },
+    {
+      "id": "M04",
+      "skill": "scalar-triple-product-signed-value",
+      "source": "按混合积定义计算带符号的 (a×b)·c。",
+      "boundary": "坐标均为整数。"
+    },
+    {
+      "id": "M05",
+      "skill": "scalar-triple-product-coplanarity-parameter",
+      "source": "由混合积为零建立共面条件并求解参数。",
+      "boundary": "(a×b)·d≠0 且 a·d≠0。"
+    },
+    {
+      "id": "M06",
+      "skill": "vector-triple-product-component",
+      "source": "利用 (a×b)×c=b(a·c)−a(b·c) 求指定坐标。",
+      "boundary": "坐标均为整数。"
+    }
+  ],
+  "variants": [
+    {
+      "id": "8.2:M01:V01",
+      "parentId": "M01",
+      "slot": 1,
+      "params": {
+        "a": [
+          1,
+          2,
+          3
+        ],
+        "b": [
+          4,
+          5,
+          6
+        ]
+      },
+      "skill": "dot-product-linearity-identity",
+      "type": "number",
+      "stem": "已知 a=(1, 2, 3)、b=(4, 5, 6)，求 (a+b)·(a−b)。",
+      "options": [],
+      "answer": "-63",
+      "hints": [
+        "利用点积的双线性性质展开。",
+        "中间项 −a·b+b·a 抵消，得到 |a|²−|b|²。"
+      ],
+      "solution": [
+        "(a+b)·(a−b)=a·a−b·b。",
+        "|a|²−|b|²=14−77=-63。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "91",
+          "why": "展开后把 −b·b 的符号写成正号。"
+        },
+        {
+          "wrong": "64",
+          "why": "误把交叉项保留下来并加倍。"
+        }
+      ],
+      "pet": "点积满足双线性性质，但叉积不满足交换律；展开时要注意各项符号。",
+      "check": "独立验算：|a|²−|b|²=14−77=-63。"
+    },
+    {
+      "id": "8.2:M01:V02",
+      "parentId": "M01",
+      "slot": 2,
+      "params": {
+        "a": [
+          2,
+          -1,
+          3
+        ],
+        "b": [
+          1,
+          4,
+          -2
+        ]
+      },
+      "skill": "dot-product-linearity-identity",
+      "type": "number",
+      "stem": "已知 a=(2, -1, 3)、b=(1, 4, -2)，求 (a+b)·(a−b)。",
+      "options": [],
+      "answer": "-7",
+      "hints": [
+        "利用点积的双线性性质展开。",
+        "中间项 −a·b+b·a 抵消，得到 |a|²−|b|²。"
+      ],
+      "solution": [
+        "(a+b)·(a−b)=a·a−b·b。",
+        "|a|²−|b|²=14−21=-7。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "35",
+          "why": "展开后把 −b·b 的符号写成正号。"
+        },
+        {
+          "wrong": "-16",
+          "why": "误把交叉项保留下来并加倍。"
+        }
+      ],
+      "pet": "点积满足双线性性质，但叉积不满足交换律；展开时要注意各项符号。",
+      "check": "独立验算：|a|²−|b|²=14−21=-7。"
+    },
+    {
+      "id": "8.2:M01:V03",
+      "parentId": "M01",
+      "slot": 3,
+      "params": {
+        "a": [
+          -1,
+          3,
+          2
+        ],
+        "b": [
+          2,
+          1,
+          5
+        ]
+      },
+      "skill": "dot-product-linearity-identity",
+      "type": "number",
+      "stem": "已知 a=(-1, 3, 2)、b=(2, 1, 5)，求 (a+b)·(a−b)。",
+      "options": [],
+      "answer": "-16",
+      "hints": [
+        "利用点积的双线性性质展开。",
+        "中间项 −a·b+b·a 抵消，得到 |a|²−|b|²。"
+      ],
+      "solution": [
+        "(a+b)·(a−b)=a·a−b·b。",
+        "|a|²−|b|²=14−30=-16。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "44",
+          "why": "展开后把 −b·b 的符号写成正号。"
+        },
+        {
+          "wrong": "22",
+          "why": "误把交叉项保留下来并加倍。"
+        }
+      ],
+      "pet": "点积满足双线性性质，但叉积不满足交换律；展开时要注意各项符号。",
+      "check": "独立验算：|a|²−|b|²=14−30=-16。"
+    },
+    {
+      "id": "8.2:M01:V04",
+      "parentId": "M01",
+      "slot": 4,
+      "params": {
+        "a": [
+          3,
+          2,
+          -1
+        ],
+        "b": [
+          -2,
+          5,
+          4
+        ]
+      },
+      "skill": "dot-product-linearity-identity",
+      "type": "number",
+      "stem": "已知 a=(3, 2, -1)、b=(-2, 5, 4)，求 (a+b)·(a−b)。",
+      "options": [],
+      "answer": "-31",
+      "hints": [
+        "利用点积的双线性性质展开。",
+        "中间项 −a·b+b·a 抵消，得到 |a|²−|b|²。"
+      ],
+      "solution": [
+        "(a+b)·(a−b)=a·a−b·b。",
+        "|a|²−|b|²=14−45=-31。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "59",
+          "why": "展开后把 −b·b 的符号写成正号。"
+        },
+        {
+          "wrong": "0",
+          "why": "误把交叉项保留下来并加倍。"
+        }
+      ],
+      "pet": "点积满足双线性性质，但叉积不满足交换律；展开时要注意各项符号。",
+      "check": "独立验算：|a|²−|b|²=14−45=-31。"
+    },
+    {
+      "id": "8.2:M01:V05",
+      "parentId": "M01",
+      "slot": 5,
+      "params": {
+        "a": [
+          0,
+          4,
+          5
+        ],
+        "b": [
+          3,
+          -2,
+          1
+        ]
+      },
+      "skill": "dot-product-linearity-identity",
+      "type": "number",
+      "stem": "已知 a=(0, 4, 5)、b=(3, -2, 1)，求 (a+b)·(a−b)。",
+      "options": [],
+      "answer": "27",
+      "hints": [
+        "利用点积的双线性性质展开。",
+        "中间项 −a·b+b·a 抵消，得到 |a|²−|b|²。"
+      ],
+      "solution": [
+        "(a+b)·(a−b)=a·a−b·b。",
+        "|a|²−|b|²=41−14=27。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "55",
+          "why": "展开后把 −b·b 的符号写成正号。"
+        },
+        {
+          "wrong": "-6",
+          "why": "误把交叉项保留下来并加倍。"
+        }
+      ],
+      "pet": "点积满足双线性性质，但叉积不满足交换律；展开时要注意各项符号。",
+      "check": "独立验算：|a|²−|b|²=41−14=27。"
+    },
+    {
+      "id": "8.2:M01:V06",
+      "parentId": "M01",
+      "slot": 6,
+      "params": {
+        "a": [
+          2,
+          5,
+          -3
+        ],
+        "b": [
+          4,
+          1,
+          2
+        ]
+      },
+      "skill": "dot-product-linearity-identity",
+      "type": "number",
+      "stem": "已知 a=(2, 5, -3)、b=(4, 1, 2)，求 (a+b)·(a−b)。",
+      "options": [],
+      "answer": "17",
+      "hints": [
+        "利用点积的双线性性质展开。",
+        "中间项 −a·b+b·a 抵消，得到 |a|²−|b|²。"
+      ],
+      "solution": [
+        "(a+b)·(a−b)=a·a−b·b。",
+        "|a|²−|b|²=38−21=17。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "59",
+          "why": "展开后把 −b·b 的符号写成正号。"
+        },
+        {
+          "wrong": "14",
+          "why": "误把交叉项保留下来并加倍。"
+        }
+      ],
+      "pet": "点积满足双线性性质，但叉积不满足交换律；展开时要注意各项符号。",
+      "check": "独立验算：|a|²−|b|²=38−21=17。"
+    },
+    {
+      "id": "8.2:M02:V01",
+      "parentId": "M02",
+      "slot": 1,
+      "params": {
+        "a": [
+          3,
+          4,
+          0
+        ],
+        "b": [
+          4,
+          3,
+          0
+        ],
+        "normA": 5,
+        "normB": 5
+      },
+      "skill": "dot-product-angle-cosine",
+      "type": "number",
+      "stem": "已知 a=(3, 4, 0)、b=(4, 3, 0)，且 |a|=5、|b|=5，求 a 与 b 夹角的余弦。",
+      "options": [],
+      "answer": "24/25",
+      "hints": [
+        "夹角余弦公式为 cosθ=(a·b)/(|a||b|)。",
+        "先算点积，再除以两模的乘积。"
+      ],
+      "solution": [
+        "a·b=24。",
+        "cosθ=24/(5·5)=24/25。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "24",
+          "why": "只计算了点积，忘记除以两模的乘积。"
+        },
+        {
+          "wrong": "12/25",
+          "why": "把分母 |a||b| 误写成 |a|²+|b|²。"
+        }
+      ],
+      "pet": "夹角余弦的分子是点积，分母是两向量模的乘积，结果应在 [−1,1] 内。",
+      "check": "独立验算：(a·b)/(|a||b|)=24/(5·5)=24/25。"
+    },
+    {
+      "id": "8.2:M02:V02",
+      "parentId": "M02",
+      "slot": 2,
+      "params": {
+        "a": [
+          1,
+          2,
+          2
+        ],
+        "b": [
+          2,
+          1,
+          2
+        ],
+        "normA": 3,
+        "normB": 3
+      },
+      "skill": "dot-product-angle-cosine",
+      "type": "number",
+      "stem": "已知 a=(1, 2, 2)、b=(2, 1, 2)，且 |a|=3、|b|=3，求 a 与 b 夹角的余弦。",
+      "options": [],
+      "answer": "8/9",
+      "hints": [
+        "夹角余弦公式为 cosθ=(a·b)/(|a||b|)。",
+        "先算点积，再除以两模的乘积。"
+      ],
+      "solution": [
+        "a·b=8。",
+        "cosθ=8/(3·3)=8/9。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "8",
+          "why": "只计算了点积，忘记除以两模的乘积。"
+        },
+        {
+          "wrong": "4/9",
+          "why": "把分母 |a||b| 误写成 |a|²+|b|²。"
+        }
+      ],
+      "pet": "夹角余弦的分子是点积，分母是两向量模的乘积，结果应在 [−1,1] 内。",
+      "check": "独立验算：(a·b)/(|a||b|)=8/(3·3)=8/9。"
+    },
+    {
+      "id": "8.2:M02:V03",
+      "parentId": "M02",
+      "slot": 3,
+      "params": {
+        "a": [
+          2,
+          3,
+          6
+        ],
+        "b": [
+          1,
+          2,
+          2
+        ],
+        "normA": 7,
+        "normB": 3
+      },
+      "skill": "dot-product-angle-cosine",
+      "type": "number",
+      "stem": "已知 a=(2, 3, 6)、b=(1, 2, 2)，且 |a|=7、|b|=3，求 a 与 b 夹角的余弦。",
+      "options": [],
+      "answer": "20/21",
+      "hints": [
+        "夹角余弦公式为 cosθ=(a·b)/(|a||b|)。",
+        "先算点积，再除以两模的乘积。"
+      ],
+      "solution": [
+        "a·b=20。",
+        "cosθ=20/(7·3)=20/21。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "20",
+          "why": "只计算了点积，忘记除以两模的乘积。"
+        },
+        {
+          "wrong": "10/29",
+          "why": "把分母 |a||b| 误写成 |a|²+|b|²。"
+        }
+      ],
+      "pet": "夹角余弦的分子是点积，分母是两向量模的乘积，结果应在 [−1,1] 内。",
+      "check": "独立验算：(a·b)/(|a||b|)=20/(7·3)=20/21。"
+    },
+    {
+      "id": "8.2:M02:V04",
+      "parentId": "M02",
+      "slot": 4,
+      "params": {
+        "a": [
+          4,
+          0,
+          3
+        ],
+        "b": [
+          0,
+          3,
+          4
+        ],
+        "normA": 5,
+        "normB": 5
+      },
+      "skill": "dot-product-angle-cosine",
+      "type": "number",
+      "stem": "已知 a=(4, 0, 3)、b=(0, 3, 4)，且 |a|=5、|b|=5，求 a 与 b 夹角的余弦。",
+      "options": [],
+      "answer": "12/25",
+      "hints": [
+        "夹角余弦公式为 cosθ=(a·b)/(|a||b|)。",
+        "先算点积，再除以两模的乘积。"
+      ],
+      "solution": [
+        "a·b=12。",
+        "cosθ=12/(5·5)=12/25。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "12",
+          "why": "只计算了点积，忘记除以两模的乘积。"
+        },
+        {
+          "wrong": "6/25",
+          "why": "把分母 |a||b| 误写成 |a|²+|b|²。"
+        }
+      ],
+      "pet": "夹角余弦的分子是点积，分母是两向量模的乘积，结果应在 [−1,1] 内。",
+      "check": "独立验算：(a·b)/(|a||b|)=12/(5·5)=12/25。"
+    },
+    {
+      "id": "8.2:M02:V05",
+      "parentId": "M02",
+      "slot": 5,
+      "params": {
+        "a": [
+          6,
+          6,
+          3
+        ],
+        "b": [
+          2,
+          -1,
+          2
+        ],
+        "normA": 9,
+        "normB": 3
+      },
+      "skill": "dot-product-angle-cosine",
+      "type": "number",
+      "stem": "已知 a=(6, 6, 3)、b=(2, -1, 2)，且 |a|=9、|b|=3，求 a 与 b 夹角的余弦。",
+      "options": [],
+      "answer": "4/9",
+      "hints": [
+        "夹角余弦公式为 cosθ=(a·b)/(|a||b|)。",
+        "先算点积，再除以两模的乘积。"
+      ],
+      "solution": [
+        "a·b=12。",
+        "cosθ=12/(9·3)=4/9。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "12",
+          "why": "只计算了点积，忘记除以两模的乘积。"
+        },
+        {
+          "wrong": "2/15",
+          "why": "把分母 |a||b| 误写成 |a|²+|b|²。"
+        }
+      ],
+      "pet": "夹角余弦的分子是点积，分母是两向量模的乘积，结果应在 [−1,1] 内。",
+      "check": "独立验算：(a·b)/(|a||b|)=12/(9·3)=4/9。"
+    },
+    {
+      "id": "8.2:M02:V06",
+      "parentId": "M02",
+      "slot": 6,
+      "params": {
+        "a": [
+          8,
+          15,
+          0
+        ],
+        "b": [
+          8,
+          0,
+          15
+        ],
+        "normA": 17,
+        "normB": 17
+      },
+      "skill": "dot-product-angle-cosine",
+      "type": "number",
+      "stem": "已知 a=(8, 15, 0)、b=(8, 0, 15)，且 |a|=17、|b|=17，求 a 与 b 夹角的余弦。",
+      "options": [],
+      "answer": "64/289",
+      "hints": [
+        "夹角余弦公式为 cosθ=(a·b)/(|a||b|)。",
+        "先算点积，再除以两模的乘积。"
+      ],
+      "solution": [
+        "a·b=64。",
+        "cosθ=64/(17·17)=64/289。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "64",
+          "why": "只计算了点积，忘记除以两模的乘积。"
+        },
+        {
+          "wrong": "32/289",
+          "why": "把分母 |a||b| 误写成 |a|²+|b|²。"
+        }
+      ],
+      "pet": "夹角余弦的分子是点积，分母是两向量模的乘积，结果应在 [−1,1] 内。",
+      "check": "独立验算：(a·b)/(|a||b|)=64/(17·17)=64/289。"
+    },
+    {
+      "id": "8.2:M03:V01",
+      "parentId": "M03",
+      "slot": 1,
+      "params": {
+        "a": [
+          1,
+          2,
+          3
+        ],
+        "b": [
+          4,
+          5,
+          6
+        ]
+      },
+      "skill": "cross-product-linear-combination-component",
+      "type": "number",
+      "stem": "已知 a=(1, 2, 3)、b=(4, 5, 6)，求向量 (a+b)×(a−b) 的 z 坐标。",
+      "options": [],
+      "answer": "6",
+      "hints": [
+        "展开叉积：(a+b)×(a−b)=−a×b+b×a。",
+        "由 b×a=−a×b，得到 −2a×b。"
+      ],
+      "solution": [
+        "(a+b)×(a−b)=−2a×b。",
+        "z 坐标为 −2·-3=6。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-6",
+          "why": "把 −2a×b 的符号写反。"
+        },
+        {
+          "wrong": "-3",
+          "why": "展开后漏掉了系数 2。"
+        }
+      ],
+      "pet": "叉积具有双线性性但满足反交换律，`a×a=0`，展开时注意 `b×a=−a×b`。",
+      "check": "独立验算：−2(a_xb_y−a_yb_x)=−2·-3=6。"
+    },
+    {
+      "id": "8.2:M03:V02",
+      "parentId": "M03",
+      "slot": 2,
+      "params": {
+        "a": [
+          2,
+          -1,
+          3
+        ],
+        "b": [
+          1,
+          4,
+          -2
+        ]
+      },
+      "skill": "cross-product-linear-combination-component",
+      "type": "number",
+      "stem": "已知 a=(2, -1, 3)、b=(1, 4, -2)，求向量 (a+b)×(a−b) 的 z 坐标。",
+      "options": [],
+      "answer": "-18",
+      "hints": [
+        "展开叉积：(a+b)×(a−b)=−a×b+b×a。",
+        "由 b×a=−a×b，得到 −2a×b。"
+      ],
+      "solution": [
+        "(a+b)×(a−b)=−2a×b。",
+        "z 坐标为 −2·9=-18。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "18",
+          "why": "把 −2a×b 的符号写反。"
+        },
+        {
+          "wrong": "9",
+          "why": "展开后漏掉了系数 2。"
+        }
+      ],
+      "pet": "叉积具有双线性性但满足反交换律，`a×a=0`，展开时注意 `b×a=−a×b`。",
+      "check": "独立验算：−2(a_xb_y−a_yb_x)=−2·9=-18。"
+    },
+    {
+      "id": "8.2:M03:V03",
+      "parentId": "M03",
+      "slot": 3,
+      "params": {
+        "a": [
+          -1,
+          3,
+          2
+        ],
+        "b": [
+          2,
+          1,
+          5
+        ]
+      },
+      "skill": "cross-product-linear-combination-component",
+      "type": "number",
+      "stem": "已知 a=(-1, 3, 2)、b=(2, 1, 5)，求向量 (a+b)×(a−b) 的 z 坐标。",
+      "options": [],
+      "answer": "14",
+      "hints": [
+        "展开叉积：(a+b)×(a−b)=−a×b+b×a。",
+        "由 b×a=−a×b，得到 −2a×b。"
+      ],
+      "solution": [
+        "(a+b)×(a−b)=−2a×b。",
+        "z 坐标为 −2·-7=14。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-14",
+          "why": "把 −2a×b 的符号写反。"
+        },
+        {
+          "wrong": "-7",
+          "why": "展开后漏掉了系数 2。"
+        }
+      ],
+      "pet": "叉积具有双线性性但满足反交换律，`a×a=0`，展开时注意 `b×a=−a×b`。",
+      "check": "独立验算：−2(a_xb_y−a_yb_x)=−2·-7=14。"
+    },
+    {
+      "id": "8.2:M03:V04",
+      "parentId": "M03",
+      "slot": 4,
+      "params": {
+        "a": [
+          3,
+          2,
+          -1
+        ],
+        "b": [
+          -2,
+          5,
+          4
+        ]
+      },
+      "skill": "cross-product-linear-combination-component",
+      "type": "number",
+      "stem": "已知 a=(3, 2, -1)、b=(-2, 5, 4)，求向量 (a+b)×(a−b) 的 z 坐标。",
+      "options": [],
+      "answer": "-38",
+      "hints": [
+        "展开叉积：(a+b)×(a−b)=−a×b+b×a。",
+        "由 b×a=−a×b，得到 −2a×b。"
+      ],
+      "solution": [
+        "(a+b)×(a−b)=−2a×b。",
+        "z 坐标为 −2·19=-38。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "38",
+          "why": "把 −2a×b 的符号写反。"
+        },
+        {
+          "wrong": "19",
+          "why": "展开后漏掉了系数 2。"
+        }
+      ],
+      "pet": "叉积具有双线性性但满足反交换律，`a×a=0`，展开时注意 `b×a=−a×b`。",
+      "check": "独立验算：−2(a_xb_y−a_yb_x)=−2·19=-38。"
+    },
+    {
+      "id": "8.2:M03:V05",
+      "parentId": "M03",
+      "slot": 5,
+      "params": {
+        "a": [
+          0,
+          4,
+          5
+        ],
+        "b": [
+          3,
+          -2,
+          1
+        ]
+      },
+      "skill": "cross-product-linear-combination-component",
+      "type": "number",
+      "stem": "已知 a=(0, 4, 5)、b=(3, -2, 1)，求向量 (a+b)×(a−b) 的 z 坐标。",
+      "options": [],
+      "answer": "24",
+      "hints": [
+        "展开叉积：(a+b)×(a−b)=−a×b+b×a。",
+        "由 b×a=−a×b，得到 −2a×b。"
+      ],
+      "solution": [
+        "(a+b)×(a−b)=−2a×b。",
+        "z 坐标为 −2·-12=24。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-24",
+          "why": "把 −2a×b 的符号写反。"
+        },
+        {
+          "wrong": "-12",
+          "why": "展开后漏掉了系数 2。"
+        }
+      ],
+      "pet": "叉积具有双线性性但满足反交换律，`a×a=0`，展开时注意 `b×a=−a×b`。",
+      "check": "独立验算：−2(a_xb_y−a_yb_x)=−2·-12=24。"
+    },
+    {
+      "id": "8.2:M03:V06",
+      "parentId": "M03",
+      "slot": 6,
+      "params": {
+        "a": [
+          2,
+          5,
+          -3
+        ],
+        "b": [
+          4,
+          1,
+          2
+        ]
+      },
+      "skill": "cross-product-linear-combination-component",
+      "type": "number",
+      "stem": "已知 a=(2, 5, -3)、b=(4, 1, 2)，求向量 (a+b)×(a−b) 的 z 坐标。",
+      "options": [],
+      "answer": "36",
+      "hints": [
+        "展开叉积：(a+b)×(a−b)=−a×b+b×a。",
+        "由 b×a=−a×b，得到 −2a×b。"
+      ],
+      "solution": [
+        "(a+b)×(a−b)=−2a×b。",
+        "z 坐标为 −2·-18=36。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-36",
+          "why": "把 −2a×b 的符号写反。"
+        },
+        {
+          "wrong": "-18",
+          "why": "展开后漏掉了系数 2。"
+        }
+      ],
+      "pet": "叉积具有双线性性但满足反交换律，`a×a=0`，展开时注意 `b×a=−a×b`。",
+      "check": "独立验算：−2(a_xb_y−a_yb_x)=−2·-18=36。"
+    },
+    {
+      "id": "8.2:M04:V01",
+      "parentId": "M04",
+      "slot": 1,
+      "params": {
+        "a": [
+          1,
+          2,
+          3
+        ],
+        "b": [
+          4,
+          5,
+          6
+        ],
+        "c": [
+          1,
+          2,
+          4
+        ]
+      },
+      "skill": "scalar-triple-product-signed-value",
+      "type": "number",
+      "stem": "已知 a=(1, 2, 3)、b=(4, 5, 6)、c=(1, 2, 4)，求带符号的混合积 (a×b)·c。",
+      "options": [],
+      "answer": "-3",
+      "hints": [
+        "先求 a×b，再与 c 作点积。",
+        "混合积保留符号，其绝对值才是平行六面体体积。"
+      ],
+      "solution": [
+        "a×b=(-3, 6, -3)。",
+        "(a×b)·c=-3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "3",
+          "why": "把混合积的整体符号写反。"
+        },
+        {
+          "wrong": "-19",
+          "why": "展开混合积时把第一项的符号写反。"
+        }
+      ],
+      "pet": "混合积 `(a×b)·c` 是带符号标量，交换两个向量会变号，循环置换不变。",
+      "check": "独立验算：a×b=(-3, 6, -3)，故 (a×b)·c=-3。"
+    },
+    {
+      "id": "8.2:M04:V02",
+      "parentId": "M04",
+      "slot": 2,
+      "params": {
+        "a": [
+          2,
+          -1,
+          3
+        ],
+        "b": [
+          1,
+          4,
+          -2
+        ],
+        "c": [
+          3,
+          1,
+          2
+        ]
+      },
+      "skill": "scalar-triple-product-signed-value",
+      "type": "number",
+      "stem": "已知 a=(2, -1, 3)、b=(1, 4, -2)、c=(3, 1, 2)，求带符号的混合积 (a×b)·c。",
+      "options": [],
+      "answer": "-5",
+      "hints": [
+        "先求 a×b，再与 c 作点积。",
+        "混合积保留符号，其绝对值才是平行六面体体积。"
+      ],
+      "solution": [
+        "a×b=(-10, 7, 9)。",
+        "(a×b)·c=-5。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "5",
+          "why": "把混合积的整体符号写反。"
+        },
+        {
+          "wrong": "-45",
+          "why": "展开混合积时把第一项的符号写反。"
+        }
+      ],
+      "pet": "混合积 `(a×b)·c` 是带符号标量，交换两个向量会变号，循环置换不变。",
+      "check": "独立验算：a×b=(-10, 7, 9)，故 (a×b)·c=-5。"
+    },
+    {
+      "id": "8.2:M04:V03",
+      "parentId": "M04",
+      "slot": 3,
+      "params": {
+        "a": [
+          -1,
+          3,
+          2
+        ],
+        "b": [
+          2,
+          1,
+          5
+        ],
+        "c": [
+          1,
+          3,
+          1
+        ]
+      },
+      "skill": "scalar-triple-product-signed-value",
+      "type": "number",
+      "stem": "已知 a=(-1, 3, 2)、b=(2, 1, 5)、c=(1, 3, 1)，求带符号的混合积 (a×b)·c。",
+      "options": [],
+      "answer": "33",
+      "hints": [
+        "先求 a×b，再与 c 作点积。",
+        "混合积保留符号，其绝对值才是平行六面体体积。"
+      ],
+      "solution": [
+        "a×b=(13, 9, -7)。",
+        "(a×b)·c=33。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-33",
+          "why": "把混合积的整体符号写反。"
+        },
+        {
+          "wrong": "5",
+          "why": "展开混合积时把第一项的符号写反。"
+        }
+      ],
+      "pet": "混合积 `(a×b)·c` 是带符号标量，交换两个向量会变号，循环置换不变。",
+      "check": "独立验算：a×b=(13, 9, -7)，故 (a×b)·c=33。"
+    },
+    {
+      "id": "8.2:M04:V04",
+      "parentId": "M04",
+      "slot": 4,
+      "params": {
+        "a": [
+          3,
+          2,
+          -1
+        ],
+        "b": [
+          -2,
+          5,
+          4
+        ],
+        "c": [
+          2,
+          1,
+          3
+        ]
+      },
+      "skill": "scalar-triple-product-signed-value",
+      "type": "number",
+      "stem": "已知 a=(3, 2, -1)、b=(-2, 5, 4)、c=(2, 1, 3)，求带符号的混合积 (a×b)·c。",
+      "options": [],
+      "answer": "73",
+      "hints": [
+        "先求 a×b，再与 c 作点积。",
+        "混合积保留符号，其绝对值才是平行六面体体积。"
+      ],
+      "solution": [
+        "a×b=(13, -10, 19)。",
+        "(a×b)·c=73。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-73",
+          "why": "把混合积的整体符号写反。"
+        },
+        {
+          "wrong": "7",
+          "why": "展开混合积时把第一项的符号写反。"
+        }
+      ],
+      "pet": "混合积 `(a×b)·c` 是带符号标量，交换两个向量会变号，循环置换不变。",
+      "check": "独立验算：a×b=(13, -10, 19)，故 (a×b)·c=73。"
+    },
+    {
+      "id": "8.2:M04:V05",
+      "parentId": "M04",
+      "slot": 5,
+      "params": {
+        "a": [
+          1,
+          4,
+          5
+        ],
+        "b": [
+          3,
+          -2,
+          1
+        ],
+        "c": [
+          1,
+          2,
+          4
+        ]
+      },
+      "skill": "scalar-triple-product-signed-value",
+      "type": "number",
+      "stem": "已知 a=(1, 4, 5)、b=(3, -2, 1)、c=(1, 2, 4)，求带符号的混合积 (a×b)·c。",
+      "options": [],
+      "answer": "-14",
+      "hints": [
+        "先求 a×b，再与 c 作点积。",
+        "混合积保留符号，其绝对值才是平行六面体体积。"
+      ],
+      "solution": [
+        "a×b=(14, 14, -14)。",
+        "(a×b)·c=-14。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "14",
+          "why": "把混合积的整体符号写反。"
+        },
+        {
+          "wrong": "6",
+          "why": "展开混合积时把第一项的符号写反。"
+        }
+      ],
+      "pet": "混合积 `(a×b)·c` 是带符号标量，交换两个向量会变号，循环置换不变。",
+      "check": "独立验算：a×b=(14, 14, -14)，故 (a×b)·c=-14。"
+    },
+    {
+      "id": "8.2:M04:V06",
+      "parentId": "M04",
+      "slot": 6,
+      "params": {
+        "a": [
+          2,
+          5,
+          -3
+        ],
+        "b": [
+          4,
+          1,
+          2
+        ],
+        "c": [
+          3,
+          2,
+          1
+        ]
+      },
+      "skill": "scalar-triple-product-signed-value",
+      "type": "number",
+      "stem": "已知 a=(2, 5, -3)、b=(4, 1, 2)、c=(3, 2, 1)，求带符号的混合积 (a×b)·c。",
+      "options": [],
+      "answer": "-11",
+      "hints": [
+        "先求 a×b，再与 c 作点积。",
+        "混合积保留符号，其绝对值才是平行六面体体积。"
+      ],
+      "solution": [
+        "a×b=(13, -16, -18)。",
+        "(a×b)·c=-11。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "11",
+          "why": "把混合积的整体符号写反。"
+        },
+        {
+          "wrong": "1",
+          "why": "展开混合积时把第一项的符号写反。"
+        }
+      ],
+      "pet": "混合积 `(a×b)·c` 是带符号标量，交换两个向量会变号，循环置换不变。",
+      "check": "独立验算：a×b=(13, -16, -18)，故 (a×b)·c=-11。"
+    },
+    {
+      "id": "8.2:M05:V01",
+      "parentId": "M05",
+      "slot": 1,
+      "params": {
+        "a": [
+          1,
+          2,
+          3
+        ],
+        "b": [
+          4,
+          5,
+          6
+        ],
+        "c": [
+          1,
+          2,
+          4
+        ],
+        "d": [
+          1,
+          0,
+          0
+        ]
+      },
+      "skill": "scalar-triple-product-coplanarity-parameter",
+      "type": "number",
+      "stem": "已知 a=(1, 2, 3)、b=(4, 5, 6)、c=(1, 2, 4)、d=(1, 0, 0)。若 a、b、c+λd 三向量共面，求 λ。",
+      "options": [],
+      "answer": "-1",
+      "hints": [
+        "共面条件为 (a×b)·(c+λd)=0。",
+        "展开得 (a×b)·c+λ(a×b)·d=0。"
+      ],
+      "solution": [
+        "λ=−[(a×b)·c]/[(a×b)·d]。",
+        "λ=-1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1",
+          "why": "把共面条件移项时漏掉了负号。"
+        },
+        {
+          "wrong": "3",
+          "why": "把分母 (a×b)·d 误写成数量积 a·d。"
+        }
+      ],
+      "pet": "三向量共面当且仅当混合积为零；含参数时通常得到关于参数的线性方程。",
+      "check": "独立验算：(a×b)·c+λ(a×b)·d=-3+-1·-3=0。"
+    },
+    {
+      "id": "8.2:M05:V02",
+      "parentId": "M05",
+      "slot": 2,
+      "params": {
+        "a": [
+          2,
+          -1,
+          3
+        ],
+        "b": [
+          1,
+          4,
+          -2
+        ],
+        "c": [
+          3,
+          1,
+          2
+        ],
+        "d": [
+          0,
+          1,
+          0
+        ]
+      },
+      "skill": "scalar-triple-product-coplanarity-parameter",
+      "type": "number",
+      "stem": "已知 a=(2, -1, 3)、b=(1, 4, -2)、c=(3, 1, 2)、d=(0, 1, 0)。若 a、b、c+λd 三向量共面，求 λ。",
+      "options": [],
+      "answer": "5/7",
+      "hints": [
+        "共面条件为 (a×b)·(c+λd)=0。",
+        "展开得 (a×b)·c+λ(a×b)·d=0。"
+      ],
+      "solution": [
+        "λ=−[(a×b)·c]/[(a×b)·d]。",
+        "λ=5/7。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-5/7",
+          "why": "把共面条件移项时漏掉了负号。"
+        },
+        {
+          "wrong": "-5",
+          "why": "把分母 (a×b)·d 误写成数量积 a·d。"
+        }
+      ],
+      "pet": "三向量共面当且仅当混合积为零；含参数时通常得到关于参数的线性方程。",
+      "check": "独立验算：(a×b)·c+λ(a×b)·d=-5+5/7·7=0。"
+    },
+    {
+      "id": "8.2:M05:V03",
+      "parentId": "M05",
+      "slot": 3,
+      "params": {
+        "a": [
+          -1,
+          3,
+          2
+        ],
+        "b": [
+          2,
+          1,
+          5
+        ],
+        "c": [
+          1,
+          3,
+          1
+        ],
+        "d": [
+          0,
+          0,
+          1
+        ]
+      },
+      "skill": "scalar-triple-product-coplanarity-parameter",
+      "type": "number",
+      "stem": "已知 a=(-1, 3, 2)、b=(2, 1, 5)、c=(1, 3, 1)、d=(0, 0, 1)。若 a、b、c+λd 三向量共面，求 λ。",
+      "options": [],
+      "answer": "33/7",
+      "hints": [
+        "共面条件为 (a×b)·(c+λd)=0。",
+        "展开得 (a×b)·c+λ(a×b)·d=0。"
+      ],
+      "solution": [
+        "λ=−[(a×b)·c]/[(a×b)·d]。",
+        "λ=33/7。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-33/7",
+          "why": "把共面条件移项时漏掉了负号。"
+        },
+        {
+          "wrong": "-33/2",
+          "why": "把分母 (a×b)·d 误写成数量积 a·d。"
+        }
+      ],
+      "pet": "三向量共面当且仅当混合积为零；含参数时通常得到关于参数的线性方程。",
+      "check": "独立验算：(a×b)·c+λ(a×b)·d=33+33/7·-7=0。"
+    },
+    {
+      "id": "8.2:M05:V04",
+      "parentId": "M05",
+      "slot": 4,
+      "params": {
+        "a": [
+          3,
+          2,
+          -1
+        ],
+        "b": [
+          -2,
+          5,
+          4
+        ],
+        "c": [
+          2,
+          1,
+          3
+        ],
+        "d": [
+          1,
+          1,
+          0
+        ]
+      },
+      "skill": "scalar-triple-product-coplanarity-parameter",
+      "type": "number",
+      "stem": "已知 a=(3, 2, -1)、b=(-2, 5, 4)、c=(2, 1, 3)、d=(1, 1, 0)。若 a、b、c+λd 三向量共面，求 λ。",
+      "options": [],
+      "answer": "-73/3",
+      "hints": [
+        "共面条件为 (a×b)·(c+λd)=0。",
+        "展开得 (a×b)·c+λ(a×b)·d=0。"
+      ],
+      "solution": [
+        "λ=−[(a×b)·c]/[(a×b)·d]。",
+        "λ=-73/3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "73/3",
+          "why": "把共面条件移项时漏掉了负号。"
+        },
+        {
+          "wrong": "-73/5",
+          "why": "把分母 (a×b)·d 误写成数量积 a·d。"
+        }
+      ],
+      "pet": "三向量共面当且仅当混合积为零；含参数时通常得到关于参数的线性方程。",
+      "check": "独立验算：(a×b)·c+λ(a×b)·d=73+-73/3·3=0。"
+    },
+    {
+      "id": "8.2:M05:V05",
+      "parentId": "M05",
+      "slot": 5,
+      "params": {
+        "a": [
+          1,
+          4,
+          5
+        ],
+        "b": [
+          3,
+          -2,
+          1
+        ],
+        "c": [
+          1,
+          2,
+          4
+        ],
+        "d": [
+          1,
+          1,
+          1
+        ]
+      },
+      "skill": "scalar-triple-product-coplanarity-parameter",
+      "type": "number",
+      "stem": "已知 a=(1, 4, 5)、b=(3, -2, 1)、c=(1, 2, 4)、d=(1, 1, 1)。若 a、b、c+λd 三向量共面，求 λ。",
+      "options": [],
+      "answer": "1",
+      "hints": [
+        "共面条件为 (a×b)·(c+λd)=0。",
+        "展开得 (a×b)·c+λ(a×b)·d=0。"
+      ],
+      "solution": [
+        "λ=−[(a×b)·c]/[(a×b)·d]。",
+        "λ=1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-1",
+          "why": "把共面条件移项时漏掉了负号。"
+        },
+        {
+          "wrong": "7/5",
+          "why": "把分母 (a×b)·d 误写成数量积 a·d。"
+        }
+      ],
+      "pet": "三向量共面当且仅当混合积为零；含参数时通常得到关于参数的线性方程。",
+      "check": "独立验算：(a×b)·c+λ(a×b)·d=-14+1·14=0。"
+    },
+    {
+      "id": "8.2:M05:V06",
+      "parentId": "M05",
+      "slot": 6,
+      "params": {
+        "a": [
+          2,
+          5,
+          -3
+        ],
+        "b": [
+          4,
+          1,
+          2
+        ],
+        "c": [
+          3,
+          2,
+          1
+        ],
+        "d": [
+          1,
+          1,
+          1
+        ]
+      },
+      "skill": "scalar-triple-product-coplanarity-parameter",
+      "type": "number",
+      "stem": "已知 a=(2, 5, -3)、b=(4, 1, 2)、c=(3, 2, 1)、d=(1, 1, 1)。若 a、b、c+λd 三向量共面，求 λ。",
+      "options": [],
+      "answer": "-11/21",
+      "hints": [
+        "共面条件为 (a×b)·(c+λd)=0。",
+        "展开得 (a×b)·c+λ(a×b)·d=0。"
+      ],
+      "solution": [
+        "λ=−[(a×b)·c]/[(a×b)·d]。",
+        "λ=-11/21。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "11/21",
+          "why": "把共面条件移项时漏掉了负号。"
+        },
+        {
+          "wrong": "11/4",
+          "why": "把分母 (a×b)·d 误写成数量积 a·d。"
+        }
+      ],
+      "pet": "三向量共面当且仅当混合积为零；含参数时通常得到关于参数的线性方程。",
+      "check": "独立验算：(a×b)·c+λ(a×b)·d=-11+-11/21·-21=0。"
+    },
+    {
+      "id": "8.2:M06:V01",
+      "parentId": "M06",
+      "slot": 1,
+      "params": {
+        "a": [
+          1,
+          2,
+          3
+        ],
+        "b": [
+          4,
+          5,
+          6
+        ],
+        "c": [
+          1,
+          2,
+          4
+        ]
+      },
+      "skill": "vector-triple-product-component",
+      "type": "number",
+      "stem": "已知 a=(1, 2, 3)、b=(4, 5, 6)、c=(1, 2, 4)，求向量 (a×b)×c 的 x 坐标。",
+      "options": [],
+      "answer": "30",
+      "hints": [
+        "利用向量三重积公式 (a×b)×c=b(a·c)−a(b·c)。",
+        "分别计算 a·c、b·c，再取 x 坐标。"
+      ],
+      "solution": [
+        "a·c=17，b·c=38。",
+        "x 坐标为 b_x(a·c)−a_x(b·c)=30。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-135",
+          "why": "把向量三重积公式中的 a、b 位置写反。"
+        },
+        {
+          "wrong": "106",
+          "why": "把 b(a·c)−a(b·c) 中的减号写成加号。"
+        }
+      ],
+      "pet": "向量三重积仍为向量，公式 `(a×b)×c=b(a·c)−a(b·c)` 不要与混合积混淆。",
+      "check": "独立验算：b_x(a·c)−a_x(b·c)=30。"
+    },
+    {
+      "id": "8.2:M06:V02",
+      "parentId": "M06",
+      "slot": 2,
+      "params": {
+        "a": [
+          2,
+          -1,
+          3
+        ],
+        "b": [
+          1,
+          4,
+          -2
+        ],
+        "c": [
+          3,
+          1,
+          2
+        ]
+      },
+      "skill": "vector-triple-product-component",
+      "type": "number",
+      "stem": "已知 a=(2, -1, 3)、b=(1, 4, -2)、c=(3, 1, 2)，求向量 (a×b)×c 的 x 坐标。",
+      "options": [],
+      "answer": "5",
+      "hints": [
+        "利用向量三重积公式 (a×b)×c=b(a·c)−a(b·c)。",
+        "分别计算 a·c、b·c，再取 x 坐标。"
+      ],
+      "solution": [
+        "a·c=11，b·c=3。",
+        "x 坐标为 b_x(a·c)−a_x(b·c)=5。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "19",
+          "why": "把向量三重积公式中的 a、b 位置写反。"
+        },
+        {
+          "wrong": "17",
+          "why": "把 b(a·c)−a(b·c) 中的减号写成加号。"
+        }
+      ],
+      "pet": "向量三重积仍为向量，公式 `(a×b)×c=b(a·c)−a(b·c)` 不要与混合积混淆。",
+      "check": "独立验算：b_x(a·c)−a_x(b·c)=5。"
+    },
+    {
+      "id": "8.2:M06:V03",
+      "parentId": "M06",
+      "slot": 3,
+      "params": {
+        "a": [
+          -1,
+          3,
+          2
+        ],
+        "b": [
+          2,
+          1,
+          5
+        ],
+        "c": [
+          1,
+          3,
+          1
+        ]
+      },
+      "skill": "vector-triple-product-component",
+      "type": "number",
+      "stem": "已知 a=(-1, 3, 2)、b=(2, 1, 5)、c=(1, 3, 1)，求向量 (a×b)×c 的 x 坐标。",
+      "options": [],
+      "answer": "30",
+      "hints": [
+        "利用向量三重积公式 (a×b)×c=b(a·c)−a(b·c)。",
+        "分别计算 a·c、b·c，再取 x 坐标。"
+      ],
+      "solution": [
+        "a·c=10，b·c=10。",
+        "x 坐标为 b_x(a·c)−a_x(b·c)=30。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-30",
+          "why": "把向量三重积公式中的 a、b 位置写反。"
+        },
+        {
+          "wrong": "10",
+          "why": "把 b(a·c)−a(b·c) 中的减号写成加号。"
+        }
+      ],
+      "pet": "向量三重积仍为向量，公式 `(a×b)×c=b(a·c)−a(b·c)` 不要与混合积混淆。",
+      "check": "独立验算：b_x(a·c)−a_x(b·c)=30。"
+    },
+    {
+      "id": "8.2:M06:V04",
+      "parentId": "M06",
+      "slot": 4,
+      "params": {
+        "a": [
+          3,
+          2,
+          -1
+        ],
+        "b": [
+          -2,
+          5,
+          4
+        ],
+        "c": [
+          2,
+          1,
+          3
+        ]
+      },
+      "skill": "vector-triple-product-component",
+      "type": "number",
+      "stem": "已知 a=(3, 2, -1)、b=(-2, 5, 4)、c=(2, 1, 3)，求向量 (a×b)×c 的 x 坐标。",
+      "options": [],
+      "answer": "-49",
+      "hints": [
+        "利用向量三重积公式 (a×b)×c=b(a·c)−a(b·c)。",
+        "分别计算 a·c、b·c，再取 x 坐标。"
+      ],
+      "solution": [
+        "a·c=5，b·c=13。",
+        "x 坐标为 b_x(a·c)−a_x(b·c)=-49。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "41",
+          "why": "把向量三重积公式中的 a、b 位置写反。"
+        },
+        {
+          "wrong": "29",
+          "why": "把 b(a·c)−a(b·c) 中的减号写成加号。"
+        }
+      ],
+      "pet": "向量三重积仍为向量，公式 `(a×b)×c=b(a·c)−a(b·c)` 不要与混合积混淆。",
+      "check": "独立验算：b_x(a·c)−a_x(b·c)=-49。"
+    },
+    {
+      "id": "8.2:M06:V05",
+      "parentId": "M06",
+      "slot": 5,
+      "params": {
+        "a": [
+          1,
+          4,
+          5
+        ],
+        "b": [
+          3,
+          -2,
+          1
+        ],
+        "c": [
+          1,
+          2,
+          4
+        ]
+      },
+      "skill": "vector-triple-product-component",
+      "type": "number",
+      "stem": "已知 a=(1, 4, 5)、b=(3, -2, 1)、c=(1, 2, 4)，求向量 (a×b)×c 的 x 坐标。",
+      "options": [],
+      "answer": "84",
+      "hints": [
+        "利用向量三重积公式 (a×b)×c=b(a·c)−a(b·c)。",
+        "分别计算 a·c、b·c，再取 x 坐标。"
+      ],
+      "solution": [
+        "a·c=29，b·c=3。",
+        "x 坐标为 b_x(a·c)−a_x(b·c)=84。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "20",
+          "why": "把向量三重积公式中的 a、b 位置写反。"
+        },
+        {
+          "wrong": "90",
+          "why": "把 b(a·c)−a(b·c) 中的减号写成加号。"
+        }
+      ],
+      "pet": "向量三重积仍为向量，公式 `(a×b)×c=b(a·c)−a(b·c)` 不要与混合积混淆。",
+      "check": "独立验算：b_x(a·c)−a_x(b·c)=84。"
+    },
+    {
+      "id": "8.2:M06:V06",
+      "parentId": "M06",
+      "slot": 6,
+      "params": {
+        "a": [
+          2,
+          5,
+          -3
+        ],
+        "b": [
+          4,
+          1,
+          2
+        ],
+        "c": [
+          3,
+          2,
+          1
+        ]
+      },
+      "skill": "vector-triple-product-component",
+      "type": "number",
+      "stem": "已知 a=(2, 5, -3)、b=(4, 1, 2)、c=(3, 2, 1)，求向量 (a×b)×c 的 x 坐标。",
+      "options": [],
+      "answer": "20",
+      "hints": [
+        "利用向量三重积公式 (a×b)×c=b(a·c)−a(b·c)。",
+        "分别计算 a·c、b·c，再取 x 坐标。"
+      ],
+      "solution": [
+        "a·c=13，b·c=16。",
+        "x 坐标为 b_x(a·c)−a_x(b·c)=20。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-38",
+          "why": "把向量三重积公式中的 a、b 位置写反。"
+        },
+        {
+          "wrong": "84",
+          "why": "把 b(a·c)−a(b·c) 中的减号写成加号。"
+        }
+      ],
+      "pet": "向量三重积仍为向量，公式 `(a×b)×c=b(a·c)−a(b·c)` 不要与混合积混淆。",
+      "check": "独立验算：b_x(a·c)−a_x(b·c)=20。"
+    }
+  ]
+}

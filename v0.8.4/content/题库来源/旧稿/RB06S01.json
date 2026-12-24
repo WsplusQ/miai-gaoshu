@@ -1,0 +1,93 @@
+{
+  "sectionId": "6.1",
+  "questions": [
+    {
+      "id": "mx-c06-s01-01",
+      "type": "number",
+      "stem": "注水速度在第 t 秒为 3+2t 升/秒。前 2 秒共注入多少升？只填数值。",
+      "options": [],
+      "answer": "10",
+      "origin": "练习场同 ID，采用在用版本",
+      "details": {
+        "id": "mx-c06-s01-01",
+        "sectionId": "6.1",
+        "skillId": "flow-element",
+        "role": "基础题",
+        "level": 1,
+        "kind": "numeric",
+        "prompt": "注水速度在第 t 秒为 3+2t 升/秒。前 2 秒共注入多少升？只填数值。",
+        "answer": {
+          "type": "number",
+          "value": "10"
+        },
+        "hints": [
+          "先写出极短时间内注入的水量。",
+          "把速度从 0 到 2 积分。"
+        ],
+        "solution": [
+          "时间段 dt 内的水量元素为 (3+2t)dt，原函数为 3t+t²。",
+          "上限减下限得到 3×2+2²=10 升。",
+          "自查：速度随时间线性增长，用首尾速度的平均值乘时间也能核对。"
+        ],
+        "commonErrors": [
+          {
+            "wrong": "把末速度当平均速度",
+            "why": "速度随时间线性增长，用首尾速度的平均值乘时间也能核对。"
+          }
+        ],
+        "source": {
+          "type": "original",
+          "ref": "咪爱高数 · 离线规则 v1 · B06 · flow-element · k=2",
+          "url": "",
+          "verified": false
+        },
+        "work": "V=\\int_0^{2}(3+2t)\\,dt=\\left[3t+t^2\\right]_0^{2}=3\\cdot2+2^2=10",
+        "key": "6.1:arena-mx-c06-s01-01"
+      }
+    },
+    {
+      "id": "mx-c06-s01-02",
+      "type": "number",
+      "stem": "一个立体在高度 z 米处的水平截面是边长为 z 米的正方形，0≤z≤7。求体积的立方米数。",
+      "options": [],
+      "answer": "343/3",
+      "origin": "练习场同 ID，采用在用版本",
+      "details": {
+        "id": "mx-c06-s01-02",
+        "sectionId": "6.1",
+        "skillId": "slicing-volume",
+        "role": "变式题",
+        "level": 2,
+        "kind": "numeric",
+        "prompt": "一个立体在高度 z 米处的水平截面是边长为 z 米的正方形，0≤z≤7。求体积的立方米数。",
+        "answer": {
+          "type": "number",
+          "value": "343/3"
+        },
+        "hints": [
+          "薄片体积由哪两个量相乘？",
+          "截面积应先由边长算出。"
+        ],
+        "solution": [
+          "厚 dz 的薄片体积元素是 z² dz。从 0 到 7 叠加，原函数为 z³/3。",
+          "代入上下限得 7³/3=343/3。",
+          "自查：截面积具有长度的平方量纲，再乘厚度才得到体积。"
+        ],
+        "commonErrors": [
+          {
+            "wrong": "将边长直接积分",
+            "why": "截面积具有长度的平方量纲，再乘厚度才得到体积。"
+          }
+        ],
+        "source": {
+          "type": "original",
+          "ref": "咪爱高数 · 离线规则 v1 · B06 · slicing-volume · k=7",
+          "url": "",
+          "verified": false
+        },
+        "work": "dV=S(z)\\,dz=z^2\\,dz;\\quad V=\\int_0^{7}z^2\\,dz=\\left[\\frac{z^3}{3}\\right]_0^{7}=\\frac{7^3}{3}=\\frac{343}{3}",
+        "key": "6.1:arena-mx-c06-s01-02"
+      }
+    }
+  ]
+}

@@ -1,0 +1,1231 @@
+{
+  "sectionId": "4.5",
+  "methods": [
+    {
+      "id": "M01",
+      "skill": "table-circle-radical-arcsin-coefficient",
+      "source": "由圆根式积分表公式确定反正弦项系数。",
+      "boundary": "a>0，定义域 |x|<a。"
+    },
+    {
+      "id": "M02",
+      "skill": "table-weighted-circle-radical-arcsin-coefficient",
+      "source": "由加权圆根式积分表确定反正弦项系数。",
+      "boundary": "a>0，定义域 |x|<a。"
+    },
+    {
+      "id": "M03",
+      "skill": "table-hyperbolic-radical-log-coefficient",
+      "source": "由双曲根式积分表确定对数项系数。",
+      "boundary": "a>0，x≠0。"
+    },
+    {
+      "id": "M04",
+      "skill": "table-irreducible-radical-power-coefficient",
+      "source": "由三次方根式积分表确定有理化项系数。",
+      "boundary": "a>0，x 为实数。"
+    },
+    {
+      "id": "M05",
+      "skill": "table-hyperbolic-radical-direct-coefficient",
+      "source": "由双曲根式直接积分表确定对数项系数。",
+      "boundary": "a>0，x 为实数。"
+    },
+    {
+      "id": "M06",
+      "skill": "table-weighted-hyperbolic-radical-log-coefficient",
+      "source": "由加权双曲根式积分表确定对数项系数。",
+      "boundary": "a>0，x 为实数。"
+    }
+  ],
+  "variants": [
+    {
+      "id": "4.5:M01:V01",
+      "parentId": "M01",
+      "slot": 1,
+      "params": {
+        "a": 1
+      },
+      "skill": "table-circle-radical-arcsin-coefficient",
+      "type": "number",
+      "stem": "按积分表，∫√((1)−x²) dx=x/2·√((1)−x²)+A arcsin(x/(1))+C，求 A。",
+      "options": [],
+      "answer": "1/2",
+      "hints": [
+        "积分表中圆根式公式含 a²/2·arcsin(x/a)。",
+        "本题根式内为 a²−x²，直接对应 a=${fmt(a)}。"
+      ],
+      "solution": [
+        "圆根式积分表给出 arcsin(x/a) 的系数为 a²/2。",
+        "代入 a=1，得 A=1/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1",
+          "why": "漏掉积分表公式中的分母 2。"
+        },
+        {
+          "wrong": "1/4",
+          "why": "把 a²/2 误写成 a²/4。"
+        }
+      ],
+      "pet": "查表先匹配根式结构，再逐项核对系数。",
+      "check": "独立验算：在 x=0 处求导，两项分别贡献 a/2 与 A/a，总和为 a，故 A=a²/2。"
+    },
+    {
+      "id": "4.5:M01:V02",
+      "parentId": "M01",
+      "slot": 2,
+      "params": {
+        "a": 2
+      },
+      "skill": "table-circle-radical-arcsin-coefficient",
+      "type": "number",
+      "stem": "按积分表，∫√((4)−x²) dx=x/2·√((4)−x²)+A arcsin(x/(2))+C，求 A。",
+      "options": [],
+      "answer": "2",
+      "hints": [
+        "积分表中圆根式公式含 a²/2·arcsin(x/a)。",
+        "本题根式内为 a²−x²，直接对应 a=${fmt(a)}。"
+      ],
+      "solution": [
+        "圆根式积分表给出 arcsin(x/a) 的系数为 a²/2。",
+        "代入 a=2，得 A=2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "4",
+          "why": "漏掉积分表公式中的分母 2。"
+        },
+        {
+          "wrong": "1",
+          "why": "把 a²/2 误写成 a²/4。"
+        }
+      ],
+      "pet": "查表先匹配根式结构，再逐项核对系数。",
+      "check": "独立验算：在 x=0 处求导，两项分别贡献 a/2 与 A/a，总和为 a，故 A=a²/2。"
+    },
+    {
+      "id": "4.5:M01:V03",
+      "parentId": "M01",
+      "slot": 3,
+      "params": {
+        "a": 3
+      },
+      "skill": "table-circle-radical-arcsin-coefficient",
+      "type": "number",
+      "stem": "按积分表，∫√((9)−x²) dx=x/2·√((9)−x²)+A arcsin(x/(3))+C，求 A。",
+      "options": [],
+      "answer": "9/2",
+      "hints": [
+        "积分表中圆根式公式含 a²/2·arcsin(x/a)。",
+        "本题根式内为 a²−x²，直接对应 a=${fmt(a)}。"
+      ],
+      "solution": [
+        "圆根式积分表给出 arcsin(x/a) 的系数为 a²/2。",
+        "代入 a=3，得 A=9/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "9",
+          "why": "漏掉积分表公式中的分母 2。"
+        },
+        {
+          "wrong": "9/4",
+          "why": "把 a²/2 误写成 a²/4。"
+        }
+      ],
+      "pet": "查表先匹配根式结构，再逐项核对系数。",
+      "check": "独立验算：在 x=0 处求导，两项分别贡献 a/2 与 A/a，总和为 a，故 A=a²/2。"
+    },
+    {
+      "id": "4.5:M01:V04",
+      "parentId": "M01",
+      "slot": 4,
+      "params": {
+        "a": "1/2"
+      },
+      "skill": "table-circle-radical-arcsin-coefficient",
+      "type": "number",
+      "stem": "按积分表，∫√((1/4)−x²) dx=x/2·√((1/4)−x²)+A arcsin(x/(1/2))+C，求 A。",
+      "options": [],
+      "answer": "1/8",
+      "hints": [
+        "积分表中圆根式公式含 a²/2·arcsin(x/a)。",
+        "本题根式内为 a²−x²，直接对应 a=${fmt(a)}。"
+      ],
+      "solution": [
+        "圆根式积分表给出 arcsin(x/a) 的系数为 a²/2。",
+        "代入 a=1/2，得 A=1/8。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/4",
+          "why": "漏掉积分表公式中的分母 2。"
+        },
+        {
+          "wrong": "1/16",
+          "why": "把 a²/2 误写成 a²/4。"
+        }
+      ],
+      "pet": "查表先匹配根式结构，再逐项核对系数。",
+      "check": "独立验算：在 x=0 处求导，两项分别贡献 a/2 与 A/a，总和为 a，故 A=a²/2。"
+    },
+    {
+      "id": "4.5:M01:V05",
+      "parentId": "M01",
+      "slot": 5,
+      "params": {
+        "a": 4
+      },
+      "skill": "table-circle-radical-arcsin-coefficient",
+      "type": "number",
+      "stem": "按积分表，∫√((16)−x²) dx=x/2·√((16)−x²)+A arcsin(x/(4))+C，求 A。",
+      "options": [],
+      "answer": "8",
+      "hints": [
+        "积分表中圆根式公式含 a²/2·arcsin(x/a)。",
+        "本题根式内为 a²−x²，直接对应 a=${fmt(a)}。"
+      ],
+      "solution": [
+        "圆根式积分表给出 arcsin(x/a) 的系数为 a²/2。",
+        "代入 a=4，得 A=8。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "16",
+          "why": "漏掉积分表公式中的分母 2。"
+        },
+        {
+          "wrong": "4",
+          "why": "把 a²/2 误写成 a²/4。"
+        }
+      ],
+      "pet": "查表先匹配根式结构，再逐项核对系数。",
+      "check": "独立验算：在 x=0 处求导，两项分别贡献 a/2 与 A/a，总和为 a，故 A=a²/2。"
+    },
+    {
+      "id": "4.5:M01:V06",
+      "parentId": "M01",
+      "slot": 6,
+      "params": {
+        "a": "3/2"
+      },
+      "skill": "table-circle-radical-arcsin-coefficient",
+      "type": "number",
+      "stem": "按积分表，∫√((9/4)−x²) dx=x/2·√((9/4)−x²)+A arcsin(x/(3/2))+C，求 A。",
+      "options": [],
+      "answer": "9/8",
+      "hints": [
+        "积分表中圆根式公式含 a²/2·arcsin(x/a)。",
+        "本题根式内为 a²−x²，直接对应 a=${fmt(a)}。"
+      ],
+      "solution": [
+        "圆根式积分表给出 arcsin(x/a) 的系数为 a²/2。",
+        "代入 a=3/2，得 A=9/8。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "9/4",
+          "why": "漏掉积分表公式中的分母 2。"
+        },
+        {
+          "wrong": "9/16",
+          "why": "把 a²/2 误写成 a²/4。"
+        }
+      ],
+      "pet": "查表先匹配根式结构，再逐项核对系数。",
+      "check": "独立验算：在 x=0 处求导，两项分别贡献 a/2 与 A/a，总和为 a，故 A=a²/2。"
+    },
+    {
+      "id": "4.5:M02:V01",
+      "parentId": "M02",
+      "slot": 1,
+      "params": {
+        "a": 1
+      },
+      "skill": "table-weighted-circle-radical-arcsin-coefficient",
+      "type": "number",
+      "stem": "按积分表，∫x²√((1)−x²) dx=x(2x²−(1))√((1)−x²)/8+A arcsin(x/(1))+C，求 A。",
+      "options": [],
+      "answer": "1/8",
+      "hints": [
+        "加权圆根式公式中 arcsin(x/a) 的系数为 a⁴/8。",
+        "注意根式项前已有 1/8，不要把它重复乘到 A 上。"
+      ],
+      "solution": [
+        "积分表给出 A=a⁴/8。",
+        "代入 a=1，得 A=1/8。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/4",
+          "why": "把 a⁴/8 误写成 a⁴/4。"
+        },
+        {
+          "wrong": "9/8",
+          "why": "把 a⁴ 误写成 a²，导致系数层级错误。"
+        }
+      ],
+      "pet": "带权重的积分表公式，系数要看完整幂次。",
+      "check": "独立验算：在 x=0 处，根式项导数为 −a³/8，arcsin 项导数为 A/a，总和为 0，故 A=a⁴/8。"
+    },
+    {
+      "id": "4.5:M02:V02",
+      "parentId": "M02",
+      "slot": 2,
+      "params": {
+        "a": 2
+      },
+      "skill": "table-weighted-circle-radical-arcsin-coefficient",
+      "type": "number",
+      "stem": "按积分表，∫x²√((4)−x²) dx=x(2x²−(4))√((4)−x²)/8+A arcsin(x/(2))+C，求 A。",
+      "options": [],
+      "answer": "2",
+      "hints": [
+        "加权圆根式公式中 arcsin(x/a) 的系数为 a⁴/8。",
+        "注意根式项前已有 1/8，不要把它重复乘到 A 上。"
+      ],
+      "solution": [
+        "积分表给出 A=a⁴/8。",
+        "代入 a=2，得 A=2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "4",
+          "why": "把 a⁴/8 误写成 a⁴/4。"
+        },
+        {
+          "wrong": "1/2",
+          "why": "把 a⁴ 误写成 a²，导致系数层级错误。"
+        }
+      ],
+      "pet": "带权重的积分表公式，系数要看完整幂次。",
+      "check": "独立验算：在 x=0 处，根式项导数为 −a³/8，arcsin 项导数为 A/a，总和为 0，故 A=a⁴/8。"
+    },
+    {
+      "id": "4.5:M02:V03",
+      "parentId": "M02",
+      "slot": 3,
+      "params": {
+        "a": 3
+      },
+      "skill": "table-weighted-circle-radical-arcsin-coefficient",
+      "type": "number",
+      "stem": "按积分表，∫x²√((9)−x²) dx=x(2x²−(9))√((9)−x²)/8+A arcsin(x/(3))+C，求 A。",
+      "options": [],
+      "answer": "81/8",
+      "hints": [
+        "加权圆根式公式中 arcsin(x/a) 的系数为 a⁴/8。",
+        "注意根式项前已有 1/8，不要把它重复乘到 A 上。"
+      ],
+      "solution": [
+        "积分表给出 A=a⁴/8。",
+        "代入 a=3，得 A=81/8。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "81/4",
+          "why": "把 a⁴/8 误写成 a⁴/4。"
+        },
+        {
+          "wrong": "9/8",
+          "why": "把 a⁴ 误写成 a²，导致系数层级错误。"
+        }
+      ],
+      "pet": "带权重的积分表公式，系数要看完整幂次。",
+      "check": "独立验算：在 x=0 处，根式项导数为 −a³/8，arcsin 项导数为 A/a，总和为 0，故 A=a⁴/8。"
+    },
+    {
+      "id": "4.5:M02:V04",
+      "parentId": "M02",
+      "slot": 4,
+      "params": {
+        "a": "1/2"
+      },
+      "skill": "table-weighted-circle-radical-arcsin-coefficient",
+      "type": "number",
+      "stem": "按积分表，∫x²√((1/4)−x²) dx=x(2x²−(1/4))√((1/4)−x²)/8+A arcsin(x/(1/2))+C，求 A。",
+      "options": [],
+      "answer": "1/128",
+      "hints": [
+        "加权圆根式公式中 arcsin(x/a) 的系数为 a⁴/8。",
+        "注意根式项前已有 1/8，不要把它重复乘到 A 上。"
+      ],
+      "solution": [
+        "积分表给出 A=a⁴/8。",
+        "代入 a=1/2，得 A=1/128。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/64",
+          "why": "把 a⁴/8 误写成 a⁴/4。"
+        },
+        {
+          "wrong": "1/32",
+          "why": "把 a⁴ 误写成 a²，导致系数层级错误。"
+        }
+      ],
+      "pet": "带权重的积分表公式，系数要看完整幂次。",
+      "check": "独立验算：在 x=0 处，根式项导数为 −a³/8，arcsin 项导数为 A/a，总和为 0，故 A=a⁴/8。"
+    },
+    {
+      "id": "4.5:M02:V05",
+      "parentId": "M02",
+      "slot": 5,
+      "params": {
+        "a": 4
+      },
+      "skill": "table-weighted-circle-radical-arcsin-coefficient",
+      "type": "number",
+      "stem": "按积分表，∫x²√((16)−x²) dx=x(2x²−(16))√((16)−x²)/8+A arcsin(x/(4))+C，求 A。",
+      "options": [],
+      "answer": "32",
+      "hints": [
+        "加权圆根式公式中 arcsin(x/a) 的系数为 a⁴/8。",
+        "注意根式项前已有 1/8，不要把它重复乘到 A 上。"
+      ],
+      "solution": [
+        "积分表给出 A=a⁴/8。",
+        "代入 a=4，得 A=32。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "64",
+          "why": "把 a⁴/8 误写成 a⁴/4。"
+        },
+        {
+          "wrong": "2",
+          "why": "把 a⁴ 误写成 a²，导致系数层级错误。"
+        }
+      ],
+      "pet": "带权重的积分表公式，系数要看完整幂次。",
+      "check": "独立验算：在 x=0 处，根式项导数为 −a³/8，arcsin 项导数为 A/a，总和为 0，故 A=a⁴/8。"
+    },
+    {
+      "id": "4.5:M02:V06",
+      "parentId": "M02",
+      "slot": 6,
+      "params": {
+        "a": "3/2"
+      },
+      "skill": "table-weighted-circle-radical-arcsin-coefficient",
+      "type": "number",
+      "stem": "按积分表，∫x²√((9/4)−x²) dx=x(2x²−(9/4))√((9/4)−x²)/8+A arcsin(x/(3/2))+C，求 A。",
+      "options": [],
+      "answer": "81/128",
+      "hints": [
+        "加权圆根式公式中 arcsin(x/a) 的系数为 a⁴/8。",
+        "注意根式项前已有 1/8，不要把它重复乘到 A 上。"
+      ],
+      "solution": [
+        "积分表给出 A=a⁴/8。",
+        "代入 a=3/2，得 A=81/128。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "81/64",
+          "why": "把 a⁴/8 误写成 a⁴/4。"
+        },
+        {
+          "wrong": "9/32",
+          "why": "把 a⁴ 误写成 a²，导致系数层级错误。"
+        }
+      ],
+      "pet": "带权重的积分表公式，系数要看完整幂次。",
+      "check": "独立验算：在 x=0 处，根式项导数为 −a³/8，arcsin 项导数为 A/a，总和为 0，故 A=a⁴/8。"
+    },
+    {
+      "id": "4.5:M03:V01",
+      "parentId": "M03",
+      "slot": 1,
+      "params": {
+        "a": 1
+      },
+      "skill": "table-hyperbolic-radical-log-coefficient",
+      "type": "number",
+      "stem": "按积分表，∫dx/[x√(x²+(1))]=A ln(((1)+√(x²+(1)))/x)+C，求 A。",
+      "options": [],
+      "answer": "-1",
+      "hints": [
+        "双曲根式积分表给出 −1/a·ln((a+√(x²+a²))/x)。",
+        "对数内部顺序与表中一致时，系数为负。"
+      ],
+      "solution": [
+        "令 L=ln((a+√(x²+a²))/x)，则 L′=−a/(x√(x²+a²))。",
+        "因此 A·L′=1/(x√(x²+a²))，得 A=−1/a=-1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1",
+          "why": "对数项前的负号丢失。"
+        },
+        {
+          "wrong": "0",
+          "why": "把 1/a 误写成 a。"
+        }
+      ],
+      "pet": "查表后求导验算一次，符号和系数都清楚。",
+      "check": "独立验算：L′=−a/(x√(x²+a²))，取 A=−1/a 即可还原被积函数。"
+    },
+    {
+      "id": "4.5:M03:V02",
+      "parentId": "M03",
+      "slot": 2,
+      "params": {
+        "a": 2
+      },
+      "skill": "table-hyperbolic-radical-log-coefficient",
+      "type": "number",
+      "stem": "按积分表，∫dx/[x√(x²+(4))]=A ln(((2)+√(x²+(4)))/x)+C，求 A。",
+      "options": [],
+      "answer": "-1/2",
+      "hints": [
+        "双曲根式积分表给出 −1/a·ln((a+√(x²+a²))/x)。",
+        "对数内部顺序与表中一致时，系数为负。"
+      ],
+      "solution": [
+        "令 L=ln((a+√(x²+a²))/x)，则 L′=−a/(x√(x²+a²))。",
+        "因此 A·L′=1/(x√(x²+a²))，得 A=−1/a=-1/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/2",
+          "why": "对数项前的负号丢失。"
+        },
+        {
+          "wrong": "-2",
+          "why": "把 1/a 误写成 a。"
+        }
+      ],
+      "pet": "查表后求导验算一次，符号和系数都清楚。",
+      "check": "独立验算：L′=−a/(x√(x²+a²))，取 A=−1/a 即可还原被积函数。"
+    },
+    {
+      "id": "4.5:M03:V03",
+      "parentId": "M03",
+      "slot": 3,
+      "params": {
+        "a": 3
+      },
+      "skill": "table-hyperbolic-radical-log-coefficient",
+      "type": "number",
+      "stem": "按积分表，∫dx/[x√(x²+(9))]=A ln(((3)+√(x²+(9)))/x)+C，求 A。",
+      "options": [],
+      "answer": "-1/3",
+      "hints": [
+        "双曲根式积分表给出 −1/a·ln((a+√(x²+a²))/x)。",
+        "对数内部顺序与表中一致时，系数为负。"
+      ],
+      "solution": [
+        "令 L=ln((a+√(x²+a²))/x)，则 L′=−a/(x√(x²+a²))。",
+        "因此 A·L′=1/(x√(x²+a²))，得 A=−1/a=-1/3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/3",
+          "why": "对数项前的负号丢失。"
+        },
+        {
+          "wrong": "-3",
+          "why": "把 1/a 误写成 a。"
+        }
+      ],
+      "pet": "查表后求导验算一次，符号和系数都清楚。",
+      "check": "独立验算：L′=−a/(x√(x²+a²))，取 A=−1/a 即可还原被积函数。"
+    },
+    {
+      "id": "4.5:M03:V04",
+      "parentId": "M03",
+      "slot": 4,
+      "params": {
+        "a": "1/2"
+      },
+      "skill": "table-hyperbolic-radical-log-coefficient",
+      "type": "number",
+      "stem": "按积分表，∫dx/[x√(x²+(1/4))]=A ln(((1/2)+√(x²+(1/4)))/x)+C，求 A。",
+      "options": [],
+      "answer": "-2",
+      "hints": [
+        "双曲根式积分表给出 −1/a·ln((a+√(x²+a²))/x)。",
+        "对数内部顺序与表中一致时，系数为负。"
+      ],
+      "solution": [
+        "令 L=ln((a+√(x²+a²))/x)，则 L′=−a/(x√(x²+a²))。",
+        "因此 A·L′=1/(x√(x²+a²))，得 A=−1/a=-2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "2",
+          "why": "对数项前的负号丢失。"
+        },
+        {
+          "wrong": "-1/2",
+          "why": "把 1/a 误写成 a。"
+        }
+      ],
+      "pet": "查表后求导验算一次，符号和系数都清楚。",
+      "check": "独立验算：L′=−a/(x√(x²+a²))，取 A=−1/a 即可还原被积函数。"
+    },
+    {
+      "id": "4.5:M03:V05",
+      "parentId": "M03",
+      "slot": 5,
+      "params": {
+        "a": 4
+      },
+      "skill": "table-hyperbolic-radical-log-coefficient",
+      "type": "number",
+      "stem": "按积分表，∫dx/[x√(x²+(16))]=A ln(((4)+√(x²+(16)))/x)+C，求 A。",
+      "options": [],
+      "answer": "-1/4",
+      "hints": [
+        "双曲根式积分表给出 −1/a·ln((a+√(x²+a²))/x)。",
+        "对数内部顺序与表中一致时，系数为负。"
+      ],
+      "solution": [
+        "令 L=ln((a+√(x²+a²))/x)，则 L′=−a/(x√(x²+a²))。",
+        "因此 A·L′=1/(x√(x²+a²))，得 A=−1/a=-1/4。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/4",
+          "why": "对数项前的负号丢失。"
+        },
+        {
+          "wrong": "-4",
+          "why": "把 1/a 误写成 a。"
+        }
+      ],
+      "pet": "查表后求导验算一次，符号和系数都清楚。",
+      "check": "独立验算：L′=−a/(x√(x²+a²))，取 A=−1/a 即可还原被积函数。"
+    },
+    {
+      "id": "4.5:M03:V06",
+      "parentId": "M03",
+      "slot": 6,
+      "params": {
+        "a": "3/2"
+      },
+      "skill": "table-hyperbolic-radical-log-coefficient",
+      "type": "number",
+      "stem": "按积分表，∫dx/[x√(x²+(9/4))]=A ln(((3/2)+√(x²+(9/4)))/x)+C，求 A。",
+      "options": [],
+      "answer": "-2/3",
+      "hints": [
+        "双曲根式积分表给出 −1/a·ln((a+√(x²+a²))/x)。",
+        "对数内部顺序与表中一致时，系数为负。"
+      ],
+      "solution": [
+        "令 L=ln((a+√(x²+a²))/x)，则 L′=−a/(x√(x²+a²))。",
+        "因此 A·L′=1/(x√(x²+a²))，得 A=−1/a=-2/3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "2/3",
+          "why": "对数项前的负号丢失。"
+        },
+        {
+          "wrong": "-3/2",
+          "why": "把 1/a 误写成 a。"
+        }
+      ],
+      "pet": "查表后求导验算一次，符号和系数都清楚。",
+      "check": "独立验算：L′=−a/(x√(x²+a²))，取 A=−1/a 即可还原被积函数。"
+    },
+    {
+      "id": "4.5:M04:V01",
+      "parentId": "M04",
+      "slot": 1,
+      "params": {
+        "a": 1
+      },
+      "skill": "table-irreducible-radical-power-coefficient",
+      "type": "number",
+      "stem": "按积分表，∫dx/(x²+(1))^(3/2)=A x/√(x²+(1))+C，求 A。",
+      "options": [],
+      "answer": "1",
+      "hints": [
+        "积分表公式为 x/[a²√(x²+a²)]。",
+        "分母中的 a² 来自根式幂次 3/2。"
+      ],
+      "solution": [
+        "∫(x²+a²)^(−3/2)dx=x/[a²√(x²+a²)]+C。",
+        "故 A=1/a²=1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "2",
+          "why": "把 a² 误写成 a。"
+        },
+        {
+          "wrong": "2",
+          "why": "把分母中的 1/a² 误写到分子上。"
+        }
+      ],
+      "pet": "根式幂次变化时，先确认公式中的 a 的幂次。",
+      "check": "独立验算：d[x/√(x²+a²)]/dx=a²/(x²+a²)^(3/2)，故 A=1/a²。"
+    },
+    {
+      "id": "4.5:M04:V02",
+      "parentId": "M04",
+      "slot": 2,
+      "params": {
+        "a": 2
+      },
+      "skill": "table-irreducible-radical-power-coefficient",
+      "type": "number",
+      "stem": "按积分表，∫dx/(x²+(4))^(3/2)=A x/√(x²+(4))+C，求 A。",
+      "options": [],
+      "answer": "1/4",
+      "hints": [
+        "积分表公式为 x/[a²√(x²+a²)]。",
+        "分母中的 a² 来自根式幂次 3/2。"
+      ],
+      "solution": [
+        "∫(x²+a²)^(−3/2)dx=x/[a²√(x²+a²)]+C。",
+        "故 A=1/a²=1/4。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/2",
+          "why": "把 a² 误写成 a。"
+        },
+        {
+          "wrong": "4",
+          "why": "把分母中的 1/a² 误写到分子上。"
+        }
+      ],
+      "pet": "根式幂次变化时，先确认公式中的 a 的幂次。",
+      "check": "独立验算：d[x/√(x²+a²)]/dx=a²/(x²+a²)^(3/2)，故 A=1/a²。"
+    },
+    {
+      "id": "4.5:M04:V03",
+      "parentId": "M04",
+      "slot": 3,
+      "params": {
+        "a": 3
+      },
+      "skill": "table-irreducible-radical-power-coefficient",
+      "type": "number",
+      "stem": "按积分表，∫dx/(x²+(9))^(3/2)=A x/√(x²+(9))+C，求 A。",
+      "options": [],
+      "answer": "1/9",
+      "hints": [
+        "积分表公式为 x/[a²√(x²+a²)]。",
+        "分母中的 a² 来自根式幂次 3/2。"
+      ],
+      "solution": [
+        "∫(x²+a²)^(−3/2)dx=x/[a²√(x²+a²)]+C。",
+        "故 A=1/a²=1/9。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/3",
+          "why": "把 a² 误写成 a。"
+        },
+        {
+          "wrong": "9",
+          "why": "把分母中的 1/a² 误写到分子上。"
+        }
+      ],
+      "pet": "根式幂次变化时，先确认公式中的 a 的幂次。",
+      "check": "独立验算：d[x/√(x²+a²)]/dx=a²/(x²+a²)^(3/2)，故 A=1/a²。"
+    },
+    {
+      "id": "4.5:M04:V04",
+      "parentId": "M04",
+      "slot": 4,
+      "params": {
+        "a": "1/2"
+      },
+      "skill": "table-irreducible-radical-power-coefficient",
+      "type": "number",
+      "stem": "按积分表，∫dx/(x²+(1/4))^(3/2)=A x/√(x²+(1/4))+C，求 A。",
+      "options": [],
+      "answer": "4",
+      "hints": [
+        "积分表公式为 x/[a²√(x²+a²)]。",
+        "分母中的 a² 来自根式幂次 3/2。"
+      ],
+      "solution": [
+        "∫(x²+a²)^(−3/2)dx=x/[a²√(x²+a²)]+C。",
+        "故 A=1/a²=4。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "2",
+          "why": "把 a² 误写成 a。"
+        },
+        {
+          "wrong": "1/4",
+          "why": "把分母中的 1/a² 误写到分子上。"
+        }
+      ],
+      "pet": "根式幂次变化时，先确认公式中的 a 的幂次。",
+      "check": "独立验算：d[x/√(x²+a²)]/dx=a²/(x²+a²)^(3/2)，故 A=1/a²。"
+    },
+    {
+      "id": "4.5:M04:V05",
+      "parentId": "M04",
+      "slot": 5,
+      "params": {
+        "a": 4
+      },
+      "skill": "table-irreducible-radical-power-coefficient",
+      "type": "number",
+      "stem": "按积分表，∫dx/(x²+(16))^(3/2)=A x/√(x²+(16))+C，求 A。",
+      "options": [],
+      "answer": "1/16",
+      "hints": [
+        "积分表公式为 x/[a²√(x²+a²)]。",
+        "分母中的 a² 来自根式幂次 3/2。"
+      ],
+      "solution": [
+        "∫(x²+a²)^(−3/2)dx=x/[a²√(x²+a²)]+C。",
+        "故 A=1/a²=1/16。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/4",
+          "why": "把 a² 误写成 a。"
+        },
+        {
+          "wrong": "16",
+          "why": "把分母中的 1/a² 误写到分子上。"
+        }
+      ],
+      "pet": "根式幂次变化时，先确认公式中的 a 的幂次。",
+      "check": "独立验算：d[x/√(x²+a²)]/dx=a²/(x²+a²)^(3/2)，故 A=1/a²。"
+    },
+    {
+      "id": "4.5:M04:V06",
+      "parentId": "M04",
+      "slot": 6,
+      "params": {
+        "a": "3/2"
+      },
+      "skill": "table-irreducible-radical-power-coefficient",
+      "type": "number",
+      "stem": "按积分表，∫dx/(x²+(9/4))^(3/2)=A x/√(x²+(9/4))+C，求 A。",
+      "options": [],
+      "answer": "4/9",
+      "hints": [
+        "积分表公式为 x/[a²√(x²+a²)]。",
+        "分母中的 a² 来自根式幂次 3/2。"
+      ],
+      "solution": [
+        "∫(x²+a²)^(−3/2)dx=x/[a²√(x²+a²)]+C。",
+        "故 A=1/a²=4/9。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "2/3",
+          "why": "把 a² 误写成 a。"
+        },
+        {
+          "wrong": "9/4",
+          "why": "把分母中的 1/a² 误写到分子上。"
+        }
+      ],
+      "pet": "根式幂次变化时，先确认公式中的 a 的幂次。",
+      "check": "独立验算：d[x/√(x²+a²)]/dx=a²/(x²+a²)^(3/2)，故 A=1/a²。"
+    },
+    {
+      "id": "4.5:M05:V01",
+      "parentId": "M05",
+      "slot": 1,
+      "params": {
+        "a": 1
+      },
+      "skill": "table-hyperbolic-radical-direct-coefficient",
+      "type": "number",
+      "stem": "按积分表，∫√(x²+(1)) dx=x/2·√(x²+(1))+A ln(x+√(x²+(1)))+C，求 A。",
+      "options": [],
+      "answer": "1/2",
+      "hints": [
+        "双曲根式直接积分表含 a²/2·ln(x+√(x²+a²))。",
+        "对数项系数为正。"
+      ],
+      "solution": [
+        "积分表给出 A=a²/2。",
+        "代入 a=1，得 A=1/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1",
+          "why": "漏掉对数项系数的分母 2。"
+        },
+        {
+          "wrong": "-1/2",
+          "why": "把正的对数项系数写成负数。"
+        }
+      ],
+      "pet": "直接查表也要核对对数前是正号还是负号。",
+      "check": "独立验算：在 x=0 处，根式项导数为 a/2，对数项导数为 A/a，总和为 a，故 A=a²/2。"
+    },
+    {
+      "id": "4.5:M05:V02",
+      "parentId": "M05",
+      "slot": 2,
+      "params": {
+        "a": 2
+      },
+      "skill": "table-hyperbolic-radical-direct-coefficient",
+      "type": "number",
+      "stem": "按积分表，∫√(x²+(4)) dx=x/2·√(x²+(4))+A ln(x+√(x²+(4)))+C，求 A。",
+      "options": [],
+      "answer": "2",
+      "hints": [
+        "双曲根式直接积分表含 a²/2·ln(x+√(x²+a²))。",
+        "对数项系数为正。"
+      ],
+      "solution": [
+        "积分表给出 A=a²/2。",
+        "代入 a=2，得 A=2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "4",
+          "why": "漏掉对数项系数的分母 2。"
+        },
+        {
+          "wrong": "-2",
+          "why": "把正的对数项系数写成负数。"
+        }
+      ],
+      "pet": "直接查表也要核对对数前是正号还是负号。",
+      "check": "独立验算：在 x=0 处，根式项导数为 a/2，对数项导数为 A/a，总和为 a，故 A=a²/2。"
+    },
+    {
+      "id": "4.5:M05:V03",
+      "parentId": "M05",
+      "slot": 3,
+      "params": {
+        "a": 3
+      },
+      "skill": "table-hyperbolic-radical-direct-coefficient",
+      "type": "number",
+      "stem": "按积分表，∫√(x²+(9)) dx=x/2·√(x²+(9))+A ln(x+√(x²+(9)))+C，求 A。",
+      "options": [],
+      "answer": "9/2",
+      "hints": [
+        "双曲根式直接积分表含 a²/2·ln(x+√(x²+a²))。",
+        "对数项系数为正。"
+      ],
+      "solution": [
+        "积分表给出 A=a²/2。",
+        "代入 a=3，得 A=9/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "9",
+          "why": "漏掉对数项系数的分母 2。"
+        },
+        {
+          "wrong": "-9/2",
+          "why": "把正的对数项系数写成负数。"
+        }
+      ],
+      "pet": "直接查表也要核对对数前是正号还是负号。",
+      "check": "独立验算：在 x=0 处，根式项导数为 a/2，对数项导数为 A/a，总和为 a，故 A=a²/2。"
+    },
+    {
+      "id": "4.5:M05:V04",
+      "parentId": "M05",
+      "slot": 4,
+      "params": {
+        "a": "1/2"
+      },
+      "skill": "table-hyperbolic-radical-direct-coefficient",
+      "type": "number",
+      "stem": "按积分表，∫√(x²+(1/4)) dx=x/2·√(x²+(1/4))+A ln(x+√(x²+(1/4)))+C，求 A。",
+      "options": [],
+      "answer": "1/8",
+      "hints": [
+        "双曲根式直接积分表含 a²/2·ln(x+√(x²+a²))。",
+        "对数项系数为正。"
+      ],
+      "solution": [
+        "积分表给出 A=a²/2。",
+        "代入 a=1/2，得 A=1/8。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/4",
+          "why": "漏掉对数项系数的分母 2。"
+        },
+        {
+          "wrong": "-1/8",
+          "why": "把正的对数项系数写成负数。"
+        }
+      ],
+      "pet": "直接查表也要核对对数前是正号还是负号。",
+      "check": "独立验算：在 x=0 处，根式项导数为 a/2，对数项导数为 A/a，总和为 a，故 A=a²/2。"
+    },
+    {
+      "id": "4.5:M05:V05",
+      "parentId": "M05",
+      "slot": 5,
+      "params": {
+        "a": 4
+      },
+      "skill": "table-hyperbolic-radical-direct-coefficient",
+      "type": "number",
+      "stem": "按积分表，∫√(x²+(16)) dx=x/2·√(x²+(16))+A ln(x+√(x²+(16)))+C，求 A。",
+      "options": [],
+      "answer": "8",
+      "hints": [
+        "双曲根式直接积分表含 a²/2·ln(x+√(x²+a²))。",
+        "对数项系数为正。"
+      ],
+      "solution": [
+        "积分表给出 A=a²/2。",
+        "代入 a=4，得 A=8。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "16",
+          "why": "漏掉对数项系数的分母 2。"
+        },
+        {
+          "wrong": "-8",
+          "why": "把正的对数项系数写成负数。"
+        }
+      ],
+      "pet": "直接查表也要核对对数前是正号还是负号。",
+      "check": "独立验算：在 x=0 处，根式项导数为 a/2，对数项导数为 A/a，总和为 a，故 A=a²/2。"
+    },
+    {
+      "id": "4.5:M05:V06",
+      "parentId": "M05",
+      "slot": 6,
+      "params": {
+        "a": "3/2"
+      },
+      "skill": "table-hyperbolic-radical-direct-coefficient",
+      "type": "number",
+      "stem": "按积分表，∫√(x²+(9/4)) dx=x/2·√(x²+(9/4))+A ln(x+√(x²+(9/4)))+C，求 A。",
+      "options": [],
+      "answer": "9/8",
+      "hints": [
+        "双曲根式直接积分表含 a²/2·ln(x+√(x²+a²))。",
+        "对数项系数为正。"
+      ],
+      "solution": [
+        "积分表给出 A=a²/2。",
+        "代入 a=3/2，得 A=9/8。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "9/4",
+          "why": "漏掉对数项系数的分母 2。"
+        },
+        {
+          "wrong": "-9/8",
+          "why": "把正的对数项系数写成负数。"
+        }
+      ],
+      "pet": "直接查表也要核对对数前是正号还是负号。",
+      "check": "独立验算：在 x=0 处，根式项导数为 a/2，对数项导数为 A/a，总和为 a，故 A=a²/2。"
+    },
+    {
+      "id": "4.5:M06:V01",
+      "parentId": "M06",
+      "slot": 1,
+      "params": {
+        "a": 1
+      },
+      "skill": "table-weighted-hyperbolic-radical-log-coefficient",
+      "type": "number",
+      "stem": "按积分表，∫x²/√(x²+(1)) dx=x/2·√(x²+(1))+A ln(x+√(x²+(1)))+C，求 A。",
+      "options": [],
+      "answer": "-1/2",
+      "hints": [
+        "加权双曲根式公式含 −a²/2·ln(x+√(x²+a²))。",
+        "与直接积分相比，对数项符号相反。"
+      ],
+      "solution": [
+        "积分表给出 A=−a²/2。",
+        "代入 a=1，得 A=-1/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/2",
+          "why": "把加权公式的负号漏掉。"
+        },
+        {
+          "wrong": "-1",
+          "why": "把 −a²/2 误写成 −a²。"
+        }
+      ],
+      "pet": "加权公式常差一个符号，查表后要求导确认。",
+      "check": "独立验算：在 x=0 处，根式项导数为 a/2，对数项导数为 A/a，总和为 0，故 A=−a²/2。"
+    },
+    {
+      "id": "4.5:M06:V02",
+      "parentId": "M06",
+      "slot": 2,
+      "params": {
+        "a": 2
+      },
+      "skill": "table-weighted-hyperbolic-radical-log-coefficient",
+      "type": "number",
+      "stem": "按积分表，∫x²/√(x²+(4)) dx=x/2·√(x²+(4))+A ln(x+√(x²+(4)))+C，求 A。",
+      "options": [],
+      "answer": "-2",
+      "hints": [
+        "加权双曲根式公式含 −a²/2·ln(x+√(x²+a²))。",
+        "与直接积分相比，对数项符号相反。"
+      ],
+      "solution": [
+        "积分表给出 A=−a²/2。",
+        "代入 a=2，得 A=-2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "2",
+          "why": "把加权公式的负号漏掉。"
+        },
+        {
+          "wrong": "-4",
+          "why": "把 −a²/2 误写成 −a²。"
+        }
+      ],
+      "pet": "加权公式常差一个符号，查表后要求导确认。",
+      "check": "独立验算：在 x=0 处，根式项导数为 a/2，对数项导数为 A/a，总和为 0，故 A=−a²/2。"
+    },
+    {
+      "id": "4.5:M06:V03",
+      "parentId": "M06",
+      "slot": 3,
+      "params": {
+        "a": 3
+      },
+      "skill": "table-weighted-hyperbolic-radical-log-coefficient",
+      "type": "number",
+      "stem": "按积分表，∫x²/√(x²+(9)) dx=x/2·√(x²+(9))+A ln(x+√(x²+(9)))+C，求 A。",
+      "options": [],
+      "answer": "-9/2",
+      "hints": [
+        "加权双曲根式公式含 −a²/2·ln(x+√(x²+a²))。",
+        "与直接积分相比，对数项符号相反。"
+      ],
+      "solution": [
+        "积分表给出 A=−a²/2。",
+        "代入 a=3，得 A=-9/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "9/2",
+          "why": "把加权公式的负号漏掉。"
+        },
+        {
+          "wrong": "-9",
+          "why": "把 −a²/2 误写成 −a²。"
+        }
+      ],
+      "pet": "加权公式常差一个符号，查表后要求导确认。",
+      "check": "独立验算：在 x=0 处，根式项导数为 a/2，对数项导数为 A/a，总和为 0，故 A=−a²/2。"
+    },
+    {
+      "id": "4.5:M06:V04",
+      "parentId": "M06",
+      "slot": 4,
+      "params": {
+        "a": "1/2"
+      },
+      "skill": "table-weighted-hyperbolic-radical-log-coefficient",
+      "type": "number",
+      "stem": "按积分表，∫x²/√(x²+(1/4)) dx=x/2·√(x²+(1/4))+A ln(x+√(x²+(1/4)))+C，求 A。",
+      "options": [],
+      "answer": "-1/8",
+      "hints": [
+        "加权双曲根式公式含 −a²/2·ln(x+√(x²+a²))。",
+        "与直接积分相比，对数项符号相反。"
+      ],
+      "solution": [
+        "积分表给出 A=−a²/2。",
+        "代入 a=1/2，得 A=-1/8。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/8",
+          "why": "把加权公式的负号漏掉。"
+        },
+        {
+          "wrong": "-1/4",
+          "why": "把 −a²/2 误写成 −a²。"
+        }
+      ],
+      "pet": "加权公式常差一个符号，查表后要求导确认。",
+      "check": "独立验算：在 x=0 处，根式项导数为 a/2，对数项导数为 A/a，总和为 0，故 A=−a²/2。"
+    },
+    {
+      "id": "4.5:M06:V05",
+      "parentId": "M06",
+      "slot": 5,
+      "params": {
+        "a": 4
+      },
+      "skill": "table-weighted-hyperbolic-radical-log-coefficient",
+      "type": "number",
+      "stem": "按积分表，∫x²/√(x²+(16)) dx=x/2·√(x²+(16))+A ln(x+√(x²+(16)))+C，求 A。",
+      "options": [],
+      "answer": "-8",
+      "hints": [
+        "加权双曲根式公式含 −a²/2·ln(x+√(x²+a²))。",
+        "与直接积分相比，对数项符号相反。"
+      ],
+      "solution": [
+        "积分表给出 A=−a²/2。",
+        "代入 a=4，得 A=-8。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "8",
+          "why": "把加权公式的负号漏掉。"
+        },
+        {
+          "wrong": "-16",
+          "why": "把 −a²/2 误写成 −a²。"
+        }
+      ],
+      "pet": "加权公式常差一个符号，查表后要求导确认。",
+      "check": "独立验算：在 x=0 处，根式项导数为 a/2，对数项导数为 A/a，总和为 0，故 A=−a²/2。"
+    },
+    {
+      "id": "4.5:M06:V06",
+      "parentId": "M06",
+      "slot": 6,
+      "params": {
+        "a": "3/2"
+      },
+      "skill": "table-weighted-hyperbolic-radical-log-coefficient",
+      "type": "number",
+      "stem": "按积分表，∫x²/√(x²+(9/4)) dx=x/2·√(x²+(9/4))+A ln(x+√(x²+(9/4)))+C，求 A。",
+      "options": [],
+      "answer": "-9/8",
+      "hints": [
+        "加权双曲根式公式含 −a²/2·ln(x+√(x²+a²))。",
+        "与直接积分相比，对数项符号相反。"
+      ],
+      "solution": [
+        "积分表给出 A=−a²/2。",
+        "代入 a=3/2，得 A=-9/8。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "9/8",
+          "why": "把加权公式的负号漏掉。"
+        },
+        {
+          "wrong": "-9/4",
+          "why": "把 −a²/2 误写成 −a²。"
+        }
+      ],
+      "pet": "加权公式常差一个符号，查表后要求导确认。",
+      "check": "独立验算：在 x=0 处，根式项导数为 a/2，对数项导数为 A/a，总和为 0，故 A=−a²/2。"
+    }
+  ]
+}

@@ -1,0 +1,327 @@
+{
+  "sectionId": "9.10",
+  "questions": [
+    {
+      "id": "N08",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "least-squares-through-origin",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "用直线y=kx（无截距）对数据(1,1)、(2,2)、(3,4)作最小二乘拟合，求k。",
+      "options": [],
+      "answer": "17/14",
+      "hints": [
+        "使M=Σ(y_i−kx_i)²最小，令dM/dk=0。",
+        "得k=Σx_i y_i/Σx_i²。"
+      ],
+      "solution": [
+        "dM/dk=−2Σx_i(y_i−kx_i)=0。",
+        "k=Σx_i y_i/Σx_i²=(1+4+12)/(1+4+9)=17/14。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "7/6",
+          "why": "把Σy/Σx当斜率；最小二乘应为Σxy/Σx²。"
+        },
+        {
+          "wrong": "1",
+          "why": "只用首点；整体拟合k=17/14。"
+        }
+      ],
+      "pet": "过原点拟合k=Σxy/Σx²=17/14。",
+      "check": "独立验证：Σx(y−kx)=17−(17/14)×14=0，满足正规方程，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §9.10 过原点线性拟合（PDF p.130–133 / 书页123–126）",
+        "solutionRef": "教材最小二乘方法",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N09",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "least-squares-intercept",
+      "requires": [
+        "N03"
+      ],
+      "type": "number",
+      "stem": "用直线y=a+bx对数据(1,2)、(2,3)、(3,7)作最小二乘拟合，求截距a。",
+      "options": [],
+      "answer": "-1",
+      "hints": [
+        "计算n=3，Σx=6，Σy=12，Σx²=14，Σxy=29。",
+        "解3a+6b=12与6a+14b=29。"
+      ],
+      "solution": [
+        "n=3，Σx=6，Σy=12，Σx²=14，Σxy=2+6+21=29。",
+        "3a+6b=12，6a+14b=29。",
+        "第一式乘2减去第二式：−2b=−5，b=5/2。",
+        "代回得a=4−5=−1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1",
+          "why": "符号算错；a=4−5=−1。"
+        },
+        {
+          "wrong": "5/2",
+          "why": "把斜率b当成截距；a=−1。"
+        }
+      ],
+      "pet": "b=5/2，a=(12−15)/3=−1。",
+      "check": "独立验证：a=−1,b=5/2代入3a+6b=−3+15=12，6a+14b=−6+35=29，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §9.10 线性拟合（PDF p.130–133 / 书页123–126）",
+        "solutionRef": "教材法方程",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N10",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "least-squares-minimum-m",
+      "requires": [
+        "N05"
+      ],
+      "type": "number",
+      "stem": "用常数函数y=c对观测值1、3、5、7作最小二乘拟合，求偏差平方和M=Σ(y_i−c)²的最小值。",
+      "options": [],
+      "answer": "20",
+      "hints": [
+        "最优c为平均值(1+3+5+7)/4=4。",
+        "M=(1−4)²+(3−4)²+(5−4)²+(7−4)²。"
+      ],
+      "solution": [
+        "c=平均值=16/4=4。",
+        "M=9+1+1+9=20。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "0",
+          "why": "数据并非常数，最小M不为0。"
+        },
+        {
+          "wrong": "10",
+          "why": "漏算平方或只算部分；M=20。"
+        }
+      ],
+      "pet": "c=4，M=9+1+1+9=20。",
+      "check": "独立验证：M(c)=Σ(y_i−c)²在c=4取最小，值20，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §9.10 偏差平方和最小（PDF p.130–133 / 书页123–126）",
+        "solutionRef": "教材最小二乘准则",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N11",
+      "category": "概念辨析",
+      "level": "L2",
+      "skill": "exp-model-linearization",
+      "requires": [
+        "N01"
+      ],
+      "type": "choice",
+      "stem": "要用最小二乘法拟合模型y=a e^{bx}（a>0），两边取自然对数后得到的线性方程是哪项？",
+      "options": [
+        {
+          "text": "ln y=ln a+bx",
+          "why": "对：ln(ae^{bx})=ln a+bx，关于x线性。"
+        },
+        {
+          "text": "ln y=ln a+ln b·x",
+          "why": "错：ln b不是斜率；指数bx取对数后直接是bx。"
+        },
+        {
+          "text": "ln y=a+bx",
+          "why": "错：常数项应为ln a。"
+        },
+        {
+          "text": "y=ln a+bx",
+          "why": "错：左边也应取对数ln y。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "ln(ae^{bx})=ln a+ln(e^{bx})。",
+        "ln(e^{bx})=bx，所以ln y=ln a+bx。"
+      ],
+      "solution": [
+        "y=a e^{bx}两边取自然对数。",
+        "得ln y=ln a+bx。",
+        "第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "ln y=a+bx",
+          "why": "漏掉对a取对数。"
+        },
+        {
+          "wrong": "ln y=ln a+ln b·x",
+          "why": "把bx误当作乘积再取对数。"
+        }
+      ],
+      "pet": "指数模型取对数：ln y=ln a+bx。",
+      "check": "独立验证：取a=2,b=ln3，x=2时y=18，ln18=ln2+2ln3，与第一式吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §9.10 指数模型线性化（PDF p.130–133 / 书页123–126）",
+        "solutionRef": "教材例2线性化方法",
+        "solutionMode": "依据教材方法独立辨析并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N12",
+      "category": "概念辨析",
+      "level": "L2",
+      "skill": "least-squares-residual-identities",
+      "requires": [
+        "N02"
+      ],
+      "type": "choice",
+      "stem": "记e_i=y_i−(a+bx_i)为最小二乘拟合的残差，下列哪项一定成立？",
+      "options": [
+        {
+          "text": "Σe_i=0且Σx_i e_i=0",
+          "why": "对：这正是两条正规方程的等价形式。"
+        },
+        {
+          "text": "Σe_i²=0",
+          "why": "错：数据一般不在一条直线上，残差平方和不必为0。"
+        },
+        {
+          "text": "每个e_i=0",
+          "why": "错：不要求直线经过所有数据点。"
+        },
+        {
+          "text": "Σe_i=1",
+          "why": "错：残差和为0而不是1。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "正规方程∂M/∂a=0与∂M/∂b=0。",
+        "分别等价于Σ(y_i−a−bx_i)=0和Σx_i(y_i−a−bx_i)=0。"
+      ],
+      "solution": [
+        "由∂M/∂a=0得Σe_i=0。",
+        "由∂M/∂b=0得Σx_i e_i=0。",
+        "第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "Σe_i²=0",
+          "why": "只有数据完全共线时才成立。"
+        },
+        {
+          "wrong": "每个e_i=0",
+          "why": "最小二乘不要求插值所有点。"
+        }
+      ],
+      "pet": "最小二乘残差：Σe_i=0，Σx_i e_i=0。",
+      "check": "独立验证：N03残差1/6,−1/3,1/6，和0；Σx_i e_i=0−1/3+1/3=0，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §9.10 法方程的残差形式（PDF p.130–133 / 书页123–126）",
+        "solutionRef": "教材法方程",
+        "solutionMode": "依据教材方程独立辨析并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N13",
+      "category": "综合应用",
+      "level": "L2",
+      "skill": "exp-model-prediction",
+      "requires": [
+        "N11"
+      ],
+      "type": "number",
+      "stem": "用模型y=a e^{bx}（a>0）对数据(0,2)、(1,6)、(2,18)作最小二乘拟合，预测x=3时y的值。",
+      "options": [],
+      "answer": "54",
+      "hints": [
+        "取对数后ln y对x呈线性。",
+        "ln y依次为ln2,ln6,ln18，即ln2+x ln3。"
+      ],
+      "solution": [
+        "ln y=ln a+bx。",
+        "三点代入：ln2=ln a，ln6=ln a+b，ln18=ln a+2b。",
+        "相减得b=ln3，a=2。",
+        "y=2e^{(ln3)x}=2×3^x，x=3时y=2×27=54。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "26",
+          "why": "把增长当线性；数据成3倍递增，预测54。"
+        },
+        {
+          "wrong": "36",
+          "why": "底数或指数代入错；2×3³=54。"
+        }
+      ],
+      "pet": "y=2·3^x，x=3得54。",
+      "check": "独立验证：x=0,1,2分别2,6,18全部吻合，x=3为54。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §9.10 指数模型最小二乘拟合（PDF p.130–133 / 书页123–126）",
+        "solutionRef": "教材指数模型线性化",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N14",
+      "category": "综合应用",
+      "level": "L3",
+      "skill": "least-squares-centered-prediction",
+      "requires": [
+        "N06"
+      ],
+      "type": "number",
+      "stem": "用直线y=a+bx对数据(−2,1)、(0,3)、(2,8)作最小二乘拟合，求x=4处拟合直线的函数值。",
+      "options": [],
+      "answer": "11",
+      "hints": [
+        "x均值为0，故a=ȳ=4，b=Σxy/Σx²。",
+        "Σxy=−2+0+16=14，Σx²=4+0+4=8。"
+      ],
+      "solution": [
+        "Σx=0，所以x̄=0；Σy=12，ȳ=4，a=ȳ=4。",
+        "Σxy=(−2)×1+0+2×8=14，Σx²=4+0+4=8。",
+        "b=14/8=7/4。",
+        "x=4时y=4+(7/4)×4=11。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "8",
+          "why": "漏掉截距a=4；4+7=11。"
+        },
+        {
+          "wrong": "4",
+          "why": "只取均值；还要加斜率项7。"
+        }
+      ],
+      "pet": "a=4,b=7/4，x=4时4+7=11。",
+      "check": "独立验证：a=4,b=7/4，正规方程3a+0=12成立，0+8×(7/4)=14成立，预测11，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §9.10 线性拟合与法方程（PDF p.130–133 / 书页123–126）",
+        "solutionRef": "教材法方程",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    }
+  ]
+}

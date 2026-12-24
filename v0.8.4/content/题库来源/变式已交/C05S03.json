@@ -1,0 +1,1303 @@
+{
+  "sectionId": "5.3",
+  "methods": [
+    {
+      "id": "M01",
+      "skill": "definite-substitution-quadratic-inner-power",
+      "source": "由 u=ax²+b 的换元计算幂函数型定积分。",
+      "boundary": "a≠0，n≥1，区间使被积函数连续。"
+    },
+    {
+      "id": "M02",
+      "skill": "definite-trig-even-power-average",
+      "source": "由正弦偶次幂递推计算区间平均值。",
+      "boundary": "n 为正整数。"
+    },
+    {
+      "id": "M03",
+      "skill": "definite-substitution-square-root-linear",
+      "source": "由 u=kx+b 的换元把平方根端点化为完全平方。",
+      "boundary": "k>0，n>m≥0。"
+    },
+    {
+      "id": "M04",
+      "skill": "definite-parts-log-power",
+      "source": "由分部积分计算 x^n ln x 在 [0,1] 上的定积分。",
+      "boundary": "n 为正整数。"
+    },
+    {
+      "id": "M05",
+      "skill": "definite-parts-trig-odd-moment",
+      "source": "由分部积分递推计算 x^(2n+1) sin x 的定积分。",
+      "boundary": "n 为非负整数。"
+    },
+    {
+      "id": "M06",
+      "skill": "definite-substitution-beta-polynomial",
+      "source": "由 x=sin t 或递推计算 (1−x²)^n 的定积分。",
+      "boundary": "n 为非负整数。"
+    }
+  ],
+  "variants": [
+    {
+      "id": "5.3:M01:V01",
+      "parentId": "M01",
+      "slot": 1,
+      "params": {
+        "a": 2,
+        "b": 1,
+        "n": 2,
+        "L": 0,
+        "R": 1
+      },
+      "skill": "definite-substitution-quadratic-inner-power",
+      "type": "number",
+      "stem": "用换元法计算 ∫_[0,1] x((2)x²+(1))^(2) dx。",
+      "options": [],
+      "answer": "13/6",
+      "hints": [
+        "令 u=ax²+b，则 du=2ax dx，x dx=du/(2a)。",
+        "换元后计算 u^(n+1)/(n+1)，再代回上下限。"
+      ],
+      "solution": [
+        "u 的下、上限分别为 1、3。",
+        "原式=[u^(3)]/[2a(3)]_{1}^{3}=13/6。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "13/3",
+          "why": "换元时漏掉 du=2ax dx 中的系数 a。"
+        },
+        {
+          "wrong": "7/3",
+          "why": "代回上下限时误把终点减起点写成相加。"
+        }
+      ],
+      "pet": "换元不仅要换被积式，还要同步换上下限。",
+      "check": "独立验算：(u_R^(n+1)−u_L^(n+1))/(2a(n+1))=13/6。"
+    },
+    {
+      "id": "5.3:M01:V02",
+      "parentId": "M01",
+      "slot": 2,
+      "params": {
+        "a": -1,
+        "b": 2,
+        "n": 1,
+        "L": -1,
+        "R": 1
+      },
+      "skill": "definite-substitution-quadratic-inner-power",
+      "type": "number",
+      "stem": "用换元法计算 ∫_[-1,1] x((-1)x²+(2))^(1) dx。",
+      "options": [],
+      "answer": "0",
+      "hints": [
+        "令 u=ax²+b，则 du=2ax dx，x dx=du/(2a)。",
+        "换元后计算 u^(n+1)/(n+1)，再代回上下限。"
+      ],
+      "solution": [
+        "u 的下、上限分别为 1、1。",
+        "原式=[u^(2)]/[2a(2)]_{1}^{1}=0。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1",
+          "why": "换元时漏掉 du=2ax dx 中的系数 a。"
+        },
+        {
+          "wrong": "-1/2",
+          "why": "代回上下限时误把终点减起点写成相加。"
+        }
+      ],
+      "pet": "换元不仅要换被积式，还要同步换上下限。",
+      "check": "独立验算：(u_R^(n+1)−u_L^(n+1))/(2a(n+1))=0。"
+    },
+    {
+      "id": "5.3:M01:V03",
+      "parentId": "M01",
+      "slot": 3,
+      "params": {
+        "a": "1/2",
+        "b": 1,
+        "n": 3,
+        "L": 0,
+        "R": 2
+      },
+      "skill": "definite-substitution-quadratic-inner-power",
+      "type": "number",
+      "stem": "用换元法计算 ∫_[0,2] x((1/2)x²+(1))^(3) dx。",
+      "options": [],
+      "answer": "20",
+      "hints": [
+        "令 u=ax²+b，则 du=2ax dx，x dx=du/(2a)。",
+        "换元后计算 u^(n+1)/(n+1)，再代回上下限。"
+      ],
+      "solution": [
+        "u 的下、上限分别为 1、3。",
+        "原式=[u^(4)]/[2a(4)]_{1}^{3}=20。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "10",
+          "why": "换元时漏掉 du=2ax dx 中的系数 a。"
+        },
+        {
+          "wrong": "41/2",
+          "why": "代回上下限时误把终点减起点写成相加。"
+        }
+      ],
+      "pet": "换元不仅要换被积式，还要同步换上下限。",
+      "check": "独立验算：(u_R^(n+1)−u_L^(n+1))/(2a(n+1))=20。"
+    },
+    {
+      "id": "5.3:M01:V04",
+      "parentId": "M01",
+      "slot": 4,
+      "params": {
+        "a": 3,
+        "b": -2,
+        "n": 2,
+        "L": 1,
+        "R": 2
+      },
+      "skill": "definite-substitution-quadratic-inner-power",
+      "type": "number",
+      "stem": "用换元法计算 ∫_[1,2] x((3)x²+(-2))^(2) dx。",
+      "options": [],
+      "answer": "111/2",
+      "hints": [
+        "令 u=ax²+b，则 du=2ax dx，x dx=du/(2a)。",
+        "换元后计算 u^(n+1)/(n+1)，再代回上下限。"
+      ],
+      "solution": [
+        "u 的下、上限分别为 1、10。",
+        "原式=[u^(3)]/[2a(3)]_{1}^{10}=111/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "333/2",
+          "why": "换元时漏掉 du=2ax dx 中的系数 a。"
+        },
+        {
+          "wrong": "1001/18",
+          "why": "代回上下限时误把终点减起点写成相加。"
+        }
+      ],
+      "pet": "换元不仅要换被积式，还要同步换上下限。",
+      "check": "独立验算：(u_R^(n+1)−u_L^(n+1))/(2a(n+1))=111/2。"
+    },
+    {
+      "id": "5.3:M01:V05",
+      "parentId": "M01",
+      "slot": 5,
+      "params": {
+        "a": -2,
+        "b": 3,
+        "n": 1,
+        "L": -1,
+        "R": 0
+      },
+      "skill": "definite-substitution-quadratic-inner-power",
+      "type": "number",
+      "stem": "用换元法计算 ∫_[-1,0] x((-2)x²+(3))^(1) dx。",
+      "options": [],
+      "answer": "-1",
+      "hints": [
+        "令 u=ax²+b，则 du=2ax dx，x dx=du/(2a)。",
+        "换元后计算 u^(n+1)/(n+1)，再代回上下限。"
+      ],
+      "solution": [
+        "u 的下、上限分别为 1、3。",
+        "原式=[u^(2)]/[2a(2)]_{1}^{3}=-1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "2",
+          "why": "换元时漏掉 du=2ax dx 中的系数 a。"
+        },
+        {
+          "wrong": "-5/4",
+          "why": "代回上下限时误把终点减起点写成相加。"
+        }
+      ],
+      "pet": "换元不仅要换被积式，还要同步换上下限。",
+      "check": "独立验算：(u_R^(n+1)−u_L^(n+1))/(2a(n+1))=-1。"
+    },
+    {
+      "id": "5.3:M01:V06",
+      "parentId": "M01",
+      "slot": 6,
+      "params": {
+        "a": "3/2",
+        "b": 2,
+        "n": 2,
+        "L": 1,
+        "R": 3
+      },
+      "skill": "definite-substitution-quadratic-inner-power",
+      "type": "number",
+      "stem": "用换元法计算 ∫_[1,3] x((3/2)x²+(2))^(2) dx。",
+      "options": [],
+      "answer": "409",
+      "hints": [
+        "令 u=ax²+b，则 du=2ax dx，x dx=du/(2a)。",
+        "换元后计算 u^(n+1)/(n+1)，再代回上下限。"
+      ],
+      "solution": [
+        "u 的下、上限分别为 7/2、31/2。",
+        "原式=[u^(3)]/[2a(3)]_{7/2}^{31/2}=409。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1227/2",
+          "why": "换元时漏掉 du=2ax dx 中的系数 a。"
+        },
+        {
+          "wrong": "15067/36",
+          "why": "代回上下限时误把终点减起点写成相加。"
+        }
+      ],
+      "pet": "换元不仅要换被积式，还要同步换上下限。",
+      "check": "独立验算：(u_R^(n+1)−u_L^(n+1))/(2a(n+1))=409。"
+    },
+    {
+      "id": "5.3:M02:V01",
+      "parentId": "M02",
+      "slot": 1,
+      "params": {
+        "a": 2,
+        "n": 1
+      },
+      "skill": "definite-trig-even-power-average",
+      "type": "number",
+      "stem": "设 f(x)=(2)sin^(2)x。求 f 在 [0,π/2] 上的平均值。",
+      "options": [],
+      "answer": "1",
+      "hints": [
+        "平均值为 (2/π)∫_0^(π/2) f(x)dx。",
+        "正弦偶次幂 Wallis 比为 (2n−1)!!/(2n)!!。"
+      ],
+      "solution": [
+        "∫_0^(π/2) sin^(2n)x dx=(π/2)·(2n−1)!!/(2n)!!。",
+        "所以平均值=a·(2n−1)!!/(2n)!!=1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "4/3",
+          "why": "把 Wallis 比误写成 2n/(2n+1)。"
+        },
+        {
+          "wrong": "2/3",
+          "why": "Wallis 比的分子分母同时偏移一项。"
+        }
+      ],
+      "pet": "正弦偶次幂先认 Wallis 比，平均值再乘 2/π。",
+      "check": "独立验算：连乘 ∏_(i=1)^n (2i−1)/(2i)，再乘 a，得到 1。"
+    },
+    {
+      "id": "5.3:M02:V02",
+      "parentId": "M02",
+      "slot": 2,
+      "params": {
+        "a": -1,
+        "n": 2
+      },
+      "skill": "definite-trig-even-power-average",
+      "type": "number",
+      "stem": "设 f(x)=(-1)sin^(4)x。求 f 在 [0,π/2] 上的平均值。",
+      "options": [],
+      "answer": "-3/8",
+      "hints": [
+        "平均值为 (2/π)∫_0^(π/2) f(x)dx。",
+        "正弦偶次幂 Wallis 比为 (2n−1)!!/(2n)!!。"
+      ],
+      "solution": [
+        "∫_0^(π/2) sin^(2n)x dx=(π/2)·(2n−1)!!/(2n)!!。",
+        "所以平均值=a·(2n−1)!!/(2n)!!=-3/8。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-4/5",
+          "why": "把 Wallis 比误写成 2n/(2n+1)。"
+        },
+        {
+          "wrong": "-3/5",
+          "why": "Wallis 比的分子分母同时偏移一项。"
+        }
+      ],
+      "pet": "正弦偶次幂先认 Wallis 比，平均值再乘 2/π。",
+      "check": "独立验算：连乘 ∏_(i=1)^n (2i−1)/(2i)，再乘 a，得到 -3/8。"
+    },
+    {
+      "id": "5.3:M02:V03",
+      "parentId": "M02",
+      "slot": 3,
+      "params": {
+        "a": "1/2",
+        "n": 3
+      },
+      "skill": "definite-trig-even-power-average",
+      "type": "number",
+      "stem": "设 f(x)=(1/2)sin^(6)x。求 f 在 [0,π/2] 上的平均值。",
+      "options": [],
+      "answer": "5/32",
+      "hints": [
+        "平均值为 (2/π)∫_0^(π/2) f(x)dx。",
+        "正弦偶次幂 Wallis 比为 (2n−1)!!/(2n)!!。"
+      ],
+      "solution": [
+        "∫_0^(π/2) sin^(2n)x dx=(π/2)·(2n−1)!!/(2n)!!。",
+        "所以平均值=a·(2n−1)!!/(2n)!!=5/32。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "3/7",
+          "why": "把 Wallis 比误写成 2n/(2n+1)。"
+        },
+        {
+          "wrong": "5/14",
+          "why": "Wallis 比的分子分母同时偏移一项。"
+        }
+      ],
+      "pet": "正弦偶次幂先认 Wallis 比，平均值再乘 2/π。",
+      "check": "独立验算：连乘 ∏_(i=1)^n (2i−1)/(2i)，再乘 a，得到 5/32。"
+    },
+    {
+      "id": "5.3:M02:V04",
+      "parentId": "M02",
+      "slot": 4,
+      "params": {
+        "a": 3,
+        "n": 4
+      },
+      "skill": "definite-trig-even-power-average",
+      "type": "number",
+      "stem": "设 f(x)=(3)sin^(8)x。求 f 在 [0,π/2] 上的平均值。",
+      "options": [],
+      "answer": "105/128",
+      "hints": [
+        "平均值为 (2/π)∫_0^(π/2) f(x)dx。",
+        "正弦偶次幂 Wallis 比为 (2n−1)!!/(2n)!!。"
+      ],
+      "solution": [
+        "∫_0^(π/2) sin^(2n)x dx=(π/2)·(2n−1)!!/(2n)!!。",
+        "所以平均值=a·(2n−1)!!/(2n)!!=105/128。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "8/3",
+          "why": "把 Wallis 比误写成 2n/(2n+1)。"
+        },
+        {
+          "wrong": "7/3",
+          "why": "Wallis 比的分子分母同时偏移一项。"
+        }
+      ],
+      "pet": "正弦偶次幂先认 Wallis 比，平均值再乘 2/π。",
+      "check": "独立验算：连乘 ∏_(i=1)^n (2i−1)/(2i)，再乘 a，得到 105/128。"
+    },
+    {
+      "id": "5.3:M02:V05",
+      "parentId": "M02",
+      "slot": 5,
+      "params": {
+        "a": "-3/2",
+        "n": 5
+      },
+      "skill": "definite-trig-even-power-average",
+      "type": "number",
+      "stem": "设 f(x)=(-3/2)sin^(10)x。求 f 在 [0,π/2] 上的平均值。",
+      "options": [],
+      "answer": "-189/512",
+      "hints": [
+        "平均值为 (2/π)∫_0^(π/2) f(x)dx。",
+        "正弦偶次幂 Wallis 比为 (2n−1)!!/(2n)!!。"
+      ],
+      "solution": [
+        "∫_0^(π/2) sin^(2n)x dx=(π/2)·(2n−1)!!/(2n)!!。",
+        "所以平均值=a·(2n−1)!!/(2n)!!=-189/512。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-15/11",
+          "why": "把 Wallis 比误写成 2n/(2n+1)。"
+        },
+        {
+          "wrong": "-27/22",
+          "why": "Wallis 比的分子分母同时偏移一项。"
+        }
+      ],
+      "pet": "正弦偶次幂先认 Wallis 比，平均值再乘 2/π。",
+      "check": "独立验算：连乘 ∏_(i=1)^n (2i−1)/(2i)，再乘 a，得到 -189/512。"
+    },
+    {
+      "id": "5.3:M02:V06",
+      "parentId": "M02",
+      "slot": 6,
+      "params": {
+        "a": "2/3",
+        "n": 6
+      },
+      "skill": "definite-trig-even-power-average",
+      "type": "number",
+      "stem": "设 f(x)=(2/3)sin^(12)x。求 f 在 [0,π/2] 上的平均值。",
+      "options": [],
+      "answer": "77/512",
+      "hints": [
+        "平均值为 (2/π)∫_0^(π/2) f(x)dx。",
+        "正弦偶次幂 Wallis 比为 (2n−1)!!/(2n)!!。"
+      ],
+      "solution": [
+        "∫_0^(π/2) sin^(2n)x dx=(π/2)·(2n−1)!!/(2n)!!。",
+        "所以平均值=a·(2n−1)!!/(2n)!!=77/512。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "8/13",
+          "why": "把 Wallis 比误写成 2n/(2n+1)。"
+        },
+        {
+          "wrong": "22/39",
+          "why": "Wallis 比的分子分母同时偏移一项。"
+        }
+      ],
+      "pet": "正弦偶次幂先认 Wallis 比，平均值再乘 2/π。",
+      "check": "独立验算：连乘 ∏_(i=1)^n (2i−1)/(2i)，再乘 a，得到 77/512。"
+    },
+    {
+      "id": "5.3:M03:V01",
+      "parentId": "M03",
+      "slot": 1,
+      "params": {
+        "a": 2,
+        "k": 1,
+        "b": 0,
+        "m": 1,
+        "n": 3
+      },
+      "skill": "definite-substitution-square-root-linear",
+      "type": "number",
+      "stem": "用换元法计算 ∫_[1,9] (2)/√((1)x+(0)) dx。",
+      "options": [],
+      "answer": "8",
+      "hints": [
+        "令 u=kx+b，则 dx=du/k。",
+        "两端 u 分别为 1 与 9，开方后为 1 与 3。"
+      ],
+      "solution": [
+        "原式=(a/k)∫_(m²)^(n²)u^(−1/2)du。",
+        "=(2a/k)(n−m)=8。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "16",
+          "why": "开方后的上下限误做加法。"
+        },
+        {
+          "wrong": "4",
+          "why": "u^(−1/2) 的原函数漏掉系数 2。"
+        }
+      ],
+      "pet": "根式换元后，先检查新上下限是不是完全平方。",
+      "check": "独立验算：u_R=n²、u_L=m²，故 (2a/k)(√u_R−√u_L)=8。"
+    },
+    {
+      "id": "5.3:M03:V02",
+      "parentId": "M03",
+      "slot": 2,
+      "params": {
+        "a": -1,
+        "k": 2,
+        "b": 1,
+        "m": 1,
+        "n": 3
+      },
+      "skill": "definite-substitution-square-root-linear",
+      "type": "number",
+      "stem": "用换元法计算 ∫_[0,4] (-1)/√((2)x+(1)) dx。",
+      "options": [],
+      "answer": "-2",
+      "hints": [
+        "令 u=kx+b，则 dx=du/k。",
+        "两端 u 分别为 1 与 9，开方后为 1 与 3。"
+      ],
+      "solution": [
+        "原式=(a/k)∫_(m²)^(n²)u^(−1/2)du。",
+        "=(2a/k)(n−m)=-2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-4",
+          "why": "开方后的上下限误做加法。"
+        },
+        {
+          "wrong": "-1",
+          "why": "u^(−1/2) 的原函数漏掉系数 2。"
+        }
+      ],
+      "pet": "根式换元后，先检查新上下限是不是完全平方。",
+      "check": "独立验算：u_R=n²、u_L=m²，故 (2a/k)(√u_R−√u_L)=-2。"
+    },
+    {
+      "id": "5.3:M03:V03",
+      "parentId": "M03",
+      "slot": 3,
+      "params": {
+        "a": "1/2",
+        "k": 1,
+        "b": -1,
+        "m": 2,
+        "n": 4
+      },
+      "skill": "definite-substitution-square-root-linear",
+      "type": "number",
+      "stem": "用换元法计算 ∫_[5,17] (1/2)/√((1)x+(-1)) dx。",
+      "options": [],
+      "answer": "2",
+      "hints": [
+        "令 u=kx+b，则 dx=du/k。",
+        "两端 u 分别为 4 与 16，开方后为 2 与 4。"
+      ],
+      "solution": [
+        "原式=(a/k)∫_(m²)^(n²)u^(−1/2)du。",
+        "=(2a/k)(n−m)=2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "6",
+          "why": "开方后的上下限误做加法。"
+        },
+        {
+          "wrong": "1",
+          "why": "u^(−1/2) 的原函数漏掉系数 2。"
+        }
+      ],
+      "pet": "根式换元后，先检查新上下限是不是完全平方。",
+      "check": "独立验算：u_R=n²、u_L=m²，故 (2a/k)(√u_R−√u_L)=2。"
+    },
+    {
+      "id": "5.3:M03:V04",
+      "parentId": "M03",
+      "slot": 4,
+      "params": {
+        "a": 3,
+        "k": "1/2",
+        "b": 2,
+        "m": 1,
+        "n": 5
+      },
+      "skill": "definite-substitution-square-root-linear",
+      "type": "number",
+      "stem": "用换元法计算 ∫_[-2,46] (3)/√((1/2)x+(2)) dx。",
+      "options": [],
+      "answer": "48",
+      "hints": [
+        "令 u=kx+b，则 dx=du/k。",
+        "两端 u 分别为 1 与 25，开方后为 1 与 5。"
+      ],
+      "solution": [
+        "原式=(a/k)∫_(m²)^(n²)u^(−1/2)du。",
+        "=(2a/k)(n−m)=48。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "72",
+          "why": "开方后的上下限误做加法。"
+        },
+        {
+          "wrong": "24",
+          "why": "u^(−1/2) 的原函数漏掉系数 2。"
+        }
+      ],
+      "pet": "根式换元后，先检查新上下限是不是完全平方。",
+      "check": "独立验算：u_R=n²、u_L=m²，故 (2a/k)(√u_R−√u_L)=48。"
+    },
+    {
+      "id": "5.3:M03:V05",
+      "parentId": "M03",
+      "slot": 5,
+      "params": {
+        "a": -2,
+        "k": 3,
+        "b": 1,
+        "m": 0,
+        "n": 2
+      },
+      "skill": "definite-substitution-square-root-linear",
+      "type": "number",
+      "stem": "用换元法计算 ∫_[-1/3,1] (-2)/√((3)x+(1)) dx。",
+      "options": [],
+      "answer": "-8/3",
+      "hints": [
+        "令 u=kx+b，则 dx=du/k。",
+        "两端 u 分别为 0 与 4，开方后为 0 与 2。"
+      ],
+      "solution": [
+        "原式=(a/k)∫_(m²)^(n²)u^(−1/2)du。",
+        "=(2a/k)(n−m)=-8/3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-5/3",
+          "why": "开方后的上下限误做加法。"
+        },
+        {
+          "wrong": "-4/3",
+          "why": "u^(−1/2) 的原函数漏掉系数 2。"
+        }
+      ],
+      "pet": "根式换元后，先检查新上下限是不是完全平方。",
+      "check": "独立验算：u_R=n²、u_L=m²，故 (2a/k)(√u_R−√u_L)=-8/3。"
+    },
+    {
+      "id": "5.3:M03:V06",
+      "parentId": "M03",
+      "slot": 6,
+      "params": {
+        "a": "3/2",
+        "k": 2,
+        "b": -3,
+        "m": 2,
+        "n": 5
+      },
+      "skill": "definite-substitution-square-root-linear",
+      "type": "number",
+      "stem": "用换元法计算 ∫_[7/2,14] (3/2)/√((2)x+(-3)) dx。",
+      "options": [],
+      "answer": "9/2",
+      "hints": [
+        "令 u=kx+b，则 dx=du/k。",
+        "两端 u 分别为 4 与 25，开方后为 2 与 5。"
+      ],
+      "solution": [
+        "原式=(a/k)∫_(m²)^(n²)u^(−1/2)du。",
+        "=(2a/k)(n−m)=9/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "21/2",
+          "why": "开方后的上下限误做加法。"
+        },
+        {
+          "wrong": "9/4",
+          "why": "u^(−1/2) 的原函数漏掉系数 2。"
+        }
+      ],
+      "pet": "根式换元后，先检查新上下限是不是完全平方。",
+      "check": "独立验算：u_R=n²、u_L=m²，故 (2a/k)(√u_R−√u_L)=9/2。"
+    },
+    {
+      "id": "5.3:M04:V01",
+      "parentId": "M04",
+      "slot": 1,
+      "params": {
+        "a": 2,
+        "n": 1
+      },
+      "skill": "definite-parts-log-power",
+      "type": "number",
+      "stem": "用分部积分计算 ∫_0^1 (2)x^(1)ln x dx。",
+      "options": [],
+      "answer": "-1/2",
+      "hints": [
+        "取 u=ln x，dv=a x^n dx。",
+        "x→0⁺ 时 x^(n+1)ln x→0。"
+      ],
+      "solution": [
+        "∫a x^n ln x dx=a x^(n+1)ln x/(n+1)−a x^(n+1)/(n+1)²。",
+        "代入 0 与 1，边界项为 0，得 -1/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-1",
+          "why": "分部积分后第二个幂积分漏掉一个 (n+1)。"
+        },
+        {
+          "wrong": "1/2",
+          "why": "忽略 ln x 在 (0,1) 上为负，符号错误。"
+        }
+      ],
+      "pet": "对数幂积分先处理 0 端点，再套分部积分。",
+      "check": "独立验算：∫_0^1 x^n ln x dx=−1/(n+1)²，再乘 a 得 -1/2。"
+    },
+    {
+      "id": "5.3:M04:V02",
+      "parentId": "M04",
+      "slot": 2,
+      "params": {
+        "a": -1,
+        "n": 2
+      },
+      "skill": "definite-parts-log-power",
+      "type": "number",
+      "stem": "用分部积分计算 ∫_0^1 (-1)x^(2)ln x dx。",
+      "options": [],
+      "answer": "1/9",
+      "hints": [
+        "取 u=ln x，dv=a x^n dx。",
+        "x→0⁺ 时 x^(n+1)ln x→0。"
+      ],
+      "solution": [
+        "∫a x^n ln x dx=a x^(n+1)ln x/(n+1)−a x^(n+1)/(n+1)²。",
+        "代入 0 与 1，边界项为 0，得 1/9。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/3",
+          "why": "分部积分后第二个幂积分漏掉一个 (n+1)。"
+        },
+        {
+          "wrong": "-1/9",
+          "why": "忽略 ln x 在 (0,1) 上为负，符号错误。"
+        }
+      ],
+      "pet": "对数幂积分先处理 0 端点，再套分部积分。",
+      "check": "独立验算：∫_0^1 x^n ln x dx=−1/(n+1)²，再乘 a 得 1/9。"
+    },
+    {
+      "id": "5.3:M04:V03",
+      "parentId": "M04",
+      "slot": 3,
+      "params": {
+        "a": "1/2",
+        "n": 3
+      },
+      "skill": "definite-parts-log-power",
+      "type": "number",
+      "stem": "用分部积分计算 ∫_0^1 (1/2)x^(3)ln x dx。",
+      "options": [],
+      "answer": "-1/32",
+      "hints": [
+        "取 u=ln x，dv=a x^n dx。",
+        "x→0⁺ 时 x^(n+1)ln x→0。"
+      ],
+      "solution": [
+        "∫a x^n ln x dx=a x^(n+1)ln x/(n+1)−a x^(n+1)/(n+1)²。",
+        "代入 0 与 1，边界项为 0，得 -1/32。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-1/8",
+          "why": "分部积分后第二个幂积分漏掉一个 (n+1)。"
+        },
+        {
+          "wrong": "1/32",
+          "why": "忽略 ln x 在 (0,1) 上为负，符号错误。"
+        }
+      ],
+      "pet": "对数幂积分先处理 0 端点，再套分部积分。",
+      "check": "独立验算：∫_0^1 x^n ln x dx=−1/(n+1)²，再乘 a 得 -1/32。"
+    },
+    {
+      "id": "5.3:M04:V04",
+      "parentId": "M04",
+      "slot": 4,
+      "params": {
+        "a": 3,
+        "n": 4
+      },
+      "skill": "definite-parts-log-power",
+      "type": "number",
+      "stem": "用分部积分计算 ∫_0^1 (3)x^(4)ln x dx。",
+      "options": [],
+      "answer": "-3/25",
+      "hints": [
+        "取 u=ln x，dv=a x^n dx。",
+        "x→0⁺ 时 x^(n+1)ln x→0。"
+      ],
+      "solution": [
+        "∫a x^n ln x dx=a x^(n+1)ln x/(n+1)−a x^(n+1)/(n+1)²。",
+        "代入 0 与 1，边界项为 0，得 -3/25。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-3/5",
+          "why": "分部积分后第二个幂积分漏掉一个 (n+1)。"
+        },
+        {
+          "wrong": "3/25",
+          "why": "忽略 ln x 在 (0,1) 上为负，符号错误。"
+        }
+      ],
+      "pet": "对数幂积分先处理 0 端点，再套分部积分。",
+      "check": "独立验算：∫_0^1 x^n ln x dx=−1/(n+1)²，再乘 a 得 -3/25。"
+    },
+    {
+      "id": "5.3:M04:V05",
+      "parentId": "M04",
+      "slot": 5,
+      "params": {
+        "a": "-3/2",
+        "n": 5
+      },
+      "skill": "definite-parts-log-power",
+      "type": "number",
+      "stem": "用分部积分计算 ∫_0^1 (-3/2)x^(5)ln x dx。",
+      "options": [],
+      "answer": "1/24",
+      "hints": [
+        "取 u=ln x，dv=a x^n dx。",
+        "x→0⁺ 时 x^(n+1)ln x→0。"
+      ],
+      "solution": [
+        "∫a x^n ln x dx=a x^(n+1)ln x/(n+1)−a x^(n+1)/(n+1)²。",
+        "代入 0 与 1，边界项为 0，得 1/24。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/4",
+          "why": "分部积分后第二个幂积分漏掉一个 (n+1)。"
+        },
+        {
+          "wrong": "-1/24",
+          "why": "忽略 ln x 在 (0,1) 上为负，符号错误。"
+        }
+      ],
+      "pet": "对数幂积分先处理 0 端点，再套分部积分。",
+      "check": "独立验算：∫_0^1 x^n ln x dx=−1/(n+1)²，再乘 a 得 1/24。"
+    },
+    {
+      "id": "5.3:M04:V06",
+      "parentId": "M04",
+      "slot": 6,
+      "params": {
+        "a": "2/3",
+        "n": 6
+      },
+      "skill": "definite-parts-log-power",
+      "type": "number",
+      "stem": "用分部积分计算 ∫_0^1 (2/3)x^(6)ln x dx。",
+      "options": [],
+      "answer": "-2/147",
+      "hints": [
+        "取 u=ln x，dv=a x^n dx。",
+        "x→0⁺ 时 x^(n+1)ln x→0。"
+      ],
+      "solution": [
+        "∫a x^n ln x dx=a x^(n+1)ln x/(n+1)−a x^(n+1)/(n+1)²。",
+        "代入 0 与 1，边界项为 0，得 -2/147。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-2/21",
+          "why": "分部积分后第二个幂积分漏掉一个 (n+1)。"
+        },
+        {
+          "wrong": "2/147",
+          "why": "忽略 ln x 在 (0,1) 上为负，符号错误。"
+        }
+      ],
+      "pet": "对数幂积分先处理 0 端点，再套分部积分。",
+      "check": "独立验算：∫_0^1 x^n ln x dx=−1/(n+1)²，再乘 a 得 -2/147。"
+    },
+    {
+      "id": "5.3:M05:V01",
+      "parentId": "M05",
+      "slot": 1,
+      "params": {
+        "a": 2,
+        "n": 1
+      },
+      "skill": "definite-parts-trig-odd-moment",
+      "type": "number",
+      "stem": "用分部积分递推，计算 ∫_0^(π/2) (2)x^(1)sin x dx。",
+      "options": [],
+      "answer": "2",
+      "hints": [
+        "记 I_n=∫_0^(π/2)x^n sin x dx，分部积分得 I_n=n−n(n−1)I_(n−2)。",
+        "初值为 I_1=1，逐次递推到所需奇数幂。"
+      ],
+      "solution": [
+        "由递推式 I_n=n−n(n−1)I_(n−2) 且 I_1=1。",
+        "计算得 I_1=1，乘 a 后为 2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-2",
+          "why": "递推式中第二项符号处理错误，整体符号颠倒。"
+        },
+        {
+          "wrong": "3",
+          "why": "递推式第二项漏掉乘数 n。"
+        }
+      ],
+      "pet": "三角矩积分先写递推式，再算到目标幂次。",
+      "check": "独立验算：从 I_1=1 按 I_k=k−k(k−1)I_(k−2) 递推，得到 I_1=1。"
+    },
+    {
+      "id": "5.3:M05:V02",
+      "parentId": "M05",
+      "slot": 2,
+      "params": {
+        "a": -1,
+        "n": 3
+      },
+      "skill": "definite-parts-trig-odd-moment",
+      "type": "number",
+      "stem": "用分部积分递推，计算 ∫_0^(π/2) (-1)x^(3)sin x dx。",
+      "options": [],
+      "answer": "3",
+      "hints": [
+        "记 I_n=∫_0^(π/2)x^n sin x dx，分部积分得 I_n=n−n(n−1)I_(n−2)。",
+        "初值为 I_1=1，逐次递推到所需奇数幂。"
+      ],
+      "solution": [
+        "由递推式 I_n=n−n(n−1)I_(n−2) 且 I_1=1。",
+        "计算得 I_3=-3，乘 a 后为 3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-3",
+          "why": "递推式中第二项符号处理错误，整体符号颠倒。"
+        },
+        {
+          "wrong": "-1",
+          "why": "递推式第二项漏掉乘数 n。"
+        }
+      ],
+      "pet": "三角矩积分先写递推式，再算到目标幂次。",
+      "check": "独立验算：从 I_1=1 按 I_k=k−k(k−1)I_(k−2) 递推，得到 I_3=-3。"
+    },
+    {
+      "id": "5.3:M05:V03",
+      "parentId": "M05",
+      "slot": 3,
+      "params": {
+        "a": "1/2",
+        "n": 5
+      },
+      "skill": "definite-parts-trig-odd-moment",
+      "type": "number",
+      "stem": "用分部积分递推，计算 ∫_0^(π/2) (1/2)x^(5)sin x dx。",
+      "options": [],
+      "answer": "65/2",
+      "hints": [
+        "记 I_n=∫_0^(π/2)x^n sin x dx，分部积分得 I_n=n−n(n−1)I_(n−2)。",
+        "初值为 I_1=1，逐次递推到所需奇数幂。"
+      ],
+      "solution": [
+        "由递推式 I_n=n−n(n−1)I_(n−2) 且 I_1=1。",
+        "计算得 I_5=65，乘 a 后为 65/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-65/2",
+          "why": "递推式中第二项符号处理错误，整体符号颠倒。"
+        },
+        {
+          "wrong": "17/2",
+          "why": "递推式第二项漏掉乘数 n。"
+        }
+      ],
+      "pet": "三角矩积分先写递推式，再算到目标幂次。",
+      "check": "独立验算：从 I_1=1 按 I_k=k−k(k−1)I_(k−2) 递推，得到 I_5=65。"
+    },
+    {
+      "id": "5.3:M05:V04",
+      "parentId": "M05",
+      "slot": 4,
+      "params": {
+        "a": 3,
+        "n": 7
+      },
+      "skill": "definite-parts-trig-odd-moment",
+      "type": "number",
+      "stem": "用分部积分递推，计算 ∫_0^(π/2) (3)x^(7)sin x dx。",
+      "options": [],
+      "answer": "-8169",
+      "hints": [
+        "记 I_n=∫_0^(π/2)x^n sin x dx，分部积分得 I_n=n−n(n−1)I_(n−2)。",
+        "初值为 I_1=1，逐次递推到所需奇数幂。"
+      ],
+      "solution": [
+        "由递推式 I_n=n−n(n−1)I_(n−2) 且 I_1=1。",
+        "计算得 I_7=-2723，乘 a 后为 -8169。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "8169",
+          "why": "递推式中第二项符号处理错误，整体符号颠倒。"
+        },
+        {
+          "wrong": "-1149",
+          "why": "递推式第二项漏掉乘数 n。"
+        }
+      ],
+      "pet": "三角矩积分先写递推式，再算到目标幂次。",
+      "check": "独立验算：从 I_1=1 按 I_k=k−k(k−1)I_(k−2) 递推，得到 I_7=-2723。"
+    },
+    {
+      "id": "5.3:M05:V05",
+      "parentId": "M05",
+      "slot": 5,
+      "params": {
+        "a": "-3/2",
+        "n": 9
+      },
+      "skill": "definite-parts-trig-odd-moment",
+      "type": "number",
+      "stem": "用分部积分递推，计算 ∫_0^(π/2) (-3/2)x^(9)sin x dx。",
+      "options": [],
+      "answer": "-588195/2",
+      "hints": [
+        "记 I_n=∫_0^(π/2)x^n sin x dx，分部积分得 I_n=n−n(n−1)I_(n−2)。",
+        "初值为 I_1=1，逐次递推到所需奇数幂。"
+      ],
+      "solution": [
+        "由递推式 I_n=n−n(n−1)I_(n−2) 且 I_1=1。",
+        "计算得 I_9=196065，乘 a 后为 -588195/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "588195/2",
+          "why": "递推式中第二项符号处理错误，整体符号颠倒。"
+        },
+        {
+          "wrong": "-65379/2",
+          "why": "递推式第二项漏掉乘数 n。"
+        }
+      ],
+      "pet": "三角矩积分先写递推式，再算到目标幂次。",
+      "check": "独立验算：从 I_1=1 按 I_k=k−k(k−1)I_(k−2) 递推，得到 I_9=196065。"
+    },
+    {
+      "id": "5.3:M05:V06",
+      "parentId": "M05",
+      "slot": 6,
+      "params": {
+        "a": "2/3",
+        "n": 11
+      },
+      "skill": "definite-parts-trig-odd-moment",
+      "type": "number",
+      "stem": "用分部积分递推，计算 ∫_0^(π/2) (2/3)x^(11)sin x dx。",
+      "options": [],
+      "answer": "-43134278/3",
+      "hints": [
+        "记 I_n=∫_0^(π/2)x^n sin x dx，分部积分得 I_n=n−n(n−1)I_(n−2)。",
+        "初值为 I_1=1，逐次递推到所需奇数幂。"
+      ],
+      "solution": [
+        "由递推式 I_n=n−n(n−1)I_(n−2) 且 I_1=1。",
+        "计算得 I_11=-21567139，乘 a 后为 -43134278/3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "43134278/3",
+          "why": "递推式中第二项符号处理错误，整体符号颠倒。"
+        },
+        {
+          "wrong": "-3921278/3",
+          "why": "递推式第二项漏掉乘数 n。"
+        }
+      ],
+      "pet": "三角矩积分先写递推式，再算到目标幂次。",
+      "check": "独立验算：从 I_1=1 按 I_k=k−k(k−1)I_(k−2) 递推，得到 I_11=-21567139。"
+    },
+    {
+      "id": "5.3:M06:V01",
+      "parentId": "M06",
+      "slot": 1,
+      "params": {
+        "a": 2,
+        "n": 1
+      },
+      "skill": "definite-substitution-beta-polynomial",
+      "type": "number",
+      "stem": "用换元法或递推计算 ∫_0^1 (2)(1−x²)^(1) dx。",
+      "options": [],
+      "answer": "4/3",
+      "hints": [
+        "令 x=sin t，则 1−x²=cos²t，dx=cos t dt。",
+        "Wallis 连乘给出 ∫_0^1(1−x²)^n dx=∏_(i=1)^n 2i/(2i+1)。"
+      ],
+      "solution": [
+        "换元后原式=a∫_0^(π/2)cos^(2n+1)t dt。",
+        "由奇次余弦积分公式，原式=a∏_(i=1)^n 2i/(2i+1)=4/3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "3",
+          "why": "把 Wallis 连乘比的分子分母颠倒。"
+        },
+        {
+          "wrong": "2/3",
+          "why": "连乘区间偏移，误用单个相邻分数代替完整乘积。"
+        }
+      ],
+      "pet": "(1−x²)^n 先想三角换元，再核对 Wallis 连乘。",
+      "check": "独立验算：从 J_0=1 按 J_k=2k/(2k+1)J_(k−1) 递推，得到 4/3。"
+    },
+    {
+      "id": "5.3:M06:V02",
+      "parentId": "M06",
+      "slot": 2,
+      "params": {
+        "a": -1,
+        "n": 2
+      },
+      "skill": "definite-substitution-beta-polynomial",
+      "type": "number",
+      "stem": "用换元法或递推计算 ∫_0^1 (-1)(1−x²)^(2) dx。",
+      "options": [],
+      "answer": "-8/15",
+      "hints": [
+        "令 x=sin t，则 1−x²=cos²t，dx=cos t dt。",
+        "Wallis 连乘给出 ∫_0^1(1−x²)^n dx=∏_(i=1)^n 2i/(2i+1)。"
+      ],
+      "solution": [
+        "换元后原式=a∫_0^(π/2)cos^(2n+1)t dt。",
+        "由奇次余弦积分公式，原式=a∏_(i=1)^n 2i/(2i+1)=-8/15。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-15/8",
+          "why": "把 Wallis 连乘比的分子分母颠倒。"
+        },
+        {
+          "wrong": "-3/5",
+          "why": "连乘区间偏移，误用单个相邻分数代替完整乘积。"
+        }
+      ],
+      "pet": "(1−x²)^n 先想三角换元，再核对 Wallis 连乘。",
+      "check": "独立验算：从 J_0=1 按 J_k=2k/(2k+1)J_(k−1) 递推，得到 -8/15。"
+    },
+    {
+      "id": "5.3:M06:V03",
+      "parentId": "M06",
+      "slot": 3,
+      "params": {
+        "a": "1/2",
+        "n": 3
+      },
+      "skill": "definite-substitution-beta-polynomial",
+      "type": "number",
+      "stem": "用换元法或递推计算 ∫_0^1 (1/2)(1−x²)^(3) dx。",
+      "options": [],
+      "answer": "8/35",
+      "hints": [
+        "令 x=sin t，则 1−x²=cos²t，dx=cos t dt。",
+        "Wallis 连乘给出 ∫_0^1(1−x²)^n dx=∏_(i=1)^n 2i/(2i+1)。"
+      ],
+      "solution": [
+        "换元后原式=a∫_0^(π/2)cos^(2n+1)t dt。",
+        "由奇次余弦积分公式，原式=a∏_(i=1)^n 2i/(2i+1)=8/35。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "35/32",
+          "why": "把 Wallis 连乘比的分子分母颠倒。"
+        },
+        {
+          "wrong": "5/14",
+          "why": "连乘区间偏移，误用单个相邻分数代替完整乘积。"
+        }
+      ],
+      "pet": "(1−x²)^n 先想三角换元，再核对 Wallis 连乘。",
+      "check": "独立验算：从 J_0=1 按 J_k=2k/(2k+1)J_(k−1) 递推，得到 8/35。"
+    },
+    {
+      "id": "5.3:M06:V04",
+      "parentId": "M06",
+      "slot": 4,
+      "params": {
+        "a": 3,
+        "n": 4
+      },
+      "skill": "definite-substitution-beta-polynomial",
+      "type": "number",
+      "stem": "用换元法或递推计算 ∫_0^1 (3)(1−x²)^(4) dx。",
+      "options": [],
+      "answer": "128/105",
+      "hints": [
+        "令 x=sin t，则 1−x²=cos²t，dx=cos t dt。",
+        "Wallis 连乘给出 ∫_0^1(1−x²)^n dx=∏_(i=1)^n 2i/(2i+1)。"
+      ],
+      "solution": [
+        "换元后原式=a∫_0^(π/2)cos^(2n+1)t dt。",
+        "由奇次余弦积分公式，原式=a∏_(i=1)^n 2i/(2i+1)=128/105。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "945/128",
+          "why": "把 Wallis 连乘比的分子分母颠倒。"
+        },
+        {
+          "wrong": "7/3",
+          "why": "连乘区间偏移，误用单个相邻分数代替完整乘积。"
+        }
+      ],
+      "pet": "(1−x²)^n 先想三角换元，再核对 Wallis 连乘。",
+      "check": "独立验算：从 J_0=1 按 J_k=2k/(2k+1)J_(k−1) 递推，得到 128/105。"
+    },
+    {
+      "id": "5.3:M06:V05",
+      "parentId": "M06",
+      "slot": 5,
+      "params": {
+        "a": "-3/2",
+        "n": 5
+      },
+      "skill": "definite-substitution-beta-polynomial",
+      "type": "number",
+      "stem": "用换元法或递推计算 ∫_0^1 (-3/2)(1−x²)^(5) dx。",
+      "options": [],
+      "answer": "-128/231",
+      "hints": [
+        "令 x=sin t，则 1−x²=cos²t，dx=cos t dt。",
+        "Wallis 连乘给出 ∫_0^1(1−x²)^n dx=∏_(i=1)^n 2i/(2i+1)。"
+      ],
+      "solution": [
+        "换元后原式=a∫_0^(π/2)cos^(2n+1)t dt。",
+        "由奇次余弦积分公式，原式=a∏_(i=1)^n 2i/(2i+1)=-128/231。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-2079/512",
+          "why": "把 Wallis 连乘比的分子分母颠倒。"
+        },
+        {
+          "wrong": "-27/22",
+          "why": "连乘区间偏移，误用单个相邻分数代替完整乘积。"
+        }
+      ],
+      "pet": "(1−x²)^n 先想三角换元，再核对 Wallis 连乘。",
+      "check": "独立验算：从 J_0=1 按 J_k=2k/(2k+1)J_(k−1) 递推，得到 -128/231。"
+    },
+    {
+      "id": "5.3:M06:V06",
+      "parentId": "M06",
+      "slot": 6,
+      "params": {
+        "a": "2/3",
+        "n": 6
+      },
+      "skill": "definite-substitution-beta-polynomial",
+      "type": "number",
+      "stem": "用换元法或递推计算 ∫_0^1 (2/3)(1−x²)^(6) dx。",
+      "options": [],
+      "answer": "2048/9009",
+      "hints": [
+        "令 x=sin t，则 1−x²=cos²t，dx=cos t dt。",
+        "Wallis 连乘给出 ∫_0^1(1−x²)^n dx=∏_(i=1)^n 2i/(2i+1)。"
+      ],
+      "solution": [
+        "换元后原式=a∫_0^(π/2)cos^(2n+1)t dt。",
+        "由奇次余弦积分公式，原式=a∏_(i=1)^n 2i/(2i+1)=2048/9009。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1001/512",
+          "why": "把 Wallis 连乘比的分子分母颠倒。"
+        },
+        {
+          "wrong": "22/39",
+          "why": "连乘区间偏移，误用单个相邻分数代替完整乘积。"
+        }
+      ],
+      "pet": "(1−x²)^n 先想三角换元，再核对 Wallis 连乘。",
+      "check": "独立验算：从 J_0=1 按 J_k=2k/(2k+1)J_(k−1) 递推，得到 2048/9009。"
+    }
+  ]
+}

@@ -1,0 +1,344 @@
+{
+  "sectionId": "9.10",
+  "questions": [
+    {
+      "id": "N01",
+      "category": "概念辨析",
+      "level": "L1",
+      "skill": "least-squares-criterion",
+      "requires": [],
+      "type": "choice",
+      "stem": "用直线y=a+bx拟合一组数据(x_i,y_i)时，最小二乘法的准则是什么？",
+      "options": [
+        {
+          "text": "使M=Σ[y_i−(a+bx_i)]²最小",
+          "why": "对：最小二乘法使偏差平方和最小。"
+        },
+        {
+          "text": "使Σ[y_i−(a+bx_i)]最小",
+          "why": "错：偏差可能正负抵消。"
+        },
+        {
+          "text": "使Σ|y_i−(a+bx_i)|最大",
+          "why": "错：目标是使偏差尽可能小。"
+        },
+        {
+          "text": "使Σy_i最小",
+          "why": "错：与拟合直线参数无关。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "最小二乘看的是偏差的平方和。",
+        "M(a,b)=Σ[y_i−(a+bx_i)]²。"
+      ],
+      "solution": [
+        "偏差y_i−(a+bx_i)可能正负抵消，因此不用代数和。",
+        "绝对值不便求导，通常采用偏差平方和。",
+        "最小二乘准则就是使M最小，第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "偏差代数和",
+          "why": "正负抵消会导致不合理拟合。"
+        },
+        {
+          "wrong": "平方和最大",
+          "why": "应取最小。"
+        }
+      ],
+      "pet": "最小二乘=让偏差平方和M最小。",
+      "check": "独立验证：教材定义M=Σ[y_i−(at_i+b)]²并令其最小，第一项吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §9.10 最小二乘法原理（PDF p.130–133 / 书页123–126）",
+        "solutionRef": "教材最小二乘准则",
+        "solutionMode": "依据教材定义独立辨析并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N02",
+      "category": "概念辨析",
+      "level": "L1",
+      "skill": "least-squares-normal-equations",
+      "requires": [
+        "N01"
+      ],
+      "type": "choice",
+      "stem": "用直线y=a+bx对n个点作最小二乘拟合，关于a、b的正规方程是哪一项？",
+      "options": [
+        {
+          "text": "na+bΣx_i=Σy_i，aΣx_i+bΣx_i²=Σx_i y_i",
+          "why": "对：对M分别关于a、b求偏导并令为0即得此方程组。"
+        },
+        {
+          "text": "na+bΣx_i=Σx_i y_i，aΣx_i+bΣx_i²=Σy_i",
+          "why": "错：右端项对调了。"
+        },
+        {
+          "text": "a+bΣx_i=Σy_i，aΣx_i+bΣx_i²=Σx_i y_i",
+          "why": "错：第一式漏掉n因子。"
+        },
+        {
+          "text": "na+bΣx_i²=Σy_i，aΣx_i+bΣx_i=Σx_i y_i",
+          "why": "错：Σx与Σx²位置写反。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "∂M/∂a=0得到Σ[y_i−a−bx_i]=0。",
+        "∂M/∂b=0得到Σx_i[y_i−a−bx_i]=0。"
+      ],
+      "solution": [
+        "M=Σ(y_i−a−bx_i)²。",
+        "∂M/∂a=−2Σ(y_i−a−bx_i)=0推出na+bΣx_i=Σy_i。",
+        "∂M/∂b=−2Σx_i(y_i−a−bx_i)=0推出aΣx_i+bΣx_i²=Σx_iy_i。",
+        "第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "右端对调",
+          "why": "a对应Σy，b对应Σxy。"
+        },
+        {
+          "wrong": "第一式漏n",
+          "why": "Σa=na。"
+        }
+      ],
+      "pet": "正规方程：na+bΣx=Σy；aΣx+bΣx²=Σxy。",
+      "check": "独立验证：教材(10-1)式中未知数顺序为斜率与截距，按y=a+bx改写即第一项，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §9.10 法方程（PDF p.130–133 / 书页123–126）",
+        "solutionRef": "教材法方程推导",
+        "solutionMode": "依据教材方程独立辨析并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N03",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "least-squares-slope-three-points",
+      "requires": [
+        "N02"
+      ],
+      "type": "number",
+      "stem": "用直线y=a+bx对数据(0,1)、(1,2)、(2,4)作最小二乘拟合，求斜率b。",
+      "options": [],
+      "answer": "3/2",
+      "hints": [
+        "计算n=3，Σx=3，Σy=7，Σx²=5，Σxy=10。",
+        "解3a+3b=7与3a+5b=10。"
+      ],
+      "solution": [
+        "n=3，Σx=0+1+2=3，Σy=1+2+4=7。",
+        "Σx²=0+1+4=5，Σxy=0+2+8=10。",
+        "正规方程：3a+3b=7，3a+5b=10。",
+        "相减2b=3，b=3/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1",
+          "why": "只用了首尾点；最小二乘斜率3/2。"
+        },
+        {
+          "wrong": "2",
+          "why": "把近似当精确；数据不在一条直线上，b=3/2。"
+        }
+      ],
+      "pet": "Σx=3,Σy=7,Σx²=5,Σxy=10，2b=3，b=3/2。",
+      "check": "独立验证：代入b=3/2，a=(7−9/2)/3=5/6；残差1−5/6=1/6，2−(5/6+3/2)=−1/3，4−(5/6+3)=1/6，残差和1/6−1/3+1/6=0且Σx残差=0−1/3+2/6=0，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §9.10 线性拟合计算（PDF p.130–133 / 书页123–126）",
+        "solutionRef": "教材法方程",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N04",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "least-squares-prediction",
+      "requires": [
+        "N03"
+      ],
+      "type": "number",
+      "stem": "用直线y=a+bx对数据(0,2)、(1,1)、(2,3)作最小二乘拟合，求x=4处拟合直线的函数值。",
+      "options": [],
+      "answer": "7/2",
+      "hints": [
+        "算Σx=3，Σy=6，Σx²=5，Σxy=7。",
+        "正规方程3a+3b=6，3a+5b=7，解得a=3/2,b=1/2。"
+      ],
+      "solution": [
+        "n=3，Σx=3，Σy=6，Σx²=5，Σxy=0+1+6=7。",
+        "3a+3b=6，3a+5b=7，解得b=1/2，a=3/2。",
+        "x=4时y=3/2+2=7/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "2",
+          "why": "漏截距a；a+4b=7/2。"
+        },
+        {
+          "wrong": "3",
+          "why": "把a、b算反；b=1/2,a=3/2，结果为7/2。"
+        }
+      ],
+      "pet": "a=3/2,b=1/2，x=4得7/2。",
+      "check": "独立验证：代入方程3a+3b=6，3a+5b=7成立；x=4时y=1.5+2=3.5=7/2，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §9.10 线性拟合与预测（PDF p.130–133 / 书页123–126）",
+        "solutionRef": "教材法方程",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N05",
+      "category": "基础题",
+      "level": "L1",
+      "skill": "least-squares-constant-four-values",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "用常数函数y=c对观测值2、5、7、10作最小二乘拟合，求c。",
+      "options": [],
+      "answer": "6",
+      "hints": [
+        "c使Σ(y_i−c)²最小。",
+        "求导得c=(Σy_i)/n，即平均值。"
+      ],
+      "solution": [
+        "M=Σ(y_i−c)²，令dM/dc=−2Σ(y_i−c)=0。",
+        "Σy=24，n=4，c=24/4=6。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "24",
+          "why": "忘记除以数据个数4；常数拟合取均值6。"
+        },
+        {
+          "wrong": "5",
+          "why": "误取中位数；最小二乘常数拟合取算术平均值6。"
+        }
+      ],
+      "pet": "常数拟合取平均数：24/4=6。",
+      "check": "独立验证：Σy=24,n=4,均值6，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §9.10 常数拟合（PDF p.130–133 / 书页123–126）",
+        "solutionRef": "教材最小二乘方法",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N06",
+      "category": "概念辨析",
+      "level": "L1",
+      "skill": "least-squares-centroid-property",
+      "requires": [
+        "N02"
+      ],
+      "type": "choice",
+      "stem": "用直线y=a+bx对n个点作最小二乘拟合，下列哪项一定成立？",
+      "options": [
+        {
+          "text": "拟合直线经过点(x̄,ȳ)",
+          "why": "对：由正规方程na+bΣx=Σy可得a=ȳ−bx̄。"
+        },
+        {
+          "text": "拟合直线经过原点",
+          "why": "错：一般截距a不为0。"
+        },
+        {
+          "text": "拟合直线经过第一个数据点",
+          "why": "错：最小二乘不要求经过任何原始点。"
+        },
+        {
+          "text": "斜率b一定等于Σy_i/Σx_i",
+          "why": "错：斜率需由两条正规方程共同确定。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "第一正规方程两边除以n：a+bx̄=ȳ。",
+        "所以点(x̄,ȳ)在直线上。"
+      ],
+      "solution": [
+        "由na+bΣx=Σy，两边除以n得a+bx̄=ȳ。",
+        "因此y=ȳ+b(x−x̄)，直线过(x̄,ȳ)。",
+        "第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "过原点",
+          "why": "只有无截距模型才强制过原点。"
+        },
+        {
+          "wrong": "过第一个点",
+          "why": "最小二乘是整体拟合，不必过任一点。"
+        }
+      ],
+      "pet": "正规方程⇒拟合直线必过样本中心(x̄,ȳ)。",
+      "check": "独立验证：N03中x̄=1,ȳ=7/3，拟合a=5/6,b=3/2，a+b=5/6+9/6=14/6=7/3，过中心，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §9.10 法方程性质（PDF p.130–133 / 书页123–126）",
+        "solutionRef": "教材法方程",
+        "solutionMode": "依据教材方程独立辨析并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N07",
+      "category": "综合应用",
+      "level": "L2",
+      "skill": "least-squares-power-linearization",
+      "requires": [
+        "N01",
+        "N02"
+      ],
+      "type": "number",
+      "stem": "用模型y=a x^b（x>0,a>0）对数据(1,2)、(2,8)、(4,32)作最小二乘拟合，预测x=3时y的值。",
+      "options": [],
+      "answer": "18",
+      "hints": [
+        "两边取对数：ln y=ln a+b ln x。",
+        "数据变为(ln1,ln2),(ln2,ln8),(ln4,ln32)，恰好共线。"
+      ],
+      "solution": [
+        "取对数得ln y=ln a+b ln x。",
+        "三点(0,ln2),(ln2,3ln2),(2ln2,5ln2)在直线ln y=ln2+2ln x上。",
+        "所以a=2,b=2，模型y=2x²。",
+        "x=3时y=2×9=18。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "6",
+          "why": "把b当成1；实际斜率(5ln2−ln2)/(2ln2)=2。"
+        },
+        {
+          "wrong": "12",
+          "why": "漏掉x²中的平方；2×3²=18。"
+        }
+      ],
+      "pet": "取对数变线性，得a=2,b=2，y(3)=18。",
+      "check": "独立验证：2×1²=2，2×2²=8，2×4²=32全部吻合，所以x=3时为18。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §9.10 可化为线性拟合的非线性模型（PDF p.130–133 / 书页123–126）",
+        "solutionRef": "教材非线性模型线性化",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    }
+  ]
+}

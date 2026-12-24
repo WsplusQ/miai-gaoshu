@@ -1,0 +1,1291 @@
+{
+  "sectionId": "9.3",
+  "methods": [
+    {
+      "id": "M01",
+      "skill": "total-differential-log-coefficient",
+      "source": "由对数函数全微分求 dx 的系数。",
+      "boundary": "对数真数为正。"
+    },
+    {
+      "id": "M02",
+      "skill": "total-differential-power-coefficient-difference",
+      "source": "由幂函数全微分求两系数之差。",
+      "boundary": "x、y 均为正数。"
+    },
+    {
+      "id": "M03",
+      "skill": "total-differential-quadratic-increments",
+      "source": "计算二次函数在给定点、给定增量下的全微分。",
+      "boundary": "点与增量均为有理数。"
+    },
+    {
+      "id": "M04",
+      "skill": "exact-increment-minus-differential",
+      "source": "计算函数全增量与全微分之差。",
+      "boundary": "函数为多项式。"
+    },
+    {
+      "id": "M05",
+      "skill": "differential-square-root-approximation",
+      "source": "用全微分近似计算平方根。",
+      "boundary": "近似点选取使计算为有理数。"
+    },
+    {
+      "id": "M06",
+      "skill": "relative-error-propagation-volume",
+      "source": "用全微分作圆柱体积的相对误差估计。",
+      "boundary": "相对误差均为非负数。"
+    }
+  ],
+  "variants": [
+    {
+      "id": "9.3:M01:V01",
+      "parentId": "M01",
+      "slot": 1,
+      "params": {
+        "x0": 2,
+        "y0": 3
+      },
+      "skill": "total-differential-log-coefficient",
+      "type": "number",
+      "stem": "设 z=ln(xy)，在点 (2,3) 处的全微分为 dz=A dx+B dy。求 A。",
+      "options": [],
+      "answer": "1/2",
+      "hints": [
+        "z_x=1/x，z_y=1/y。",
+        "全微分 dz=z_x dx+z_y dy，所以 A=1/x₀。"
+      ],
+      "solution": [
+        "A=z_x(2,3)=1/(2)=1/2。",
+        "因此 A=1/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/3",
+          "why": "把 dy 的系数 1/y₀ 误当成 dx 的系数。"
+        },
+        {
+          "wrong": "2",
+          "why": "把 1/x₀ 误写成 x₀。"
+        }
+      ],
+      "pet": "全微分中 dx 的系数是 z_x，dy 的系数是 z_y。",
+      "check": "独立验算：A=1/x₀=1/(2)=1/2。"
+    },
+    {
+      "id": "9.3:M01:V02",
+      "parentId": "M01",
+      "slot": 2,
+      "params": {
+        "x0": -2,
+        "y0": 4
+      },
+      "skill": "total-differential-log-coefficient",
+      "type": "number",
+      "stem": "设 z=ln(xy)，在点 (-2,4) 处的全微分为 dz=A dx+B dy。求 A。",
+      "options": [],
+      "answer": "-1/2",
+      "hints": [
+        "z_x=1/x，z_y=1/y。",
+        "全微分 dz=z_x dx+z_y dy，所以 A=1/x₀。"
+      ],
+      "solution": [
+        "A=z_x(-2,4)=1/(-2)=-1/2。",
+        "因此 A=-1/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/4",
+          "why": "把 dy 的系数 1/y₀ 误当成 dx 的系数。"
+        },
+        {
+          "wrong": "-2",
+          "why": "把 1/x₀ 误写成 x₀。"
+        }
+      ],
+      "pet": "全微分中 dx 的系数是 z_x，dy 的系数是 z_y。",
+      "check": "独立验算：A=1/x₀=1/(-2)=-1/2。"
+    },
+    {
+      "id": "9.3:M01:V03",
+      "parentId": "M01",
+      "slot": 3,
+      "params": {
+        "x0": 3,
+        "y0": -2
+      },
+      "skill": "total-differential-log-coefficient",
+      "type": "number",
+      "stem": "设 z=ln(xy)，在点 (3,-2) 处的全微分为 dz=A dx+B dy。求 A。",
+      "options": [],
+      "answer": "1/3",
+      "hints": [
+        "z_x=1/x，z_y=1/y。",
+        "全微分 dz=z_x dx+z_y dy，所以 A=1/x₀。"
+      ],
+      "solution": [
+        "A=z_x(3,-2)=1/(3)=1/3。",
+        "因此 A=1/3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-1/2",
+          "why": "把 dy 的系数 1/y₀ 误当成 dx 的系数。"
+        },
+        {
+          "wrong": "3",
+          "why": "把 1/x₀ 误写成 x₀。"
+        }
+      ],
+      "pet": "全微分中 dx 的系数是 z_x，dy 的系数是 z_y。",
+      "check": "独立验算：A=1/x₀=1/(3)=1/3。"
+    },
+    {
+      "id": "9.3:M01:V04",
+      "parentId": "M01",
+      "slot": 4,
+      "params": {
+        "x0": -4,
+        "y0": -5
+      },
+      "skill": "total-differential-log-coefficient",
+      "type": "number",
+      "stem": "设 z=ln(xy)，在点 (-4,-5) 处的全微分为 dz=A dx+B dy。求 A。",
+      "options": [],
+      "answer": "-1/4",
+      "hints": [
+        "z_x=1/x，z_y=1/y。",
+        "全微分 dz=z_x dx+z_y dy，所以 A=1/x₀。"
+      ],
+      "solution": [
+        "A=z_x(-4,-5)=1/(-4)=-1/4。",
+        "因此 A=-1/4。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-1/5",
+          "why": "把 dy 的系数 1/y₀ 误当成 dx 的系数。"
+        },
+        {
+          "wrong": "-4",
+          "why": "把 1/x₀ 误写成 x₀。"
+        }
+      ],
+      "pet": "全微分中 dx 的系数是 z_x，dy 的系数是 z_y。",
+      "check": "独立验算：A=1/x₀=1/(-4)=-1/4。"
+    },
+    {
+      "id": "9.3:M01:V05",
+      "parentId": "M01",
+      "slot": 5,
+      "params": {
+        "x0": 5,
+        "y0": 6
+      },
+      "skill": "total-differential-log-coefficient",
+      "type": "number",
+      "stem": "设 z=ln(xy)，在点 (5,6) 处的全微分为 dz=A dx+B dy。求 A。",
+      "options": [],
+      "answer": "1/5",
+      "hints": [
+        "z_x=1/x，z_y=1/y。",
+        "全微分 dz=z_x dx+z_y dy，所以 A=1/x₀。"
+      ],
+      "solution": [
+        "A=z_x(5,6)=1/(5)=1/5。",
+        "因此 A=1/5。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/6",
+          "why": "把 dy 的系数 1/y₀ 误当成 dx 的系数。"
+        },
+        {
+          "wrong": "5",
+          "why": "把 1/x₀ 误写成 x₀。"
+        }
+      ],
+      "pet": "全微分中 dx 的系数是 z_x，dy 的系数是 z_y。",
+      "check": "独立验算：A=1/x₀=1/(5)=1/5。"
+    },
+    {
+      "id": "9.3:M01:V06",
+      "parentId": "M01",
+      "slot": 6,
+      "params": {
+        "x0": -6,
+        "y0": 7
+      },
+      "skill": "total-differential-log-coefficient",
+      "type": "number",
+      "stem": "设 z=ln(xy)，在点 (-6,7) 处的全微分为 dz=A dx+B dy。求 A。",
+      "options": [],
+      "answer": "-1/6",
+      "hints": [
+        "z_x=1/x，z_y=1/y。",
+        "全微分 dz=z_x dx+z_y dy，所以 A=1/x₀。"
+      ],
+      "solution": [
+        "A=z_x(-6,7)=1/(-6)=-1/6。",
+        "因此 A=-1/6。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/7",
+          "why": "把 dy 的系数 1/y₀ 误当成 dx 的系数。"
+        },
+        {
+          "wrong": "-6",
+          "why": "把 1/x₀ 误写成 x₀。"
+        }
+      ],
+      "pet": "全微分中 dx 的系数是 z_x，dy 的系数是 z_y。",
+      "check": "独立验算：A=1/x₀=1/(-6)=-1/6。"
+    },
+    {
+      "id": "9.3:M02:V01",
+      "parentId": "M02",
+      "slot": 1,
+      "params": {
+        "a": 2,
+        "b": 5
+      },
+      "skill": "total-differential-power-coefficient-difference",
+      "type": "number",
+      "stem": "设 z=x^(2)y^(5)（x>0，y>0），在点 (1,1) 处的全微分为 dz=A dx+B dy。求 A−B。",
+      "options": [],
+      "answer": "-3",
+      "hints": [
+        "z_x=a·x^(a−1)y^b，z_y=b·x^a y^(b−1)。",
+        "在 (1,1) 处 A=a、B=b。"
+      ],
+      "solution": [
+        "A=2，B=5。",
+        "A−B=-3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "7",
+          "why": "把要求的 A−B 误写成了 A+B。"
+        },
+        {
+          "wrong": "3",
+          "why": "计算系数差时把顺序写反。"
+        }
+      ],
+      "pet": "幂函数 x^a y^b 在 (1,1) 处的全微分系数分别是对应指数。",
+      "check": "独立验算：A−B=a−b=-3。"
+    },
+    {
+      "id": "9.3:M02:V02",
+      "parentId": "M02",
+      "slot": 2,
+      "params": {
+        "a": -1,
+        "b": 3
+      },
+      "skill": "total-differential-power-coefficient-difference",
+      "type": "number",
+      "stem": "设 z=x^(-1)y^(3)（x>0，y>0），在点 (1,1) 处的全微分为 dz=A dx+B dy。求 A−B。",
+      "options": [],
+      "answer": "-4",
+      "hints": [
+        "z_x=a·x^(a−1)y^b，z_y=b·x^a y^(b−1)。",
+        "在 (1,1) 处 A=a、B=b。"
+      ],
+      "solution": [
+        "A=-1，B=3。",
+        "A−B=-4。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "2",
+          "why": "把要求的 A−B 误写成了 A+B。"
+        },
+        {
+          "wrong": "4",
+          "why": "计算系数差时把顺序写反。"
+        }
+      ],
+      "pet": "幂函数 x^a y^b 在 (1,1) 处的全微分系数分别是对应指数。",
+      "check": "独立验算：A−B=a−b=-4。"
+    },
+    {
+      "id": "9.3:M02:V03",
+      "parentId": "M02",
+      "slot": 3,
+      "params": {
+        "a": 4,
+        "b": -2
+      },
+      "skill": "total-differential-power-coefficient-difference",
+      "type": "number",
+      "stem": "设 z=x^(4)y^(-2)（x>0，y>0），在点 (1,1) 处的全微分为 dz=A dx+B dy。求 A−B。",
+      "options": [],
+      "answer": "6",
+      "hints": [
+        "z_x=a·x^(a−1)y^b，z_y=b·x^a y^(b−1)。",
+        "在 (1,1) 处 A=a、B=b。"
+      ],
+      "solution": [
+        "A=4，B=-2。",
+        "A−B=6。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "2",
+          "why": "把要求的 A−B 误写成了 A+B。"
+        },
+        {
+          "wrong": "-6",
+          "why": "计算系数差时把顺序写反。"
+        }
+      ],
+      "pet": "幂函数 x^a y^b 在 (1,1) 处的全微分系数分别是对应指数。",
+      "check": "独立验算：A−B=a−b=6。"
+    },
+    {
+      "id": "9.3:M02:V04",
+      "parentId": "M02",
+      "slot": 4,
+      "params": {
+        "a": -3,
+        "b": -5
+      },
+      "skill": "total-differential-power-coefficient-difference",
+      "type": "number",
+      "stem": "设 z=x^(-3)y^(-5)（x>0，y>0），在点 (1,1) 处的全微分为 dz=A dx+B dy。求 A−B。",
+      "options": [],
+      "answer": "2",
+      "hints": [
+        "z_x=a·x^(a−1)y^b，z_y=b·x^a y^(b−1)。",
+        "在 (1,1) 处 A=a、B=b。"
+      ],
+      "solution": [
+        "A=-3，B=-5。",
+        "A−B=2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-8",
+          "why": "把要求的 A−B 误写成了 A+B。"
+        },
+        {
+          "wrong": "-2",
+          "why": "计算系数差时把顺序写反。"
+        }
+      ],
+      "pet": "幂函数 x^a y^b 在 (1,1) 处的全微分系数分别是对应指数。",
+      "check": "独立验算：A−B=a−b=2。"
+    },
+    {
+      "id": "9.3:M02:V05",
+      "parentId": "M02",
+      "slot": 5,
+      "params": {
+        "a": 5,
+        "b": 1
+      },
+      "skill": "total-differential-power-coefficient-difference",
+      "type": "number",
+      "stem": "设 z=x^(5)y^(1)（x>0，y>0），在点 (1,1) 处的全微分为 dz=A dx+B dy。求 A−B。",
+      "options": [],
+      "answer": "4",
+      "hints": [
+        "z_x=a·x^(a−1)y^b，z_y=b·x^a y^(b−1)。",
+        "在 (1,1) 处 A=a、B=b。"
+      ],
+      "solution": [
+        "A=5，B=1。",
+        "A−B=4。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "6",
+          "why": "把要求的 A−B 误写成了 A+B。"
+        },
+        {
+          "wrong": "-4",
+          "why": "计算系数差时把顺序写反。"
+        }
+      ],
+      "pet": "幂函数 x^a y^b 在 (1,1) 处的全微分系数分别是对应指数。",
+      "check": "独立验算：A−B=a−b=4。"
+    },
+    {
+      "id": "9.3:M02:V06",
+      "parentId": "M02",
+      "slot": 6,
+      "params": {
+        "a": -2,
+        "b": 6
+      },
+      "skill": "total-differential-power-coefficient-difference",
+      "type": "number",
+      "stem": "设 z=x^(-2)y^(6)（x>0，y>0），在点 (1,1) 处的全微分为 dz=A dx+B dy。求 A−B。",
+      "options": [],
+      "answer": "-8",
+      "hints": [
+        "z_x=a·x^(a−1)y^b，z_y=b·x^a y^(b−1)。",
+        "在 (1,1) 处 A=a、B=b。"
+      ],
+      "solution": [
+        "A=-2，B=6。",
+        "A−B=-8。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "4",
+          "why": "把要求的 A−B 误写成了 A+B。"
+        },
+        {
+          "wrong": "8",
+          "why": "计算系数差时把顺序写反。"
+        }
+      ],
+      "pet": "幂函数 x^a y^b 在 (1,1) 处的全微分系数分别是对应指数。",
+      "check": "独立验算：A−B=a−b=-8。"
+    },
+    {
+      "id": "9.3:M03:V01",
+      "parentId": "M03",
+      "slot": 1,
+      "params": {
+        "x0": 1,
+        "y0": 2,
+        "dx": 3,
+        "dy": 1
+      },
+      "skill": "total-differential-quadratic-increments",
+      "type": "number",
+      "stem": "设 z=x²+y²。在点 (1,2) 处，当 Δx=3、Δy=1 时，求全微分 dz。",
+      "options": [],
+      "answer": "10",
+      "hints": [
+        "dz=2x₀·Δx+2y₀·Δy。",
+        "代入点坐标与增量。"
+      ],
+      "solution": [
+        "dz=2·(1)·(3)+2·(2)·(1)。",
+        "所以 dz=10。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "14",
+          "why": "把 Δx、Δy 与对应坐标的配对写反。"
+        },
+        {
+          "wrong": "2",
+          "why": "全微分中的第二项符号写反。"
+        }
+      ],
+      "pet": "全微分是函数增量的线性主部，必须使用同一点的偏导数。",
+      "check": "独立验算：dz=2x₀Δx+2y₀Δy=10。"
+    },
+    {
+      "id": "9.3:M03:V02",
+      "parentId": "M03",
+      "slot": 2,
+      "params": {
+        "x0": -2,
+        "y0": 1,
+        "dx": 2,
+        "dy": 3
+      },
+      "skill": "total-differential-quadratic-increments",
+      "type": "number",
+      "stem": "设 z=x²+y²。在点 (-2,1) 处，当 Δx=2、Δy=3 时，求全微分 dz。",
+      "options": [],
+      "answer": "-2",
+      "hints": [
+        "dz=2x₀·Δx+2y₀·Δy。",
+        "代入点坐标与增量。"
+      ],
+      "solution": [
+        "dz=2·(-2)·(2)+2·(1)·(3)。",
+        "所以 dz=-2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-8",
+          "why": "把 Δx、Δy 与对应坐标的配对写反。"
+        },
+        {
+          "wrong": "-14",
+          "why": "全微分中的第二项符号写反。"
+        }
+      ],
+      "pet": "全微分是函数增量的线性主部，必须使用同一点的偏导数。",
+      "check": "独立验算：dz=2x₀Δx+2y₀Δy=-2。"
+    },
+    {
+      "id": "9.3:M03:V03",
+      "parentId": "M03",
+      "slot": 3,
+      "params": {
+        "x0": 2,
+        "y0": -1,
+        "dx": -3,
+        "dy": 2
+      },
+      "skill": "total-differential-quadratic-increments",
+      "type": "number",
+      "stem": "设 z=x²+y²。在点 (2,-1) 处，当 Δx=-3、Δy=2 时，求全微分 dz。",
+      "options": [],
+      "answer": "-16",
+      "hints": [
+        "dz=2x₀·Δx+2y₀·Δy。",
+        "代入点坐标与增量。"
+      ],
+      "solution": [
+        "dz=2·(2)·(-3)+2·(-1)·(2)。",
+        "所以 dz=-16。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "14",
+          "why": "把 Δx、Δy 与对应坐标的配对写反。"
+        },
+        {
+          "wrong": "-8",
+          "why": "全微分中的第二项符号写反。"
+        }
+      ],
+      "pet": "全微分是函数增量的线性主部，必须使用同一点的偏导数。",
+      "check": "独立验算：dz=2x₀Δx+2y₀Δy=-16。"
+    },
+    {
+      "id": "9.3:M03:V04",
+      "parentId": "M03",
+      "slot": 4,
+      "params": {
+        "x0": -1,
+        "y0": -2,
+        "dx": 4,
+        "dy": -3
+      },
+      "skill": "total-differential-quadratic-increments",
+      "type": "number",
+      "stem": "设 z=x²+y²。在点 (-1,-2) 处，当 Δx=4、Δy=-3 时，求全微分 dz。",
+      "options": [],
+      "answer": "4",
+      "hints": [
+        "dz=2x₀·Δx+2y₀·Δy。",
+        "代入点坐标与增量。"
+      ],
+      "solution": [
+        "dz=2·(-1)·(4)+2·(-2)·(-3)。",
+        "所以 dz=4。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-10",
+          "why": "把 Δx、Δy 与对应坐标的配对写反。"
+        },
+        {
+          "wrong": "-20",
+          "why": "全微分中的第二项符号写反。"
+        }
+      ],
+      "pet": "全微分是函数增量的线性主部，必须使用同一点的偏导数。",
+      "check": "独立验算：dz=2x₀Δx+2y₀Δy=4。"
+    },
+    {
+      "id": "9.3:M03:V05",
+      "parentId": "M03",
+      "slot": 5,
+      "params": {
+        "x0": 3,
+        "y0": 4,
+        "dx": -2,
+        "dy": 1
+      },
+      "skill": "total-differential-quadratic-increments",
+      "type": "number",
+      "stem": "设 z=x²+y²。在点 (3,4) 处，当 Δx=-2、Δy=1 时，求全微分 dz。",
+      "options": [],
+      "answer": "-4",
+      "hints": [
+        "dz=2x₀·Δx+2y₀·Δy。",
+        "代入点坐标与增量。"
+      ],
+      "solution": [
+        "dz=2·(3)·(-2)+2·(4)·(1)。",
+        "所以 dz=-4。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-10",
+          "why": "把 Δx、Δy 与对应坐标的配对写反。"
+        },
+        {
+          "wrong": "-20",
+          "why": "全微分中的第二项符号写反。"
+        }
+      ],
+      "pet": "全微分是函数增量的线性主部，必须使用同一点的偏导数。",
+      "check": "独立验算：dz=2x₀Δx+2y₀Δy=-4。"
+    },
+    {
+      "id": "9.3:M03:V06",
+      "parentId": "M03",
+      "slot": 6,
+      "params": {
+        "x0": -3,
+        "y0": 2,
+        "dx": 1,
+        "dy": -4
+      },
+      "skill": "total-differential-quadratic-increments",
+      "type": "number",
+      "stem": "设 z=x²+y²。在点 (-3,2) 处，当 Δx=1、Δy=-4 时，求全微分 dz。",
+      "options": [],
+      "answer": "-22",
+      "hints": [
+        "dz=2x₀·Δx+2y₀·Δy。",
+        "代入点坐标与增量。"
+      ],
+      "solution": [
+        "dz=2·(-3)·(1)+2·(2)·(-4)。",
+        "所以 dz=-22。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "28",
+          "why": "把 Δx、Δy 与对应坐标的配对写反。"
+        },
+        {
+          "wrong": "10",
+          "why": "全微分中的第二项符号写反。"
+        }
+      ],
+      "pet": "全微分是函数增量的线性主部，必须使用同一点的偏导数。",
+      "check": "独立验算：dz=2x₀Δx+2y₀Δy=-22。"
+    },
+    {
+      "id": "9.3:M04:V01",
+      "parentId": "M04",
+      "slot": 1,
+      "params": {
+        "x0": 1,
+        "y0": 2,
+        "h": 3,
+        "k": -1
+      },
+      "skill": "exact-increment-minus-differential",
+      "type": "number",
+      "stem": "设 z=x²y+y²。在点 (1,2) 处取 Δx=3、Δy=-1，求全增量 Δz 与全微分 dz 之差 Δz−dz。",
+      "options": [],
+      "answer": "4",
+      "hints": [
+        "先写出 dz=2x₀y₀h+(x₀²+2y₀)k。",
+        "展开 Δz 并减去 dz，余项为 h²(y₀+k)+2x₀hk+k²。"
+      ],
+      "solution": [
+        "Δz−dz=h²(y₀+k)+2x₀hk+k²。",
+        "代入得 Δz−dz=4。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "12",
+          "why": "只保留了二阶余项，漏掉了 h²k 与 k²。"
+        },
+        {
+          "wrong": "3",
+          "why": "展开余项时漏掉了 k²。"
+        }
+      ],
+      "pet": "全微分只保留增量中的线性部分，Δz−dz 包含二阶及更高阶项。",
+      "check": "独立验算：Δz−dz=h²(y₀+k)+2x₀hk+k²=4。"
+    },
+    {
+      "id": "9.3:M04:V02",
+      "parentId": "M04",
+      "slot": 2,
+      "params": {
+        "x0": 2,
+        "y0": -1,
+        "h": -2,
+        "k": 3
+      },
+      "skill": "exact-increment-minus-differential",
+      "type": "number",
+      "stem": "设 z=x²y+y²。在点 (2,-1) 处取 Δx=-2、Δy=3，求全增量 Δz 与全微分 dz 之差 Δz−dz。",
+      "options": [],
+      "answer": "-7",
+      "hints": [
+        "先写出 dz=2x₀y₀h+(x₀²+2y₀)k。",
+        "展开 Δz 并减去 dz，余项为 h²(y₀+k)+2x₀hk+k²。"
+      ],
+      "solution": [
+        "Δz−dz=h²(y₀+k)+2x₀hk+k²。",
+        "代入得 Δz−dz=-7。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-28",
+          "why": "只保留了二阶余项，漏掉了 h²k 与 k²。"
+        },
+        {
+          "wrong": "-16",
+          "why": "展开余项时漏掉了 k²。"
+        }
+      ],
+      "pet": "全微分只保留增量中的线性部分，Δz−dz 包含二阶及更高阶项。",
+      "check": "独立验算：Δz−dz=h²(y₀+k)+2x₀hk+k²=-7。"
+    },
+    {
+      "id": "9.3:M04:V03",
+      "parentId": "M04",
+      "slot": 3,
+      "params": {
+        "x0": -1,
+        "y0": 3,
+        "h": 2,
+        "k": -2
+      },
+      "skill": "exact-increment-minus-differential",
+      "type": "number",
+      "stem": "设 z=x²y+y²。在点 (-1,3) 处取 Δx=2、Δy=-2，求全增量 Δz 与全微分 dz 之差 Δz−dz。",
+      "options": [],
+      "answer": "16",
+      "hints": [
+        "先写出 dz=2x₀y₀h+(x₀²+2y₀)k。",
+        "展开 Δz 并减去 dz，余项为 h²(y₀+k)+2x₀hk+k²。"
+      ],
+      "solution": [
+        "Δz−dz=h²(y₀+k)+2x₀hk+k²。",
+        "代入得 Δz−dz=16。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "20",
+          "why": "只保留了二阶余项，漏掉了 h²k 与 k²。"
+        },
+        {
+          "wrong": "12",
+          "why": "展开余项时漏掉了 k²。"
+        }
+      ],
+      "pet": "全微分只保留增量中的线性部分，Δz−dz 包含二阶及更高阶项。",
+      "check": "独立验算：Δz−dz=h²(y₀+k)+2x₀hk+k²=16。"
+    },
+    {
+      "id": "9.3:M04:V04",
+      "parentId": "M04",
+      "slot": 4,
+      "params": {
+        "x0": 3,
+        "y0": 1,
+        "h": -1,
+        "k": 2
+      },
+      "skill": "exact-increment-minus-differential",
+      "type": "number",
+      "stem": "设 z=x²y+y²。在点 (3,1) 处取 Δx=-1、Δy=2，求全增量 Δz 与全微分 dz 之差 Δz−dz。",
+      "options": [],
+      "answer": "-5",
+      "hints": [
+        "先写出 dz=2x₀y₀h+(x₀²+2y₀)k。",
+        "展开 Δz 并减去 dz，余项为 h²(y₀+k)+2x₀hk+k²。"
+      ],
+      "solution": [
+        "Δz−dz=h²(y₀+k)+2x₀hk+k²。",
+        "代入得 Δz−dz=-5。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-11",
+          "why": "只保留了二阶余项，漏掉了 h²k 与 k²。"
+        },
+        {
+          "wrong": "-9",
+          "why": "展开余项时漏掉了 k²。"
+        }
+      ],
+      "pet": "全微分只保留增量中的线性部分，Δz−dz 包含二阶及更高阶项。",
+      "check": "独立验算：Δz−dz=h²(y₀+k)+2x₀hk+k²=-5。"
+    },
+    {
+      "id": "9.3:M04:V05",
+      "parentId": "M04",
+      "slot": 5,
+      "params": {
+        "x0": -2,
+        "y0": 4,
+        "h": 3,
+        "k": 1
+      },
+      "skill": "exact-increment-minus-differential",
+      "type": "number",
+      "stem": "设 z=x²y+y²。在点 (-2,4) 处取 Δx=3、Δy=1，求全增量 Δz 与全微分 dz 之差 Δz−dz。",
+      "options": [],
+      "answer": "34",
+      "hints": [
+        "先写出 dz=2x₀y₀h+(x₀²+2y₀)k。",
+        "展开 Δz 并减去 dz，余项为 h²(y₀+k)+2x₀hk+k²。"
+      ],
+      "solution": [
+        "Δz−dz=h²(y₀+k)+2x₀hk+k²。",
+        "代入得 Δz−dz=34。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "24",
+          "why": "只保留了二阶余项，漏掉了 h²k 与 k²。"
+        },
+        {
+          "wrong": "33",
+          "why": "展开余项时漏掉了 k²。"
+        }
+      ],
+      "pet": "全微分只保留增量中的线性部分，Δz−dz 包含二阶及更高阶项。",
+      "check": "独立验算：Δz−dz=h²(y₀+k)+2x₀hk+k²=34。"
+    },
+    {
+      "id": "9.3:M04:V06",
+      "parentId": "M04",
+      "slot": 6,
+      "params": {
+        "x0": 1,
+        "y0": -2,
+        "h": -3,
+        "k": -2
+      },
+      "skill": "exact-increment-minus-differential",
+      "type": "number",
+      "stem": "设 z=x²y+y²。在点 (1,-2) 处取 Δx=-3、Δy=-2，求全增量 Δz 与全微分 dz 之差 Δz−dz。",
+      "options": [],
+      "answer": "-20",
+      "hints": [
+        "先写出 dz=2x₀y₀h+(x₀²+2y₀)k。",
+        "展开 Δz 并减去 dz，余项为 h²(y₀+k)+2x₀hk+k²。"
+      ],
+      "solution": [
+        "Δz−dz=h²(y₀+k)+2x₀hk+k²。",
+        "代入得 Δz−dz=-20。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-6",
+          "why": "只保留了二阶余项，漏掉了 h²k 与 k²。"
+        },
+        {
+          "wrong": "-24",
+          "why": "展开余项时漏掉了 k²。"
+        }
+      ],
+      "pet": "全微分只保留增量中的线性部分，Δz−dz 包含二阶及更高阶项。",
+      "check": "独立验算：Δz−dz=h²(y₀+k)+2x₀hk+k²=-20。"
+    },
+    {
+      "id": "9.3:M05:V01",
+      "parentId": "M05",
+      "slot": 1,
+      "params": {
+        "a": 2,
+        "h": 2
+      },
+      "skill": "differential-square-root-approximation",
+      "type": "number",
+      "stem": "利用全微分近似计算 √(6) 的值（以 2 为近似起点）。",
+      "options": [],
+      "answer": "5/2",
+      "hints": [
+        "对 f(x)=√x 在 x=a² 处取微分。",
+        "df=h/(2√(a²))=h/(2a)。"
+      ],
+      "solution": [
+        "√(6)≈2+2/(2·2)。",
+        "近似值为 5/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "3",
+          "why": "计算平方根微分时漏掉了分母的 2。"
+        },
+        {
+          "wrong": "9/4",
+          "why": "把微分分母误写成 2a²。"
+        }
+      ],
+      "pet": "用全微分近似函数值时，近似值是原函数值加全微分。",
+      "check": "独立验算：a+h/(2a)=5/2。"
+    },
+    {
+      "id": "9.3:M05:V02",
+      "parentId": "M05",
+      "slot": 2,
+      "params": {
+        "a": 3,
+        "h": 3
+      },
+      "skill": "differential-square-root-approximation",
+      "type": "number",
+      "stem": "利用全微分近似计算 √(12) 的值（以 3 为近似起点）。",
+      "options": [],
+      "answer": "7/2",
+      "hints": [
+        "对 f(x)=√x 在 x=a² 处取微分。",
+        "df=h/(2√(a²))=h/(2a)。"
+      ],
+      "solution": [
+        "√(12)≈3+3/(2·3)。",
+        "近似值为 7/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "4",
+          "why": "计算平方根微分时漏掉了分母的 2。"
+        },
+        {
+          "wrong": "19/6",
+          "why": "把微分分母误写成 2a²。"
+        }
+      ],
+      "pet": "用全微分近似函数值时，近似值是原函数值加全微分。",
+      "check": "独立验算：a+h/(2a)=7/2。"
+    },
+    {
+      "id": "9.3:M05:V03",
+      "parentId": "M05",
+      "slot": 3,
+      "params": {
+        "a": 4,
+        "h": 8
+      },
+      "skill": "differential-square-root-approximation",
+      "type": "number",
+      "stem": "利用全微分近似计算 √(24) 的值（以 4 为近似起点）。",
+      "options": [],
+      "answer": "5",
+      "hints": [
+        "对 f(x)=√x 在 x=a² 处取微分。",
+        "df=h/(2√(a²))=h/(2a)。"
+      ],
+      "solution": [
+        "√(24)≈4+8/(2·4)。",
+        "近似值为 5。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "6",
+          "why": "计算平方根微分时漏掉了分母的 2。"
+        },
+        {
+          "wrong": "17/4",
+          "why": "把微分分母误写成 2a²。"
+        }
+      ],
+      "pet": "用全微分近似函数值时，近似值是原函数值加全微分。",
+      "check": "独立验算：a+h/(2a)=5。"
+    },
+    {
+      "id": "9.3:M05:V04",
+      "parentId": "M05",
+      "slot": 4,
+      "params": {
+        "a": 5,
+        "h": 10
+      },
+      "skill": "differential-square-root-approximation",
+      "type": "number",
+      "stem": "利用全微分近似计算 √(35) 的值（以 5 为近似起点）。",
+      "options": [],
+      "answer": "6",
+      "hints": [
+        "对 f(x)=√x 在 x=a² 处取微分。",
+        "df=h/(2√(a²))=h/(2a)。"
+      ],
+      "solution": [
+        "√(35)≈5+10/(2·5)。",
+        "近似值为 6。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "7",
+          "why": "计算平方根微分时漏掉了分母的 2。"
+        },
+        {
+          "wrong": "26/5",
+          "why": "把微分分母误写成 2a²。"
+        }
+      ],
+      "pet": "用全微分近似函数值时，近似值是原函数值加全微分。",
+      "check": "独立验算：a+h/(2a)=6。"
+    },
+    {
+      "id": "9.3:M05:V05",
+      "parentId": "M05",
+      "slot": 5,
+      "params": {
+        "a": 6,
+        "h": 18
+      },
+      "skill": "differential-square-root-approximation",
+      "type": "number",
+      "stem": "利用全微分近似计算 √(54) 的值（以 6 为近似起点）。",
+      "options": [],
+      "answer": "15/2",
+      "hints": [
+        "对 f(x)=√x 在 x=a² 处取微分。",
+        "df=h/(2√(a²))=h/(2a)。"
+      ],
+      "solution": [
+        "√(54)≈6+18/(2·6)。",
+        "近似值为 15/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "9",
+          "why": "计算平方根微分时漏掉了分母的 2。"
+        },
+        {
+          "wrong": "25/4",
+          "why": "把微分分母误写成 2a²。"
+        }
+      ],
+      "pet": "用全微分近似函数值时，近似值是原函数值加全微分。",
+      "check": "独立验算：a+h/(2a)=15/2。"
+    },
+    {
+      "id": "9.3:M05:V06",
+      "parentId": "M05",
+      "slot": 6,
+      "params": {
+        "a": 7,
+        "h": 14
+      },
+      "skill": "differential-square-root-approximation",
+      "type": "number",
+      "stem": "利用全微分近似计算 √(63) 的值（以 7 为近似起点）。",
+      "options": [],
+      "answer": "8",
+      "hints": [
+        "对 f(x)=√x 在 x=a² 处取微分。",
+        "df=h/(2√(a²))=h/(2a)。"
+      ],
+      "solution": [
+        "√(63)≈7+14/(2·7)。",
+        "近似值为 8。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "9",
+          "why": "计算平方根微分时漏掉了分母的 2。"
+        },
+        {
+          "wrong": "50/7",
+          "why": "把微分分母误写成 2a²。"
+        }
+      ],
+      "pet": "用全微分近似函数值时，近似值是原函数值加全微分。",
+      "check": "独立验算：a+h/(2a)=8。"
+    },
+    {
+      "id": "9.3:M06:V01",
+      "parentId": "M06",
+      "slot": 1,
+      "params": {
+        "a": "1/100",
+        "b": "2/100"
+      },
+      "skill": "relative-error-propagation-volume",
+      "type": "number",
+      "stem": "圆柱体积 V=πr²h。设半径 r 的相对误差为 1/100，高 h 的相对误差为 1/50。用全微分估计体积 V 的相对误差。",
+      "options": [],
+      "answer": "1/25",
+      "hints": [
+        "dV/V=2·dr/r+dh/h。",
+        "代入两个相对误差并相加。"
+      ],
+      "solution": [
+        "|dV|/V≈2·1/100+1/50。",
+        "所以体积相对误差约为 1/25。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/20",
+          "why": "把半径与高的相对误差权重写反。"
+        },
+        {
+          "wrong": "1/2500",
+          "why": "把相对误差的线性叠加误写成乘法。"
+        }
+      ],
+      "pet": "乘积型量的相对误差，在误差较小时近似等于各因子相对误差的加权和。",
+      "check": "独立验算：2a+b=1/25。"
+    },
+    {
+      "id": "9.3:M06:V02",
+      "parentId": "M06",
+      "slot": 2,
+      "params": {
+        "a": "2/100",
+        "b": "3/100"
+      },
+      "skill": "relative-error-propagation-volume",
+      "type": "number",
+      "stem": "圆柱体积 V=πr²h。设半径 r 的相对误差为 1/50，高 h 的相对误差为 3/100。用全微分估计体积 V 的相对误差。",
+      "options": [],
+      "answer": "7/100",
+      "hints": [
+        "dV/V=2·dr/r+dh/h。",
+        "代入两个相对误差并相加。"
+      ],
+      "solution": [
+        "|dV|/V≈2·1/50+3/100。",
+        "所以体积相对误差约为 7/100。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "2/25",
+          "why": "把半径与高的相对误差权重写反。"
+        },
+        {
+          "wrong": "3/2500",
+          "why": "把相对误差的线性叠加误写成乘法。"
+        }
+      ],
+      "pet": "乘积型量的相对误差，在误差较小时近似等于各因子相对误差的加权和。",
+      "check": "独立验算：2a+b=7/100。"
+    },
+    {
+      "id": "9.3:M06:V03",
+      "parentId": "M06",
+      "slot": 3,
+      "params": {
+        "a": "1/50",
+        "b": "1/100"
+      },
+      "skill": "relative-error-propagation-volume",
+      "type": "number",
+      "stem": "圆柱体积 V=πr²h。设半径 r 的相对误差为 1/50，高 h 的相对误差为 1/100。用全微分估计体积 V 的相对误差。",
+      "options": [],
+      "answer": "1/20",
+      "hints": [
+        "dV/V=2·dr/r+dh/h。",
+        "代入两个相对误差并相加。"
+      ],
+      "solution": [
+        "|dV|/V≈2·1/50+1/100。",
+        "所以体积相对误差约为 1/20。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/25",
+          "why": "把半径与高的相对误差权重写反。"
+        },
+        {
+          "wrong": "1/2500",
+          "why": "把相对误差的线性叠加误写成乘法。"
+        }
+      ],
+      "pet": "乘积型量的相对误差，在误差较小时近似等于各因子相对误差的加权和。",
+      "check": "独立验算：2a+b=1/20。"
+    },
+    {
+      "id": "9.3:M06:V04",
+      "parentId": "M06",
+      "slot": 4,
+      "params": {
+        "a": "3/100",
+        "b": "1/50"
+      },
+      "skill": "relative-error-propagation-volume",
+      "type": "number",
+      "stem": "圆柱体积 V=πr²h。设半径 r 的相对误差为 3/100，高 h 的相对误差为 1/50。用全微分估计体积 V 的相对误差。",
+      "options": [],
+      "answer": "2/25",
+      "hints": [
+        "dV/V=2·dr/r+dh/h。",
+        "代入两个相对误差并相加。"
+      ],
+      "solution": [
+        "|dV|/V≈2·3/100+1/50。",
+        "所以体积相对误差约为 2/25。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "7/100",
+          "why": "把半径与高的相对误差权重写反。"
+        },
+        {
+          "wrong": "3/2500",
+          "why": "把相对误差的线性叠加误写成乘法。"
+        }
+      ],
+      "pet": "乘积型量的相对误差，在误差较小时近似等于各因子相对误差的加权和。",
+      "check": "独立验算：2a+b=2/25。"
+    },
+    {
+      "id": "9.3:M06:V05",
+      "parentId": "M06",
+      "slot": 5,
+      "params": {
+        "a": "1/25",
+        "b": "3/100"
+      },
+      "skill": "relative-error-propagation-volume",
+      "type": "number",
+      "stem": "圆柱体积 V=πr²h。设半径 r 的相对误差为 1/25，高 h 的相对误差为 3/100。用全微分估计体积 V 的相对误差。",
+      "options": [],
+      "answer": "11/100",
+      "hints": [
+        "dV/V=2·dr/r+dh/h。",
+        "代入两个相对误差并相加。"
+      ],
+      "solution": [
+        "|dV|/V≈2·1/25+3/100。",
+        "所以体积相对误差约为 11/100。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/10",
+          "why": "把半径与高的相对误差权重写反。"
+        },
+        {
+          "wrong": "3/1250",
+          "why": "把相对误差的线性叠加误写成乘法。"
+        }
+      ],
+      "pet": "乘积型量的相对误差，在误差较小时近似等于各因子相对误差的加权和。",
+      "check": "独立验算：2a+b=11/100。"
+    },
+    {
+      "id": "9.3:M06:V06",
+      "parentId": "M06",
+      "slot": 6,
+      "params": {
+        "a": "2/25",
+        "b": "1/20"
+      },
+      "skill": "relative-error-propagation-volume",
+      "type": "number",
+      "stem": "圆柱体积 V=πr²h。设半径 r 的相对误差为 2/25，高 h 的相对误差为 1/20。用全微分估计体积 V 的相对误差。",
+      "options": [],
+      "answer": "21/100",
+      "hints": [
+        "dV/V=2·dr/r+dh/h。",
+        "代入两个相对误差并相加。"
+      ],
+      "solution": [
+        "|dV|/V≈2·2/25+1/20。",
+        "所以体积相对误差约为 21/100。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "9/50",
+          "why": "把半径与高的相对误差权重写反。"
+        },
+        {
+          "wrong": "1/125",
+          "why": "把相对误差的线性叠加误写成乘法。"
+        }
+      ],
+      "pet": "乘积型量的相对误差，在误差较小时近似等于各因子相对误差的加权和。",
+      "check": "独立验算：2a+b=21/100。"
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "sectionId": "10.5",
+  "questions": [
+    {
+      "id": "mx-c10-s05-01",
+      "type": "number",
+      "stem": "F(t) 是 x 从 0 到 1 时 exp(tx^8) 对 x 的积分。求 F′(0)。",
+      "options": [],
+      "answer": "1/9",
+      "origin": "练习场同 ID，采用在用版本",
+      "details": {
+        "id": "mx-c10-s05-01",
+        "sectionId": "10.5",
+        "skillId": "integral-parameter",
+        "role": "基础题",
+        "level": 1,
+        "kind": "numeric",
+        "prompt": "F(t) 是 x 从 0 到 1 时 exp(tx^8) 对 x 的积分。求 F′(0)。",
+        "answer": {
+          "type": "number",
+          "value": "1/9"
+        },
+        "hints": [
+          "求导变量是 t，积分变量是 x。",
+          "先对被积函数求 t 的偏导，再令 t=0。"
+        ],
+        "solution": [
+          "原函数和参数偏导在 [0,1]×[−1,1] 上连续，可在积分号内求导，得到 x^8 exp(tx^8)。",
+          "取 t=0 后积分为 ∫₀¹ x^8 dx=1/9。",
+          "自查：若先代零得到的只是 F(0)，会丢掉函数对参数的依赖。"
+        ],
+        "commonErrors": [
+          {
+            "wrong": "先令 t=0 再求导",
+            "why": "若先代零得到的只是 F(0)，会丢掉函数对参数的依赖。"
+          }
+        ],
+        "source": {
+          "type": "original",
+          "ref": "咪爱高数 · 离线规则 v1 · B11 · integral-parameter · k=8",
+          "url": "",
+          "verified": false
+        },
+        "work": "F'(t)=\\int_0^1 x^{8}e^{tx^{8}}dx;\\quad F'(0)=\\int_0^1 x^{8}dx=\\frac{1}{9}=\\frac{1}{9}",
+        "key": "10.5:arena-mx-c10-s05-01"
+      }
+    },
+    {
+      "id": "mx-c10-s05-02",
+      "type": "number",
+      "stem": "F(t) 是 x 从 0 到 t 时 (x+5t) 对 x 的积分。求 F′(1)。",
+      "options": [],
+      "answer": "11",
+      "origin": "练习场同 ID，采用在用版本",
+      "details": {
+        "id": "mx-c10-s05-02",
+        "sectionId": "10.5",
+        "skillId": "moving-bound",
+        "role": "变式题",
+        "level": 2,
+        "kind": "numeric",
+        "prompt": "F(t) 是 x 从 0 到 t 时 (x+5t) 对 x 的积分。求 F′(1)。",
+        "answer": {
+          "type": "number",
+          "value": "11"
+        },
+        "hints": [
+          "除了被积函数，还有什么随 t 变化？",
+          "可先把 t 看成常数对 x 积分。"
+        ],
+        "solution": [
+          "原函数为 x²/2+5tx。代入移动上限 t 得 F(t)=t²/2+5t²。",
+          "求导得 F′(t)=(1+10)t，所以 F′(1)=11。",
+          "自查：在 t=1 时，上限变化贡献 6，被积函数随参数变化还贡献 5。"
+        ],
+        "commonErrors": [
+          {
+            "wrong": "只算上限变化的贡献",
+            "why": "在 t=1 时，上限变化贡献 6，被积函数随参数变化还贡献 5。"
+          }
+        ],
+        "source": {
+          "type": "original",
+          "ref": "咪爱高数 · 离线规则 v1 · B11 · moving-bound · k=5",
+          "url": "",
+          "verified": false
+        },
+        "work": "F(t)=\\int_0^t(x+5t)dx=\\frac{t^2}{2}+5t^2;\\quad F'(t)=t+10t;\\quad F'(1)=1+10=11",
+        "key": "10.5:arena-mx-c10-s05-02"
+      }
+    }
+  ]
+}

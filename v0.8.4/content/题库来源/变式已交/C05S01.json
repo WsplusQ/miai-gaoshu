@@ -1,0 +1,1345 @@
+{
+  "sectionId": "5.1",
+  "methods": [
+    {
+      "id": "M01",
+      "skill": "definite-integral-linearity-combination",
+      "source": "由定积分线性性质组合函数积分与常数积分。",
+      "boundary": "f、g 在 [L,R] 上可积。"
+    },
+    {
+      "id": "M02",
+      "skill": "definite-integral-additivity-orientation",
+      "source": "由区间可加性与方向性求跨区间积分。",
+      "boundary": "a、b、c 为任意实数，f 在相应区间可积。"
+    },
+    {
+      "id": "M03",
+      "skill": "definite-integral-symmetry-odd-even",
+      "source": "由奇函数对称性计算对称区间组合积分。",
+      "boundary": "f 为奇函数，h>0。"
+    },
+    {
+      "id": "M04",
+      "skill": "definite-integral-quadratic-average",
+      "source": "由二次函数定积分计算区间平均值。",
+      "boundary": "L<R。"
+    },
+    {
+      "id": "M05",
+      "skill": "definite-integral-absolute-linear-area",
+      "source": "由绝对值的几何意义计算分段线性图形面积。",
+      "boundary": "a>0，零点 −b/a 位于 (L,R) 内。"
+    },
+    {
+      "id": "M06",
+      "skill": "definite-integral-midpoint-riemann-limit",
+      "source": "由中点黎曼和极限归约为多项式定积分。",
+      "boundary": "f 为二次多项式，中点划分趋于正闭区间。"
+    }
+  ],
+  "variants": [
+    {
+      "id": "5.1:M01:V01",
+      "parentId": "M01",
+      "slot": 1,
+      "params": {
+        "A": 2,
+        "B": 3,
+        "a": 2,
+        "b": -1,
+        "c": 4,
+        "L": 0,
+        "R": 2
+      },
+      "skill": "definite-integral-linearity-combination",
+      "type": "number",
+      "stem": "设 ∫_[0,2] f(x)dx=2，∫_[0,2] g(x)dx=3。求 ∫_[0,2] [(2)f(x)+(-1)g(x)+(4)] dx。",
+      "options": [],
+      "answer": "9",
+      "hints": [
+        "常数函数的定积分为 c(R−L)。",
+        "线性组合的积分等于各函数积分的线性组合。"
+      ],
+      "solution": [
+        "原式=aA+bB+c(R−L)。",
+        "代入得 9。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1",
+          "why": "漏掉常数项在区间上的积分 c(R−L)。"
+        },
+        {
+          "wrong": "13",
+          "why": "忽略 f、g 前的组合系数 a、b。"
+        }
+      ],
+      "pet": "定积分线性性质别漏常数，区间长度要算进去。",
+      "check": "独立验算：按线性性质拆分三项，得到 aA+bB+c(R−L)=9。"
+    },
+    {
+      "id": "5.1:M01:V02",
+      "parentId": "M01",
+      "slot": 2,
+      "params": {
+        "A": -1,
+        "B": 4,
+        "a": 3,
+        "b": 2,
+        "c": -2,
+        "L": -1,
+        "R": 1
+      },
+      "skill": "definite-integral-linearity-combination",
+      "type": "number",
+      "stem": "设 ∫_[-1,1] f(x)dx=-1，∫_[-1,1] g(x)dx=4。求 ∫_[-1,1] [(3)f(x)+(2)g(x)+(-2)] dx。",
+      "options": [],
+      "answer": "1",
+      "hints": [
+        "常数函数的定积分为 c(R−L)。",
+        "线性组合的积分等于各函数积分的线性组合。"
+      ],
+      "solution": [
+        "原式=aA+bB+c(R−L)。",
+        "代入得 1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "5",
+          "why": "漏掉常数项在区间上的积分 c(R−L)。"
+        },
+        {
+          "wrong": "-1",
+          "why": "忽略 f、g 前的组合系数 a、b。"
+        }
+      ],
+      "pet": "定积分线性性质别漏常数，区间长度要算进去。",
+      "check": "独立验算：按线性性质拆分三项，得到 aA+bB+c(R−L)=1。"
+    },
+    {
+      "id": "5.1:M01:V03",
+      "parentId": "M01",
+      "slot": 3,
+      "params": {
+        "A": "1/2",
+        "B": -2,
+        "a": 4,
+        "b": 3,
+        "c": 1,
+        "L": 1,
+        "R": 3
+      },
+      "skill": "definite-integral-linearity-combination",
+      "type": "number",
+      "stem": "设 ∫_[1,3] f(x)dx=1/2，∫_[1,3] g(x)dx=-2。求 ∫_[1,3] [(4)f(x)+(3)g(x)+(1)] dx。",
+      "options": [],
+      "answer": "-2",
+      "hints": [
+        "常数函数的定积分为 c(R−L)。",
+        "线性组合的积分等于各函数积分的线性组合。"
+      ],
+      "solution": [
+        "原式=aA+bB+c(R−L)。",
+        "代入得 -2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-4",
+          "why": "漏掉常数项在区间上的积分 c(R−L)。"
+        },
+        {
+          "wrong": "1/2",
+          "why": "忽略 f、g 前的组合系数 a、b。"
+        }
+      ],
+      "pet": "定积分线性性质别漏常数，区间长度要算进去。",
+      "check": "独立验算：按线性性质拆分三项，得到 aA+bB+c(R−L)=-2。"
+    },
+    {
+      "id": "5.1:M01:V04",
+      "parentId": "M01",
+      "slot": 4,
+      "params": {
+        "A": 3,
+        "B": "1/2",
+        "a": -1,
+        "b": 2,
+        "c": 5,
+        "L": -2,
+        "R": 0
+      },
+      "skill": "definite-integral-linearity-combination",
+      "type": "number",
+      "stem": "设 ∫_[-2,0] f(x)dx=3，∫_[-2,0] g(x)dx=1/2。求 ∫_[-2,0] [(-1)f(x)+(2)g(x)+(5)] dx。",
+      "options": [],
+      "answer": "8",
+      "hints": [
+        "常数函数的定积分为 c(R−L)。",
+        "线性组合的积分等于各函数积分的线性组合。"
+      ],
+      "solution": [
+        "原式=aA+bB+c(R−L)。",
+        "代入得 8。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-2",
+          "why": "漏掉常数项在区间上的积分 c(R−L)。"
+        },
+        {
+          "wrong": "27/2",
+          "why": "忽略 f、g 前的组合系数 a、b。"
+        }
+      ],
+      "pet": "定积分线性性质别漏常数，区间长度要算进去。",
+      "check": "独立验算：按线性性质拆分三项，得到 aA+bB+c(R−L)=8。"
+    },
+    {
+      "id": "5.1:M01:V05",
+      "parentId": "M01",
+      "slot": 5,
+      "params": {
+        "A": -2,
+        "B": -3,
+        "a": "1/2",
+        "b": -4,
+        "c": -1,
+        "L": 0,
+        "R": 4
+      },
+      "skill": "definite-integral-linearity-combination",
+      "type": "number",
+      "stem": "设 ∫_[0,4] f(x)dx=-2，∫_[0,4] g(x)dx=-3。求 ∫_[0,4] [(1/2)f(x)+(-4)g(x)+(-1)] dx。",
+      "options": [],
+      "answer": "7",
+      "hints": [
+        "常数函数的定积分为 c(R−L)。",
+        "线性组合的积分等于各函数积分的线性组合。"
+      ],
+      "solution": [
+        "原式=aA+bB+c(R−L)。",
+        "代入得 7。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "11",
+          "why": "漏掉常数项在区间上的积分 c(R−L)。"
+        },
+        {
+          "wrong": "-9",
+          "why": "忽略 f、g 前的组合系数 a、b。"
+        }
+      ],
+      "pet": "定积分线性性质别漏常数，区间长度要算进去。",
+      "check": "独立验算：按线性性质拆分三项，得到 aA+bB+c(R−L)=7。"
+    },
+    {
+      "id": "5.1:M01:V06",
+      "parentId": "M01",
+      "slot": 6,
+      "params": {
+        "A": 5,
+        "B": -1,
+        "a": "3/2",
+        "b": 2,
+        "c": 3,
+        "L": -1,
+        "R": 2
+      },
+      "skill": "definite-integral-linearity-combination",
+      "type": "number",
+      "stem": "设 ∫_[-1,2] f(x)dx=5，∫_[-1,2] g(x)dx=-1。求 ∫_[-1,2] [(3/2)f(x)+(2)g(x)+(3)] dx。",
+      "options": [],
+      "answer": "29/2",
+      "hints": [
+        "常数函数的定积分为 c(R−L)。",
+        "线性组合的积分等于各函数积分的线性组合。"
+      ],
+      "solution": [
+        "原式=aA+bB+c(R−L)。",
+        "代入得 29/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "11/2",
+          "why": "漏掉常数项在区间上的积分 c(R−L)。"
+        },
+        {
+          "wrong": "13",
+          "why": "忽略 f、g 前的组合系数 a、b。"
+        }
+      ],
+      "pet": "定积分线性性质别漏常数，区间长度要算进去。",
+      "check": "独立验算：按线性性质拆分三项，得到 aA+bB+c(R−L)=29/2。"
+    },
+    {
+      "id": "5.1:M02:V01",
+      "parentId": "M02",
+      "slot": 1,
+      "params": {
+        "A": 3,
+        "B": 1
+      },
+      "skill": "definite-integral-additivity-orientation",
+      "type": "number",
+      "stem": "设 ∫_a^b f(x)dx=3，∫_c^b f(x)dx=1。求 ∫_a^c f(x)dx。",
+      "options": [],
+      "answer": "2",
+      "hints": [
+        "交换积分上下限会改变符号。",
+        "∫_a^c f=∫_a^b f+∫_b^c f=A−B。"
+      ],
+      "solution": [
+        "∫_b^c f=−∫_c^b f=−B。",
+        "所以 ∫_a^c f=A−B=2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "4",
+          "why": "忽略积分方向，把 −B 写成 +B。"
+        },
+        {
+          "wrong": "-2",
+          "why": "把所求积分的起点与终点写反。"
+        }
+      ],
+      "pet": "区间可加性成立，但每条线段的方向也要一致。",
+      "check": "独立验算：∫_a^c f+∫_c^b f=∫_a^b f，故所求为 A−B。"
+    },
+    {
+      "id": "5.1:M02:V02",
+      "parentId": "M02",
+      "slot": 2,
+      "params": {
+        "A": -2,
+        "B": 4
+      },
+      "skill": "definite-integral-additivity-orientation",
+      "type": "number",
+      "stem": "设 ∫_a^b f(x)dx=-2，∫_c^b f(x)dx=4。求 ∫_a^c f(x)dx。",
+      "options": [],
+      "answer": "-6",
+      "hints": [
+        "交换积分上下限会改变符号。",
+        "∫_a^c f=∫_a^b f+∫_b^c f=A−B。"
+      ],
+      "solution": [
+        "∫_b^c f=−∫_c^b f=−B。",
+        "所以 ∫_a^c f=A−B=-6。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "2",
+          "why": "忽略积分方向，把 −B 写成 +B。"
+        },
+        {
+          "wrong": "6",
+          "why": "把所求积分的起点与终点写反。"
+        }
+      ],
+      "pet": "区间可加性成立，但每条线段的方向也要一致。",
+      "check": "独立验算：∫_a^c f+∫_c^b f=∫_a^b f，故所求为 A−B。"
+    },
+    {
+      "id": "5.1:M02:V03",
+      "parentId": "M02",
+      "slot": 3,
+      "params": {
+        "A": "1/2",
+        "B": -3
+      },
+      "skill": "definite-integral-additivity-orientation",
+      "type": "number",
+      "stem": "设 ∫_a^b f(x)dx=1/2，∫_c^b f(x)dx=-3。求 ∫_a^c f(x)dx。",
+      "options": [],
+      "answer": "7/2",
+      "hints": [
+        "交换积分上下限会改变符号。",
+        "∫_a^c f=∫_a^b f+∫_b^c f=A−B。"
+      ],
+      "solution": [
+        "∫_b^c f=−∫_c^b f=−B。",
+        "所以 ∫_a^c f=A−B=7/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-5/2",
+          "why": "忽略积分方向，把 −B 写成 +B。"
+        },
+        {
+          "wrong": "-7/2",
+          "why": "把所求积分的起点与终点写反。"
+        }
+      ],
+      "pet": "区间可加性成立，但每条线段的方向也要一致。",
+      "check": "独立验算：∫_a^c f+∫_c^b f=∫_a^b f，故所求为 A−B。"
+    },
+    {
+      "id": "5.1:M02:V04",
+      "parentId": "M02",
+      "slot": 4,
+      "params": {
+        "A": 5,
+        "B": "1/2"
+      },
+      "skill": "definite-integral-additivity-orientation",
+      "type": "number",
+      "stem": "设 ∫_a^b f(x)dx=5，∫_c^b f(x)dx=1/2。求 ∫_a^c f(x)dx。",
+      "options": [],
+      "answer": "9/2",
+      "hints": [
+        "交换积分上下限会改变符号。",
+        "∫_a^c f=∫_a^b f+∫_b^c f=A−B。"
+      ],
+      "solution": [
+        "∫_b^c f=−∫_c^b f=−B。",
+        "所以 ∫_a^c f=A−B=9/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "11/2",
+          "why": "忽略积分方向，把 −B 写成 +B。"
+        },
+        {
+          "wrong": "-9/2",
+          "why": "把所求积分的起点与终点写反。"
+        }
+      ],
+      "pet": "区间可加性成立，但每条线段的方向也要一致。",
+      "check": "独立验算：∫_a^c f+∫_c^b f=∫_a^b f，故所求为 A−B。"
+    },
+    {
+      "id": "5.1:M02:V05",
+      "parentId": "M02",
+      "slot": 5,
+      "params": {
+        "A": -4,
+        "B": -2
+      },
+      "skill": "definite-integral-additivity-orientation",
+      "type": "number",
+      "stem": "设 ∫_a^b f(x)dx=-4，∫_c^b f(x)dx=-2。求 ∫_a^c f(x)dx。",
+      "options": [],
+      "answer": "-2",
+      "hints": [
+        "交换积分上下限会改变符号。",
+        "∫_a^c f=∫_a^b f+∫_b^c f=A−B。"
+      ],
+      "solution": [
+        "∫_b^c f=−∫_c^b f=−B。",
+        "所以 ∫_a^c f=A−B=-2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-6",
+          "why": "忽略积分方向，把 −B 写成 +B。"
+        },
+        {
+          "wrong": "2",
+          "why": "把所求积分的起点与终点写反。"
+        }
+      ],
+      "pet": "区间可加性成立，但每条线段的方向也要一致。",
+      "check": "独立验算：∫_a^c f+∫_c^b f=∫_a^b f，故所求为 A−B。"
+    },
+    {
+      "id": "5.1:M02:V06",
+      "parentId": "M02",
+      "slot": 6,
+      "params": {
+        "A": "3/2",
+        "B": 5
+      },
+      "skill": "definite-integral-additivity-orientation",
+      "type": "number",
+      "stem": "设 ∫_a^b f(x)dx=3/2，∫_c^b f(x)dx=5。求 ∫_a^c f(x)dx。",
+      "options": [],
+      "answer": "-7/2",
+      "hints": [
+        "交换积分上下限会改变符号。",
+        "∫_a^c f=∫_a^b f+∫_b^c f=A−B。"
+      ],
+      "solution": [
+        "∫_b^c f=−∫_c^b f=−B。",
+        "所以 ∫_a^c f=A−B=-7/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "13/2",
+          "why": "忽略积分方向，把 −B 写成 +B。"
+        },
+        {
+          "wrong": "7/2",
+          "why": "把所求积分的起点与终点写反。"
+        }
+      ],
+      "pet": "区间可加性成立，但每条线段的方向也要一致。",
+      "check": "独立验算：∫_a^c f+∫_c^b f=∫_a^b f，故所求为 A−B。"
+    },
+    {
+      "id": "5.1:M03:V01",
+      "parentId": "M03",
+      "slot": 1,
+      "params": {
+        "a": 2,
+        "b": 1,
+        "c": 3,
+        "h": 1
+      },
+      "skill": "definite-integral-symmetry-odd-even",
+      "type": "number",
+      "stem": "设 f 为奇函数。求 ∫_[−(1),1] [(2)f(x)+(1)x²+(3)] dx。",
+      "options": [],
+      "answer": "20/3",
+      "hints": [
+        "奇函数在对称区间上的积分为 0。",
+        "x² 与常数均为偶函数，积分等于正半轴积分的两倍。"
+      ],
+      "solution": [
+        "奇函数项积分为 0。",
+        "剩余积分为 2∫_0^h(bx²+c)dx=2b h³/3+2c h=20/3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "6",
+          "why": "漏掉偶函数 x² 在对称区间上的贡献。"
+        },
+        {
+          "wrong": "11/3",
+          "why": "常数项只积分了一个半区间，漏乘 2。"
+        }
+      ],
+      "pet": "对称区间先拆奇偶，再决定哪些项会抵消。",
+      "check": "独立验算：奇项抵消，偶项加倍，得到 2b h³/3+2c h=20/3。"
+    },
+    {
+      "id": "5.1:M03:V02",
+      "parentId": "M03",
+      "slot": 2,
+      "params": {
+        "a": -1,
+        "b": 2,
+        "c": -4,
+        "h": 2
+      },
+      "skill": "definite-integral-symmetry-odd-even",
+      "type": "number",
+      "stem": "设 f 为奇函数。求 ∫_[−(2),2] [(-1)f(x)+(2)x²+(-4)] dx。",
+      "options": [],
+      "answer": "-16/3",
+      "hints": [
+        "奇函数在对称区间上的积分为 0。",
+        "x² 与常数均为偶函数，积分等于正半轴积分的两倍。"
+      ],
+      "solution": [
+        "奇函数项积分为 0。",
+        "剩余积分为 2∫_0^h(bx²+c)dx=2b h³/3+2c h=-16/3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-16",
+          "why": "漏掉偶函数 x² 在对称区间上的贡献。"
+        },
+        {
+          "wrong": "8/3",
+          "why": "常数项只积分了一个半区间，漏乘 2。"
+        }
+      ],
+      "pet": "对称区间先拆奇偶，再决定哪些项会抵消。",
+      "check": "独立验算：奇项抵消，偶项加倍，得到 2b h³/3+2c h=-16/3。"
+    },
+    {
+      "id": "5.1:M03:V03",
+      "parentId": "M03",
+      "slot": 3,
+      "params": {
+        "a": 3,
+        "b": -1,
+        "c": 5,
+        "h": 3
+      },
+      "skill": "definite-integral-symmetry-odd-even",
+      "type": "number",
+      "stem": "设 f 为奇函数。求 ∫_[−(3),3] [(3)f(x)+(-1)x²+(5)] dx。",
+      "options": [],
+      "answer": "12",
+      "hints": [
+        "奇函数在对称区间上的积分为 0。",
+        "x² 与常数均为偶函数，积分等于正半轴积分的两倍。"
+      ],
+      "solution": [
+        "奇函数项积分为 0。",
+        "剩余积分为 2∫_0^h(bx²+c)dx=2b h³/3+2c h=12。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "30",
+          "why": "漏掉偶函数 x² 在对称区间上的贡献。"
+        },
+        {
+          "wrong": "-3",
+          "why": "常数项只积分了一个半区间，漏乘 2。"
+        }
+      ],
+      "pet": "对称区间先拆奇偶，再决定哪些项会抵消。",
+      "check": "独立验算：奇项抵消，偶项加倍，得到 2b h³/3+2c h=12。"
+    },
+    {
+      "id": "5.1:M03:V04",
+      "parentId": "M03",
+      "slot": 4,
+      "params": {
+        "a": "1/2",
+        "b": 4,
+        "c": -2,
+        "h": "1/2"
+      },
+      "skill": "definite-integral-symmetry-odd-even",
+      "type": "number",
+      "stem": "设 f 为奇函数。求 ∫_[−(1/2),1/2] [(1/2)f(x)+(4)x²+(-2)] dx。",
+      "options": [],
+      "answer": "-5/3",
+      "hints": [
+        "奇函数在对称区间上的积分为 0。",
+        "x² 与常数均为偶函数，积分等于正半轴积分的两倍。"
+      ],
+      "solution": [
+        "奇函数项积分为 0。",
+        "剩余积分为 2∫_0^h(bx²+c)dx=2b h³/3+2c h=-5/3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-2",
+          "why": "漏掉偶函数 x² 在对称区间上的贡献。"
+        },
+        {
+          "wrong": "-2/3",
+          "why": "常数项只积分了一个半区间，漏乘 2。"
+        }
+      ],
+      "pet": "对称区间先拆奇偶，再决定哪些项会抵消。",
+      "check": "独立验算：奇项抵消，偶项加倍，得到 2b h³/3+2c h=-5/3。"
+    },
+    {
+      "id": "5.1:M03:V05",
+      "parentId": "M03",
+      "slot": 5,
+      "params": {
+        "a": -2,
+        "b": "1/2",
+        "c": 3,
+        "h": 4
+      },
+      "skill": "definite-integral-symmetry-odd-even",
+      "type": "number",
+      "stem": "设 f 为奇函数。求 ∫_[−(4),4] [(-2)f(x)+(1/2)x²+(3)] dx。",
+      "options": [],
+      "answer": "136/3",
+      "hints": [
+        "奇函数在对称区间上的积分为 0。",
+        "x² 与常数均为偶函数，积分等于正半轴积分的两倍。"
+      ],
+      "solution": [
+        "奇函数项积分为 0。",
+        "剩余积分为 2∫_0^h(bx²+c)dx=2b h³/3+2c h=136/3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "24",
+          "why": "漏掉偶函数 x² 在对称区间上的贡献。"
+        },
+        {
+          "wrong": "100/3",
+          "why": "常数项只积分了一个半区间，漏乘 2。"
+        }
+      ],
+      "pet": "对称区间先拆奇偶，再决定哪些项会抵消。",
+      "check": "独立验算：奇项抵消，偶项加倍，得到 2b h³/3+2c h=136/3。"
+    },
+    {
+      "id": "5.1:M03:V06",
+      "parentId": "M03",
+      "slot": 6,
+      "params": {
+        "a": 4,
+        "b": -3,
+        "c": 1,
+        "h": "3/2"
+      },
+      "skill": "definite-integral-symmetry-odd-even",
+      "type": "number",
+      "stem": "设 f 为奇函数。求 ∫_[−(3/2),3/2] [(4)f(x)+(-3)x²+(1)] dx。",
+      "options": [],
+      "answer": "-15/4",
+      "hints": [
+        "奇函数在对称区间上的积分为 0。",
+        "x² 与常数均为偶函数，积分等于正半轴积分的两倍。"
+      ],
+      "solution": [
+        "奇函数项积分为 0。",
+        "剩余积分为 2∫_0^h(bx²+c)dx=2b h³/3+2c h=-15/4。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "3",
+          "why": "漏掉偶函数 x² 在对称区间上的贡献。"
+        },
+        {
+          "wrong": "-21/4",
+          "why": "常数项只积分了一个半区间，漏乘 2。"
+        }
+      ],
+      "pet": "对称区间先拆奇偶，再决定哪些项会抵消。",
+      "check": "独立验算：奇项抵消，偶项加倍，得到 2b h³/3+2c h=-15/4。"
+    },
+    {
+      "id": "5.1:M04:V01",
+      "parentId": "M04",
+      "slot": 1,
+      "params": {
+        "a": 1,
+        "b": 2,
+        "c": 3,
+        "L": 0,
+        "R": 2
+      },
+      "skill": "definite-integral-quadratic-average",
+      "type": "number",
+      "stem": "设 f(x)=(1)x²+(2)x+(3)。求 f 在 [0,2] 上的平均值。",
+      "options": [],
+      "answer": "19/3",
+      "hints": [
+        "平均值为 1/(R−L)·∫_[L,R]f(x)dx。",
+        "分别积分二次项、一次项与常数项。"
+      ],
+      "solution": [
+        "∫f=a(R³−L³)/3+b(R²−L²)/2+c(R−L)。",
+        "除以 R−L 并因式分解，得平均值 19/3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "11",
+          "why": "忘记平均值要除以区间长度 R−L。"
+        },
+        {
+          "wrong": "7",
+          "why": "二次项平均公式误用端点平方和的一半。"
+        }
+      ],
+      "pet": "平均值不是端点平均，先积分再除以区间长度。",
+      "check": "独立验算：平均值=a(L²+LR+R²)/3+b(L+R)/2+c=19/3。"
+    },
+    {
+      "id": "5.1:M04:V02",
+      "parentId": "M04",
+      "slot": 2,
+      "params": {
+        "a": -1,
+        "b": 3,
+        "c": -2,
+        "L": -2,
+        "R": 1
+      },
+      "skill": "definite-integral-quadratic-average",
+      "type": "number",
+      "stem": "设 f(x)=(-1)x²+(3)x+(-2)。求 f 在 [-2,1] 上的平均值。",
+      "options": [],
+      "answer": "-9/2",
+      "hints": [
+        "平均值为 1/(R−L)·∫_[L,R]f(x)dx。",
+        "分别积分二次项、一次项与常数项。"
+      ],
+      "solution": [
+        "∫f=a(R³−L³)/3+b(R²−L²)/2+c(R−L)。",
+        "除以 R−L 并因式分解，得平均值 -9/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-8",
+          "why": "忘记平均值要除以区间长度 R−L。"
+        },
+        {
+          "wrong": "-6",
+          "why": "二次项平均公式误用端点平方和的一半。"
+        }
+      ],
+      "pet": "平均值不是端点平均，先积分再除以区间长度。",
+      "check": "独立验算：平均值=a(L²+LR+R²)/3+b(L+R)/2+c=-9/2。"
+    },
+    {
+      "id": "5.1:M04:V03",
+      "parentId": "M04",
+      "slot": 3,
+      "params": {
+        "a": 2,
+        "b": -1,
+        "c": 4,
+        "L": 1,
+        "R": 3
+      },
+      "skill": "definite-integral-quadratic-average",
+      "type": "number",
+      "stem": "设 f(x)=(2)x²+(-1)x+(4)。求 f 在 [1,3] 上的平均值。",
+      "options": [],
+      "answer": "32/3",
+      "hints": [
+        "平均值为 1/(R−L)·∫_[L,R]f(x)dx。",
+        "分别积分二次项、一次项与常数项。"
+      ],
+      "solution": [
+        "∫f=a(R³−L³)/3+b(R²−L²)/2+c(R−L)。",
+        "除以 R−L 并因式分解，得平均值 32/3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "26",
+          "why": "忘记平均值要除以区间长度 R−L。"
+        },
+        {
+          "wrong": "12",
+          "why": "二次项平均公式误用端点平方和的一半。"
+        }
+      ],
+      "pet": "平均值不是端点平均，先积分再除以区间长度。",
+      "check": "独立验算：平均值=a(L²+LR+R²)/3+b(L+R)/2+c=32/3。"
+    },
+    {
+      "id": "5.1:M04:V04",
+      "parentId": "M04",
+      "slot": 4,
+      "params": {
+        "a": "1/2",
+        "b": 2,
+        "c": -1,
+        "L": -2,
+        "R": 0
+      },
+      "skill": "definite-integral-quadratic-average",
+      "type": "number",
+      "stem": "设 f(x)=(1/2)x²+(2)x+(-1)。求 f 在 [-2,0] 上的平均值。",
+      "options": [],
+      "answer": "-7/3",
+      "hints": [
+        "平均值为 1/(R−L)·∫_[L,R]f(x)dx。",
+        "分别积分二次项、一次项与常数项。"
+      ],
+      "solution": [
+        "∫f=a(R³−L³)/3+b(R²−L²)/2+c(R−L)。",
+        "除以 R−L 并因式分解，得平均值 -7/3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-3",
+          "why": "忘记平均值要除以区间长度 R−L。"
+        },
+        {
+          "wrong": "-2",
+          "why": "二次项平均公式误用端点平方和的一半。"
+        }
+      ],
+      "pet": "平均值不是端点平均，先积分再除以区间长度。",
+      "check": "独立验算：平均值=a(L²+LR+R²)/3+b(L+R)/2+c=-7/3。"
+    },
+    {
+      "id": "5.1:M04:V05",
+      "parentId": "M04",
+      "slot": 5,
+      "params": {
+        "a": -2,
+        "b": "1/2",
+        "c": 3,
+        "L": -1,
+        "R": 2
+      },
+      "skill": "definite-integral-quadratic-average",
+      "type": "number",
+      "stem": "设 f(x)=(-2)x²+(1/2)x+(3)。求 f 在 [-1,2] 上的平均值。",
+      "options": [],
+      "answer": "5/4",
+      "hints": [
+        "平均值为 1/(R−L)·∫_[L,R]f(x)dx。",
+        "分别积分二次项、一次项与常数项。"
+      ],
+      "solution": [
+        "∫f=a(R³−L³)/3+b(R²−L²)/2+c(R−L)。",
+        "除以 R−L 并因式分解，得平均值 5/4。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-5/2",
+          "why": "忘记平均值要除以区间长度 R−L。"
+        },
+        {
+          "wrong": "-7/4",
+          "why": "二次项平均公式误用端点平方和的一半。"
+        }
+      ],
+      "pet": "平均值不是端点平均，先积分再除以区间长度。",
+      "check": "独立验算：平均值=a(L²+LR+R²)/3+b(L+R)/2+c=5/4。"
+    },
+    {
+      "id": "5.1:M04:V06",
+      "parentId": "M04",
+      "slot": 6,
+      "params": {
+        "a": "3/2",
+        "b": -2,
+        "c": "1/2",
+        "L": 0,
+        "R": 1
+      },
+      "skill": "definite-integral-quadratic-average",
+      "type": "number",
+      "stem": "设 f(x)=(3/2)x²+(-2)x+(1/2)。求 f 在 [0,1] 上的平均值。",
+      "options": [],
+      "answer": "0",
+      "hints": [
+        "平均值为 1/(R−L)·∫_[L,R]f(x)dx。",
+        "分别积分二次项、一次项与常数项。"
+      ],
+      "solution": [
+        "∫f=a(R³−L³)/3+b(R²−L²)/2+c(R−L)。",
+        "除以 R−L 并因式分解，得平均值 0。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1",
+          "why": "忘记平均值要除以区间长度 R−L。"
+        },
+        {
+          "wrong": "1/4",
+          "why": "二次项平均公式误用端点平方和的一半。"
+        }
+      ],
+      "pet": "平均值不是端点平均，先积分再除以区间长度。",
+      "check": "独立验算：平均值=a(L²+LR+R²)/3+b(L+R)/2+c=0。"
+    },
+    {
+      "id": "5.1:M05:V01",
+      "parentId": "M05",
+      "slot": 1,
+      "params": {
+        "a": 1,
+        "b": -1,
+        "L": 0,
+        "R": 2
+      },
+      "skill": "definite-integral-absolute-linear-area",
+      "type": "number",
+      "stem": "利用定积分的几何意义，计算 ∫_[0,2] |(1)x+(-1)| dx。",
+      "options": [],
+      "answer": "1",
+      "hints": [
+        "先求零点 x0=−b/a，并确认它位于积分区间内。",
+        "绝对值积分等于左右两个三角形面积之和。"
+      ],
+      "solution": [
+        "零点 x0=1∈(0,2)。",
+        "两侧终值分别为 -1、1，面积为 (left²+right²)/(2a)=1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "0",
+          "why": "把两侧面积之差当成面积之和，符号错误。"
+        },
+        {
+          "wrong": "2",
+          "why": "漏掉三角形面积公式分母中的 2。"
+        }
+      ],
+      "pet": "绝对值积分先找零点，再把图形分成几块算面积。",
+      "check": "独立验算：零点两侧各构成三角形，总面积为 (left²+right²)/(2a)=1。"
+    },
+    {
+      "id": "5.1:M05:V02",
+      "parentId": "M05",
+      "slot": 2,
+      "params": {
+        "a": 2,
+        "b": -2,
+        "L": 0,
+        "R": 3
+      },
+      "skill": "definite-integral-absolute-linear-area",
+      "type": "number",
+      "stem": "利用定积分的几何意义，计算 ∫_[0,3] |(2)x+(-2)| dx。",
+      "options": [],
+      "answer": "5",
+      "hints": [
+        "先求零点 x0=−b/a，并确认它位于积分区间内。",
+        "绝对值积分等于左右两个三角形面积之和。"
+      ],
+      "solution": [
+        "零点 x0=1∈(0,3)。",
+        "两侧终值分别为 -2、4，面积为 (left²+right²)/(2a)=5。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "3",
+          "why": "把两侧面积之差当成面积之和，符号错误。"
+        },
+        {
+          "wrong": "10",
+          "why": "漏掉三角形面积公式分母中的 2。"
+        }
+      ],
+      "pet": "绝对值积分先找零点，再把图形分成几块算面积。",
+      "check": "独立验算：零点两侧各构成三角形，总面积为 (left²+right²)/(2a)=5。"
+    },
+    {
+      "id": "5.1:M05:V03",
+      "parentId": "M05",
+      "slot": 3,
+      "params": {
+        "a": 1,
+        "b": -2,
+        "L": 1,
+        "R": 3
+      },
+      "skill": "definite-integral-absolute-linear-area",
+      "type": "number",
+      "stem": "利用定积分的几何意义，计算 ∫_[1,3] |(1)x+(-2)| dx。",
+      "options": [],
+      "answer": "1",
+      "hints": [
+        "先求零点 x0=−b/a，并确认它位于积分区间内。",
+        "绝对值积分等于左右两个三角形面积之和。"
+      ],
+      "solution": [
+        "零点 x0=2∈(1,3)。",
+        "两侧终值分别为 -1、1，面积为 (left²+right²)/(2a)=1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "0",
+          "why": "把两侧面积之差当成面积之和，符号错误。"
+        },
+        {
+          "wrong": "2",
+          "why": "漏掉三角形面积公式分母中的 2。"
+        }
+      ],
+      "pet": "绝对值积分先找零点，再把图形分成几块算面积。",
+      "check": "独立验算：零点两侧各构成三角形，总面积为 (left²+right²)/(2a)=1。"
+    },
+    {
+      "id": "5.1:M05:V04",
+      "parentId": "M05",
+      "slot": 4,
+      "params": {
+        "a": "1/2",
+        "b": "-1/2",
+        "L": -1,
+        "R": 2
+      },
+      "skill": "definite-integral-absolute-linear-area",
+      "type": "number",
+      "stem": "利用定积分的几何意义，计算 ∫_[-1,2] |(1/2)x+(-1/2)| dx。",
+      "options": [],
+      "answer": "5/4",
+      "hints": [
+        "先求零点 x0=−b/a，并确认它位于积分区间内。",
+        "绝对值积分等于左右两个三角形面积之和。"
+      ],
+      "solution": [
+        "零点 x0=1∈(-1,2)。",
+        "两侧终值分别为 -1、1/2，面积为 (left²+right²)/(2a)=5/4。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-3/4",
+          "why": "把两侧面积之差当成面积之和，符号错误。"
+        },
+        {
+          "wrong": "5/2",
+          "why": "漏掉三角形面积公式分母中的 2。"
+        }
+      ],
+      "pet": "绝对值积分先找零点，再把图形分成几块算面积。",
+      "check": "独立验算：零点两侧各构成三角形，总面积为 (left²+right²)/(2a)=5/4。"
+    },
+    {
+      "id": "5.1:M05:V05",
+      "parentId": "M05",
+      "slot": 5,
+      "params": {
+        "a": 3,
+        "b": -6,
+        "L": 0,
+        "R": 4
+      },
+      "skill": "definite-integral-absolute-linear-area",
+      "type": "number",
+      "stem": "利用定积分的几何意义，计算 ∫_[0,4] |(3)x+(-6)| dx。",
+      "options": [],
+      "answer": "12",
+      "hints": [
+        "先求零点 x0=−b/a，并确认它位于积分区间内。",
+        "绝对值积分等于左右两个三角形面积之和。"
+      ],
+      "solution": [
+        "零点 x0=2∈(0,4)。",
+        "两侧终值分别为 -6、6，面积为 (left²+right²)/(2a)=12。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "0",
+          "why": "把两侧面积之差当成面积之和，符号错误。"
+        },
+        {
+          "wrong": "24",
+          "why": "漏掉三角形面积公式分母中的 2。"
+        }
+      ],
+      "pet": "绝对值积分先找零点，再把图形分成几块算面积。",
+      "check": "独立验算：零点两侧各构成三角形，总面积为 (left²+right²)/(2a)=12。"
+    },
+    {
+      "id": "5.1:M05:V06",
+      "parentId": "M05",
+      "slot": 6,
+      "params": {
+        "a": 2,
+        "b": -1,
+        "L": 0,
+        "R": 2
+      },
+      "skill": "definite-integral-absolute-linear-area",
+      "type": "number",
+      "stem": "利用定积分的几何意义，计算 ∫_[0,2] |(2)x+(-1)| dx。",
+      "options": [],
+      "answer": "5/2",
+      "hints": [
+        "先求零点 x0=−b/a，并确认它位于积分区间内。",
+        "绝对值积分等于左右两个三角形面积之和。"
+      ],
+      "solution": [
+        "零点 x0=1/2∈(0,2)。",
+        "两侧终值分别为 -1、3，面积为 (left²+right²)/(2a)=5/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "2",
+          "why": "把两侧面积之差当成面积之和，符号错误。"
+        },
+        {
+          "wrong": "5",
+          "why": "漏掉三角形面积公式分母中的 2。"
+        }
+      ],
+      "pet": "绝对值积分先找零点，再把图形分成几块算面积。",
+      "check": "独立验算：零点两侧各构成三角形，总面积为 (left²+right²)/(2a)=5/2。"
+    },
+    {
+      "id": "5.1:M06:V01",
+      "parentId": "M06",
+      "slot": 1,
+      "params": {
+        "a": 1,
+        "b": 2,
+        "c": 3
+      },
+      "skill": "definite-integral-midpoint-riemann-limit",
+      "type": "number",
+      "stem": "设 f(x)=(1)x²+(2)x+(3)。求极限 lim_(n→∞) (1/n)Σ_(i=1)^n f((i−1/2)/n)。",
+      "options": [],
+      "answer": "13/3",
+      "hints": [
+        "这是区间 [0,1] 上以 (i−1/2)/n 为中点的黎曼和。",
+        "n→∞ 时趋于 ∫_0^1 f(x)dx。"
+      ],
+      "solution": [
+        "中点黎曼和极限为 ∫_0^1 f(x)dx。",
+        "∫_0^1 f=a/3+b/2+c=13/3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "9/2",
+          "why": "二次项积分系数误写成 1/2。"
+        },
+        {
+          "wrong": "6",
+          "why": "把黎曼和极限误当成 f(1)。"
+        }
+      ],
+      "pet": "黎曼和极限先认出积分区间与被积函数。",
+      "check": "独立验算：中点划分的极限等于 [0,1] 上的定积分，其值为 a/3+b/2+c=13/3。"
+    },
+    {
+      "id": "5.1:M06:V02",
+      "parentId": "M06",
+      "slot": 2,
+      "params": {
+        "a": -1,
+        "b": 3,
+        "c": -2
+      },
+      "skill": "definite-integral-midpoint-riemann-limit",
+      "type": "number",
+      "stem": "设 f(x)=(-1)x²+(3)x+(-2)。求极限 lim_(n→∞) (1/n)Σ_(i=1)^n f((i−1/2)/n)。",
+      "options": [],
+      "answer": "-5/6",
+      "hints": [
+        "这是区间 [0,1] 上以 (i−1/2)/n 为中点的黎曼和。",
+        "n→∞ 时趋于 ∫_0^1 f(x)dx。"
+      ],
+      "solution": [
+        "中点黎曼和极限为 ∫_0^1 f(x)dx。",
+        "∫_0^1 f=a/3+b/2+c=-5/6。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-1",
+          "why": "二次项积分系数误写成 1/2。"
+        },
+        {
+          "wrong": "0",
+          "why": "把黎曼和极限误当成 f(1)。"
+        }
+      ],
+      "pet": "黎曼和极限先认出积分区间与被积函数。",
+      "check": "独立验算：中点划分的极限等于 [0,1] 上的定积分，其值为 a/3+b/2+c=-5/6。"
+    },
+    {
+      "id": "5.1:M06:V03",
+      "parentId": "M06",
+      "slot": 3,
+      "params": {
+        "a": 2,
+        "b": -1,
+        "c": 4
+      },
+      "skill": "definite-integral-midpoint-riemann-limit",
+      "type": "number",
+      "stem": "设 f(x)=(2)x²+(-1)x+(4)。求极限 lim_(n→∞) (1/n)Σ_(i=1)^n f((i−1/2)/n)。",
+      "options": [],
+      "answer": "25/6",
+      "hints": [
+        "这是区间 [0,1] 上以 (i−1/2)/n 为中点的黎曼和。",
+        "n→∞ 时趋于 ∫_0^1 f(x)dx。"
+      ],
+      "solution": [
+        "中点黎曼和极限为 ∫_0^1 f(x)dx。",
+        "∫_0^1 f=a/3+b/2+c=25/6。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "9/2",
+          "why": "二次项积分系数误写成 1/2。"
+        },
+        {
+          "wrong": "5",
+          "why": "把黎曼和极限误当成 f(1)。"
+        }
+      ],
+      "pet": "黎曼和极限先认出积分区间与被积函数。",
+      "check": "独立验算：中点划分的极限等于 [0,1] 上的定积分，其值为 a/3+b/2+c=25/6。"
+    },
+    {
+      "id": "5.1:M06:V04",
+      "parentId": "M06",
+      "slot": 4,
+      "params": {
+        "a": "1/2",
+        "b": 2,
+        "c": -1
+      },
+      "skill": "definite-integral-midpoint-riemann-limit",
+      "type": "number",
+      "stem": "设 f(x)=(1/2)x²+(2)x+(-1)。求极限 lim_(n→∞) (1/n)Σ_(i=1)^n f((i−1/2)/n)。",
+      "options": [],
+      "answer": "1/6",
+      "hints": [
+        "这是区间 [0,1] 上以 (i−1/2)/n 为中点的黎曼和。",
+        "n→∞ 时趋于 ∫_0^1 f(x)dx。"
+      ],
+      "solution": [
+        "中点黎曼和极限为 ∫_0^1 f(x)dx。",
+        "∫_0^1 f=a/3+b/2+c=1/6。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/4",
+          "why": "二次项积分系数误写成 1/2。"
+        },
+        {
+          "wrong": "3/2",
+          "why": "把黎曼和极限误当成 f(1)。"
+        }
+      ],
+      "pet": "黎曼和极限先认出积分区间与被积函数。",
+      "check": "独立验算：中点划分的极限等于 [0,1] 上的定积分，其值为 a/3+b/2+c=1/6。"
+    },
+    {
+      "id": "5.1:M06:V05",
+      "parentId": "M06",
+      "slot": 5,
+      "params": {
+        "a": -2,
+        "b": "1/2",
+        "c": 3
+      },
+      "skill": "definite-integral-midpoint-riemann-limit",
+      "type": "number",
+      "stem": "设 f(x)=(-2)x²+(1/2)x+(3)。求极限 lim_(n→∞) (1/n)Σ_(i=1)^n f((i−1/2)/n)。",
+      "options": [],
+      "answer": "31/12",
+      "hints": [
+        "这是区间 [0,1] 上以 (i−1/2)/n 为中点的黎曼和。",
+        "n→∞ 时趋于 ∫_0^1 f(x)dx。"
+      ],
+      "solution": [
+        "中点黎曼和极限为 ∫_0^1 f(x)dx。",
+        "∫_0^1 f=a/3+b/2+c=31/12。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "9/4",
+          "why": "二次项积分系数误写成 1/2。"
+        },
+        {
+          "wrong": "3/2",
+          "why": "把黎曼和极限误当成 f(1)。"
+        }
+      ],
+      "pet": "黎曼和极限先认出积分区间与被积函数。",
+      "check": "独立验算：中点划分的极限等于 [0,1] 上的定积分，其值为 a/3+b/2+c=31/12。"
+    },
+    {
+      "id": "5.1:M06:V06",
+      "parentId": "M06",
+      "slot": 6,
+      "params": {
+        "a": "3/2",
+        "b": -2,
+        "c": "1/2"
+      },
+      "skill": "definite-integral-midpoint-riemann-limit",
+      "type": "number",
+      "stem": "设 f(x)=(3/2)x²+(-2)x+(1/2)。求极限 lim_(n→∞) (1/n)Σ_(i=1)^n f((i−1/2)/n)。",
+      "options": [],
+      "answer": "0",
+      "hints": [
+        "这是区间 [0,1] 上以 (i−1/2)/n 为中点的黎曼和。",
+        "n→∞ 时趋于 ∫_0^1 f(x)dx。"
+      ],
+      "solution": [
+        "中点黎曼和极限为 ∫_0^1 f(x)dx。",
+        "∫_0^1 f=a/3+b/2+c=0。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/4",
+          "why": "二次项积分系数误写成 1/2。"
+        },
+        {
+          "wrong": "1",
+          "why": "把黎曼和极限误当成 f(1)。"
+        }
+      ],
+      "pet": "黎曼和极限先认出积分区间与被积函数。",
+      "check": "独立验算：中点划分的极限等于 [0,1] 上的定积分，其值为 a/3+b/2+c=0。"
+    }
+  ]
+}

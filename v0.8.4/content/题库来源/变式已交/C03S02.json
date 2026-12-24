@@ -1,0 +1,1321 @@
+{
+  "sectionId": "3.2",
+  "methods": [
+    {
+      "id": "M01",
+      "skill": "lhopital-exponential-higher-order",
+      "source": "由指数泰勒展开与洛必达法则交叉构造。",
+      "boundary": "m 为大于 1 的整数，a 为实数。"
+    },
+    {
+      "id": "M02",
+      "skill": "lhopital-logarithm-quadratic",
+      "source": "由对数泰勒展开与洛必达法则交叉构造。",
+      "boundary": "1+a x+b x² 在 x=0 邻域为正。"
+    },
+    {
+      "id": "M03",
+      "skill": "lhopital-infinity-rational-leading",
+      "source": "由同次有理函数主项比构造无穷比无穷型。",
+      "boundary": "分子分母最高次相同，分母 leading coefficient 非零。"
+    },
+    {
+      "id": "M04",
+      "skill": "lhopital-trigonometric-logarithm",
+      "source": "由余弦二阶展开与对数等价无穷小交叉构造。",
+      "boundary": "b≠0，角度使用弧度。"
+    },
+    {
+      "id": "M05",
+      "skill": "lhopital-infinity-minus-radicals",
+      "source": "由根式有理化处理无穷减无穷型。",
+      "boundary": "k 为正完全平方数，两个根式在 x→+∞ 时有定义。"
+    },
+    {
+      "id": "M06",
+      "skill": "lhopital-power-logarithm",
+      "source": "由取对数转化 1^∞ 型并独立构造。",
+      "boundary": "a≠0，x→+∞ 时 1+a/x>0。"
+    }
+  ],
+  "variants": [
+    {
+      "id": "3.2:M01:V01",
+      "parentId": "M01",
+      "slot": 1,
+      "params": {
+        "m": 2,
+        "a": 2
+      },
+      "skill": "lhopital-exponential-higher-order",
+      "type": "number",
+      "stem": "用洛必达法则求 x→0 时 (e^(2x)−1−(2)x)/x^2 的极限。",
+      "options": [],
+      "answer": "2",
+      "hints": [
+        "这是 0/0 型，连续求导前要重新判断类型。",
+        "求到非零分母后停止，也可与泰勒展开交叉验算。"
+      ],
+      "solution": [
+        "反复使用洛必达法则，直到分母不再趋于 0。",
+        "极限为 a^2/2!=(2)^2/2,1=2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "3",
+          "why": "少求一次导数，阶乘分母仍然使用上一阶。"
+        },
+        {
+          "wrong": "4",
+          "why": "把泰勒系数与导数阶乘混淆。"
+        }
+      ],
+      "pet": "每用一次洛必达，都先问自己：现在还是不是未定式？",
+      "check": "独立验算：e^(ax) 展开到 x^2 项，系数为 a^2/2!，故极限为 2。"
+    },
+    {
+      "id": "3.2:M01:V02",
+      "parentId": "M01",
+      "slot": 2,
+      "params": {
+        "m": 3,
+        "a": -1
+      },
+      "skill": "lhopital-exponential-higher-order",
+      "type": "number",
+      "stem": "用洛必达法则求 x→0 时 (e^(-1x)−1−(-1)x)/x^3 的极限。",
+      "options": [],
+      "answer": "-1/6",
+      "hints": [
+        "这是 0/0 型，连续求导前要重新判断类型。",
+        "求到非零分母后停止，也可与泰勒展开交叉验算。"
+      ],
+      "solution": [
+        "反复使用洛必达法则，直到分母不再趋于 0。",
+        "极限为 a^3/3!=(-1)^3/6,1=-1/6。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/2",
+          "why": "少求一次导数，阶乘分母仍然使用上一阶。"
+        },
+        {
+          "wrong": "-3",
+          "why": "把泰勒系数与导数阶乘混淆。"
+        }
+      ],
+      "pet": "每用一次洛必达，都先问自己：现在还是不是未定式？",
+      "check": "独立验算：e^(ax) 展开到 x^3 项，系数为 a^3/3!，故极限为 -1/6。"
+    },
+    {
+      "id": "3.2:M01:V03",
+      "parentId": "M01",
+      "slot": 3,
+      "params": {
+        "m": 4,
+        "a": "1/2"
+      },
+      "skill": "lhopital-exponential-higher-order",
+      "type": "number",
+      "stem": "用洛必达法则求 x→0 时 (e^(1/2x)−1−(1/2)x)/x^4 的极限。",
+      "options": [],
+      "answer": "1/384",
+      "hints": [
+        "这是 0/0 型，连续求导前要重新判断类型。",
+        "求到非零分母后停止，也可与泰勒展开交叉验算。"
+      ],
+      "solution": [
+        "反复使用洛必达法则，直到分母不再趋于 0。",
+        "极限为 a^4/4!=(1/2)^4/24,1=1/384。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/48",
+          "why": "少求一次导数，阶乘分母仍然使用上一阶。"
+        },
+        {
+          "wrong": "2",
+          "why": "把泰勒系数与导数阶乘混淆。"
+        }
+      ],
+      "pet": "每用一次洛必达，都先问自己：现在还是不是未定式？",
+      "check": "独立验算：e^(ax) 展开到 x^4 项，系数为 a^4/4!，故极限为 1/384。"
+    },
+    {
+      "id": "3.2:M01:V04",
+      "parentId": "M01",
+      "slot": 4,
+      "params": {
+        "m": 5,
+        "a": 3
+      },
+      "skill": "lhopital-exponential-higher-order",
+      "type": "number",
+      "stem": "用洛必达法则求 x→0 时 (e^(3x)−1−(3)x)/x^5 的极限。",
+      "options": [],
+      "answer": "81/40",
+      "hints": [
+        "这是 0/0 型，连续求导前要重新判断类型。",
+        "求到非零分母后停止，也可与泰勒展开交叉验算。"
+      ],
+      "solution": [
+        "反复使用洛必达法则，直到分母不再趋于 0。",
+        "极限为 a^5/5!=(3)^5/120,1=81/40。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "27/8",
+          "why": "少求一次导数，阶乘分母仍然使用上一阶。"
+        },
+        {
+          "wrong": "15",
+          "why": "把泰勒系数与导数阶乘混淆。"
+        }
+      ],
+      "pet": "每用一次洛必达，都先问自己：现在还是不是未定式？",
+      "check": "独立验算：e^(ax) 展开到 x^5 项，系数为 a^5/5!，故极限为 81/40。"
+    },
+    {
+      "id": "3.2:M01:V05",
+      "parentId": "M01",
+      "slot": 5,
+      "params": {
+        "m": 3,
+        "a": -2
+      },
+      "skill": "lhopital-exponential-higher-order",
+      "type": "number",
+      "stem": "用洛必达法则求 x→0 时 (e^(-2x)−1−(-2)x)/x^3 的极限。",
+      "options": [],
+      "answer": "-4/3",
+      "hints": [
+        "这是 0/0 型，连续求导前要重新判断类型。",
+        "求到非零分母后停止，也可与泰勒展开交叉验算。"
+      ],
+      "solution": [
+        "反复使用洛必达法则，直到分母不再趋于 0。",
+        "极限为 a^3/3!=(-2)^3/6,1=-4/3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "2",
+          "why": "少求一次导数，阶乘分母仍然使用上一阶。"
+        },
+        {
+          "wrong": "-6",
+          "why": "把泰勒系数与导数阶乘混淆。"
+        }
+      ],
+      "pet": "每用一次洛必达，都先问自己：现在还是不是未定式？",
+      "check": "独立验算：e^(ax) 展开到 x^3 项，系数为 a^3/3!，故极限为 -4/3。"
+    },
+    {
+      "id": "3.2:M01:V06",
+      "parentId": "M01",
+      "slot": 6,
+      "params": {
+        "m": 4,
+        "a": -1
+      },
+      "skill": "lhopital-exponential-higher-order",
+      "type": "number",
+      "stem": "用洛必达法则求 x→0 时 (e^(-1x)−1−(-1)x)/x^4 的极限。",
+      "options": [],
+      "answer": "1/24",
+      "hints": [
+        "这是 0/0 型，连续求导前要重新判断类型。",
+        "求到非零分母后停止，也可与泰勒展开交叉验算。"
+      ],
+      "solution": [
+        "反复使用洛必达法则，直到分母不再趋于 0。",
+        "极限为 a^4/4!=(-1)^4/24,1=1/24。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-1/6",
+          "why": "少求一次导数，阶乘分母仍然使用上一阶。"
+        },
+        {
+          "wrong": "-4",
+          "why": "把泰勒系数与导数阶乘混淆。"
+        }
+      ],
+      "pet": "每用一次洛必达，都先问自己：现在还是不是未定式？",
+      "check": "独立验算：e^(ax) 展开到 x^4 项，系数为 a^4/4!，故极限为 1/24。"
+    },
+    {
+      "id": "3.2:M02:V01",
+      "parentId": "M02",
+      "slot": 1,
+      "params": {
+        "a": 2,
+        "b": 3
+      },
+      "skill": "lhopital-logarithm-quadratic",
+      "type": "number",
+      "stem": "求 x→0 时 ln(1+(2)x+(3)x²)/x² 的极限。",
+      "options": [],
+      "answer": "1",
+      "hints": [
+        "先判断为 0/0 型，可使用洛必达法则。",
+        "分母求导后仍会趋于 0，需继续求导，或用对数泰勒展开。"
+      ],
+      "solution": [
+        "洛必达法则给出 [a+2b x]/[2x(1+a x+b x²)]。",
+        "继续求导并代入 x=0，极限为 b−a²/2=1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "3",
+          "why": "只保留对数真值的二次项，漏掉一次项平方的负贡献。"
+        },
+        {
+          "wrong": "2",
+          "why": "把对数极限误当成一次项系数的一半。"
+        }
+      ],
+      "pet": "未定式解开一层还不够，类型变了就要重新判断。",
+      "check": "独立验算：ln(1+u)=u−u²/2+o(x²)，x² 系数为 b−a²/2=1。"
+    },
+    {
+      "id": "3.2:M02:V02",
+      "parentId": "M02",
+      "slot": 2,
+      "params": {
+        "a": -1,
+        "b": 2
+      },
+      "skill": "lhopital-logarithm-quadratic",
+      "type": "number",
+      "stem": "求 x→0 时 ln(1+(-1)x+(2)x²)/x² 的极限。",
+      "options": [],
+      "answer": "3/2",
+      "hints": [
+        "先判断为 0/0 型，可使用洛必达法则。",
+        "分母求导后仍会趋于 0，需继续求导，或用对数泰勒展开。"
+      ],
+      "solution": [
+        "洛必达法则给出 [a+2b x]/[2x(1+a x+b x²)]。",
+        "继续求导并代入 x=0，极限为 b−a²/2=3/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "2",
+          "why": "只保留对数真值的二次项，漏掉一次项平方的负贡献。"
+        },
+        {
+          "wrong": "-1/2",
+          "why": "把对数极限误当成一次项系数的一半。"
+        }
+      ],
+      "pet": "未定式解开一层还不够，类型变了就要重新判断。",
+      "check": "独立验算：ln(1+u)=u−u²/2+o(x²)，x² 系数为 b−a²/2=3/2。"
+    },
+    {
+      "id": "3.2:M02:V03",
+      "parentId": "M02",
+      "slot": 3,
+      "params": {
+        "a": 3,
+        "b": -1
+      },
+      "skill": "lhopital-logarithm-quadratic",
+      "type": "number",
+      "stem": "求 x→0 时 ln(1+(3)x+(-1)x²)/x² 的极限。",
+      "options": [],
+      "answer": "-11/2",
+      "hints": [
+        "先判断为 0/0 型，可使用洛必达法则。",
+        "分母求导后仍会趋于 0，需继续求导，或用对数泰勒展开。"
+      ],
+      "solution": [
+        "洛必达法则给出 [a+2b x]/[2x(1+a x+b x²)]。",
+        "继续求导并代入 x=0，极限为 b−a²/2=-11/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-1",
+          "why": "只保留对数真值的二次项，漏掉一次项平方的负贡献。"
+        },
+        {
+          "wrong": "3/2",
+          "why": "把对数极限误当成一次项系数的一半。"
+        }
+      ],
+      "pet": "未定式解开一层还不够，类型变了就要重新判断。",
+      "check": "独立验算：ln(1+u)=u−u²/2+o(x²)，x² 系数为 b−a²/2=-11/2。"
+    },
+    {
+      "id": "3.2:M02:V04",
+      "parentId": "M02",
+      "slot": 4,
+      "params": {
+        "a": -2,
+        "b": 4
+      },
+      "skill": "lhopital-logarithm-quadratic",
+      "type": "number",
+      "stem": "求 x→0 时 ln(1+(-2)x+(4)x²)/x² 的极限。",
+      "options": [],
+      "answer": "2",
+      "hints": [
+        "先判断为 0/0 型，可使用洛必达法则。",
+        "分母求导后仍会趋于 0，需继续求导，或用对数泰勒展开。"
+      ],
+      "solution": [
+        "洛必达法则给出 [a+2b x]/[2x(1+a x+b x²)]。",
+        "继续求导并代入 x=0，极限为 b−a²/2=2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "4",
+          "why": "只保留对数真值的二次项，漏掉一次项平方的负贡献。"
+        },
+        {
+          "wrong": "-1",
+          "why": "把对数极限误当成一次项系数的一半。"
+        }
+      ],
+      "pet": "未定式解开一层还不够，类型变了就要重新判断。",
+      "check": "独立验算：ln(1+u)=u−u²/2+o(x²)，x² 系数为 b−a²/2=2。"
+    },
+    {
+      "id": "3.2:M02:V05",
+      "parentId": "M02",
+      "slot": 5,
+      "params": {
+        "a": "1/2",
+        "b": 5
+      },
+      "skill": "lhopital-logarithm-quadratic",
+      "type": "number",
+      "stem": "求 x→0 时 ln(1+(1/2)x+(5)x²)/x² 的极限。",
+      "options": [],
+      "answer": "39/8",
+      "hints": [
+        "先判断为 0/0 型，可使用洛必达法则。",
+        "分母求导后仍会趋于 0，需继续求导，或用对数泰勒展开。"
+      ],
+      "solution": [
+        "洛必达法则给出 [a+2b x]/[2x(1+a x+b x²)]。",
+        "继续求导并代入 x=0，极限为 b−a²/2=39/8。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "5",
+          "why": "只保留对数真值的二次项，漏掉一次项平方的负贡献。"
+        },
+        {
+          "wrong": "1/4",
+          "why": "把对数极限误当成一次项系数的一半。"
+        }
+      ],
+      "pet": "未定式解开一层还不够，类型变了就要重新判断。",
+      "check": "独立验算：ln(1+u)=u−u²/2+o(x²)，x² 系数为 b−a²/2=39/8。"
+    },
+    {
+      "id": "3.2:M02:V06",
+      "parentId": "M02",
+      "slot": 6,
+      "params": {
+        "a": -3,
+        "b": 2
+      },
+      "skill": "lhopital-logarithm-quadratic",
+      "type": "number",
+      "stem": "求 x→0 时 ln(1+(-3)x+(2)x²)/x² 的极限。",
+      "options": [],
+      "answer": "-5/2",
+      "hints": [
+        "先判断为 0/0 型，可使用洛必达法则。",
+        "分母求导后仍会趋于 0，需继续求导，或用对数泰勒展开。"
+      ],
+      "solution": [
+        "洛必达法则给出 [a+2b x]/[2x(1+a x+b x²)]。",
+        "继续求导并代入 x=0，极限为 b−a²/2=-5/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "2",
+          "why": "只保留对数真值的二次项，漏掉一次项平方的负贡献。"
+        },
+        {
+          "wrong": "-3/2",
+          "why": "把对数极限误当成一次项系数的一半。"
+        }
+      ],
+      "pet": "未定式解开一层还不够，类型变了就要重新判断。",
+      "check": "独立验算：ln(1+u)=u−u²/2+o(x²)，x² 系数为 b−a²/2=-5/2。"
+    },
+    {
+      "id": "3.2:M03:V01",
+      "parentId": "M03",
+      "slot": 1,
+      "params": {
+        "a": 2,
+        "b": -3,
+        "c": 1,
+        "d": 4,
+        "e": 3,
+        "f": 2,
+        "g": -1,
+        "h": 5
+      },
+      "skill": "lhopital-infinity-rational-leading",
+      "type": "number",
+      "stem": "求 x→∞ 时 [((2)x³+(-3)x²+(1)x+(4))]/[((3)x³+(2)x²+(-1)x+(5))] 的极限。",
+      "options": [],
+      "answer": "2/3",
+      "hints": [
+        "这是 ∞/∞ 型，可比较分子分母的最高次项。",
+        "同次有理式同除最高次幂，低次项在无穷远处消失。"
+      ],
+      "solution": [
+        "分子分母同除 x³。",
+        "令 x→∞，低次项趋于 0，极限为 a/e=2/3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "4/5",
+          "why": "把常数项之比误当成最高次项之比。"
+        },
+        {
+          "wrong": "6",
+          "why": "同次有理式极限误用系数相乘。"
+        }
+      ],
+      "pet": "无穷远处先看谁长得最快，低次项慢慢退场。",
+      "check": "独立验算：同除 x³ 后只剩 a/e，故极限为 2/3。"
+    },
+    {
+      "id": "3.2:M03:V02",
+      "parentId": "M03",
+      "slot": 2,
+      "params": {
+        "a": -1,
+        "b": 2,
+        "c": -4,
+        "d": 1,
+        "e": -2,
+        "f": 3,
+        "g": 1,
+        "h": -1
+      },
+      "skill": "lhopital-infinity-rational-leading",
+      "type": "number",
+      "stem": "求 x→∞ 时 [((-1)x³+(2)x²+(-4)x+(1))]/[((-2)x³+(3)x²+(1)x+(-1))] 的极限。",
+      "options": [],
+      "answer": "1/2",
+      "hints": [
+        "这是 ∞/∞ 型，可比较分子分母的最高次项。",
+        "同次有理式同除最高次幂，低次项在无穷远处消失。"
+      ],
+      "solution": [
+        "分子分母同除 x³。",
+        "令 x→∞，低次项趋于 0，极限为 a/e=1/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-1",
+          "why": "把常数项之比误当成最高次项之比。"
+        },
+        {
+          "wrong": "2",
+          "why": "同次有理式极限误用系数相乘。"
+        }
+      ],
+      "pet": "无穷远处先看谁长得最快，低次项慢慢退场。",
+      "check": "独立验算：同除 x³ 后只剩 a/e，故极限为 1/2。"
+    },
+    {
+      "id": "3.2:M03:V03",
+      "parentId": "M03",
+      "slot": 3,
+      "params": {
+        "a": 3,
+        "b": 1,
+        "c": 5,
+        "d": -2,
+        "e": 1,
+        "f": -2,
+        "g": 4,
+        "h": 3
+      },
+      "skill": "lhopital-infinity-rational-leading",
+      "type": "number",
+      "stem": "求 x→∞ 时 [((3)x³+(1)x²+(5)x+(-2))]/[((1)x³+(-2)x²+(4)x+(3))] 的极限。",
+      "options": [],
+      "answer": "3",
+      "hints": [
+        "这是 ∞/∞ 型，可比较分子分母的最高次项。",
+        "同次有理式同除最高次幂，低次项在无穷远处消失。"
+      ],
+      "solution": [
+        "分子分母同除 x³。",
+        "令 x→∞，低次项趋于 0，极限为 a/e=3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-2/3",
+          "why": "把常数项之比误当成最高次项之比。"
+        },
+        {
+          "wrong": "4",
+          "why": "同次有理式极限误用系数相乘。"
+        }
+      ],
+      "pet": "无穷远处先看谁长得最快，低次项慢慢退场。",
+      "check": "独立验算：同除 x³ 后只剩 a/e，故极限为 3。"
+    },
+    {
+      "id": "3.2:M03:V04",
+      "parentId": "M03",
+      "slot": 4,
+      "params": {
+        "a": 1,
+        "b": -2,
+        "c": 2,
+        "d": 3,
+        "e": 4,
+        "f": 1,
+        "g": -3,
+        "h": 2
+      },
+      "skill": "lhopital-infinity-rational-leading",
+      "type": "number",
+      "stem": "求 x→∞ 时 [((1)x³+(-2)x²+(2)x+(3))]/[((4)x³+(1)x²+(-3)x+(2))] 的极限。",
+      "options": [],
+      "answer": "1/4",
+      "hints": [
+        "这是 ∞/∞ 型，可比较分子分母的最高次项。",
+        "同次有理式同除最高次幂，低次项在无穷远处消失。"
+      ],
+      "solution": [
+        "分子分母同除 x³。",
+        "令 x→∞，低次项趋于 0，极限为 a/e=1/4。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "3/2",
+          "why": "把常数项之比误当成最高次项之比。"
+        },
+        {
+          "wrong": "4",
+          "why": "同次有理式极限误用系数相乘。"
+        }
+      ],
+      "pet": "无穷远处先看谁长得最快，低次项慢慢退场。",
+      "check": "独立验算：同除 x³ 后只剩 a/e，故极限为 1/4。"
+    },
+    {
+      "id": "3.2:M03:V05",
+      "parentId": "M03",
+      "slot": 5,
+      "params": {
+        "a": "1/2",
+        "b": 4,
+        "c": -3,
+        "d": 1,
+        "e": -1,
+        "f": 2,
+        "g": 3,
+        "h": -4
+      },
+      "skill": "lhopital-infinity-rational-leading",
+      "type": "number",
+      "stem": "求 x→∞ 时 [((1/2)x³+(4)x²+(-3)x+(1))]/[((-1)x³+(2)x²+(3)x+(-4))] 的极限。",
+      "options": [],
+      "answer": "-1/2",
+      "hints": [
+        "这是 ∞/∞ 型，可比较分子分母的最高次项。",
+        "同次有理式同除最高次幂，低次项在无穷远处消失。"
+      ],
+      "solution": [
+        "分子分母同除 x³。",
+        "令 x→∞，低次项趋于 0，极限为 a/e=-1/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-1/4",
+          "why": "把常数项之比误当成最高次项之比。"
+        },
+        {
+          "wrong": "1/2",
+          "why": "同次有理式极限误用系数相乘。"
+        }
+      ],
+      "pet": "无穷远处先看谁长得最快，低次项慢慢退场。",
+      "check": "独立验算：同除 x³ 后只剩 a/e，故极限为 -1/2。"
+    },
+    {
+      "id": "3.2:M03:V06",
+      "parentId": "M03",
+      "slot": 6,
+      "params": {
+        "a": -3,
+        "b": 2,
+        "c": -1,
+        "d": 5,
+        "e": 2,
+        "f": -1,
+        "g": 1,
+        "h": 4
+      },
+      "skill": "lhopital-infinity-rational-leading",
+      "type": "number",
+      "stem": "求 x→∞ 时 [((-3)x³+(2)x²+(-1)x+(5))]/[((2)x³+(-1)x²+(1)x+(4))] 的极限。",
+      "options": [],
+      "answer": "-3/2",
+      "hints": [
+        "这是 ∞/∞ 型，可比较分子分母的最高次项。",
+        "同次有理式同除最高次幂，低次项在无穷远处消失。"
+      ],
+      "solution": [
+        "分子分母同除 x³。",
+        "令 x→∞，低次项趋于 0，极限为 a/e=-3/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "5/4",
+          "why": "把常数项之比误当成最高次项之比。"
+        },
+        {
+          "wrong": "-6",
+          "why": "同次有理式极限误用系数相乘。"
+        }
+      ],
+      "pet": "无穷远处先看谁长得最快，低次项慢慢退场。",
+      "check": "独立验算：同除 x³ 后只剩 a/e，故极限为 -3/2。"
+    },
+    {
+      "id": "3.2:M04:V01",
+      "parentId": "M04",
+      "slot": 1,
+      "params": {
+        "a": 2,
+        "b": 3
+      },
+      "skill": "lhopital-trigonometric-logarithm",
+      "type": "number",
+      "stem": "求 x→0 时 (1−cos((2)x))/(x·ln(1+(3)x)) 的极限。",
+      "options": [],
+      "answer": "2/3",
+      "hints": [
+        "分子、分母都趋于 0，可分别识别等价无穷小。",
+        "余弦给出二阶无穷小，对数与 x 的乘积也是二阶无穷小。"
+      ],
+      "solution": [
+        "1−cos(ax)~(a²/2)x²。",
+        "x ln(1+bx)~b x²，因此极限为 a²/(2b)=2/3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "5/3",
+          "why": "把余弦的一阶近似误当成 1−cos(ax)~ax。"
+        },
+        {
+          "wrong": "4/3",
+          "why": "余弦近似漏掉系数 1/2。"
+        }
+      ],
+      "pet": "等价无穷小先比阶数，阶数相同才能直接比系数。",
+      "check": "独立验算：分子主项为 a²x²/2，分母主项为 b x²，系数比为 2/3。"
+    },
+    {
+      "id": "3.2:M04:V02",
+      "parentId": "M04",
+      "slot": 2,
+      "params": {
+        "a": -1,
+        "b": 2
+      },
+      "skill": "lhopital-trigonometric-logarithm",
+      "type": "number",
+      "stem": "求 x→0 时 (1−cos((-1)x))/(x·ln(1+(2)x)) 的极限。",
+      "options": [],
+      "answer": "1/4",
+      "hints": [
+        "分子、分母都趋于 0，可分别识别等价无穷小。",
+        "余弦给出二阶无穷小，对数与 x 的乘积也是二阶无穷小。"
+      ],
+      "solution": [
+        "1−cos(ax)~(a²/2)x²。",
+        "x ln(1+bx)~b x²，因此极限为 a²/(2b)=1/4。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-1/2",
+          "why": "把余弦的一阶近似误当成 1−cos(ax)~ax。"
+        },
+        {
+          "wrong": "1/2",
+          "why": "余弦近似漏掉系数 1/2。"
+        }
+      ],
+      "pet": "等价无穷小先比阶数，阶数相同才能直接比系数。",
+      "check": "独立验算：分子主项为 a²x²/2，分母主项为 b x²，系数比为 1/4。"
+    },
+    {
+      "id": "3.2:M04:V03",
+      "parentId": "M04",
+      "slot": 3,
+      "params": {
+        "a": 3,
+        "b": -1
+      },
+      "skill": "lhopital-trigonometric-logarithm",
+      "type": "number",
+      "stem": "求 x→0 时 (1−cos((3)x))/(x·ln(1+(-1)x)) 的极限。",
+      "options": [],
+      "answer": "-9/2",
+      "hints": [
+        "分子、分母都趋于 0，可分别识别等价无穷小。",
+        "余弦给出二阶无穷小，对数与 x 的乘积也是二阶无穷小。"
+      ],
+      "solution": [
+        "1−cos(ax)~(a²/2)x²。",
+        "x ln(1+bx)~b x²，因此极限为 a²/(2b)=-9/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-3",
+          "why": "把余弦的一阶近似误当成 1−cos(ax)~ax。"
+        },
+        {
+          "wrong": "-9",
+          "why": "余弦近似漏掉系数 1/2。"
+        }
+      ],
+      "pet": "等价无穷小先比阶数，阶数相同才能直接比系数。",
+      "check": "独立验算：分子主项为 a²x²/2，分母主项为 b x²，系数比为 -9/2。"
+    },
+    {
+      "id": "3.2:M04:V04",
+      "parentId": "M04",
+      "slot": 4,
+      "params": {
+        "a": -2,
+        "b": 4
+      },
+      "skill": "lhopital-trigonometric-logarithm",
+      "type": "number",
+      "stem": "求 x→0 时 (1−cos((-2)x))/(x·ln(1+(4)x)) 的极限。",
+      "options": [],
+      "answer": "1/2",
+      "hints": [
+        "分子、分母都趋于 0，可分别识别等价无穷小。",
+        "余弦给出二阶无穷小，对数与 x 的乘积也是二阶无穷小。"
+      ],
+      "solution": [
+        "1−cos(ax)~(a²/2)x²。",
+        "x ln(1+bx)~b x²，因此极限为 a²/(2b)=1/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-1/2",
+          "why": "把余弦的一阶近似误当成 1−cos(ax)~ax。"
+        },
+        {
+          "wrong": "1",
+          "why": "余弦近似漏掉系数 1/2。"
+        }
+      ],
+      "pet": "等价无穷小先比阶数，阶数相同才能直接比系数。",
+      "check": "独立验算：分子主项为 a²x²/2，分母主项为 b x²，系数比为 1/2。"
+    },
+    {
+      "id": "3.2:M04:V05",
+      "parentId": "M04",
+      "slot": 5,
+      "params": {
+        "a": "1/2",
+        "b": 5
+      },
+      "skill": "lhopital-trigonometric-logarithm",
+      "type": "number",
+      "stem": "求 x→0 时 (1−cos((1/2)x))/(x·ln(1+(5)x)) 的极限。",
+      "options": [],
+      "answer": "1/40",
+      "hints": [
+        "分子、分母都趋于 0，可分别识别等价无穷小。",
+        "余弦给出二阶无穷小，对数与 x 的乘积也是二阶无穷小。"
+      ],
+      "solution": [
+        "1−cos(ax)~(a²/2)x²。",
+        "x ln(1+bx)~b x²，因此极限为 a²/(2b)=1/40。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/10",
+          "why": "把余弦的一阶近似误当成 1−cos(ax)~ax。"
+        },
+        {
+          "wrong": "1/20",
+          "why": "余弦近似漏掉系数 1/2。"
+        }
+      ],
+      "pet": "等价无穷小先比阶数，阶数相同才能直接比系数。",
+      "check": "独立验算：分子主项为 a²x²/2，分母主项为 b x²，系数比为 1/40。"
+    },
+    {
+      "id": "3.2:M04:V06",
+      "parentId": "M04",
+      "slot": 6,
+      "params": {
+        "a": -3,
+        "b": 2
+      },
+      "skill": "lhopital-trigonometric-logarithm",
+      "type": "number",
+      "stem": "求 x→0 时 (1−cos((-3)x))/(x·ln(1+(2)x)) 的极限。",
+      "options": [],
+      "answer": "9/4",
+      "hints": [
+        "分子、分母都趋于 0，可分别识别等价无穷小。",
+        "余弦给出二阶无穷小，对数与 x 的乘积也是二阶无穷小。"
+      ],
+      "solution": [
+        "1−cos(ax)~(a²/2)x²。",
+        "x ln(1+bx)~b x²，因此极限为 a²/(2b)=9/4。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-3/2",
+          "why": "把余弦的一阶近似误当成 1−cos(ax)~ax。"
+        },
+        {
+          "wrong": "9/2",
+          "why": "余弦近似漏掉系数 1/2。"
+        }
+      ],
+      "pet": "等价无穷小先比阶数，阶数相同才能直接比系数。",
+      "check": "独立验算：分子主项为 a²x²/2，分母主项为 b x²，系数比为 9/4。"
+    },
+    {
+      "id": "3.2:M05:V01",
+      "parentId": "M05",
+      "slot": 1,
+      "params": {
+        "k": 1,
+        "b": 2,
+        "c": 1,
+        "d": -3,
+        "e": 4
+      },
+      "skill": "lhopital-infinity-minus-radicals",
+      "type": "number",
+      "stem": "求 x→+∞ 时 √((1)x²+(2)x+(1))−√((1)x²+(-3)x+(4)) 的极限。",
+      "options": [],
+      "answer": "5/2",
+      "hints": [
+        "这是 ∞−∞ 型，先乘共轭式有理化。",
+        "有理化后分子只剩一次式之差，分母约为 2√k x。"
+      ],
+      "solution": [
+        "原式=[(b−d)x+(c−e)]/[√(k x²+b x+c)+√(k x²+d x+e)]。",
+        "分子分母同除 x，得极限 (b−d)/(2√k)=5/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "5",
+          "why": "有理化后漏除分母中两个根式贡献的 2√k。"
+        },
+        {
+          "wrong": "-3",
+          "why": "把低次常数项误当成无穷远处的主导项。"
+        }
+      ],
+      "pet": "无穷减无穷别硬减，乘共轭式让主导项先消掉。",
+      "check": "独立验算：有理化后一次项系数为 b−d，分母主导为 2√k x，故极限为 5/2。"
+    },
+    {
+      "id": "3.2:M05:V02",
+      "parentId": "M05",
+      "slot": 2,
+      "params": {
+        "k": 4,
+        "b": -1,
+        "c": 2,
+        "d": 3,
+        "e": -1
+      },
+      "skill": "lhopital-infinity-minus-radicals",
+      "type": "number",
+      "stem": "求 x→+∞ 时 √((4)x²+(-1)x+(2))−√((4)x²+(3)x+(-1)) 的极限。",
+      "options": [],
+      "answer": "-1",
+      "hints": [
+        "这是 ∞−∞ 型，先乘共轭式有理化。",
+        "有理化后分子只剩一次式之差，分母约为 2√k x。"
+      ],
+      "solution": [
+        "原式=[(b−d)x+(c−e)]/[√(k x²+b x+c)+√(k x²+d x+e)]。",
+        "分子分母同除 x，得极限 (b−d)/(2√k)=-1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-4",
+          "why": "有理化后漏除分母中两个根式贡献的 2√k。"
+        },
+        {
+          "wrong": "3",
+          "why": "把低次常数项误当成无穷远处的主导项。"
+        }
+      ],
+      "pet": "无穷减无穷别硬减，乘共轭式让主导项先消掉。",
+      "check": "独立验算：有理化后一次项系数为 b−d，分母主导为 2√k x，故极限为 -1。"
+    },
+    {
+      "id": "3.2:M05:V03",
+      "parentId": "M05",
+      "slot": 3,
+      "params": {
+        "k": 9,
+        "b": 3,
+        "c": -2,
+        "d": 1,
+        "e": 5
+      },
+      "skill": "lhopital-infinity-minus-radicals",
+      "type": "number",
+      "stem": "求 x→+∞ 时 √((9)x²+(3)x+(-2))−√((9)x²+(1)x+(5)) 的极限。",
+      "options": [],
+      "answer": "1/3",
+      "hints": [
+        "这是 ∞−∞ 型，先乘共轭式有理化。",
+        "有理化后分子只剩一次式之差，分母约为 2√k x。"
+      ],
+      "solution": [
+        "原式=[(b−d)x+(c−e)]/[√(k x²+b x+c)+√(k x²+d x+e)]。",
+        "分子分母同除 x，得极限 (b−d)/(2√k)=1/3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "2",
+          "why": "有理化后漏除分母中两个根式贡献的 2√k。"
+        },
+        {
+          "wrong": "-7",
+          "why": "把低次常数项误当成无穷远处的主导项。"
+        }
+      ],
+      "pet": "无穷减无穷别硬减，乘共轭式让主导项先消掉。",
+      "check": "独立验算：有理化后一次项系数为 b−d，分母主导为 2√k x，故极限为 1/3。"
+    },
+    {
+      "id": "3.2:M05:V04",
+      "parentId": "M05",
+      "slot": 4,
+      "params": {
+        "k": 16,
+        "b": -2,
+        "c": 4,
+        "d": 2,
+        "e": 1
+      },
+      "skill": "lhopital-infinity-minus-radicals",
+      "type": "number",
+      "stem": "求 x→+∞ 时 √((16)x²+(-2)x+(4))−√((16)x²+(2)x+(1)) 的极限。",
+      "options": [],
+      "answer": "-1/2",
+      "hints": [
+        "这是 ∞−∞ 型，先乘共轭式有理化。",
+        "有理化后分子只剩一次式之差，分母约为 2√k x。"
+      ],
+      "solution": [
+        "原式=[(b−d)x+(c−e)]/[√(k x²+b x+c)+√(k x²+d x+e)]。",
+        "分子分母同除 x，得极限 (b−d)/(2√k)=-1/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-4",
+          "why": "有理化后漏除分母中两个根式贡献的 2√k。"
+        },
+        {
+          "wrong": "3",
+          "why": "把低次常数项误当成无穷远处的主导项。"
+        }
+      ],
+      "pet": "无穷减无穷别硬减，乘共轭式让主导项先消掉。",
+      "check": "独立验算：有理化后一次项系数为 b−d，分母主导为 2√k x，故极限为 -1/2。"
+    },
+    {
+      "id": "3.2:M05:V05",
+      "parentId": "M05",
+      "slot": 5,
+      "params": {
+        "k": 25,
+        "b": "1/2",
+        "c": 1,
+        "d": -3,
+        "e": 2
+      },
+      "skill": "lhopital-infinity-minus-radicals",
+      "type": "number",
+      "stem": "求 x→+∞ 时 √((25)x²+(1/2)x+(1))−√((25)x²+(-3)x+(2)) 的极限。",
+      "options": [],
+      "answer": "7/20",
+      "hints": [
+        "这是 ∞−∞ 型，先乘共轭式有理化。",
+        "有理化后分子只剩一次式之差，分母约为 2√k x。"
+      ],
+      "solution": [
+        "原式=[(b−d)x+(c−e)]/[√(k x²+b x+c)+√(k x²+d x+e)]。",
+        "分子分母同除 x，得极限 (b−d)/(2√k)=7/20。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "7/2",
+          "why": "有理化后漏除分母中两个根式贡献的 2√k。"
+        },
+        {
+          "wrong": "-1",
+          "why": "把低次常数项误当成无穷远处的主导项。"
+        }
+      ],
+      "pet": "无穷减无穷别硬减，乘共轭式让主导项先消掉。",
+      "check": "独立验算：有理化后一次项系数为 b−d，分母主导为 2√k x，故极限为 7/20。"
+    },
+    {
+      "id": "3.2:M05:V06",
+      "parentId": "M05",
+      "slot": 6,
+      "params": {
+        "k": 1,
+        "b": -4,
+        "c": 3,
+        "d": 1,
+        "e": -2
+      },
+      "skill": "lhopital-infinity-minus-radicals",
+      "type": "number",
+      "stem": "求 x→+∞ 时 √((1)x²+(-4)x+(3))−√((1)x²+(1)x+(-2)) 的极限。",
+      "options": [],
+      "answer": "-5/2",
+      "hints": [
+        "这是 ∞−∞ 型，先乘共轭式有理化。",
+        "有理化后分子只剩一次式之差，分母约为 2√k x。"
+      ],
+      "solution": [
+        "原式=[(b−d)x+(c−e)]/[√(k x²+b x+c)+√(k x²+d x+e)]。",
+        "分子分母同除 x，得极限 (b−d)/(2√k)=-5/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-5",
+          "why": "有理化后漏除分母中两个根式贡献的 2√k。"
+        },
+        {
+          "wrong": "5",
+          "why": "把低次常数项误当成无穷远处的主导项。"
+        }
+      ],
+      "pet": "无穷减无穷别硬减，乘共轭式让主导项先消掉。",
+      "check": "独立验算：有理化后一次项系数为 b−d，分母主导为 2√k x，故极限为 -5/2。"
+    },
+    {
+      "id": "3.2:M06:V01",
+      "parentId": "M06",
+      "slot": 1,
+      "params": {
+        "a": 2,
+        "b": 3
+      },
+      "skill": "lhopital-power-logarithm",
+      "type": "number",
+      "stem": "设 L=lim x→+∞ (1+(2)/x)^((3)x)，求 ln L。",
+      "options": [],
+      "answer": "6",
+      "hints": [
+        "对幂指函数取对数，化成 b x ln(1+a/x)。",
+        "令 t=1/x，使用 ln(1+a t)/t→a。"
+      ],
+      "solution": [
+        "ln L=lim b x ln(1+a/x)=b lim ln(1+a/x)/(1/x)。",
+        "由洛必达法则或重要极限，内层极限为 a，所以 ln L=ab=6。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "3",
+          "why": "取对数后漏乘指数中的 b。"
+        },
+        {
+          "wrong": "2/3",
+          "why": "把幂指极限的对数误写成 a/b。"
+        }
+      ],
+      "pet": "幂指函数先取对数，未定式就能回到熟悉的轨道。",
+      "check": "独立验算：令 t=1/x，ln L=b·lim ln(1+at)/t=ab=6。"
+    },
+    {
+      "id": "3.2:M06:V02",
+      "parentId": "M06",
+      "slot": 2,
+      "params": {
+        "a": -1,
+        "b": 2
+      },
+      "skill": "lhopital-power-logarithm",
+      "type": "number",
+      "stem": "设 L=lim x→+∞ (1+(-1)/x)^((2)x)，求 ln L。",
+      "options": [],
+      "answer": "-2",
+      "hints": [
+        "对幂指函数取对数，化成 b x ln(1+a/x)。",
+        "令 t=1/x，使用 ln(1+a t)/t→a。"
+      ],
+      "solution": [
+        "ln L=lim b x ln(1+a/x)=b lim ln(1+a/x)/(1/x)。",
+        "由洛必达法则或重要极限，内层极限为 a，所以 ln L=ab=-2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "2",
+          "why": "取对数后漏乘指数中的 b。"
+        },
+        {
+          "wrong": "-1/2",
+          "why": "把幂指极限的对数误写成 a/b。"
+        }
+      ],
+      "pet": "幂指函数先取对数，未定式就能回到熟悉的轨道。",
+      "check": "独立验算：令 t=1/x，ln L=b·lim ln(1+at)/t=ab=-2。"
+    },
+    {
+      "id": "3.2:M06:V03",
+      "parentId": "M06",
+      "slot": 3,
+      "params": {
+        "a": 3,
+        "b": -1
+      },
+      "skill": "lhopital-power-logarithm",
+      "type": "number",
+      "stem": "设 L=lim x→+∞ (1+(3)/x)^((-1)x)，求 ln L。",
+      "options": [],
+      "answer": "-3",
+      "hints": [
+        "对幂指函数取对数，化成 b x ln(1+a/x)。",
+        "令 t=1/x，使用 ln(1+a t)/t→a。"
+      ],
+      "solution": [
+        "ln L=lim b x ln(1+a/x)=b lim ln(1+a/x)/(1/x)。",
+        "由洛必达法则或重要极限，内层极限为 a，所以 ln L=ab=-3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-1",
+          "why": "取对数后漏乘指数中的 b。"
+        },
+        {
+          "wrong": "-2",
+          "why": "把幂指极限的对数误写成 a/b。"
+        }
+      ],
+      "pet": "幂指函数先取对数，未定式就能回到熟悉的轨道。",
+      "check": "独立验算：令 t=1/x，ln L=b·lim ln(1+at)/t=ab=-3。"
+    },
+    {
+      "id": "3.2:M06:V04",
+      "parentId": "M06",
+      "slot": 4,
+      "params": {
+        "a": -2,
+        "b": 4
+      },
+      "skill": "lhopital-power-logarithm",
+      "type": "number",
+      "stem": "设 L=lim x→+∞ (1+(-2)/x)^((4)x)，求 ln L。",
+      "options": [],
+      "answer": "-8",
+      "hints": [
+        "对幂指函数取对数，化成 b x ln(1+a/x)。",
+        "令 t=1/x，使用 ln(1+a t)/t→a。"
+      ],
+      "solution": [
+        "ln L=lim b x ln(1+a/x)=b lim ln(1+a/x)/(1/x)。",
+        "由洛必达法则或重要极限，内层极限为 a，所以 ln L=ab=-8。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "4",
+          "why": "取对数后漏乘指数中的 b。"
+        },
+        {
+          "wrong": "-1/2",
+          "why": "把幂指极限的对数误写成 a/b。"
+        }
+      ],
+      "pet": "幂指函数先取对数，未定式就能回到熟悉的轨道。",
+      "check": "独立验算：令 t=1/x，ln L=b·lim ln(1+at)/t=ab=-8。"
+    },
+    {
+      "id": "3.2:M06:V05",
+      "parentId": "M06",
+      "slot": 5,
+      "params": {
+        "a": "1/2",
+        "b": 5
+      },
+      "skill": "lhopital-power-logarithm",
+      "type": "number",
+      "stem": "设 L=lim x→+∞ (1+(1/2)/x)^((5)x)，求 ln L。",
+      "options": [],
+      "answer": "5/2",
+      "hints": [
+        "对幂指函数取对数，化成 b x ln(1+a/x)。",
+        "令 t=1/x，使用 ln(1+a t)/t→a。"
+      ],
+      "solution": [
+        "ln L=lim b x ln(1+a/x)=b lim ln(1+a/x)/(1/x)。",
+        "由洛必达法则或重要极限，内层极限为 a，所以 ln L=ab=5/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "5",
+          "why": "取对数后漏乘指数中的 b。"
+        },
+        {
+          "wrong": "1/10",
+          "why": "把幂指极限的对数误写成 a/b。"
+        }
+      ],
+      "pet": "幂指函数先取对数，未定式就能回到熟悉的轨道。",
+      "check": "独立验算：令 t=1/x，ln L=b·lim ln(1+at)/t=ab=5/2。"
+    },
+    {
+      "id": "3.2:M06:V06",
+      "parentId": "M06",
+      "slot": 6,
+      "params": {
+        "a": -3,
+        "b": 2
+      },
+      "skill": "lhopital-power-logarithm",
+      "type": "number",
+      "stem": "设 L=lim x→+∞ (1+(-3)/x)^((2)x)，求 ln L。",
+      "options": [],
+      "answer": "-6",
+      "hints": [
+        "对幂指函数取对数，化成 b x ln(1+a/x)。",
+        "令 t=1/x，使用 ln(1+a t)/t→a。"
+      ],
+      "solution": [
+        "ln L=lim b x ln(1+a/x)=b lim ln(1+a/x)/(1/x)。",
+        "由洛必达法则或重要极限，内层极限为 a，所以 ln L=ab=-6。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "2",
+          "why": "取对数后漏乘指数中的 b。"
+        },
+        {
+          "wrong": "-3/2",
+          "why": "把幂指极限的对数误写成 a/b。"
+        }
+      ],
+      "pet": "幂指函数先取对数，未定式就能回到熟悉的轨道。",
+      "check": "独立验算：令 t=1/x，ln L=b·lim ln(1+at)/t=ab=-6。"
+    }
+  ]
+}

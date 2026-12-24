@@ -1,0 +1,95 @@
+.cal{color:var(--mi-text);line-height:1.65;font:var(--mi-font);font-size:14px}
+.cal *{box-sizing:border-box}
+.cal button,.cal input,.cal textarea,.cal select{font:inherit;line-height:1.5;color:inherit;border-radius:var(--mi-radius-sm);max-width:100%}
+.cal button{border:1px solid transparent;background:transparent;padding:7px 10px;cursor:pointer;transition:background .15s}
+.cal button:disabled{opacity:.55;cursor:default}
+.cal button:hover:not(:disabled),.cal button.soft,.cal button.chosen{background:var(--mi-blue-light);color:var(--mi-blue-ink)}
+.cal button.chosen{font-weight:700}
+.cal button.primary{background:var(--mi-blue);color:var(--mi-on-fill);font-weight:700;padding:9px 18px}
+.cal button.primary:hover:not(:disabled),.cal button.soft:hover:not(:disabled){background:var(--mi-blue-deep);color:var(--mi-on-fill)}
+.cal input,.cal textarea,.cal select{padding:8px 9px;border:1px solid var(--mi-border);width:100%;background:var(--mi-bg-glass)}
+.cal select option{background:var(--mi-bg)}
+.cal textarea{resize:vertical;margin-bottom:12px}
+.cal p{margin:10px 0;line-height:1.86;overflow-wrap:anywhere}
+.cal h1,.cal h2,.cal h3{color:var(--mi-text);line-height:1.45;margin:0;font-weight:700}
+.cal h1{font-size:23px;margin:4px 0}.cal h2{font-size:18px}.cal h3{font-size:15px}
+.cal small{display:block;color:var(--mi-text-3);font-size:12px;line-height:1.65}
+.cal .flex{display:flex;align-items:center;gap:9px}.cal .between{justify-content:space-between}.cal .wrap{flex-wrap:wrap}
+.cal.side,.cal.right{display:flex;flex-direction:column;height:100%;overflow:auto;background:var(--mi-card-glass);padding:14px 12px;gap:11px;font-size:13px}
+.cal.side{border-right:1px solid var(--mi-border)}
+.cal .brand{display:flex;align-items:center;gap:10px;text-align:left;padding:1px 5px;font-size:16px}
+.cal .brand img{width:46px;height:46px;object-fit:contain}
+.cal .stats{gap:14px;padding:0 4px}.cal .stats small{margin-top:4px}
+.cal .sections{flex:1;overflow:auto;min-height:105px}
+.cal .sections button{display:flex;width:100%;gap:7px;text-align:left;padding:8px;align-items:baseline}
+.sections button span{color:var(--mi-blue-ink);font-size:12px;min-width:24px}
+.sections button i{margin-left:auto;font-style:normal;color:var(--mi-success-deep)}
+.cal .navgrid{border-top:1px solid var(--mi-border);display:grid;grid-template-columns:1fr 1fr;padding-top:8px}
+.cal .navgrid button{padding:6px 2px}
+.cal.side.rail{padding:12px 2px}
+.rail .brand img{width:100%}.rail .navgrid{grid-template-columns:1fr}.rail .navgrid span{display:none}
+.cal.right{border-left:1px solid var(--mi-border);padding:20px 14px}
+.cal.right section{padding:0 2px 15px;border-bottom:1px solid var(--mi-border)}
+.cal.right b{font-size:15px}.cal.right select{margin:12px 0}.cal.right .wide{width:100%}
+.cal .petbox{margin-top:auto;text-align:center}.cal .petbox .flex{flex-wrap:wrap;justify-content:center}.cal .petbox button{padding:5px 8px}
+.cal .credits{overflow-wrap:anywhere;font-size:10px;text-align:center}
+.cal.book.readable .sheet{user-select:text}
+.cal.book.readable .sheet :is(button,summary){user-select:none}
+.cal.book{max-width:900px;margin:auto;padding-bottom:42px;line-height:1.7}
+.cal .trail{margin:0 0 12px;color:var(--mi-blue-ink);font-size:13px}
+.cal .sheet{background:var(--mi-card-glass);box-shadow:var(--mi-shadow);border-radius:var(--mi-radius-lg);padding:21px 24px;margin-bottom:17px;border:1px solid var(--mi-border)}
+.cal .intro{background:linear-gradient(105deg,var(--mi-card-glass) 60%,color-mix(in srgb,var(--mi-blue) 26%,var(--mi-card-glass)))}
+.cal .cue{color:var(--mi-blue-ink);background:var(--mi-blue-light);border-radius:10px;padding:10px 14px;line-height:1.75}
+.cal .lead{font-size:16px;line-height:1.9;overflow:auto}
+.cal .voice-tabs{display:inline-flex;gap:4px;margin:12px 0 4px;padding:4px;border-radius:999px;background:var(--mi-bg-glass);border:1px solid var(--mi-border)}
+.cal .voice-tabs button{border-radius:999px;padding:6px 14px;font-size:13px}
+.cal .voice-tabs button.chosen{background:var(--mi-blue);color:var(--mi-on-fill)}
+.cal .concept h2{margin-bottom:4px}
+.cal .concept-item{padding:12px 0 0;border-top:1px solid var(--mi-border);margin-top:12px}
+.cal .concept-item h3{color:var(--mi-blue-ink);margin-bottom:2px}
+.cal .concept-cue{margin-top:16px}
+.cal .lesson-math{margin:0 .11em;color:inherit}
+.cal .lesson-math .katex{font-size:1.1em;white-space:normal;line-height:1.5}
+.cal .lesson-math.short-formula{display:inline-block;max-width:100%}
+.cal .lesson-math .katex-html>.base{overflow-wrap:normal}
+.cal .formula,.cal .equation{overflow:auto;padding:12px 0;line-height:1.9;font-size:17px}
+.cal .equation{text-align:center;border-radius:12px;background:var(--mi-bg-glass);border:1px solid var(--mi-border);padding:18px;margin:14px 0;font-size:20px}
+.cal details{margin-bottom:14px}.cal summary{cursor:pointer;color:var(--mi-text-3);margin-bottom:7px;font-size:13px}
+.cal .step{border-top:1px solid var(--mi-border);margin-top:17px;padding-top:16px}.cal .step b{color:var(--mi-blue-ink)}
+.cal .fishcoach{padding:9px 10px 6px;background:var(--mi-blue-light);border-radius:14px;color:var(--mi-blue-ink);line-height:1.65}
+.cal .coachline{display:flex;align-items:center;justify-content:space-between;gap:2px}
+.cal .coachline button{font-size:12px;padding:4px 3px;line-height:1.35;color:var(--mi-blue-ink)}
+.cal .coachline button:hover{background:var(--mi-bg-glass)}
+.cal .speech{max-height:152px;overflow:auto;margin:4px 0 6px;overflow-wrap:anywhere}
+.cal .need+.need{margin-top:8px}
+.cal .note-dialog{width:min(455px,88vw);background:var(--mi-card);color:var(--mi-text);border:1px solid var(--mi-border);box-shadow:var(--mi-shadow-lg);border-radius:20px;padding:24px}
+.note-dialog::backdrop{background:#14234066}
+.cal .note-dialog .flex{margin:12px 0}
+.cal .note-dialog textarea{background:var(--mi-bg)}
+.cal .float-note{position:fixed;bottom:44px;left:50%;transform:translateX(-50%);box-shadow:var(--mi-shadow-lg);z-index:10;padding:10px 20px;border-radius:20px}
+.cal .memo-row,.cal .map-row,.cal .follow-row{border-top:1px solid var(--mi-border);padding:12px 0}
+.cal .memo-row .quote{border-left:3px solid var(--mi-blue);padding:4px 12px;background:var(--mi-blue-light);overflow:auto}
+.cal .memo-body,.cal .quote{white-space:pre-wrap}
+.cal .sheet>.flex>input{flex:1;min-width:125px}
+.cal .sheet>.flex>input+select{width:auto}
+.cal .segments{display:flex;overflow:hidden;border-radius:8px;height:9px;margin-bottom:12px}
+.cal .dot{display:inline-block;border-radius:50%;width:9px;height:9px;margin-right:5px}
+.cal .tone0{background:#bdccdf}.cal .tone1{background:#61a4f8}.cal .tone2{background:#ecae37}.cal .tone3{background:#29ae82}.cal .tone4{background:#ed737c}
+.cal .map-row{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:10px}
+.cal .map-row>button:first-child{text-align:left;padding-left:0}
+.cal .atlas select,.cal .atlas summary{margin:12px 0}
+.cal .atlas summary{cursor:pointer;color:var(--mi-blue-ink)}
+.cal .followups{padding:16px;border-radius:14px;background:var(--mi-blue-light);margin:14px 0}
+.cal .follow-row{display:flex;gap:8px;align-items:center;justify-content:space-between;padding-bottom:0;margin-top:10px}
+.cal .follow-row>:last-child{white-space:nowrap}
+.cal .rowbtn{display:block;width:100%;padding:15px 5px;border-top:1px solid var(--mi-border);text-align:left;margin-top:9px;line-height:1.8;overflow-wrap:anywhere}
+.cal .rowbtn small{margin-bottom:6px;color:var(--mi-blue-ink)}
+.cal.quiz{background:var(--mi-card);border:1px solid var(--mi-border);box-shadow:var(--mi-shadow-lg);width:min(690px,89vw);max-height:82vh;padding:25px 30px;border-radius:18px;margin:auto;overflow:auto}
+.cal.quiz::backdrop{background:rgba(26,43,70,.44);backdrop-filter:blur(4px)}
+.cal.quiz .flex{margin:12px 0}.cal.quiz .flex:first-child{margin-top:0}
+.cal .option{width:100%;display:block;text-align:left;border-color:var(--mi-border);padding:12px 16px;margin:8px 0}
+.cal .option.correct{background:var(--mi-success-fill);color:var(--mi-success-deep);opacity:1}
+.cal .good{font-weight:700;color:var(--mi-success-deep)}.cal .bad{font-weight:700;color:var(--mi-error-deep)}
+.cal :focus-visible{outline:2px solid var(--mi-blue-deep);outline-offset:1px}
+@media(max-width:950px){.cal .sheet{padding:14px}.cal.side{padding:10px 7px}.cal h1{font-size:20px}}
+

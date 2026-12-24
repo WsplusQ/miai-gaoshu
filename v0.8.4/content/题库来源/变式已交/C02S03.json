@@ -1,0 +1,1303 @@
+{
+  "sectionId": "2.3",
+  "methods": [
+    {
+      "id": "M01",
+      "skill": "high-derivative-polynomial-coefficient",
+      "source": "由幂函数高阶导数消失规律独立构造。",
+      "boundary": "m、n 为非负整数且 n≤m。"
+    },
+    {
+      "id": "M02",
+      "skill": "high-derivative-leibniz-exponential",
+      "source": "由乘积的莱布尼茨公式构造。",
+      "boundary": "r≤n，指数函数各阶导数保持不变。"
+    },
+    {
+      "id": "M03",
+      "skill": "high-derivative-trigonometric-cycle",
+      "source": "由正弦余弦导数的四周期规律构造。",
+      "boundary": "角度使用弧度。"
+    },
+    {
+      "id": "M04",
+      "skill": "high-derivative-logarithm-pattern",
+      "source": "由一阶导数与归纳法构造对数高阶导数。",
+      "boundary": "a≠0，在 x=0 的邻域内 1+ax>0。"
+    },
+    {
+      "id": "M05",
+      "skill": "high-derivative-reciprocal-pattern",
+      "source": "由一阶导数与归纳法构造一次式倒数的高阶导数。",
+      "boundary": "b≠0，在 x=0 的邻域内 ax+b≠0。"
+    },
+    {
+      "id": "M06",
+      "skill": "high-derivative-chain-quadratic-exponential",
+      "source": "由泰勒展开与复合函数链式法则构造。",
+      "boundary": "指数函数处处可导，复合函数可任意次求导。"
+    }
+  ],
+  "variants": [
+    {
+      "id": "2.3:M01:V01",
+      "parentId": "M01",
+      "slot": 1,
+      "params": {
+        "m": 3,
+        "n": 2,
+        "a": 2,
+        "c": -3
+      },
+      "skill": "high-derivative-polynomial-coefficient",
+      "type": "number",
+      "stem": "设 f(x)=(2)x^3+(-3)x^2，求 f⁽²⁾(0)。",
+      "options": [],
+      "answer": "-6",
+      "hints": [
+        "只有 x^2 项在求 2 阶导数并代入 0 后可能非零。",
+        "幂函数 m 阶导数为 m!，更低或更高次项代入 0 后消失。"
+      ],
+      "solution": [
+        "x^2 的 2 阶导数为 2!。",
+        "按系数配对，f⁽²⁾(0)=-6。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "2",
+          "why": "漏掉幂函数高阶导数中的阶乘因子。"
+        },
+        {
+          "wrong": "-9",
+          "why": "没有检查低次项在高阶求导后是否消失。"
+        }
+      ],
+      "pet": "高阶导数在零点，只留下与阶数同次的那一项。",
+      "check": "独立验算：逐项求导至 2 阶再代入 0，只有 x^2 项贡献 -6。"
+    },
+    {
+      "id": "2.3:M01:V02",
+      "parentId": "M01",
+      "slot": 2,
+      "params": {
+        "m": 4,
+        "n": 4,
+        "a": -1,
+        "c": 2
+      },
+      "skill": "high-derivative-polynomial-coefficient",
+      "type": "number",
+      "stem": "设 f(x)=(-1)x^4+(2)x^3，求 f⁽⁴⁾(0)。",
+      "options": [],
+      "answer": "-24",
+      "hints": [
+        "只有 x^4 项在求 4 阶导数并代入 0 后可能非零。",
+        "幂函数 m 阶导数为 m!，更低或更高次项代入 0 后消失。"
+      ],
+      "solution": [
+        "x^4 的 4 阶导数为 4!。",
+        "按系数配对，f⁽⁴⁾(0)=-24。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-6",
+          "why": "漏掉幂函数高阶导数中的阶乘因子。"
+        },
+        {
+          "wrong": "-22",
+          "why": "没有检查低次项在高阶求导后是否消失。"
+        }
+      ],
+      "pet": "高阶导数在零点，只留下与阶数同次的那一项。",
+      "check": "独立验算：逐项求导至 4 阶再代入 0，只有 x^4 项贡献 -24。"
+    },
+    {
+      "id": "2.3:M01:V03",
+      "parentId": "M01",
+      "slot": 3,
+      "params": {
+        "m": 5,
+        "n": 3,
+        "a": 3,
+        "c": 1
+      },
+      "skill": "high-derivative-polynomial-coefficient",
+      "type": "number",
+      "stem": "设 f(x)=(3)x^5+(1)x^4，求 f⁽³⁾(0)。",
+      "options": [],
+      "answer": "0",
+      "hints": [
+        "只有 x^3 项在求 3 阶导数并代入 0 后可能非零。",
+        "幂函数 m 阶导数为 m!，更低或更高次项代入 0 后消失。"
+      ],
+      "solution": [
+        "x^3 的 3 阶导数为 3!。",
+        "按系数配对，f⁽³⁾(0)=0。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "6",
+          "why": "漏掉幂函数高阶导数中的阶乘因子。"
+        },
+        {
+          "wrong": "1",
+          "why": "没有检查低次项在高阶求导后是否消失。"
+        }
+      ],
+      "pet": "高阶导数在零点，只留下与阶数同次的那一项。",
+      "check": "独立验算：逐项求导至 3 阶再代入 0，只有 x^3 项贡献 0。"
+    },
+    {
+      "id": "2.3:M01:V04",
+      "parentId": "M01",
+      "slot": 4,
+      "params": {
+        "m": 4,
+        "n": 3,
+        "a": -2,
+        "c": 4
+      },
+      "skill": "high-derivative-polynomial-coefficient",
+      "type": "number",
+      "stem": "设 f(x)=(-2)x^4+(4)x^3，求 f⁽³⁾(0)。",
+      "options": [],
+      "answer": "24",
+      "hints": [
+        "只有 x^3 项在求 3 阶导数并代入 0 后可能非零。",
+        "幂函数 m 阶导数为 m!，更低或更高次项代入 0 后消失。"
+      ],
+      "solution": [
+        "x^3 的 3 阶导数为 3!。",
+        "按系数配对，f⁽³⁾(0)=24。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-4",
+          "why": "漏掉幂函数高阶导数中的阶乘因子。"
+        },
+        {
+          "wrong": "28",
+          "why": "没有检查低次项在高阶求导后是否消失。"
+        }
+      ],
+      "pet": "高阶导数在零点，只留下与阶数同次的那一项。",
+      "check": "独立验算：逐项求导至 3 阶再代入 0，只有 x^3 项贡献 24。"
+    },
+    {
+      "id": "2.3:M01:V05",
+      "parentId": "M01",
+      "slot": 5,
+      "params": {
+        "m": 6,
+        "n": 6,
+        "a": "1/2",
+        "c": -1
+      },
+      "skill": "high-derivative-polynomial-coefficient",
+      "type": "number",
+      "stem": "设 f(x)=(1/2)x^6+(-1)x^5，求 f⁽⁶⁾(0)。",
+      "options": [],
+      "answer": "360",
+      "hints": [
+        "只有 x^6 项在求 6 阶导数并代入 0 后可能非零。",
+        "幂函数 m 阶导数为 m!，更低或更高次项代入 0 后消失。"
+      ],
+      "solution": [
+        "x^6 的 6 阶导数为 6!。",
+        "按系数配对，f⁽⁶⁾(0)=360。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "60",
+          "why": "漏掉幂函数高阶导数中的阶乘因子。"
+        },
+        {
+          "wrong": "359",
+          "why": "没有检查低次项在高阶求导后是否消失。"
+        }
+      ],
+      "pet": "高阶导数在零点，只留下与阶数同次的那一项。",
+      "check": "独立验算：逐项求导至 6 阶再代入 0，只有 x^6 项贡献 360。"
+    },
+    {
+      "id": "2.3:M01:V06",
+      "parentId": "M01",
+      "slot": 6,
+      "params": {
+        "m": 5,
+        "n": 4,
+        "a": 1,
+        "c": -2
+      },
+      "skill": "high-derivative-polynomial-coefficient",
+      "type": "number",
+      "stem": "设 f(x)=(1)x^5+(-2)x^4，求 f⁽⁴⁾(0)。",
+      "options": [],
+      "answer": "-48",
+      "hints": [
+        "只有 x^4 项在求 4 阶导数并代入 0 后可能非零。",
+        "幂函数 m 阶导数为 m!，更低或更高次项代入 0 后消失。"
+      ],
+      "solution": [
+        "x^4 的 4 阶导数为 4!。",
+        "按系数配对，f⁽⁴⁾(0)=-48。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "6",
+          "why": "漏掉幂函数高阶导数中的阶乘因子。"
+        },
+        {
+          "wrong": "-50",
+          "why": "没有检查低次项在高阶求导后是否消失。"
+        }
+      ],
+      "pet": "高阶导数在零点，只留下与阶数同次的那一项。",
+      "check": "独立验算：逐项求导至 4 阶再代入 0，只有 x^4 项贡献 -48。"
+    },
+    {
+      "id": "2.3:M02:V01",
+      "parentId": "M02",
+      "slot": 1,
+      "params": {
+        "n": 4,
+        "r": 2,
+        "k": 2
+      },
+      "skill": "high-derivative-leibniz-exponential",
+      "type": "number",
+      "stem": "设 f(x)=x^2e^(2x)，用莱布尼茨公式求 f⁽⁴⁾(0)。",
+      "options": [],
+      "answer": "48",
+      "hints": [
+        "乘积求 n 阶导时，只有对 x^r 恰求 r 阶、对指数求 n−r 阶的项在零点可能非零。",
+        "该项还要乘组合数 C(n,r) 与 r!。"
+      ],
+      "solution": [
+        "f⁽⁴⁾(0)=C(4,2)·2!·(2)^2。",
+        "化简得 48。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "24",
+          "why": "莱布尼茨公式漏掉对 x^r 求导产生的 r!。"
+        },
+        {
+          "wrong": "16",
+          "why": "忽略乘积中幂函数因子在零点的高阶导数结构。"
+        }
+      ],
+      "pet": "莱布尼茨公式先看哪一项能在零点留下来。",
+      "check": "独立验算：非零项唯一，为 C(4,2)·2!·k^2=48。"
+    },
+    {
+      "id": "2.3:M02:V02",
+      "parentId": "M02",
+      "slot": 2,
+      "params": {
+        "n": 5,
+        "r": 1,
+        "k": -1
+      },
+      "skill": "high-derivative-leibniz-exponential",
+      "type": "number",
+      "stem": "设 f(x)=x^1e^(-1x)，用莱布尼茨公式求 f⁽⁵⁾(0)。",
+      "options": [],
+      "answer": "5",
+      "hints": [
+        "乘积求 n 阶导时，只有对 x^r 恰求 r 阶、对指数求 n−r 阶的项在零点可能非零。",
+        "该项还要乘组合数 C(n,r) 与 r!。"
+      ],
+      "solution": [
+        "f⁽⁵⁾(0)=C(5,1)·1!·(-1)^4。",
+        "化简得 5。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "6",
+          "why": "莱布尼茨公式漏掉对 x^r 求导产生的 r!。"
+        },
+        {
+          "wrong": "-1",
+          "why": "忽略乘积中幂函数因子在零点的高阶导数结构。"
+        }
+      ],
+      "pet": "莱布尼茨公式先看哪一项能在零点留下来。",
+      "check": "独立验算：非零项唯一，为 C(5,1)·1!·k^4=5。"
+    },
+    {
+      "id": "2.3:M02:V03",
+      "parentId": "M02",
+      "slot": 3,
+      "params": {
+        "n": 6,
+        "r": 3,
+        "k": 3
+      },
+      "skill": "high-derivative-leibniz-exponential",
+      "type": "number",
+      "stem": "设 f(x)=x^3e^(3x)，用莱布尼茨公式求 f⁽⁶⁾(0)。",
+      "options": [],
+      "answer": "3240",
+      "hints": [
+        "乘积求 n 阶导时，只有对 x^r 恰求 r 阶、对指数求 n−r 阶的项在零点可能非零。",
+        "该项还要乘组合数 C(n,r) 与 r!。"
+      ],
+      "solution": [
+        "f⁽⁶⁾(0)=C(6,3)·3!·(3)^3。",
+        "化简得 3240。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "540",
+          "why": "莱布尼茨公式漏掉对 x^r 求导产生的 r!。"
+        },
+        {
+          "wrong": "729",
+          "why": "忽略乘积中幂函数因子在零点的高阶导数结构。"
+        }
+      ],
+      "pet": "莱布尼茨公式先看哪一项能在零点留下来。",
+      "check": "独立验算：非零项唯一，为 C(6,3)·3!·k^3=3240。"
+    },
+    {
+      "id": "2.3:M02:V04",
+      "parentId": "M02",
+      "slot": 4,
+      "params": {
+        "n": 4,
+        "r": 3,
+        "k": -2
+      },
+      "skill": "high-derivative-leibniz-exponential",
+      "type": "number",
+      "stem": "设 f(x)=x^3e^(-2x)，用莱布尼茨公式求 f⁽⁴⁾(0)。",
+      "options": [],
+      "answer": "-48",
+      "hints": [
+        "乘积求 n 阶导时，只有对 x^r 恰求 r 阶、对指数求 n−r 阶的项在零点可能非零。",
+        "该项还要乘组合数 C(n,r) 与 r!。"
+      ],
+      "solution": [
+        "f⁽⁴⁾(0)=C(4,3)·3!·(-2)^1。",
+        "化简得 -48。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-8",
+          "why": "莱布尼茨公式漏掉对 x^r 求导产生的 r!。"
+        },
+        {
+          "wrong": "16",
+          "why": "忽略乘积中幂函数因子在零点的高阶导数结构。"
+        }
+      ],
+      "pet": "莱布尼茨公式先看哪一项能在零点留下来。",
+      "check": "独立验算：非零项唯一，为 C(4,3)·3!·k^1=-48。"
+    },
+    {
+      "id": "2.3:M02:V05",
+      "parentId": "M02",
+      "slot": 5,
+      "params": {
+        "n": 5,
+        "r": 2,
+        "k": "1/2"
+      },
+      "skill": "high-derivative-leibniz-exponential",
+      "type": "number",
+      "stem": "设 f(x)=x^2e^(1/2x)，用莱布尼茨公式求 f⁽⁵⁾(0)。",
+      "options": [],
+      "answer": "5/2",
+      "hints": [
+        "乘积求 n 阶导时，只有对 x^r 恰求 r 阶、对指数求 n−r 阶的项在零点可能非零。",
+        "该项还要乘组合数 C(n,r) 与 r!。"
+      ],
+      "solution": [
+        "f⁽⁵⁾(0)=C(5,2)·2!·(1/2)^3。",
+        "化简得 5/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "5/4",
+          "why": "莱布尼茨公式漏掉对 x^r 求导产生的 r!。"
+        },
+        {
+          "wrong": "1/32",
+          "why": "忽略乘积中幂函数因子在零点的高阶导数结构。"
+        }
+      ],
+      "pet": "莱布尼茨公式先看哪一项能在零点留下来。",
+      "check": "独立验算：非零项唯一，为 C(5,2)·2!·k^3=5/2。"
+    },
+    {
+      "id": "2.3:M02:V06",
+      "parentId": "M02",
+      "slot": 6,
+      "params": {
+        "n": 6,
+        "r": 1,
+        "k": -3
+      },
+      "skill": "high-derivative-leibniz-exponential",
+      "type": "number",
+      "stem": "设 f(x)=x^1e^(-3x)，用莱布尼茨公式求 f⁽⁶⁾(0)。",
+      "options": [],
+      "answer": "-1458",
+      "hints": [
+        "乘积求 n 阶导时，只有对 x^r 恰求 r 阶、对指数求 n−r 阶的项在零点可能非零。",
+        "该项还要乘组合数 C(n,r) 与 r!。"
+      ],
+      "solution": [
+        "f⁽⁶⁾(0)=C(6,1)·1!·(-3)^5。",
+        "化简得 -1458。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-1457",
+          "why": "莱布尼茨公式漏掉对 x^r 求导产生的 r!。"
+        },
+        {
+          "wrong": "729",
+          "why": "忽略乘积中幂函数因子在零点的高阶导数结构。"
+        }
+      ],
+      "pet": "莱布尼茨公式先看哪一项能在零点留下来。",
+      "check": "独立验算：非零项唯一，为 C(6,1)·1!·k^5=-1458。"
+    },
+    {
+      "id": "2.3:M03:V01",
+      "parentId": "M03",
+      "slot": 1,
+      "params": {
+        "n": 1,
+        "k": 2,
+        "a": 3,
+        "b": -1
+      },
+      "skill": "high-derivative-trigonometric-cycle",
+      "type": "number",
+      "stem": "设 f(x)=(3)sin(2x)+(-1)cos(2x)，求 f⁽¹⁾(0)。",
+      "options": [],
+      "answer": "6",
+      "hints": [
+        "正弦、余弦的高阶导数每四次循环。",
+        "按 n 除以 4 的余数确定 sin 与 cos 的角色，再乘 k^n。"
+      ],
+      "solution": [
+        "sin(kx) 的 1 阶导数在 0 处为 1·(2)^1。",
+        "cos(kx) 对应值为 0·(2)^1，合并得 6。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-2",
+          "why": "把正弦与余弦在高阶导数中的循环位置弄反。"
+        },
+        {
+          "wrong": "0",
+          "why": "复合正弦余弦时漏乘内层导数的 n 次方 k^n。"
+        }
+      ],
+      "pet": "四步一循环，先定角色，再乘内层速度的 n 次方。",
+      "check": "独立验算：n=1 的循环余数为 1，代入两类导数值得 6。"
+    },
+    {
+      "id": "2.3:M03:V02",
+      "parentId": "M03",
+      "slot": 2,
+      "params": {
+        "n": 2,
+        "k": -1,
+        "a": -2,
+        "b": 4
+      },
+      "skill": "high-derivative-trigonometric-cycle",
+      "type": "number",
+      "stem": "设 f(x)=(-2)sin(-1x)+(4)cos(-1x)，求 f⁽²⁾(0)。",
+      "options": [],
+      "answer": "-4",
+      "hints": [
+        "正弦、余弦的高阶导数每四次循环。",
+        "按 n 除以 4 的余数确定 sin 与 cos 的角色，再乘 k^n。"
+      ],
+      "solution": [
+        "sin(kx) 的 2 阶导数在 0 处为 0·(-1)^2。",
+        "cos(kx) 对应值为 -1·(-1)^2，合并得 -4。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "2",
+          "why": "把正弦与余弦在高阶导数中的循环位置弄反。"
+        },
+        {
+          "wrong": "-8",
+          "why": "复合正弦余弦时漏乘内层导数的 n 次方 k^n。"
+        }
+      ],
+      "pet": "四步一循环，先定角色，再乘内层速度的 n 次方。",
+      "check": "独立验算：n=2 的循环余数为 2，代入两类导数值得 -4。"
+    },
+    {
+      "id": "2.3:M03:V03",
+      "parentId": "M03",
+      "slot": 3,
+      "params": {
+        "n": 3,
+        "k": 3,
+        "a": 1,
+        "b": -2
+      },
+      "skill": "high-derivative-trigonometric-cycle",
+      "type": "number",
+      "stem": "设 f(x)=(1)sin(3x)+(-2)cos(3x)，求 f⁽³⁾(0)。",
+      "options": [],
+      "answer": "-27",
+      "hints": [
+        "正弦、余弦的高阶导数每四次循环。",
+        "按 n 除以 4 的余数确定 sin 与 cos 的角色，再乘 k^n。"
+      ],
+      "solution": [
+        "sin(kx) 的 3 阶导数在 0 处为 -1·(3)^3。",
+        "cos(kx) 对应值为 0·(3)^3，合并得 -27。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "54",
+          "why": "把正弦与余弦在高阶导数中的循环位置弄反。"
+        },
+        {
+          "wrong": "-3",
+          "why": "复合正弦余弦时漏乘内层导数的 n 次方 k^n。"
+        }
+      ],
+      "pet": "四步一循环，先定角色，再乘内层速度的 n 次方。",
+      "check": "独立验算：n=3 的循环余数为 3，代入两类导数值得 -27。"
+    },
+    {
+      "id": "2.3:M03:V04",
+      "parentId": "M03",
+      "slot": 4,
+      "params": {
+        "n": 4,
+        "k": "1/2",
+        "a": -3,
+        "b": 1
+      },
+      "skill": "high-derivative-trigonometric-cycle",
+      "type": "number",
+      "stem": "设 f(x)=(-3)sin(1/2x)+(1)cos(1/2x)，求 f⁽⁴⁾(0)。",
+      "options": [],
+      "answer": "1/16",
+      "hints": [
+        "正弦、余弦的高阶导数每四次循环。",
+        "按 n 除以 4 的余数确定 sin 与 cos 的角色，再乘 k^n。"
+      ],
+      "solution": [
+        "sin(kx) 的 4 阶导数在 0 处为 0·(1/2)^4。",
+        "cos(kx) 对应值为 1·(1/2)^4，合并得 1/16。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-3/16",
+          "why": "把正弦与余弦在高阶导数中的循环位置弄反。"
+        },
+        {
+          "wrong": "-3",
+          "why": "复合正弦余弦时漏乘内层导数的 n 次方 k^n。"
+        }
+      ],
+      "pet": "四步一循环，先定角色，再乘内层速度的 n 次方。",
+      "check": "独立验算：n=4 的循环余数为 0，代入两类导数值得 1/16。"
+    },
+    {
+      "id": "2.3:M03:V05",
+      "parentId": "M03",
+      "slot": 5,
+      "params": {
+        "n": 5,
+        "k": -2,
+        "a": 2,
+        "b": -4
+      },
+      "skill": "high-derivative-trigonometric-cycle",
+      "type": "number",
+      "stem": "设 f(x)=(2)sin(-2x)+(-4)cos(-2x)，求 f⁽⁵⁾(0)。",
+      "options": [],
+      "answer": "-64",
+      "hints": [
+        "正弦、余弦的高阶导数每四次循环。",
+        "按 n 除以 4 的余数确定 sin 与 cos 的角色，再乘 k^n。"
+      ],
+      "solution": [
+        "sin(kx) 的 5 阶导数在 0 处为 1·(-2)^5。",
+        "cos(kx) 对应值为 0·(-2)^5，合并得 -64。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "128",
+          "why": "把正弦与余弦在高阶导数中的循环位置弄反。"
+        },
+        {
+          "wrong": "-6",
+          "why": "复合正弦余弦时漏乘内层导数的 n 次方 k^n。"
+        }
+      ],
+      "pet": "四步一循环，先定角色，再乘内层速度的 n 次方。",
+      "check": "独立验算：n=5 的循环余数为 1，代入两类导数值得 -64。"
+    },
+    {
+      "id": "2.3:M03:V06",
+      "parentId": "M03",
+      "slot": 6,
+      "params": {
+        "n": 6,
+        "k": 1,
+        "a": -1,
+        "b": 3
+      },
+      "skill": "high-derivative-trigonometric-cycle",
+      "type": "number",
+      "stem": "设 f(x)=(-1)sin(1x)+(3)cos(1x)，求 f⁽⁶⁾(0)。",
+      "options": [],
+      "answer": "-3",
+      "hints": [
+        "正弦、余弦的高阶导数每四次循环。",
+        "按 n 除以 4 的余数确定 sin 与 cos 的角色，再乘 k^n。"
+      ],
+      "solution": [
+        "sin(kx) 的 6 阶导数在 0 处为 0·(1)^6。",
+        "cos(kx) 对应值为 -1·(1)^6，合并得 -3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1",
+          "why": "把正弦与余弦在高阶导数中的循环位置弄反。"
+        },
+        {
+          "wrong": "-2",
+          "why": "复合正弦余弦时漏乘内层导数的 n 次方 k^n。"
+        }
+      ],
+      "pet": "四步一循环，先定角色，再乘内层速度的 n 次方。",
+      "check": "独立验算：n=6 的循环余数为 2，代入两类导数值得 -3。"
+    },
+    {
+      "id": "2.3:M04:V01",
+      "parentId": "M04",
+      "slot": 1,
+      "params": {
+        "n": 1,
+        "a": 2
+      },
+      "skill": "high-derivative-logarithm-pattern",
+      "type": "number",
+      "stem": "设 f(x)=ln(1+(2)x)，求 f⁽¹⁾(0)。",
+      "options": [],
+      "answer": "2",
+      "hints": [
+        "一阶导数为 a/(1+ax)，继续求导寻找阶乘与符号规律。",
+        "n 阶导数含 (n−1)!，符号由 n 的奇偶决定。"
+      ],
+      "solution": [
+        "f⁽¹⁾(x)=(-1)^(n−1)(n−1)!a^n/(1+ax)^n。",
+        "代入 x=0，得 f⁽¹⁾(0)=2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "3",
+          "why": "把 (n−1)! 误写成 n!。"
+        },
+        {
+          "wrong": "-2",
+          "why": "忽略对数高阶导数随奇偶阶交替的符号。"
+        }
+      ],
+      "pet": "对数导数的阶乘从零阶开始数，符号隔一阶换一次。",
+      "check": "独立验算：对 a/(1+ax) 连续求导并按 n 的奇偶判断符号，零点值为 2。"
+    },
+    {
+      "id": "2.3:M04:V02",
+      "parentId": "M04",
+      "slot": 2,
+      "params": {
+        "n": 2,
+        "a": -1
+      },
+      "skill": "high-derivative-logarithm-pattern",
+      "type": "number",
+      "stem": "设 f(x)=ln(1+(-1)x)，求 f⁽²⁾(0)。",
+      "options": [],
+      "answer": "-1",
+      "hints": [
+        "一阶导数为 a/(1+ax)，继续求导寻找阶乘与符号规律。",
+        "n 阶导数含 (n−1)!，符号由 n 的奇偶决定。"
+      ],
+      "solution": [
+        "f⁽²⁾(x)=(-1)^(n−1)(n−1)!a^n/(1+ax)^n。",
+        "代入 x=0，得 f⁽²⁾(0)=-1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "2",
+          "why": "把 (n−1)! 误写成 n!。"
+        },
+        {
+          "wrong": "0",
+          "why": "忽略对数高阶导数随奇偶阶交替的符号。"
+        }
+      ],
+      "pet": "对数导数的阶乘从零阶开始数，符号隔一阶换一次。",
+      "check": "独立验算：对 a/(1+ax) 连续求导并按 n 的奇偶判断符号，零点值为 -1。"
+    },
+    {
+      "id": "2.3:M04:V03",
+      "parentId": "M04",
+      "slot": 3,
+      "params": {
+        "n": 3,
+        "a": 3
+      },
+      "skill": "high-derivative-logarithm-pattern",
+      "type": "number",
+      "stem": "设 f(x)=ln(1+(3)x)，求 f⁽³⁾(0)。",
+      "options": [],
+      "answer": "54",
+      "hints": [
+        "一阶导数为 a/(1+ax)，继续求导寻找阶乘与符号规律。",
+        "n 阶导数含 (n−1)!，符号由 n 的奇偶决定。"
+      ],
+      "solution": [
+        "f⁽³⁾(x)=(-1)^(n−1)(n−1)!a^n/(1+ax)^n。",
+        "代入 x=0，得 f⁽³⁾(0)=54。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "162",
+          "why": "把 (n−1)! 误写成 n!。"
+        },
+        {
+          "wrong": "-54",
+          "why": "忽略对数高阶导数随奇偶阶交替的符号。"
+        }
+      ],
+      "pet": "对数导数的阶乘从零阶开始数，符号隔一阶换一次。",
+      "check": "独立验算：对 a/(1+ax) 连续求导并按 n 的奇偶判断符号，零点值为 54。"
+    },
+    {
+      "id": "2.3:M04:V04",
+      "parentId": "M04",
+      "slot": 4,
+      "params": {
+        "n": 4,
+        "a": -2
+      },
+      "skill": "high-derivative-logarithm-pattern",
+      "type": "number",
+      "stem": "设 f(x)=ln(1+(-2)x)，求 f⁽⁴⁾(0)。",
+      "options": [],
+      "answer": "-96",
+      "hints": [
+        "一阶导数为 a/(1+ax)，继续求导寻找阶乘与符号规律。",
+        "n 阶导数含 (n−1)!，符号由 n 的奇偶决定。"
+      ],
+      "solution": [
+        "f⁽⁴⁾(x)=(-1)^(n−1)(n−1)!a^n/(1+ax)^n。",
+        "代入 x=0，得 f⁽⁴⁾(0)=-96。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "384",
+          "why": "把 (n−1)! 误写成 n!。"
+        },
+        {
+          "wrong": "-95",
+          "why": "忽略对数高阶导数随奇偶阶交替的符号。"
+        }
+      ],
+      "pet": "对数导数的阶乘从零阶开始数，符号隔一阶换一次。",
+      "check": "独立验算：对 a/(1+ax) 连续求导并按 n 的奇偶判断符号，零点值为 -96。"
+    },
+    {
+      "id": "2.3:M04:V05",
+      "parentId": "M04",
+      "slot": 5,
+      "params": {
+        "n": 5,
+        "a": "1/2"
+      },
+      "skill": "high-derivative-logarithm-pattern",
+      "type": "number",
+      "stem": "设 f(x)=ln(1+(1/2)x)，求 f⁽⁵⁾(0)。",
+      "options": [],
+      "answer": "3/4",
+      "hints": [
+        "一阶导数为 a/(1+ax)，继续求导寻找阶乘与符号规律。",
+        "n 阶导数含 (n−1)!，符号由 n 的奇偶决定。"
+      ],
+      "solution": [
+        "f⁽⁵⁾(x)=(-1)^(n−1)(n−1)!a^n/(1+ax)^n。",
+        "代入 x=0，得 f⁽⁵⁾(0)=3/4。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "15/4",
+          "why": "把 (n−1)! 误写成 n!。"
+        },
+        {
+          "wrong": "-3/4",
+          "why": "忽略对数高阶导数随奇偶阶交替的符号。"
+        }
+      ],
+      "pet": "对数导数的阶乘从零阶开始数，符号隔一阶换一次。",
+      "check": "独立验算：对 a/(1+ax) 连续求导并按 n 的奇偶判断符号，零点值为 3/4。"
+    },
+    {
+      "id": "2.3:M04:V06",
+      "parentId": "M04",
+      "slot": 6,
+      "params": {
+        "n": 6,
+        "a": -3
+      },
+      "skill": "high-derivative-logarithm-pattern",
+      "type": "number",
+      "stem": "设 f(x)=ln(1+(-3)x)，求 f⁽⁶⁾(0)。",
+      "options": [],
+      "answer": "-87480",
+      "hints": [
+        "一阶导数为 a/(1+ax)，继续求导寻找阶乘与符号规律。",
+        "n 阶导数含 (n−1)!，符号由 n 的奇偶决定。"
+      ],
+      "solution": [
+        "f⁽⁶⁾(x)=(-1)^(n−1)(n−1)!a^n/(1+ax)^n。",
+        "代入 x=0，得 f⁽⁶⁾(0)=-87480。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "524880",
+          "why": "把 (n−1)! 误写成 n!。"
+        },
+        {
+          "wrong": "-87479",
+          "why": "忽略对数高阶导数随奇偶阶交替的符号。"
+        }
+      ],
+      "pet": "对数导数的阶乘从零阶开始数，符号隔一阶换一次。",
+      "check": "独立验算：对 a/(1+ax) 连续求导并按 n 的奇偶判断符号，零点值为 -87480。"
+    },
+    {
+      "id": "2.3:M05:V01",
+      "parentId": "M05",
+      "slot": 1,
+      "params": {
+        "n": 1,
+        "a": 2,
+        "b": 1
+      },
+      "skill": "high-derivative-reciprocal-pattern",
+      "type": "number",
+      "stem": "设 f(x)=1/((2)x+(1))，求 f⁽¹⁾(0)。",
+      "options": [],
+      "answer": "-2",
+      "hints": [
+        "一阶导数为 −a/(ax+b)²，继续求导寻找统一规律。",
+        "n 阶导数的分母次数为 n+1，并带符号 (−1)^n。"
+      ],
+      "solution": [
+        "f⁽¹⁾(x)=(-1)^n n!a^n/(ax+b)^(n+1)。",
+        "代入 x=0，得 f⁽¹⁾(0)=-2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "2",
+          "why": "漏除 b^(n+1)，把 x=0 处的分母当成 1。"
+        },
+        {
+          "wrong": "2",
+          "why": "分母次数误写成 n，少了一个 b 的因子。"
+        }
+      ],
+      "pet": "每求一阶，分母就多长一次，符号也跟着翻面。",
+      "check": "独立验算：按倒数函数高阶导数公式代入 n=1、a=2、b=1，得 -2。"
+    },
+    {
+      "id": "2.3:M05:V02",
+      "parentId": "M05",
+      "slot": 2,
+      "params": {
+        "n": 2,
+        "a": -1,
+        "b": 2
+      },
+      "skill": "high-derivative-reciprocal-pattern",
+      "type": "number",
+      "stem": "设 f(x)=1/((-1)x+(2))，求 f⁽²⁾(0)。",
+      "options": [],
+      "answer": "1/4",
+      "hints": [
+        "一阶导数为 −a/(ax+b)²，继续求导寻找统一规律。",
+        "n 阶导数的分母次数为 n+1，并带符号 (−1)^n。"
+      ],
+      "solution": [
+        "f⁽²⁾(x)=(-1)^n n!a^n/(ax+b)^(n+1)。",
+        "代入 x=0，得 f⁽²⁾(0)=1/4。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "2",
+          "why": "漏除 b^(n+1)，把 x=0 处的分母当成 1。"
+        },
+        {
+          "wrong": "1/2",
+          "why": "分母次数误写成 n，少了一个 b 的因子。"
+        }
+      ],
+      "pet": "每求一阶，分母就多长一次，符号也跟着翻面。",
+      "check": "独立验算：按倒数函数高阶导数公式代入 n=2、a=-1、b=2，得 1/4。"
+    },
+    {
+      "id": "2.3:M05:V03",
+      "parentId": "M05",
+      "slot": 3,
+      "params": {
+        "n": 3,
+        "a": 3,
+        "b": -1
+      },
+      "skill": "high-derivative-reciprocal-pattern",
+      "type": "number",
+      "stem": "设 f(x)=1/((3)x+(-1))，求 f⁽³⁾(0)。",
+      "options": [],
+      "answer": "-162",
+      "hints": [
+        "一阶导数为 −a/(ax+b)²，继续求导寻找统一规律。",
+        "n 阶导数的分母次数为 n+1，并带符号 (−1)^n。"
+      ],
+      "solution": [
+        "f⁽³⁾(x)=(-1)^n n!a^n/(ax+b)^(n+1)。",
+        "代入 x=0，得 f⁽³⁾(0)=-162。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "162",
+          "why": "漏除 b^(n+1)，把 x=0 处的分母当成 1。"
+        },
+        {
+          "wrong": "-161",
+          "why": "分母次数误写成 n，少了一个 b 的因子。"
+        }
+      ],
+      "pet": "每求一阶，分母就多长一次，符号也跟着翻面。",
+      "check": "独立验算：按倒数函数高阶导数公式代入 n=3、a=3、b=-1，得 -162。"
+    },
+    {
+      "id": "2.3:M05:V04",
+      "parentId": "M05",
+      "slot": 4,
+      "params": {
+        "n": 4,
+        "a": -2,
+        "b": 3
+      },
+      "skill": "high-derivative-reciprocal-pattern",
+      "type": "number",
+      "stem": "设 f(x)=1/((-2)x+(3))，求 f⁽⁴⁾(0)。",
+      "options": [],
+      "answer": "128/81",
+      "hints": [
+        "一阶导数为 −a/(ax+b)²，继续求导寻找统一规律。",
+        "n 阶导数的分母次数为 n+1，并带符号 (−1)^n。"
+      ],
+      "solution": [
+        "f⁽⁴⁾(x)=(-1)^n n!a^n/(ax+b)^(n+1)。",
+        "代入 x=0，得 f⁽⁴⁾(0)=128/81。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "384",
+          "why": "漏除 b^(n+1)，把 x=0 处的分母当成 1。"
+        },
+        {
+          "wrong": "128/27",
+          "why": "分母次数误写成 n，少了一个 b 的因子。"
+        }
+      ],
+      "pet": "每求一阶，分母就多长一次，符号也跟着翻面。",
+      "check": "独立验算：按倒数函数高阶导数公式代入 n=4、a=-2、b=3，得 128/81。"
+    },
+    {
+      "id": "2.3:M05:V05",
+      "parentId": "M05",
+      "slot": 5,
+      "params": {
+        "n": 5,
+        "a": "1/2",
+        "b": 2
+      },
+      "skill": "high-derivative-reciprocal-pattern",
+      "type": "number",
+      "stem": "设 f(x)=1/((1/2)x+(2))，求 f⁽⁵⁾(0)。",
+      "options": [],
+      "answer": "-15/256",
+      "hints": [
+        "一阶导数为 −a/(ax+b)²，继续求导寻找统一规律。",
+        "n 阶导数的分母次数为 n+1，并带符号 (−1)^n。"
+      ],
+      "solution": [
+        "f⁽⁵⁾(x)=(-1)^n n!a^n/(ax+b)^(n+1)。",
+        "代入 x=0，得 f⁽⁵⁾(0)=-15/256。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "15/4",
+          "why": "漏除 b^(n+1)，把 x=0 处的分母当成 1。"
+        },
+        {
+          "wrong": "15/128",
+          "why": "分母次数误写成 n，少了一个 b 的因子。"
+        }
+      ],
+      "pet": "每求一阶，分母就多长一次，符号也跟着翻面。",
+      "check": "独立验算：按倒数函数高阶导数公式代入 n=5、a=1/2、b=2，得 -15/256。"
+    },
+    {
+      "id": "2.3:M05:V06",
+      "parentId": "M05",
+      "slot": 6,
+      "params": {
+        "n": 6,
+        "a": -3,
+        "b": -2
+      },
+      "skill": "high-derivative-reciprocal-pattern",
+      "type": "number",
+      "stem": "设 f(x)=1/((-3)x+(-2))，求 f⁽⁶⁾(0)。",
+      "options": [],
+      "answer": "-32805/8",
+      "hints": [
+        "一阶导数为 −a/(ax+b)²，继续求导寻找统一规律。",
+        "n 阶导数的分母次数为 n+1，并带符号 (−1)^n。"
+      ],
+      "solution": [
+        "f⁽⁶⁾(x)=(-1)^n n!a^n/(ax+b)^(n+1)。",
+        "代入 x=0，得 f⁽⁶⁾(0)=-32805/8。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "524880",
+          "why": "漏除 b^(n+1)，把 x=0 处的分母当成 1。"
+        },
+        {
+          "wrong": "32805/4",
+          "why": "分母次数误写成 n，少了一个 b 的因子。"
+        }
+      ],
+      "pet": "每求一阶，分母就多长一次，符号也跟着翻面。",
+      "check": "独立验算：按倒数函数高阶导数公式代入 n=6、a=-3、b=-2，得 -32805/8。"
+    },
+    {
+      "id": "2.3:M06:V01",
+      "parentId": "M06",
+      "slot": 1,
+      "params": {
+        "n": 2,
+        "a": 1
+      },
+      "skill": "high-derivative-chain-quadratic-exponential",
+      "type": "number",
+      "stem": "设 f(x)=e^((1)x²)，求 f⁽²⁾(0)。",
+      "options": [],
+      "answer": "2",
+      "hints": [
+        "展开 e^(ax²) 的泰勒级数，寻找 x^n 的系数。",
+        "n 为奇数时没有 x^n 项；n 为偶数时系数为 a^(n/2)/(n/2)!。"
+      ],
+      "solution": [
+        "e^(ax²)=Σ a^j x^(2j)/j!。",
+        "因此 n 为奇数时答案为 0；n 为偶数时 f⁽²⁾(0)=n!a^(n/2)/(n/2)!=2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "3",
+          "why": "偶数阶答案漏除 (n/2)!。"
+        },
+        {
+          "wrong": "1",
+          "why": "把泰勒系数直接当成高阶导数，漏乘 n!。"
+        }
+      ],
+      "pet": "泰勒系数离导数只差一个阶乘，奇偶次项先分清楚。",
+      "check": "独立验算：从 e^(ax²) 的级数取 x^2 系数并乘 2!，结果为 2。"
+    },
+    {
+      "id": "2.3:M06:V02",
+      "parentId": "M06",
+      "slot": 2,
+      "params": {
+        "n": 4,
+        "a": -1
+      },
+      "skill": "high-derivative-chain-quadratic-exponential",
+      "type": "number",
+      "stem": "设 f(x)=e^((-1)x²)，求 f⁽⁴⁾(0)。",
+      "options": [],
+      "answer": "12",
+      "hints": [
+        "展开 e^(ax²) 的泰勒级数，寻找 x^n 的系数。",
+        "n 为奇数时没有 x^n 项；n 为偶数时系数为 a^(n/2)/(n/2)!。"
+      ],
+      "solution": [
+        "e^(ax²)=Σ a^j x^(2j)/j!。",
+        "因此 n 为奇数时答案为 0；n 为偶数时 f⁽⁴⁾(0)=n!a^(n/2)/(n/2)!=12。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "24",
+          "why": "偶数阶答案漏除 (n/2)!。"
+        },
+        {
+          "wrong": "1",
+          "why": "把泰勒系数直接当成高阶导数，漏乘 n!。"
+        }
+      ],
+      "pet": "泰勒系数离导数只差一个阶乘，奇偶次项先分清楚。",
+      "check": "独立验算：从 e^(ax²) 的级数取 x^4 系数并乘 4!，结果为 12。"
+    },
+    {
+      "id": "2.3:M06:V03",
+      "parentId": "M06",
+      "slot": 3,
+      "params": {
+        "n": 6,
+        "a": 2
+      },
+      "skill": "high-derivative-chain-quadratic-exponential",
+      "type": "number",
+      "stem": "设 f(x)=e^((2)x²)，求 f⁽⁶⁾(0)。",
+      "options": [],
+      "answer": "960",
+      "hints": [
+        "展开 e^(ax²) 的泰勒级数，寻找 x^n 的系数。",
+        "n 为奇数时没有 x^n 项；n 为偶数时系数为 a^(n/2)/(n/2)!。"
+      ],
+      "solution": [
+        "e^(ax²)=Σ a^j x^(2j)/j!。",
+        "因此 n 为奇数时答案为 0；n 为偶数时 f⁽⁶⁾(0)=n!a^(n/2)/(n/2)!=960。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "5760",
+          "why": "偶数阶答案漏除 (n/2)!。"
+        },
+        {
+          "wrong": "8",
+          "why": "把泰勒系数直接当成高阶导数，漏乘 n!。"
+        }
+      ],
+      "pet": "泰勒系数离导数只差一个阶乘，奇偶次项先分清楚。",
+      "check": "独立验算：从 e^(ax²) 的级数取 x^6 系数并乘 6!，结果为 960。"
+    },
+    {
+      "id": "2.3:M06:V04",
+      "parentId": "M06",
+      "slot": 4,
+      "params": {
+        "n": 3,
+        "a": "1/2"
+      },
+      "skill": "high-derivative-chain-quadratic-exponential",
+      "type": "number",
+      "stem": "设 f(x)=e^((1/2)x²)，求 f⁽³⁾(0)。",
+      "options": [],
+      "answer": "0",
+      "hints": [
+        "展开 e^(ax²) 的泰勒级数，寻找 x^n 的系数。",
+        "n 为奇数时没有 x^n 项；n 为偶数时系数为 a^(n/2)/(n/2)!。"
+      ],
+      "solution": [
+        "e^(ax²)=Σ a^j x^(2j)/j!。",
+        "因此 n 为奇数时答案为 0；n 为偶数时 f⁽³⁾(0)=n!a^(n/2)/(n/2)!=0。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "3/2",
+          "why": "偶数阶答案漏除 (n/2)!。"
+        },
+        {
+          "wrong": "1/2",
+          "why": "把泰勒系数直接当成高阶导数，漏乘 n!。"
+        }
+      ],
+      "pet": "泰勒系数离导数只差一个阶乘，奇偶次项先分清楚。",
+      "check": "独立验算：从 e^(ax²) 的级数取 x^3 系数并乘 3!，结果为 0。"
+    },
+    {
+      "id": "2.3:M06:V05",
+      "parentId": "M06",
+      "slot": 5,
+      "params": {
+        "n": 8,
+        "a": -2
+      },
+      "skill": "high-derivative-chain-quadratic-exponential",
+      "type": "number",
+      "stem": "设 f(x)=e^((-2)x²)，求 f⁽⁸⁾(0)。",
+      "options": [],
+      "answer": "26880",
+      "hints": [
+        "展开 e^(ax²) 的泰勒级数，寻找 x^n 的系数。",
+        "n 为奇数时没有 x^n 项；n 为偶数时系数为 a^(n/2)/(n/2)!。"
+      ],
+      "solution": [
+        "e^(ax²)=Σ a^j x^(2j)/j!。",
+        "因此 n 为奇数时答案为 0；n 为偶数时 f⁽⁸⁾(0)=n!a^(n/2)/(n/2)!=26880。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "645120",
+          "why": "偶数阶答案漏除 (n/2)!。"
+        },
+        {
+          "wrong": "16",
+          "why": "把泰勒系数直接当成高阶导数，漏乘 n!。"
+        }
+      ],
+      "pet": "泰勒系数离导数只差一个阶乘，奇偶次项先分清楚。",
+      "check": "独立验算：从 e^(ax²) 的级数取 x^8 系数并乘 8!，结果为 26880。"
+    },
+    {
+      "id": "2.3:M06:V06",
+      "parentId": "M06",
+      "slot": 6,
+      "params": {
+        "n": 5,
+        "a": 3
+      },
+      "skill": "high-derivative-chain-quadratic-exponential",
+      "type": "number",
+      "stem": "设 f(x)=e^((3)x²)，求 f⁽⁵⁾(0)。",
+      "options": [],
+      "answer": "0",
+      "hints": [
+        "展开 e^(ax²) 的泰勒级数，寻找 x^n 的系数。",
+        "n 为奇数时没有 x^n 项；n 为偶数时系数为 a^(n/2)/(n/2)!。"
+      ],
+      "solution": [
+        "e^(ax²)=Σ a^j x^(2j)/j!。",
+        "因此 n 为奇数时答案为 0；n 为偶数时 f⁽⁵⁾(0)=n!a^(n/2)/(n/2)!=0。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "3240",
+          "why": "偶数阶答案漏除 (n/2)!。"
+        },
+        {
+          "wrong": "9",
+          "why": "把泰勒系数直接当成高阶导数，漏乘 n!。"
+        }
+      ],
+      "pet": "泰勒系数离导数只差一个阶乘，奇偶次项先分清楚。",
+      "check": "独立验算：从 e^(ax²) 的级数取 x^5 系数并乘 5!，结果为 0。"
+    }
+  ]
+}

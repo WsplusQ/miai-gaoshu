@@ -1,0 +1,430 @@
+{
+  "sectionId": "7.3",
+  "questions": [
+    {
+      "id": "N11",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "ode-shift-to-homogeneous-intersect",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "要把方程 y′=(x+y+1)/(x−y+2) 通过平移 x=X+h，y=Y+k 化为齐次方程，h 应取多少？",
+      "options": [],
+      "answer": "-3/2",
+      "hints": [
+        "令分子分母的常数项为0：h+k+1=0且h−k+2=0。",
+        "两式相加消去k求h。"
+      ],
+      "solution": [
+        "需要h+k+1=0且h−k+2=0。",
+        "两式相加：2h+3=0，所以h=−3/2（同时k=1/2）。",
+        "平移后分子分母都只含X,Y，成为齐次方程。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "3/2",
+          "why": "移项符号错；2h+3=0得h=−3/2。"
+        },
+        {
+          "wrong": "1/2",
+          "why": "把k当h；两式相加求h=−3/2。"
+        }
+      ],
+      "pet": "解h+k+1=0和h−k+2=0，相加2h+3=0，h=−3/2，k=1/2。",
+      "check": "独立验证：h=−3/2,k=1/2时分子X+Y，分母X−Y，常数项全消，确实化为齐次，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §7.3 可化为齐次的方程（PDF p.318–323 / 书页301–306）",
+        "solutionRef": "教材平移化为齐次方程",
+        "solutionMode": "依据教材方法独立求解并代回验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N12",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "ode-parallel-line-substitution",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "对微分方程 y′=(x+y+1)/(x+y+2)，令 z=x+y，则 dz/dx=(2z+3)/(z+2)。当 z=0 时，dz/dx 等于多少？",
+      "options": [],
+      "answer": "3/2",
+      "hints": [
+        "由z=x+y得z′=1+y′=1+(z+1)/(z+2)。",
+        "通分得z′=(2z+3)/(z+2)，代z=0。"
+      ],
+      "solution": [
+        "z′=1+y′=1+(z+1)/(z+2)。",
+        "通分：[(z+2)+(z+1)]/(z+2)=(2z+3)/(z+2)。",
+        "z=0时z′=3/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/2",
+          "why": "漏了z′=1+y′中的1；通分后(2z+3)/(z+2)，z=0得3/2。"
+        },
+        {
+          "wrong": "3",
+          "why": "忘记分母z+2；结果3/2。"
+        }
+      ],
+      "pet": "z=x+y⇒z′=1+y′=(2z+3)/(z+2)；z=0时3/2。",
+      "check": "独立验证：原式z=0,y′=(1)/(2)=1/2，z′=1+1/2=3/2，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §7.3 可化为齐次的方程（平行情形）（PDF p.318–323 / 书页301–306）",
+        "solutionRef": "教材线性代换化为可分离变量",
+        "solutionMode": "依据教材方法独立推导并代值验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N13",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "ode-homogeneous-xu-prime-eval",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "对微分方程 y′=(x−y)/(x+y)，令 u=y/x。若某点处 x=1，u=1，求该点处 x du/dx 的值。",
+      "options": [],
+      "answer": "-1",
+      "hints": [
+        "y=ux⇒y′=u+xu′；右端=(1−u)/(1+u)。",
+        "u+xu′=(1−u)/(1+u)，解出xu′后代u=1。"
+      ],
+      "solution": [
+        "y′=(1−u)/(1+u)=u+xu′。",
+        "xu′=(1−u)/(1+u)−u=(1−2u−u²)/(1+u)。",
+        "u=1时xu′=(1−2−1)/2=−1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1",
+          "why": "把右端在u=1的值0当作xu′；还需减u=1，得−1。"
+        },
+        {
+          "wrong": "0",
+          "why": "漏了−u项；xu′=右端−u=−1。"
+        }
+      ],
+      "pet": "xu′=(1−2u−u²)/(1+u)；u=1得−2/2=−1。",
+      "check": "独立验证：x=1,u=1时右端=(1−1)/(1+1)=0；y′=u+xu′=1+(−1)=0，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §7.3 齐次方程换元（PDF p.318–323 / 书页301–306）",
+        "solutionRef": "教材齐次方程换元法",
+        "solutionMode": "依据教材方法独立推导并代值验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N14",
+      "category": "易错辨析",
+      "level": "L1",
+      "skill": "ode-homogeneous-back-substitute-diagnosis",
+      "requires": [
+        "N01",
+        "N02"
+      ],
+      "type": "choice",
+      "stem": "解 y′=2y/x 时，小苏令u=y/x得xu′=u，积分得u=Cx，于是写“通解为u=Cx”就结束了。他错在哪里？",
+      "options": [
+        {
+          "text": "u=y/x只是辅助变量，必须回代得y=xu=Cx²才是原方程关于y的通解",
+          "why": "对：换元把y换成了u，解出u后要乘回x还原y=xu=Cx²。"
+        },
+        {
+          "text": "u=Cx就是y的通解，不用回代",
+          "why": "错：原方程未知函数是y(x)，答案必须写成y与x的关系。"
+        },
+        {
+          "text": "积分应得u=C/x",
+          "why": "错：xu′=u⇒du/u=dx/x⇒u=Cx，不是C/x。"
+        },
+        {
+          "text": "换元u=y/x不适用于这个方程",
+          "why": "错：右端2y/x=2u只含u，正适合齐次换元。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "u的定义是u=y/x。",
+        "解出u=Cx后，y等于什么。"
+      ],
+      "solution": [
+        "由u=y/x得y=xu。",
+        "把u=Cx代回得y=Cx²。",
+        "u=Cx只是中间变量，第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "u=Cx当答案",
+          "why": "未回代y=xu。"
+        },
+        {
+          "wrong": "积成C/x",
+          "why": "du/u=dx/x积分是u=Cx。"
+        }
+      ],
+      "pet": "换元解出u=Cx后必须回代y=xu=Cx²；u=Cx不是最终通解。",
+      "check": "独立验证：y=Cx²求导2Cx，2y/x=2Cx，吻合；u=Cx对y求解缺了x倍关系，第一项正确。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §7.3 齐次方程换元与回代（PDF p.318–323 / 书页301–306）",
+        "solutionRef": "教材齐次方程换元法",
+        "solutionMode": "依据教材方法独立辨析并代回验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N15",
+      "category": "易错辨析",
+      "level": "L2",
+      "skill": "ode-shift-not-direct-homogeneous-diagnosis",
+      "requires": [
+        "N11"
+      ],
+      "type": "choice",
+      "stem": "小苏看到 y′=(x+y+1)/(x−y+2)，直接令u=y/x，得到右端含1/x和2/x，便说它不是齐次方程、没法做。问题出在哪里？",
+      "options": [
+        {
+          "text": "含常数项时不能直接令u=y/x；应先平移x=X−3/2，y=Y+1/2消去常数，再令U=Y/X化为齐次方程",
+          "why": "对：先解两条直线交点平移，常数项消掉后右端成为Y/X的函数，再换元U=Y/X。"
+        },
+        {
+          "text": "直接令u=y/x没问题，只是他除法算错了",
+          "why": "错：即使化简正确，分子分母仍含1/x，不是只含u的函数。"
+        },
+        {
+          "text": "该方程无论怎么换元都不是齐次型，所以确实没法做",
+          "why": "错：它属于可化为齐次的方程，平移即可化为齐次型。"
+        },
+        {
+          "text": "应令u=x/y直接做，不用平移",
+          "why": "错：常数项仍在，令u=x/y也消不掉1/x项。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "右端含常数1和2，先试着把常数消掉。",
+        "求直线x+y+1=0与x−y+2=0的交点作平移。"
+      ],
+      "solution": [
+        "直接除x会使右端含1/x，不能写成φ(y/x)。",
+        "先平移x=X−3/2，y=Y+1/2，代入常数项抵消，得dY/dX=(X+Y)/(X−Y)。",
+        "再令U=Y/X即可化为齐次方程，第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "直接换元",
+          "why": "常数项导致1/x残留。"
+        },
+        {
+          "wrong": "认为无解",
+          "why": "平移后可化为齐次。"
+        }
+      ],
+      "pet": "带常数项先找交点平移消常数，再令U=Y/X；本题平移x=X−3/2,y=Y+1/2。",
+      "check": "独立验证：代入x=X−3/2,y=Y+1/2，分子X+Y，分母X−Y，常数全消，变成齐次，第一项吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §7.3 可化为齐次的方程（PDF p.318–323 / 书页301–306）",
+        "solutionRef": "教材平移化为齐次方程",
+        "solutionMode": "依据教材方法独立辨析并平移验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N16",
+      "category": "易错辨析",
+      "level": "L2",
+      "skill": "ode-linear-combination-substitution",
+      "requires": [
+        "N12"
+      ],
+      "type": "choice",
+      "stem": "微分方程 y′=f(2x−y) 应该怎样换元化为可分离变量方程？",
+      "options": [
+        {
+          "text": "令z=2x−y，则z′=2−f(z)，方程化为 dz/dx=2−f(z)，分离变量",
+          "why": "对：z=2x−y对x求导得z′=2−y′=2−f(z)，右端只含z。"
+        },
+        {
+          "text": "令z=2x+y，则z′=2+f(z)",
+          "why": "错：本题组合是2x−y，令z=2x+y不能把f的自变量消成z。"
+        },
+        {
+          "text": "令u=y/x即可，不用换z",
+          "why": "错：f(2x−y)不是齐次比值形式，u=y/x不能把它化成只含u。"
+        },
+        {
+          "text": "令z=2x−y，则z′=−f(z)",
+          "why": "错：z′=2−y′=2−f(z)，漏了常数2。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "把括号里的整体设为z。",
+        "z对x求导：z′=2−y′。"
+      ],
+      "solution": [
+        "令z=2x−y，则z′=2−y′。",
+        "代入y′=f(z)得z′=2−f(z)。",
+        "右端只含z，可分离变量，第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "z′=−f(z)",
+          "why": "漏了对2x求导的2。"
+        },
+        {
+          "wrong": "用u=y/x",
+          "why": "右端不是y/x的函数。"
+        }
+      ],
+      "pet": "对f(ax+by)令z=ax+by，z′=a+b y′=a+bf(z)；本题a=2,b=−1，所以z′=2−f(z)。",
+      "check": "独立验证：若y′=f(2x−y)，z=2x−y求导z′=2−y′=2−f(z)，第一项吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §7.3 可化为可分离变量的代换（PDF p.318–323 / 书页301–306）",
+        "solutionRef": "教材变量代换法",
+        "solutionMode": "依据教材方法独立辨析并求导验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N17",
+      "category": "综合应用",
+      "level": "L2",
+      "skill": "ode-homogeneous-two-ratio-plus-one",
+      "requires": [
+        "N01",
+        "N10"
+      ],
+      "type": "number",
+      "stem": "齐次方程 y′=2y/x+1 满足 y(1)=2，求 y(2)。",
+      "options": [],
+      "answer": "10",
+      "hints": [
+        "令u=y/x，得u+xu′=2u+1，所以xu′=u+1。",
+        "分离du/(u+1)=dx/x，得u+1=Cx，y=Cx²−x；代y(1)=2定C。"
+      ],
+      "solution": [
+        "令u=y/x，u+xu′=2u+1⇒xu′=u+1。",
+        "积分ln|u+1|=ln|x|+C₁，所以u+1=Cx，u=Cx−1，y=Cx²−x。",
+        "y(1)=2⇒C−1=2⇒C=3，所以y=3x²−x。",
+        "y(2)=12−2=10。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "6",
+          "why": "把C算成2或漏−x项；C=3，y(2)=10。"
+        },
+        {
+          "wrong": "11",
+          "why": "忘记−x项；3×4−2=10。"
+        }
+      ],
+      "pet": "换元得u+1=Cx，y=Cx²−x；y(1)=2给C=3，y(2)=12−2=10。",
+      "check": "独立验证：y=3x²−x，y′=6x−1；2y/x+1=6x−2+1=6x−1，y(1)=2，y(2)=10，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §7.3 齐次方程与初值（PDF p.318–323 / 书页301–306）",
+        "solutionRef": "教材齐次方程换元法",
+        "solutionMode": "依据教材方法独立求解并求导代回验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N18",
+      "category": "综合应用",
+      "level": "L2",
+      "skill": "ode-shift-homogeneous-general",
+      "requires": [
+        "N11",
+        "N15"
+      ],
+      "type": "number",
+      "stem": "对方程 y′=(2x+y−1)/(x−y+2)，作平移 x=X+h，y=Y+k 消去常数项化为齐次方程。求 h+k 的值。",
+      "options": [],
+      "answer": "4/3",
+      "hints": [
+        "常数项为零：2h+k−1=0，h−k+2=0。",
+        "两式相加消去k，求h，再求k。"
+      ],
+      "solution": [
+        "需要2h+k−1=0且h−k+2=0。",
+        "两式相加：3h+1=0⇒h=−1/3；代回h−k+2=0得k=5/3。",
+        "h+k=−1/3+5/3=4/3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1",
+          "why": "加减符号错；h=−1/3,k=5/3，和为4/3。"
+        },
+        {
+          "wrong": "1/3",
+          "why": "漏负号或把k算成1/3；正确4/3。"
+        }
+      ],
+      "pet": "2h+k=1，h−k=−2；相加3h=−1，h=−1/3，k=5/3，h+k=4/3。",
+      "check": "独立验证：代h=−1/3,k=5/3，2x+y−1=2X+Y，x−y+2=X−Y，常数全消，h+k=4/3，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §7.3 可化为齐次的方程（PDF p.318–323 / 书页301–306）",
+        "solutionRef": "教材平移化为齐次方程",
+        "solutionMode": "依据教材方法独立求解并代回验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N19",
+      "category": "综合应用",
+      "level": "L2",
+      "skill": "ode-homogeneous-two-ratio-minus-one",
+      "requires": [
+        "N17"
+      ],
+      "type": "number",
+      "stem": "齐次方程 y′=2y/x−1 满足 y(1)=2，求 y(2)。",
+      "options": [],
+      "answer": "6",
+      "hints": [
+        "令u=y/x，u+xu′=2u−1，所以xu′=u−1。",
+        "分离得u−1=Cx，y=x+Cx²；代y(1)=2定C。"
+      ],
+      "solution": [
+        "令u=y/x，u+xu′=2u−1⇒xu′=u−1。",
+        "积分得ln|u−1|=ln|x|+C₁，u−1=Cx，u=1+Cx，y=x+Cx²。",
+        "y(1)=2⇒1+C=2⇒C=1，所以y=x+x²。",
+        "y(2)=2+4=6。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "4",
+          "why": "只算x²项或漏x项；y=2+4=6。"
+        },
+        {
+          "wrong": "2",
+          "why": "把C算成0或漏Cx²；y(1)=2给出C=1，y(2)=6。"
+        }
+      ],
+      "pet": "换元得u−1=Cx，y=x+Cx²；y(1)=2给C=1，y(2)=2+4=6。",
+      "check": "独立验证：y=x+x²，y′=1+2x；2y/x−1=2(1+x)−1=1+2x，y(1)=2，y(2)=6，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §7.3 齐次方程与初值（PDF p.318–323 / 书页301–306）",
+        "solutionRef": "教材齐次方程换元法",
+        "solutionMode": "依据教材方法独立求解并求导代回验证",
+        "verified": true
+      }
+    }
+  ]
+}

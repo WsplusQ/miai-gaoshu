@@ -1,0 +1,565 @@
+{
+  "version": "0.8.4-import-v1",
+  "dryRun": false,
+  "baseCount": 887,
+  "acceptedCount": 4642,
+  "isolatedCount": 55,
+  "sourceCounts": {
+    "legacy-R01A": 12,
+    "legacy-RB01S04": 2,
+    "legacy-RB01S09": 2,
+    "legacy-RB01S10": 1,
+    "legacy-RB02S02": 1,
+    "legacy-RB02S03": 1,
+    "legacy-RB02S05": 1,
+    "legacy-RB03S01": 1,
+    "legacy-RB03S06": 2,
+    "legacy-RB03S07": 1,
+    "legacy-RB03S08": 2,
+    "teaching-C01S02A": 12,
+    "teaching-C01S02B": 10,
+    "teaching-C01S03A": 9,
+    "teaching-C01S03B": 9,
+    "teaching-C01S04A": 9,
+    "teaching-C01S04B": 8,
+    "teaching-C01S05A": 10,
+    "teaching-C01S05B": 10,
+    "teaching-C01S05C": 10,
+    "teaching-C01S06A": 9,
+    "teaching-C01S06B": 9,
+    "teaching-C01S06C": 8,
+    "teaching-C01S07A": 12,
+    "teaching-C01S07B": 11,
+    "teaching-C01S08A": 10,
+    "teaching-C01S08B": 10,
+    "teaching-C01S09A": 9,
+    "teaching-C01S09B": 8,
+    "teaching-C01S10A": 8,
+    "teaching-C01S10B": 7,
+    "teaching-C02S01A": 10,
+    "teaching-C02S01B": 9,
+    "teaching-C02S02A": 9,
+    "teaching-C02S02B": 9,
+    "teaching-C02S02C": 9,
+    "teaching-C02S03A": 9,
+    "teaching-C02S03B": 9,
+    "teaching-C02S04A": 11,
+    "teaching-C02S04B": 11,
+    "teaching-C02S05A": 9,
+    "teaching-C02S05B": 8,
+    "teaching-C03S01A": 9,
+    "teaching-C03S01B": 8,
+    "teaching-C03S02A": 9,
+    "teaching-C03S02B": 9,
+    "teaching-C03S02C": 8,
+    "teaching-C03S03A": 9,
+    "teaching-C03S03B": 8,
+    "teaching-C03S03C": 8,
+    "teaching-C03S04A": 9,
+    "teaching-C03S04B": 8,
+    "teaching-C03S04C": 8,
+    "teaching-C03S05A": 9,
+    "teaching-C03S05B": 8,
+    "teaching-C03S05C": 8,
+    "teaching-C03S06A": 9,
+    "teaching-C03S06B": 9,
+    "teaching-C03S07A": 8,
+    "teaching-C03S07B": 7,
+    "teaching-C03S08A": 7,
+    "teaching-C03S08B": 7,
+    "teaching-C04S01A": 10,
+    "teaching-C04S01B": 10,
+    "teaching-C04S02A": 10,
+    "teaching-C04S02B": 10,
+    "teaching-C04S02C": 10,
+    "teaching-C04S03A": 12,
+    "teaching-C04S03B": 11,
+    "teaching-C04S04A": 11,
+    "teaching-C04S04B": 11,
+    "teaching-C04S05A": 9,
+    "teaching-C05S01A": 10,
+    "teaching-C05S01B": 10,
+    "teaching-C05S02A": 9,
+    "teaching-C05S02B": 8,
+    "teaching-C05S02C": 8,
+    "teaching-C05S03A": 9,
+    "teaching-C05S03B": 9,
+    "teaching-C05S03C": 8,
+    "teaching-C05S04A": 11,
+    "teaching-C05S04B": 11,
+    "teaching-C05S05A": 9,
+    "teaching-C05S05B": 8,
+    "teaching-C06S01A": 8,
+    "teaching-C06S01B": 7,
+    "teaching-C06S02A": 11,
+    "teaching-C06S02B": 10,
+    "teaching-C06S03A": 9,
+    "teaching-C06S03B": 9,
+    "teaching-C07S01A": 7,
+    "teaching-C07S01B": 6,
+    "teaching-C07S02A": 10,
+    "teaching-C07S02B": 9,
+    "teaching-C07S03A": 10,
+    "teaching-C07S03B": 9,
+    "teaching-C07S04A": 10,
+    "teaching-C07S04B": 9,
+    "teaching-C07S05A": 8,
+    "teaching-C07S05B": 8,
+    "teaching-C07S06A": 8,
+    "teaching-C07S06B": 7,
+    "teaching-C07S07A": 12,
+    "teaching-C07S07B": 12,
+    "teaching-C07S08A": 9,
+    "teaching-C07S08B": 9,
+    "teaching-C07S08C": 8,
+    "teaching-C07S09A": 8,
+    "teaching-C07S09B": 7,
+    "teaching-C07S10A": 7,
+    "teaching-C07S10B": 6,
+    "teaching-C08S01A": 7,
+    "teaching-C08S01B": 7,
+    "teaching-C08S02A": 11,
+    "teaching-C08S02B": 10,
+    "teaching-C08S03A": 10,
+    "teaching-C08S03B": 9,
+    "teaching-C08S04A": 10,
+    "teaching-C08S04B": 9,
+    "teaching-C08S05A": 11,
+    "teaching-C08S05B": 10,
+    "teaching-C08S06A": 7,
+    "teaching-C08S06B": 7,
+    "teaching-C09S01A": 9,
+    "teaching-C09S01B": 9,
+    "teaching-C09S02A": 10,
+    "teaching-C09S02B": 10,
+    "teaching-C09S03A": 11,
+    "teaching-C09S03B": 10,
+    "teaching-C09S04A": 9,
+    "teaching-C09S04B": 9,
+    "teaching-C09S04C": 8,
+    "teaching-C09S05A": 11,
+    "teaching-C09S05B": 10,
+    "teaching-C09S06A": 10,
+    "teaching-C09S06B": 10,
+    "teaching-C09S07A": 11,
+    "teaching-C09S07B": 11,
+    "teaching-C09S08A": 9,
+    "teaching-C09S08B": 9,
+    "teaching-C09S08C": 9,
+    "teaching-C09S09A": 8,
+    "teaching-C09S09B": 7,
+    "teaching-C09S10A": 7,
+    "teaching-C09S10B": 7,
+    "teaching-C10S01A": 10,
+    "teaching-C10S01B": 9,
+    "teaching-C10S02A": 11,
+    "teaching-C10S02B": 10,
+    "teaching-C10S02C": 10,
+    "teaching-C10S03A": 10,
+    "teaching-C10S03B": 9,
+    "teaching-C10S03C": 9,
+    "teaching-C10S04A": 11,
+    "teaching-C10S04B": 10,
+    "teaching-C10S05A": 8,
+    "teaching-C10S05B": 7,
+    "teaching-C11S01A": 10,
+    "teaching-C11S01B": 9,
+    "teaching-C11S02A": 11,
+    "teaching-C11S02B": 11,
+    "teaching-C11S03A": 12,
+    "teaching-C11S03B": 11,
+    "teaching-C11S04A": 10,
+    "teaching-C11S04B": 10,
+    "teaching-C11S05A": 12,
+    "teaching-C11S05B": 12,
+    "teaching-C11S06A": 11,
+    "teaching-C11S06B": 11,
+    "teaching-C11S07A": 10,
+    "teaching-C11S07B": 9,
+    "teaching-C12S01A": 10,
+    "teaching-C12S01B": 10,
+    "teaching-C12S02A": 11,
+    "teaching-C12S02B": 10,
+    "teaching-C12S02C": 10,
+    "teaching-C12S03A": 9,
+    "teaching-C12S03B": 8,
+    "teaching-C12S03C": 8,
+    "teaching-C12S04A": 9,
+    "teaching-C12S04B": 9,
+    "teaching-C12S04C": 8,
+    "teaching-C12S05A": 9,
+    "teaching-C12S05B": 8,
+    "teaching-C12S06A": 10,
+    "teaching-C12S06B": 9,
+    "teaching-C12S07A": 9,
+    "teaching-C12S07B": 9,
+    "teaching-C12S07C": 8,
+    "teaching-C12S08A": 11,
+    "teaching-C12S08B": 11,
+    "variant-C01S01": 36,
+    "variant-C01S02": 36,
+    "variant-C01S03": 36,
+    "variant-C01S04": 36,
+    "variant-C01S05": 36,
+    "variant-C01S06": 36,
+    "variant-C01S07": 36,
+    "variant-C01S08": 36,
+    "variant-C01S09": 36,
+    "variant-C01S10": 36,
+    "variant-C02S01": 36,
+    "variant-C02S02": 36,
+    "variant-C02S03": 36,
+    "variant-C02S04": 36,
+    "variant-C02S05": 36,
+    "variant-C03S01": 36,
+    "variant-C03S02": 36,
+    "variant-C03S03": 36,
+    "variant-C03S04": 36,
+    "variant-C03S05": 36,
+    "variant-C03S06": 36,
+    "variant-C03S07": 36,
+    "variant-C03S08": 36,
+    "variant-C04S01": 36,
+    "variant-C04S02": 36,
+    "variant-C04S03": 36,
+    "variant-C04S04": 36,
+    "variant-C04S05": 36,
+    "variant-C05S01": 36,
+    "variant-C05S02": 36,
+    "variant-C05S03": 36,
+    "variant-C05S04": 36,
+    "variant-C05S05": 36,
+    "variant-C06S01": 36,
+    "variant-C06S02": 36,
+    "variant-C06S03": 36,
+    "variant-C07S01": 36,
+    "variant-C07S02": 36,
+    "variant-C07S03": 36,
+    "variant-C07S04": 36,
+    "variant-C07S05": 36,
+    "variant-C07S06": 36,
+    "variant-C07S07": 36,
+    "variant-C07S08": 36,
+    "variant-C07S09": 36,
+    "variant-C07S10": 36,
+    "variant-C08S01": 36,
+    "variant-C08S02": 36,
+    "variant-C08S03": 36,
+    "variant-C08S04": 36,
+    "variant-C08S05": 36,
+    "variant-C08S06": 36,
+    "variant-C09S01": 36,
+    "variant-C09S02": 36,
+    "variant-C09S03": 36,
+    "variant-C09S04": 36,
+    "variant-C09S05": 36,
+    "variant-C09S06": 36,
+    "variant-C09S07": 36,
+    "variant-C09S08": 36,
+    "variant-C09S09": 36,
+    "variant-C09S10": 36,
+    "variant-C10S01": 36,
+    "variant-C10S02": 36,
+    "variant-C10S03": 36,
+    "variant-C10S04": 36,
+    "variant-C10S05": 36,
+    "variant-C11S01": 36,
+    "variant-C11S02": 36,
+    "variant-C11S03": 36,
+    "variant-C11S04": 36,
+    "variant-C11S05": 36,
+    "variant-C11S06": 36,
+    "variant-C11S07": 36,
+    "variant-C12S01": 36,
+    "variant-C12S02": 36,
+    "variant-C12S03": 36,
+    "variant-C12S04": 36,
+    "variant-C12S05": 36,
+    "variant-C12S06": 36,
+    "variant-C12S07": 36,
+    "variant-C12S08": 36
+  },
+  "isolated": [
+    {
+      "batch": "legacy-RB04S01",
+      "id": "mx-c04-s01-01",
+      "reason": "与本节已有题干完全重复，待核题目身份"
+    },
+    {
+      "batch": "legacy-RB04S02",
+      "id": "mx-c04-s02-01",
+      "reason": "与本节已有题干完全重复，待核题目身份"
+    },
+    {
+      "batch": "legacy-RB04S03",
+      "id": "mx-c04-s03-01",
+      "reason": "与本节已有题干完全重复，待核题目身份"
+    },
+    {
+      "batch": "legacy-RB04S04",
+      "id": "mx-c04-s04-01",
+      "reason": "与本节已有题干完全重复，待核题目身份"
+    },
+    {
+      "batch": "legacy-RB04S05",
+      "id": "mx-c04-s05-01",
+      "reason": "与本节已有题干完全重复，待核题目身份"
+    },
+    {
+      "batch": "legacy-RB04S05",
+      "id": "mx-c04-s05-02",
+      "reason": "与本节已有题干完全重复，待核题目身份"
+    },
+    {
+      "batch": "legacy-RB05S05",
+      "id": "mx-c05-s05-01",
+      "reason": "与本节已有题干完全重复，待核题目身份"
+    },
+    {
+      "batch": "legacy-RB05S05",
+      "id": "mx-c05-s05-02",
+      "reason": "与本节已有题干完全重复，待核题目身份"
+    },
+    {
+      "batch": "legacy-RB06S01",
+      "id": "mx-c06-s01-01",
+      "reason": "与本节已有题干完全重复，待核题目身份"
+    },
+    {
+      "batch": "legacy-RB06S01",
+      "id": "mx-c06-s01-02",
+      "reason": "与本节已有题干完全重复，待核题目身份"
+    },
+    {
+      "batch": "legacy-RB06S03",
+      "id": "mx-c06-s03-01",
+      "reason": "与本节已有题干完全重复，待核题目身份"
+    },
+    {
+      "batch": "legacy-RB06S03",
+      "id": "mx-c06-s03-02",
+      "reason": "与本节已有题干完全重复，待核题目身份"
+    },
+    {
+      "batch": "legacy-RB07S01",
+      "id": "mx-c07-s01-01",
+      "reason": "与本节已有题干完全重复，待核题目身份"
+    },
+    {
+      "batch": "legacy-RB07S01",
+      "id": "mx-c07-s01-02",
+      "reason": "与本节已有题干完全重复，待核题目身份"
+    },
+    {
+      "batch": "legacy-RB07S03",
+      "id": "mx-c07-s03-01",
+      "reason": "与本节已有题干完全重复，待核题目身份"
+    },
+    {
+      "batch": "legacy-RB07S04",
+      "id": "mx-c07-s04-01",
+      "reason": "与本节已有题干完全重复，待核题目身份"
+    },
+    {
+      "batch": "legacy-RB07S05",
+      "id": "mx-c07-s05-01",
+      "reason": "与本节已有题干完全重复，待核题目身份"
+    },
+    {
+      "batch": "legacy-RB07S06",
+      "id": "mx-c07-s06-01",
+      "reason": "与本节已有题干完全重复，待核题目身份"
+    },
+    {
+      "batch": "legacy-RB07S06",
+      "id": "mx-c07-s06-02",
+      "reason": "与本节已有题干完全重复，待核题目身份"
+    },
+    {
+      "batch": "legacy-RB08S07",
+      "id": "mx-c07-s07-01",
+      "reason": "与本节已有题干完全重复，待核题目身份"
+    },
+    {
+      "batch": "legacy-RB08S08",
+      "id": "mx-c07-s08-01",
+      "reason": "与本节已有题干完全重复，待核题目身份"
+    },
+    {
+      "batch": "legacy-RB08S09",
+      "id": "mx-c07-s09-01",
+      "reason": "与本节已有题干完全重复，待核题目身份"
+    },
+    {
+      "batch": "legacy-RB08S09",
+      "id": "mx-c07-s09-02",
+      "reason": "与本节已有题干完全重复，待核题目身份"
+    },
+    {
+      "batch": "legacy-RB08S10",
+      "id": "mx-c07-s10-01",
+      "reason": "与本节已有题干完全重复，待核题目身份"
+    },
+    {
+      "batch": "legacy-RB08S10",
+      "id": "mx-c07-s10-02",
+      "reason": "与本节已有题干完全重复，待核题目身份"
+    },
+    {
+      "batch": "legacy-RB09S03",
+      "id": "mx-c08-s03-01",
+      "reason": "与本节已有题干完全重复，待核题目身份"
+    },
+    {
+      "batch": "legacy-RB09S04",
+      "id": "mx-c08-s04-01",
+      "reason": "与本节已有题干完全重复，待核题目身份"
+    },
+    {
+      "batch": "legacy-RB09S04",
+      "id": "mx-c08-s04-02",
+      "reason": "与本节已有题干完全重复，待核题目身份"
+    },
+    {
+      "batch": "legacy-RB09S06",
+      "id": "mx-c08-s06-01",
+      "reason": "与本节已有题干完全重复，待核题目身份"
+    },
+    {
+      "batch": "legacy-RB09S06",
+      "id": "mx-c08-s06-02",
+      "reason": "与本节已有题干完全重复，待核题目身份"
+    },
+    {
+      "batch": "legacy-RB10S04",
+      "id": "mx-c09-s04-01",
+      "reason": "与本节已有题干完全重复，待核题目身份"
+    },
+    {
+      "batch": "legacy-RB10S05",
+      "id": "mx-c09-s05-01",
+      "reason": "与本节已有题干完全重复，待核题目身份"
+    },
+    {
+      "batch": "legacy-RB10S06",
+      "id": "mx-c09-s06-01",
+      "reason": "与本节已有题干完全重复，待核题目身份"
+    },
+    {
+      "batch": "legacy-RB10S09",
+      "id": "mx-c09-s09-01",
+      "reason": "与本节已有题干完全重复，待核题目身份"
+    },
+    {
+      "batch": "legacy-RB10S09",
+      "id": "mx-c09-s09-02",
+      "reason": "与本节已有题干完全重复，待核题目身份"
+    },
+    {
+      "batch": "legacy-RB10S10",
+      "id": "mx-c09-s10-01",
+      "reason": "与本节已有题干完全重复，待核题目身份"
+    },
+    {
+      "batch": "legacy-RB10S10",
+      "id": "mx-c09-s10-02",
+      "reason": "与本节已有题干完全重复，待核题目身份"
+    },
+    {
+      "batch": "legacy-RB11S01",
+      "id": "mx-c10-s01-01",
+      "reason": "与本节已有题干完全重复，待核题目身份"
+    },
+    {
+      "batch": "legacy-RB11S05",
+      "id": "mx-c10-s05-01",
+      "reason": "与本节已有题干完全重复，待核题目身份"
+    },
+    {
+      "batch": "legacy-RB11S05",
+      "id": "mx-c10-s05-02",
+      "reason": "与本节已有题干完全重复，待核题目身份"
+    },
+    {
+      "batch": "legacy-RB12S01",
+      "id": "mx-c11-s01-01",
+      "reason": "与本节已有题干完全重复，待核题目身份"
+    },
+    {
+      "batch": "legacy-RB12S04",
+      "id": "mx-c11-s04-01",
+      "reason": "与本节已有题干完全重复，待核题目身份"
+    },
+    {
+      "batch": "legacy-RB12S05",
+      "id": "mx-c11-s05-01",
+      "reason": "与本节已有题干完全重复，待核题目身份"
+    },
+    {
+      "batch": "legacy-RB12S05",
+      "id": "mx-c11-s05-02",
+      "reason": "与本节已有题干完全重复，待核题目身份"
+    },
+    {
+      "batch": "legacy-RB12S06",
+      "id": "mx-c11-s06-01",
+      "reason": "与本节已有题干完全重复，待核题目身份"
+    },
+    {
+      "batch": "legacy-RB12S07",
+      "id": "mx-c11-s07-01",
+      "reason": "与本节已有题干完全重复，待核题目身份"
+    },
+    {
+      "batch": "legacy-RB12S07",
+      "id": "mx-c11-s07-02",
+      "reason": "与本节已有题干完全重复，待核题目身份"
+    },
+    {
+      "batch": "legacy-RB13S04",
+      "id": "mx-c12-s04-01",
+      "reason": "与本节已有题干完全重复，待核题目身份"
+    },
+    {
+      "batch": "legacy-RB13S05",
+      "id": "mx-c12-s05-01",
+      "reason": "与本节已有题干完全重复，待核题目身份"
+    },
+    {
+      "batch": "legacy-RB13S05",
+      "id": "mx-c12-s05-02",
+      "reason": "与本节已有题干完全重复，待核题目身份"
+    },
+    {
+      "batch": "legacy-RB13S06",
+      "id": "mx-c12-s06-01",
+      "reason": "与本节已有题干完全重复，待核题目身份"
+    },
+    {
+      "batch": "legacy-RB13S06",
+      "id": "mx-c12-s06-02",
+      "reason": "与本节已有题干完全重复，待核题目身份"
+    },
+    {
+      "batch": "legacy-RB13S07",
+      "id": "mx-c12-s07-01",
+      "reason": "与本节已有题干完全重复，待核题目身份"
+    },
+    {
+      "batch": "legacy-RB14S08",
+      "id": "mx-c12-s08-01",
+      "reason": "与本节已有题干完全重复，待核题目身份"
+    },
+    {
+      "batch": "legacy-RB14S08",
+      "id": "mx-c12-s08-02",
+      "reason": "与本节已有题干完全重复，待核题目身份"
+    }
+  ],
+  "importedSha256": "2f1a875b0b173e8864b7de58a89a6ab1f01e4abb051f066302ec10a17a7800ec",
+  "appliedSecondReview": 200,
+  "appliedPetRevision": 601,
+  "matchedPetLines": 601,
+  "crossReviewAligned": 48,
+  "note": "结构核对不等于逐题人工验算；源文件盲审范围见协作交接记录。"
+}

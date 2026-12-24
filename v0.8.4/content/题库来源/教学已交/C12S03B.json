@@ -1,0 +1,377 @@
+{
+  "sectionId": "12.3",
+  "questions": [
+    {
+      "id": "N10",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "power-series-shifted-domain-left",
+      "requires": [
+        "N04"
+      ],
+      "type": "number",
+      "stem": "幂级数∑_{n=1}∞ (x−3)^n/(n·2^n)的收敛域是左闭右开区间，求它的左端点。",
+      "options": [],
+      "answer": "1",
+      "hints": [
+        "令t=x−3，先求t级数半径R=2。",
+        "左端点x=3−2，代入判断收敛。"
+      ],
+      "solution": [
+        "t级数半径2，候选区间(1,5)。",
+        "x=1时变为∑(−1)^n/n条件收敛，x=5时∑1/n发散。",
+        "收敛域[1,5)，左端点1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "3",
+          "why": "把中心当端点；区间是(1,5)。"
+        },
+        {
+          "wrong": "5",
+          "why": "5是右端点且发散。"
+        }
+      ],
+      "pet": "中心3半径2，左端点1，交错收敛。",
+      "check": "独立验证：收敛域[1,5)，左端1，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §12.3 收敛域与端点（PDF p.269–276 / 书页262–269）",
+        "solutionRef": "教材收敛域求法",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N11",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "power-series-radius-half",
+      "requires": [
+        "N03"
+      ],
+      "type": "number",
+      "stem": "求幂级数∑_{n=1}∞ 2^n x^n/n²的收敛半径R。",
+      "options": [],
+      "answer": "1/2",
+      "hints": [
+        "a_n=2^n/n²。",
+        "R=lim|a_n/a_{n+1}|=1/2·((n+1)/n)²。"
+      ],
+      "solution": [
+        "比值→1/2。",
+        "所以R=1/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "2",
+          "why": "把x的系数2^n直接当半径；半径取倒数1/2。"
+        },
+        {
+          "wrong": "1",
+          "why": "漏2^n对半径的压缩。"
+        }
+      ],
+      "pet": "系数含2^n，半径R=1/2。",
+      "check": "独立验证：收敛半径1/2，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §12.3 收敛半径（PDF p.269–276 / 书页262–269）",
+        "solutionRef": "教材收敛半径公式",
+        "solutionMode": "依据教材公式独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N12",
+      "category": "概念辨析",
+      "level": "L1",
+      "skill": "power-series-centered-factorial",
+      "requires": [
+        "N05"
+      ],
+      "type": "choice",
+      "stem": "幂级数∑_{n=0}∞ (x+1)^n/n!的收敛域是什么？",
+      "options": [
+        {
+          "text": "(-∞,+∞)",
+          "why": "对：系数含1/n!，收敛半径R=+∞，处处绝对收敛。"
+        },
+        {
+          "text": "(-1,1)",
+          "why": "错：中心是−1不是0，且半径无穷。"
+        },
+        {
+          "text": "(-2,0)",
+          "why": "错：把半径误当1。"
+        },
+        {
+          "text": "仅x=−1一点",
+          "why": "错：那是R=0情形。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "中心x0=−1不影响半径。",
+        "系数1/n!给出R=∞。"
+      ],
+      "solution": [
+        "令t=x+1，∑t^n/n!半径∞。",
+        "对任意x收敛，收敛域(-∞,+∞)，第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "(-1,1)",
+          "why": "混淆中心与半径。"
+        },
+        {
+          "wrong": "仅一点",
+          "why": "阶乘倒数增长极快使半径无穷。"
+        }
+      ],
+      "pet": "1/n!型幂级数，半径∞，域全体实数。",
+      "check": "独立验证：比值1/(n+1)→0，R=∞，第一项吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §12.3 收敛半径（PDF p.269–276 / 书页262–269）",
+        "solutionRef": "教材收敛半径公式",
+        "solutionMode": "依据教材公式独立辨析并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N13",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "power-series-n-xn-value",
+      "requires": [
+        "N07"
+      ],
+      "type": "number",
+      "stem": "设S(x)=∑_{n=1}∞ n x^n（|x|<1），求S(1/2)。",
+      "options": [],
+      "answer": "2",
+      "hints": [
+        "利用∑n x^n=x/(1−x)²。",
+        "代入x=1/2。"
+      ],
+      "solution": [
+        "S(x)=x/(1−x)²。",
+        "S(1/2)=(1/2)/(1/2)²=2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1",
+          "why": "误用∑x^n=2；多了因子n，结果2。"
+        },
+        {
+          "wrong": "4",
+          "why": "漏除x或分母误算；S=2。"
+        }
+      ],
+      "pet": "∑n x^n=x/(1−x)²，在1/2得2。",
+      "check": "独立验证：x/(1−x)²=2，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §12.3 幂级数求和函数（PDF p.269–276 / 书页262–269）",
+        "solutionRef": "教材逐项求导求和",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N14",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "power-series-log-derivative-point",
+      "requires": [
+        "N08"
+      ],
+      "type": "number",
+      "stem": "设S(x)=∑_{n=1}∞ x^n/n（|x|<1），求S'(1/3)。",
+      "options": [],
+      "answer": "3/2",
+      "hints": [
+        "S'(x)=1/(1−x)。",
+        "代入x=1/3。"
+      ],
+      "solution": [
+        "S'(1/3)=1/(1−1/3)=1/(2/3)。",
+        "=3/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/3",
+          "why": "把原级数S(1/3)当导数；S'是1/(1−x)。"
+        },
+        {
+          "wrong": "2/3",
+          "why": "把分母直接当结果；1/(2/3)=3/2。"
+        }
+      ],
+      "pet": "S'=1/(1−x)，在1/3为3/2。",
+      "check": "独立验证：S=−ln(1−x)，S'=1/(1−x)，代入3/2，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §12.3 逐项求导（PDF p.269–276 / 书页262–269）",
+        "solutionRef": "教材逐项求导性质",
+        "solutionMode": "依据教材性质独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N15",
+      "category": "概念辨析",
+      "level": "L2",
+      "skill": "power-series-integral-log",
+      "requires": [
+        "N01"
+      ],
+      "type": "choice",
+      "stem": "在|t|<1内逐项积分∑_{n=0}∞ t^n（和函数1/(1−t)），得到的公式是哪项？",
+      "options": [
+        {
+          "text": "∑_{n=0}∞ x^{n+1}/(n+1)=−ln(1−x)",
+          "why": "对：∫0ˣ1/(1−t)dt=−ln(1−x)，左边逐项积分。"
+        },
+        {
+          "text": "∑_{n=0}∞ x^{n+1}/(n+1)=ln(1−x)",
+          "why": "错：缺负号。"
+        },
+        {
+          "text": "∑_{n=0}∞ x^n/(n+1)=1/(1−x)",
+          "why": "错：没有求积分结果。"
+        },
+        {
+          "text": "∑_{n=0}∞ x^{n+1}/(n+1)=1/(1−x)",
+          "why": "错：把积分的原函数当被积函数。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "∫0ˣt^n dt=x^{n+1}/(n+1)。",
+        "∫0ˣ1/(1−t)dt=−ln(1−x)。"
+      ],
+      "solution": [
+        "逐项积分左端得∑x^{n+1}/(n+1)。",
+        "右端积分得−ln(1−x)，第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "符号错",
+          "why": "ln(1−x)导数为−1/(1−x)。"
+        },
+        {
+          "wrong": "漏积分",
+          "why": "右端应变成−ln。"
+        }
+      ],
+      "pet": "逐项积分：∑x^{n+1}/(n+1)=−ln(1−x)。",
+      "check": "独立验证：x→0两边0，x=1/2得∑(1/2)^{n+1}/(n+1)=ln2，第一项吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §12.3 逐项积分（PDF p.269–276 / 书页262–269）",
+        "solutionRef": "教材逐项积分性质",
+        "solutionMode": "依据教材性质独立辨析并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N16",
+      "category": "错因诊断",
+      "level": "L2",
+      "skill": "power-series-endpoint-error",
+      "requires": [
+        "N04"
+      ],
+      "type": "choice",
+      "stem": "求∑_{n=1}∞ x^n/n²的收敛域时，同学直接写(-1,1)，漏掉了什么？",
+      "options": [
+        {
+          "text": "端点x=±1处都收敛，收敛域应为[-1,1]",
+          "why": "对：代入得∑1/n²，两端均收敛。"
+        },
+        {
+          "text": "中心变成0，区间应为(0,1)",
+          "why": "错：中心本来就是0。"
+        },
+        {
+          "text": "两端都发散，(-1,1)正确",
+          "why": "错：p=2两端都收敛。"
+        },
+        {
+          "text": "漏了x=0这个点",
+          "why": "错：0已在区间内。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "分别代入x=1和x=−1。",
+        "都化为∑1/n²，是收敛p级数。"
+      ],
+      "solution": [
+        "x=1得∑1/n²收敛，x=−1得∑(−1)^n/n²也收敛。",
+        "所以端点都要包含，第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "两端发散",
+          "why": "分母n²使两端绝对收敛。"
+        },
+        {
+          "wrong": "漏0",
+          "why": "0在内点不需要单独判。"
+        }
+      ],
+      "pet": "R=1不够，端点要代值：n²型两端都收。",
+      "check": "独立验证：收敛域[-1,1]，第一项吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §12.3 收敛域与端点（PDF p.269–276 / 书页262–269）",
+        "solutionRef": "教材端点判别",
+        "solutionMode": "依据教材方法独立辨析并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N17",
+      "category": "综合应用",
+      "level": "L2",
+      "skill": "power-series-shifted-domain-length",
+      "requires": [
+        "N10"
+      ],
+      "type": "number",
+      "stem": "幂级数∑_{n=1}∞ (x−1)^n/(n·4^n)的收敛域是一个区间，求该区间的长度。",
+      "options": [],
+      "answer": "8",
+      "hints": [
+        "中心1，半径R=4，候选区间(-3,5)。",
+        "x=−3交错收敛，x=5调和发散。"
+      ],
+      "solution": [
+        "R=4，端点分别判：x=−3得∑(−1)^n/n收敛；x=5得∑1/n发散。",
+        "收敛域[-3,5)，长度5−(−3)=8。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "4",
+          "why": "只算半径；区间长度2R=8。"
+        },
+        {
+          "wrong": "3",
+          "why": "把中心1当长度起点；端点−3到5长8。"
+        }
+      ],
+      "pet": "R=4，[-3,5)，长8。",
+      "check": "独立验证：[−3,5)长度8，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §12.3 收敛域（PDF p.269–276 / 书页262–269）",
+        "solutionRef": "教材收敛域求法",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+.lab .lab-summary{background:var(--soft);border-radius:14px;padding:14px 18px;margin-bottom:14px;color:var(--mi-blue-ink)}
+.lab .lab-summary button{color:var(--mi-blue-ink);background:var(--mi-card);font-weight:600}
+.lab .lab-bits{display:flex;gap:3px;margin-top:8px}
+.lab .lab-bits i{background:var(--rule);width:9px;height:6px;border-radius:2px}
+.lab .lab-bits .filled{background:var(--sea)}
+.lab .lab-search{margin-bottom:10px}
+.lab .lab-search input{flex:1;min-width:145px;max-width:100%}
+.lab.lobby .labnav{flex-wrap:wrap}
+.lab.lobby .labnav button{font-size:14px;white-space:nowrap;flex:1 0 auto;padding:6px 4px}
+.lab .lab-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(254px,100%),1fr));gap:12px;margin:12px 0 18px}
+.lab button.lab-tile{display:flex;text-align:left;align-items:center;width:100%;gap:11px;min-height:99px;padding:12px;background:var(--mi-card);border:1px solid var(--rule);border-radius:14px;box-shadow:0 3px 9px #23446b06;color:var(--mi-text);white-space:normal}
+.lab .lab-tile svg{width:26%;padding:4px;background:var(--plot);border-radius:10px}
+.lab .lab-tile strong{display:block;font-size:15px;line-height:1.45;margin-top:5px}
+.lab .lab-tile small{font-size:12px;color:var(--mi-blue-ink)}
+.lab .lab-tile>span:last-child{margin-left:auto;font-size:19px}
+.lab .lab-tile:hover,.lab .lab-tile:focus-visible{border-color:var(--ocean);background:var(--plot)}
+.lab.workshop .adjust{min-width:min(256px,100%);gap:6px}
+.lab.workshop .adjust strong{font-size:13px;min-width:76px}
+.lab.workshop .adjust button{flex-shrink:0}
+.lab.workshop .adjust select{padding:4px;min-width:90px;flex:1}
+.lab.workshop h1{font-size:18px}
+.lab.workshop .formula-line{margin-top:0}
+.lab.workshop .metrics{flex-wrap:wrap}
+.lab.workshop .metrics>div{min-width:85px}
+.lab.workshop .coachbody .primary{background:var(--ocean);color:var(--plot)}
+.lab .scope-note{line-height:1.55;color:var(--mi-text-3);margin:3px 0;font-size:13px}
+.lab.workshop .keyline{gap:10px}
+.lab.workshop .keyline span{display:inline-flex;align-items:center;gap:4px}
+.lab .swatch{width:14px;height:4px;border-radius:2px}
+.lab .test-it{border-top:1px solid var(--rule);margin-top:12px;padding:12px 0 4px}
+.lab .test-it .predictions button[aria-pressed=true]{outline:2px solid var(--ocean)}
+.lab .test-it .result{font-size:14px;margin:10px 0}
+.lab .target-state{color:var(--sea);font-size:13px}
+.lab .plotbox .labplot .tick{font-size:12px;font-variant-numeric:tabular-nums}
+@container(max-width:520px){.lab.workshop .controls{display:grid;grid-template-columns:100%}.lab.workshop .adjust{min-width:0}.lab .lab-grid{grid-template-columns:1fr}}

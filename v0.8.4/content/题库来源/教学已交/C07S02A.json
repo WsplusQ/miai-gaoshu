@@ -1,0 +1,483 @@
+{
+  "sectionId": "7.2",
+  "questions": [
+    {
+      "id": "N01",
+      "category": "概念辨析",
+      "level": "L1",
+      "skill": "ode-separable-form-method",
+      "requires": [],
+      "type": "choice",
+      "stem": "关于可分离变量的微分方程，下列说法正确的是哪一项？",
+      "options": [
+        {
+          "text": "形如 dy/dx=f(x)g(y) 的方程可把含y项移到左边、含x项移到右边，再两边积分求解",
+          "why": "对：分离变量得dy/g(y)=f(x)dx（g(y)≠0时），然后两边分别积分。"
+        },
+        {
+          "text": "所有一阶微分方程都能分离变量",
+          "why": "错：如y′=x+y不能写成f(x)g(y)的乘积形式，不能直接分离变量。"
+        },
+        {
+          "text": "分离变量就是把含y的项都移到左边不积分，直接得答案",
+          "why": "错：分离后必须两边积分，并用初始条件定常数才得特解。"
+        },
+        {
+          "text": "积分时两边可以分别加不同的任意常数C₁、C₂，且不能合并",
+          "why": "错：两边常数可合并为一个任意常数C（如C₂−C₁）。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "可分离变量要求右边能分解成x的函数乘y的函数。",
+        "分离后两边积分，任意常数合并成一个。"
+      ],
+      "solution": [
+        "把dy/dx=f(x)g(y)改写为dy/g(y)=f(x)dx（g(y)≠0）。",
+        "两边积分∫dy/g(y)=∫f(x)dx+C，即得含一个任意常数的通解。",
+        "所以第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "所有一阶方程都可分离",
+          "why": "x+y型不能分解为乘积。"
+        },
+        {
+          "wrong": "不积分就得解",
+          "why": "分离后仍需积分。"
+        }
+      ],
+      "pet": "可分离变量：dy/dx=f(x)g(y)化成dy/g(y)=f(x)dx，两边积分并合并为一个C。",
+      "check": "独立验证：dy/dx=2xy可分离为dy/y=2x dx，积分ln|y|=x²+C，第一项吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §7.2 可分离变量的微分方程（PDF p.311–317 / 书页294–300）",
+        "solutionRef": "教材分离变量法",
+        "solutionMode": "依据教材定义独立改写并实例复核",
+        "verified": true
+      }
+    },
+    {
+      "id": "N02",
+      "category": "基础题",
+      "level": "L1",
+      "skill": "ode-sep-poly-initial",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "微分方程 y′=4x 满足 y(0)=2，求 y(1)。",
+      "options": [],
+      "answer": "4",
+      "hints": [
+        "积分y′=4x得y=2x²+C。",
+        "由y(0)=2定C，再代x=1。"
+      ],
+      "solution": [
+        "积分得y=2x²+C。",
+        "代入y(0)=2得C=2，所以y=2x²+2。",
+        "y(1)=2+2=4。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "2",
+          "why": "只算了积分x²项或忘记加C；y(1)=2+2=4。"
+        },
+        {
+          "wrong": "6",
+          "why": "把y(0)=2误当C=0后加错；正确C=2，y(1)=4。"
+        }
+      ],
+      "pet": "y=2x²+C，由y(0)=2得C=2，y(1)=2+2=4。",
+      "check": "独立验证：y=2x²+2，y′=4x，y(0)=2，y(1)=4，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §7.2 分离变量与初值（PDF p.311–317 / 书页294–300）",
+        "solutionRef": "教材分离变量法",
+        "solutionMode": "依据教材方法独立求解并代回验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N03",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "ode-sep-growth-evaluate",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "微分方程 y′=2y 满足 y(0)=3，求 y(ln 2)。",
+      "options": [],
+      "answer": "12",
+      "hints": [
+        "分离变量dy/y=2dx，积分得y=C e^{2x}。",
+        "y(0)=3定C=3；代入x=ln2注意e^{2ln2}=4。"
+      ],
+      "solution": [
+        "dy/y=2dx，积分ln|y|=2x+C₁，得y=C e^{2x}。",
+        "y(0)=3⇒C=3，所以y=3e^{2x}。",
+        "y(ln2)=3e^{2ln2}=3×4=12。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "6",
+          "why": "把e^{2ln2}误算成2；e^{2ln2}=e^{ln4}=4，结果12。"
+        },
+        {
+          "wrong": "3",
+          "why": "漏了指数增长因子；y(ln2)=3×4=12。"
+        }
+      ],
+      "pet": "y=3e^{2x}；e^{2ln2}=4，所以y(ln2)=12。",
+      "check": "独立验证：y=3e^{2x}，y′=6e^{2x}=2y，y(0)=3，y(ln2)=3×4=12，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §7.2 可分离变量方程（PDF p.311–317 / 书页294–300）",
+        "solutionRef": "教材分离变量法",
+        "solutionMode": "依据教材方法独立求解并代回验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N04",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "ode-sep-implicit-square",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "微分方程 y′=x/y 满足 y(0)=2，求 y(3)²。",
+      "options": [],
+      "answer": "13",
+      "hints": [
+        "分离得y dy=x dx。",
+        "积分y²/2=x²/2+C₁，即y²=x²+C；代入y(0)=2定C。"
+      ],
+      "solution": [
+        "y dy=x dx，积分得y²=x²+C。",
+        "y(0)=2⇒4=0+C⇒C=4，所以y²=x²+4。",
+        "y(3)²=9+4=13。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "9",
+          "why": "漏了常数C；C=4，所以13。"
+        },
+        {
+          "wrong": "17",
+          "why": "可能把C算成8；y(0)²=4=C，结果13。"
+        }
+      ],
+      "pet": "y²=x²+C，y(0)=2给C=4；y(3)²=9+4=13。",
+      "check": "独立验证：y=√(x²+4)，y′=x/√(x²+4)=x/y，y(0)=2，y(3)²=13，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §7.2 分离变量与隐式通解（PDF p.311–317 / 书页294–300）",
+        "solutionRef": "教材分离变量法",
+        "solutionMode": "依据教材方法独立求解并代回验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N05",
+      "category": "基础题",
+      "level": "L1",
+      "skill": "ode-sep-linear-homogeneous",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "微分方程 y′=y/x 满足 y(2)=6，求 y(5)。",
+      "options": [],
+      "answer": "15",
+      "hints": [
+        "分离dy/y=dx/x，积分得y=Cx。",
+        "y(2)=6⇒C=3，再代x=5。"
+      ],
+      "solution": [
+        "dy/y=dx/x，积分ln|y|=ln|x|+C₁，得y=Cx。",
+        "y(2)=6⇒2C=6⇒C=3。",
+        "y(5)=3×5=15。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "12",
+          "why": "把增长率当固定比例算错；y=Cx且C=3，结果15。"
+        },
+        {
+          "wrong": "3",
+          "why": "只求出C未求y(5)；y(5)=15。"
+        }
+      ],
+      "pet": "dy/y=dx/x得y=Cx；y(2)=6→C=3，y(5)=15。",
+      "check": "独立验证：y=3x，y′=3=y/x，y(2)=6，y(5)=15，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §7.2 可分离变量方程（PDF p.311–317 / 书页294–300）",
+        "solutionRef": "教材分离变量法",
+        "solutionMode": "依据教材方法独立求解并代回验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N06",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "ode-sep-exp-difference",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "微分方程 y′=e^{x−y} 满足 y(0)=0，求 y(2)。",
+      "options": [],
+      "answer": "2",
+      "hints": [
+        "把e^{x−y}写成e^x·e^{−y}，分离得e^y dy=e^x dx。",
+        "积分e^y=e^x+C，代y(0)=0求C。"
+      ],
+      "solution": [
+        "e^y dy=e^x dx，积分e^y=e^x+C。",
+        "y(0)=0⇒1=1+C⇒C=0。",
+        "e^y=e^x⇒y=x，所以y(2)=2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "0",
+          "why": "把C算成−1或漏积分；C=0，y=x，y(2)=2。"
+        },
+        {
+          "wrong": "e²",
+          "why": "没有约去指数；e^y=e^x得y=x。"
+        }
+      ],
+      "pet": "e^y=e^x+C，y(0)=0得C=0，所以y=x，y(2)=2。",
+      "check": "独立验证：y=x时y′=1，e^{x−y}=e⁰=1，y(0)=0，y(2)=2，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §7.2 可分离变量方程（PDF p.311–317 / 书页294–300）",
+        "solutionRef": "教材分离变量法",
+        "solutionMode": "依据教材方法独立求解并代回验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N07",
+      "category": "概念辨析",
+      "level": "L2",
+      "skill": "ode-sep-constant-absolute-choice",
+      "requires": [
+        "N01"
+      ],
+      "type": "choice",
+      "stem": "解 y′=3x²y 时分离积分得 ln|y|=x³+C₁。下一步把它写成最简洁的通解，哪一项正确？",
+      "options": [
+        {
+          "text": "|y|=e^{C₁}e^{x³}，去掉绝对值可写成 y=C e^{x³}（C为任意常数，含C=0时的y=0）",
+          "why": "对：e^{C₁}>0，去掉绝对值后正负号并入常数C，允许C取任意实数，C=0对应y=0也是解。"
+        },
+        {
+          "text": "只能写 y=e^{C₁}e^{x³}，常数不能取负，也不能取0",
+          "why": "错：去掉绝对值产生±，负号可并入常数；且y=0也是解。"
+        },
+        {
+          "text": "y=x³+C",
+          "why": "错：指数式误写成幂式，代回不满足y′=3x²y。"
+        },
+        {
+          "text": "y=±x³+C",
+          "why": "错：把指数错成多项式，y′=±3x²与y不成比例。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "e^{C₁}是正常数，去掉绝对值前面有正负号。",
+        "正负号整体并入任意常数C，并检查y=0是否解。"
+      ],
+      "solution": [
+        "由ln|y|=x³+C₁得|y|=e^{C₁}e^{x³}。",
+        "去掉绝对值得y=±e^{C₁}e^{x³}，令C=±e^{C₁}并补上C=0，得y=Ce^{x³}。",
+        "C=0时y=0满足原方程，所以第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "只取正号",
+          "why": "漏掉负分支，也漏了y=0。"
+        },
+        {
+          "wrong": "写成x³+C",
+          "why": "把指数积分关系写错。"
+        }
+      ],
+      "pet": "ln|y|=x³+C₁→|y|=e^{C₁}e^{x³}→y=Ce^{x³}，C任意且含0。",
+      "check": "独立验证：y=Ce^{x³}，y′=C·3x²e^{x³}=3x²y；C=0得y=0也满足；任意C覆盖两分支，第一项吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §7.2 分离变量法与绝对值的处理（PDF p.311–317 / 书页294–300）",
+        "solutionRef": "教材分离变量法",
+        "solutionMode": "依据教材方法独立辨析并求导验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N08",
+      "category": "易错辨析",
+      "level": "L2",
+      "skill": "ode-sep-lost-solution-diagnosis",
+      "requires": [
+        "N01",
+        "N07"
+      ],
+      "type": "choice",
+      "stem": "解 y′=xy 时小苏除以y得 dy/y=x dx，最后写 y=C e^{x²/2}。他又说：“因为除以y，所以y=0不算解。”这个说法错在哪里？",
+      "options": [
+        {
+          "text": "y=0代入原方程两边都为0，确实是解；而且通解y=C e^{x²/2}取C=0就能包含它",
+          "why": "对：除法前要单独检查y=0；它满足方程，且C=0已把它纳入通解。"
+        },
+        {
+          "text": "y=0不是解，所以小苏后半句对",
+          "why": "错：y=0时y′=0=xy，恒成立，是解。"
+        },
+        {
+          "text": "y=0虽然漏了，但通解取C为无穷大才能得到",
+          "why": "错：C=0就得y=0，不需要无穷大。"
+        },
+        {
+          "text": "只要最后通解含任意常数C，就不用检查除法丢解",
+          "why": "错：分离变量除以含y的式子前必须检查是否为0，以防丢解。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "把y=0代回y′=xy看是否成立。",
+        "看通解y=Ce^{x²/2}能否取某个C得到y=0。"
+      ],
+      "solution": [
+        "y=0时y′=0，xy=0，方程成立，所以y=0是解。",
+        "通解y=Ce^{x²/2}中取C=0正好得y=0。",
+        "所以第一项正确，分离变量时除以前要单独检查y=0。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "除以y就丢解且找不回",
+          "why": "常数C=0可把y=0并入通解。"
+        },
+        {
+          "wrong": "不用检查除数",
+          "why": "除法前必须检查除式是否为0。"
+        }
+      ],
+      "pet": "分离变量除以y前先查y=0：它满足y′=xy，且通解C=0已包含它。",
+      "check": "独立验证：y=0满足y′=xy；通解y=Ce^{x²/2}求导得xy，C=0得0，第一项吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §7.2 分离变量时漏解问题（PDF p.311–317 / 书页294–300）",
+        "solutionRef": "教材分离变量法",
+        "solutionMode": "依据教材方法独立辨析并代回验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N09",
+      "category": "易错辨析",
+      "level": "L2",
+      "skill": "ode-sep-negative-branch",
+      "requires": [
+        "N04"
+      ],
+      "type": "choice",
+      "stem": "微分方程 y·y′=x 满足 y(0)=−2。分离积分得 y²=x²+C，C=4。小苏直接写 y=√(x²+4) 作为特解。错在哪里？",
+      "options": [
+        {
+          "text": "开方应保留正负两支；因y(0)=−2为负，只能取负支 y=−√(x²+4)",
+          "why": "对：y²=x²+4开方得y=±√(x²+4)，初始条件y(0)=−2确定取负号。"
+        },
+        {
+          "text": "应该取两支 y=±√(x²+4) 作为满足初值的特解",
+          "why": "错：一个特解只能取一支，否则x=0时函数值不唯一。"
+        },
+        {
+          "text": "C=4算错了，应为−4",
+          "why": "错：y(0)²=(−2)²=4，0+C=4，C=4正确。"
+        },
+        {
+          "text": "方程不能分离变量",
+          "why": "错：y·y′=x可写y dy=x dx，完全可以分离积分。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "y²=x²+4开方有两个符号。",
+        "把x=0代入，检查哪一支给y=−2。"
+      ],
+      "solution": [
+        "y²=x²+4开方得y=±√(x²+4)。",
+        "x=0时正支为2，负支为−2。",
+        "由y(0)=−2只能取负支y=−√(x²+4)，第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "只取正支",
+          "why": "应校验初值符号选择分支。"
+        },
+        {
+          "wrong": "两支都取",
+          "why": "特解必须是单值函数。"
+        }
+      ],
+      "pet": "y²=x²+4→y=±√(x²+4)；y(0)=−2取负支y=−√(x²+4)。",
+      "check": "独立验证：y=−√(x²+4)，y′=−x/√(x²+4)，y·y′=x，y(0)=−2，第一项吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §7.2 隐式通解与初值定特解（PDF p.311–317 / 书页294–300）",
+        "solutionRef": "教材分离变量法与初值问题",
+        "solutionMode": "依据教材方法独立辨析并代回验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N10",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "ode-sep-exp-sum-constant",
+      "requires": [
+        "N01",
+        "N06"
+      ],
+      "type": "number",
+      "stem": "微分方程 y′=e^{2x−y} 满足 y(0)=0，求积分中出现的常数 C（写成 e^y=(1/2)e^{2x}+C 的形式）。",
+      "options": [],
+      "answer": "1/2",
+      "hints": [
+        "分离e^y dy=e^{2x}dx。",
+        "积分得e^y=(1/2)e^{2x}+C，代x=0,y=0。"
+      ],
+      "solution": [
+        "e^y dy=e^{2x}dx，积分得e^y=(1/2)e^{2x}+C。",
+        "代入y(0)=0：e⁰=1，(1/2)e⁰=1/2。",
+        "所以1=1/2+C，C=1/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1",
+          "why": "忘记e^{2x}前有1/2系数；C=1−1/2=1/2。"
+        },
+        {
+          "wrong": "0",
+          "why": "误以为e⁰=0；e⁰=1，C=1/2。"
+        }
+      ],
+      "pet": "e^y=1/2e^{2x}+C；x=0,y=0给1=1/2+C，C=1/2。",
+      "check": "独立验证：e^y=(e^{2x}+1)/2，求导y′=(2e^{2x}/(e^{2x}+1))=e^{2x}/e^y=e^{2x−y}，y(0)=0，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §7.2 可分离变量方程与初值（PDF p.311–317 / 书页294–300）",
+        "solutionRef": "教材分离变量法",
+        "solutionMode": "依据教材方法独立求解并求导代回验证",
+        "verified": true
+      }
+    }
+  ]
+}

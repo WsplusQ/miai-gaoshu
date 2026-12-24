@@ -1,0 +1,1255 @@
+{
+  "sectionId": "6.2",
+  "methods": [
+    {
+      "id": "M01",
+      "skill": "area-line-parabola-parameter",
+      "source": "由直线与抛物线交点分割面积并积分。",
+      "boundary": "a>0，b>0。"
+    },
+    {
+      "id": "M02",
+      "skill": "area-parabola-horizontal-strip",
+      "source": "由抛物线与水平线围成区域的对称性计算面积。",
+      "boundary": "a>0，r>0。"
+    },
+    {
+      "id": "M03",
+      "skill": "volume-washer-x-axis-coefficient",
+      "source": "由圆盘法积分上下半径平方差并提取 π 系数。",
+      "boundary": "a>0，b>0。"
+    },
+    {
+      "id": "M04",
+      "skill": "volume-shell-y-axis-coefficient",
+      "source": "由柱壳法积分 2πx 乘壳高并提取 π 系数。",
+      "boundary": "a>0，b>0。"
+    },
+    {
+      "id": "M05",
+      "skill": "arc-length-astroid-parametric",
+      "source": "由参数方程弧长公式计算星形线全长。",
+      "boundary": "a>0。"
+    },
+    {
+      "id": "M06",
+      "skill": "arc-length-polar-circle-coefficient",
+      "source": "由极坐标弧长公式计算圆周长并提取 π 系数。",
+      "boundary": "a>0。"
+    }
+  ],
+  "variants": [
+    {
+      "id": "6.2:M01:V01",
+      "parentId": "M01",
+      "slot": 1,
+      "params": {
+        "a": 2,
+        "b": 3
+      },
+      "skill": "area-line-parabola-parameter",
+      "type": "number",
+      "stem": "求由抛物线 y=(2)x² 与直线 y=(3)x 所围成图形的面积。",
+      "options": [],
+      "answer": "9/8",
+      "hints": [
+        "两曲线交于 x=0 与 x=b/a。",
+        "在 [0,b/a] 上直线在抛物线上方，面积=∫_0^(b/a)(bx−ax²)dx。"
+      ],
+      "solution": [
+        "交点横坐标为 0、3/2。",
+        "面积=b³/(6a²)=9/8。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "9/4",
+          "why": "积分结果漏掉分母 2。"
+        },
+        {
+          "wrong": "3/4",
+          "why": "交点代入后 b 的幂次少了一次。"
+        }
+      ],
+      "pet": "面积题先画交点，再确定上方曲线与积分区间。",
+      "check": "独立验算：∫_0^(b/a)(bx−ax²)dx=b³/(6a²)=9/8。"
+    },
+    {
+      "id": "6.2:M01:V02",
+      "parentId": "M01",
+      "slot": 2,
+      "params": {
+        "a": 4,
+        "b": 3
+      },
+      "skill": "area-line-parabola-parameter",
+      "type": "number",
+      "stem": "求由抛物线 y=(4)x² 与直线 y=(3)x 所围成图形的面积。",
+      "options": [],
+      "answer": "9/32",
+      "hints": [
+        "两曲线交于 x=0 与 x=b/a。",
+        "在 [0,b/a] 上直线在抛物线上方，面积=∫_0^(b/a)(bx−ax²)dx。"
+      ],
+      "solution": [
+        "交点横坐标为 0、3/4。",
+        "面积=b³/(6a²)=9/32。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "9/16",
+          "why": "积分结果漏掉分母 2。"
+        },
+        {
+          "wrong": "3/8",
+          "why": "交点代入后 b 的幂次少了一次。"
+        }
+      ],
+      "pet": "面积题先画交点，再确定上方曲线与积分区间。",
+      "check": "独立验算：∫_0^(b/a)(bx−ax²)dx=b³/(6a²)=9/32。"
+    },
+    {
+      "id": "6.2:M01:V03",
+      "parentId": "M01",
+      "slot": 3,
+      "params": {
+        "a": "3/4",
+        "b": 2
+      },
+      "skill": "area-line-parabola-parameter",
+      "type": "number",
+      "stem": "求由抛物线 y=(3/4)x² 与直线 y=(2)x 所围成图形的面积。",
+      "options": [],
+      "answer": "64/27",
+      "hints": [
+        "两曲线交于 x=0 与 x=b/a。",
+        "在 [0,b/a] 上直线在抛物线上方，面积=∫_0^(b/a)(bx−ax²)dx。"
+      ],
+      "solution": [
+        "交点横坐标为 0、8/3。",
+        "面积=b³/(6a²)=64/27。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "128/27",
+          "why": "积分结果漏掉分母 2。"
+        },
+        {
+          "wrong": "8/9",
+          "why": "交点代入后 b 的幂次少了一次。"
+        }
+      ],
+      "pet": "面积题先画交点，再确定上方曲线与积分区间。",
+      "check": "独立验算：∫_0^(b/a)(bx−ax²)dx=b³/(6a²)=64/27。"
+    },
+    {
+      "id": "6.2:M01:V04",
+      "parentId": "M01",
+      "slot": 4,
+      "params": {
+        "a": 3,
+        "b": 2
+      },
+      "skill": "area-line-parabola-parameter",
+      "type": "number",
+      "stem": "求由抛物线 y=(3)x² 与直线 y=(2)x 所围成图形的面积。",
+      "options": [],
+      "answer": "4/27",
+      "hints": [
+        "两曲线交于 x=0 与 x=b/a。",
+        "在 [0,b/a] 上直线在抛物线上方，面积=∫_0^(b/a)(bx−ax²)dx。"
+      ],
+      "solution": [
+        "交点横坐标为 0、2/3。",
+        "面积=b³/(6a²)=4/27。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "8/27",
+          "why": "积分结果漏掉分母 2。"
+        },
+        {
+          "wrong": "2/9",
+          "why": "交点代入后 b 的幂次少了一次。"
+        }
+      ],
+      "pet": "面积题先画交点，再确定上方曲线与积分区间。",
+      "check": "独立验算：∫_0^(b/a)(bx−ax²)dx=b³/(6a²)=4/27。"
+    },
+    {
+      "id": "6.2:M01:V05",
+      "parentId": "M01",
+      "slot": 5,
+      "params": {
+        "a": "3/2",
+        "b": 2
+      },
+      "skill": "area-line-parabola-parameter",
+      "type": "number",
+      "stem": "求由抛物线 y=(3/2)x² 与直线 y=(2)x 所围成图形的面积。",
+      "options": [],
+      "answer": "16/27",
+      "hints": [
+        "两曲线交于 x=0 与 x=b/a。",
+        "在 [0,b/a] 上直线在抛物线上方，面积=∫_0^(b/a)(bx−ax²)dx。"
+      ],
+      "solution": [
+        "交点横坐标为 0、4/3。",
+        "面积=b³/(6a²)=16/27。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "32/27",
+          "why": "积分结果漏掉分母 2。"
+        },
+        {
+          "wrong": "4/9",
+          "why": "交点代入后 b 的幂次少了一次。"
+        }
+      ],
+      "pet": "面积题先画交点，再确定上方曲线与积分区间。",
+      "check": "独立验算：∫_0^(b/a)(bx−ax²)dx=b³/(6a²)=16/27。"
+    },
+    {
+      "id": "6.2:M01:V06",
+      "parentId": "M01",
+      "slot": 6,
+      "params": {
+        "a": "5/2",
+        "b": 2
+      },
+      "skill": "area-line-parabola-parameter",
+      "type": "number",
+      "stem": "求由抛物线 y=(5/2)x² 与直线 y=(2)x 所围成图形的面积。",
+      "options": [],
+      "answer": "16/75",
+      "hints": [
+        "两曲线交于 x=0 与 x=b/a。",
+        "在 [0,b/a] 上直线在抛物线上方，面积=∫_0^(b/a)(bx−ax²)dx。"
+      ],
+      "solution": [
+        "交点横坐标为 0、4/5。",
+        "面积=b³/(6a²)=16/75。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "32/75",
+          "why": "积分结果漏掉分母 2。"
+        },
+        {
+          "wrong": "4/15",
+          "why": "交点代入后 b 的幂次少了一次。"
+        }
+      ],
+      "pet": "面积题先画交点，再确定上方曲线与积分区间。",
+      "check": "独立验算：∫_0^(b/a)(bx−ax²)dx=b³/(6a²)=16/75。"
+    },
+    {
+      "id": "6.2:M02:V01",
+      "parentId": "M02",
+      "slot": 1,
+      "params": {
+        "a": 1,
+        "r": 1
+      },
+      "skill": "area-parabola-horizontal-strip",
+      "type": "number",
+      "stem": "求由抛物线 y=(1)x² 与水平线 y=(1) 所围成图形的面积。",
+      "options": [],
+      "answer": "4/3",
+      "hints": [
+        "两曲线交于 x=±r。",
+        "利用图像关于 y 轴对称，面积=2∫_0^r(ar²−ax²)dx。"
+      ],
+      "solution": [
+        "交点横坐标为 −1、1。",
+        "面积=2[a r²x−a x³/3]_0^r=4a r³/3=4/3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "2",
+          "why": "忽略抛物线弯曲，直接用矩形面积 2·ar²·r。"
+        },
+        {
+          "wrong": "7/3",
+          "why": "面积式中 r 的幂次少了一次。"
+        }
+      ],
+      "pet": "对称图形先决定算一半还是全算，再乘系数。",
+      "check": "独立验算：2∫_0^r(ar²−ax²)dx=4a r³/3=4/3。"
+    },
+    {
+      "id": "6.2:M02:V02",
+      "parentId": "M02",
+      "slot": 2,
+      "params": {
+        "a": 2,
+        "r": 2
+      },
+      "skill": "area-parabola-horizontal-strip",
+      "type": "number",
+      "stem": "求由抛物线 y=(2)x² 与水平线 y=(8) 所围成图形的面积。",
+      "options": [],
+      "answer": "64/3",
+      "hints": [
+        "两曲线交于 x=±r。",
+        "利用图像关于 y 轴对称，面积=2∫_0^r(ar²−ax²)dx。"
+      ],
+      "solution": [
+        "交点横坐标为 −2、2。",
+        "面积=2[a r²x−a x³/3]_0^r=4a r³/3=64/3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "32",
+          "why": "忽略抛物线弯曲，直接用矩形面积 2·ar²·r。"
+        },
+        {
+          "wrong": "32/3",
+          "why": "面积式中 r 的幂次少了一次。"
+        }
+      ],
+      "pet": "对称图形先决定算一半还是全算，再乘系数。",
+      "check": "独立验算：2∫_0^r(ar²−ax²)dx=4a r³/3=64/3。"
+    },
+    {
+      "id": "6.2:M02:V03",
+      "parentId": "M02",
+      "slot": 3,
+      "params": {
+        "a": "1/2",
+        "r": 3
+      },
+      "skill": "area-parabola-horizontal-strip",
+      "type": "number",
+      "stem": "求由抛物线 y=(1/2)x² 与水平线 y=(9/2) 所围成图形的面积。",
+      "options": [],
+      "answer": "18",
+      "hints": [
+        "两曲线交于 x=±r。",
+        "利用图像关于 y 轴对称，面积=2∫_0^r(ar²−ax²)dx。"
+      ],
+      "solution": [
+        "交点横坐标为 −3、3。",
+        "面积=2[a r²x−a x³/3]_0^r=4a r³/3=18。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "27",
+          "why": "忽略抛物线弯曲，直接用矩形面积 2·ar²·r。"
+        },
+        {
+          "wrong": "6",
+          "why": "面积式中 r 的幂次少了一次。"
+        }
+      ],
+      "pet": "对称图形先决定算一半还是全算，再乘系数。",
+      "check": "独立验算：2∫_0^r(ar²−ax²)dx=4a r³/3=18。"
+    },
+    {
+      "id": "6.2:M02:V04",
+      "parentId": "M02",
+      "slot": 4,
+      "params": {
+        "a": 3,
+        "r": 1
+      },
+      "skill": "area-parabola-horizontal-strip",
+      "type": "number",
+      "stem": "求由抛物线 y=(3)x² 与水平线 y=(3) 所围成图形的面积。",
+      "options": [],
+      "answer": "4",
+      "hints": [
+        "两曲线交于 x=±r。",
+        "利用图像关于 y 轴对称，面积=2∫_0^r(ar²−ax²)dx。"
+      ],
+      "solution": [
+        "交点横坐标为 −1、1。",
+        "面积=2[a r²x−a x³/3]_0^r=4a r³/3=4。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "6",
+          "why": "忽略抛物线弯曲，直接用矩形面积 2·ar²·r。"
+        },
+        {
+          "wrong": "5",
+          "why": "面积式中 r 的幂次少了一次。"
+        }
+      ],
+      "pet": "对称图形先决定算一半还是全算，再乘系数。",
+      "check": "独立验算：2∫_0^r(ar²−ax²)dx=4a r³/3=4。"
+    },
+    {
+      "id": "6.2:M02:V05",
+      "parentId": "M02",
+      "slot": 5,
+      "params": {
+        "a": "3/2",
+        "r": 2
+      },
+      "skill": "area-parabola-horizontal-strip",
+      "type": "number",
+      "stem": "求由抛物线 y=(3/2)x² 与水平线 y=(6) 所围成图形的面积。",
+      "options": [],
+      "answer": "16",
+      "hints": [
+        "两曲线交于 x=±r。",
+        "利用图像关于 y 轴对称，面积=2∫_0^r(ar²−ax²)dx。"
+      ],
+      "solution": [
+        "交点横坐标为 −2、2。",
+        "面积=2[a r²x−a x³/3]_0^r=4a r³/3=16。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "24",
+          "why": "忽略抛物线弯曲，直接用矩形面积 2·ar²·r。"
+        },
+        {
+          "wrong": "8",
+          "why": "面积式中 r 的幂次少了一次。"
+        }
+      ],
+      "pet": "对称图形先决定算一半还是全算，再乘系数。",
+      "check": "独立验算：2∫_0^r(ar²−ax²)dx=4a r³/3=16。"
+    },
+    {
+      "id": "6.2:M02:V06",
+      "parentId": "M02",
+      "slot": 6,
+      "params": {
+        "a": 2,
+        "r": 1
+      },
+      "skill": "area-parabola-horizontal-strip",
+      "type": "number",
+      "stem": "求由抛物线 y=(2)x² 与水平线 y=(2) 所围成图形的面积。",
+      "options": [],
+      "answer": "8/3",
+      "hints": [
+        "两曲线交于 x=±r。",
+        "利用图像关于 y 轴对称，面积=2∫_0^r(ar²−ax²)dx。"
+      ],
+      "solution": [
+        "交点横坐标为 −1、1。",
+        "面积=2[a r²x−a x³/3]_0^r=4a r³/3=8/3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "4",
+          "why": "忽略抛物线弯曲，直接用矩形面积 2·ar²·r。"
+        },
+        {
+          "wrong": "11/3",
+          "why": "面积式中 r 的幂次少了一次。"
+        }
+      ],
+      "pet": "对称图形先决定算一半还是全算，再乘系数。",
+      "check": "独立验算：2∫_0^r(ar²−ax²)dx=4a r³/3=8/3。"
+    },
+    {
+      "id": "6.2:M03:V01",
+      "parentId": "M03",
+      "slot": 1,
+      "params": {
+        "a": 3,
+        "b": 3
+      },
+      "skill": "volume-washer-x-axis-coefficient",
+      "type": "number",
+      "stem": "由 y=(3)x² 与 y=(3)x 所围图形绕 x 轴旋转一周，所得体积为 kπ，求 k。",
+      "options": [],
+      "answer": "6/5",
+      "hints": [
+        "圆盘法体积微元为 π[(bx)²−(ax²)²]dx。",
+        "积分区间为 [0,b/a]。"
+      ],
+      "solution": [
+        "V/π=∫_0^(b/a)(b²x²−a²x⁴)dx。",
+        "计算得 V/π=2b⁵/(15a³)=6/5。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "3/5",
+          "why": "圆盘积分结果漏掉系数 2。"
+        },
+        {
+          "wrong": "18/5",
+          "why": "代入交点后 a 的幂次少了一次。"
+        }
+      ],
+      "pet": "绕 x 轴先写外半径减内半径的平方差。",
+      "check": "独立验算：π[b²x³/3−a²x⁵/5]_0^(b/a)=kπ，k=6/5。"
+    },
+    {
+      "id": "6.2:M03:V02",
+      "parentId": "M03",
+      "slot": 2,
+      "params": {
+        "a": 4,
+        "b": 3
+      },
+      "skill": "volume-washer-x-axis-coefficient",
+      "type": "number",
+      "stem": "由 y=(4)x² 与 y=(3)x 所围图形绕 x 轴旋转一周，所得体积为 kπ，求 k。",
+      "options": [],
+      "answer": "81/160",
+      "hints": [
+        "圆盘法体积微元为 π[(bx)²−(ax²)²]dx。",
+        "积分区间为 [0,b/a]。"
+      ],
+      "solution": [
+        "V/π=∫_0^(b/a)(b²x²−a²x⁴)dx。",
+        "计算得 V/π=2b⁵/(15a³)=81/160。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "81/320",
+          "why": "圆盘积分结果漏掉系数 2。"
+        },
+        {
+          "wrong": "81/40",
+          "why": "代入交点后 a 的幂次少了一次。"
+        }
+      ],
+      "pet": "绕 x 轴先写外半径减内半径的平方差。",
+      "check": "独立验算：π[b²x³/3−a²x⁵/5]_0^(b/a)=kπ，k=81/160。"
+    },
+    {
+      "id": "6.2:M03:V03",
+      "parentId": "M03",
+      "slot": 3,
+      "params": {
+        "a": "3/4",
+        "b": 2
+      },
+      "skill": "volume-washer-x-axis-coefficient",
+      "type": "number",
+      "stem": "由 y=(3/4)x² 与 y=(2)x 所围图形绕 x 轴旋转一周，所得体积为 kπ，求 k。",
+      "options": [],
+      "answer": "4096/405",
+      "hints": [
+        "圆盘法体积微元为 π[(bx)²−(ax²)²]dx。",
+        "积分区间为 [0,b/a]。"
+      ],
+      "solution": [
+        "V/π=∫_0^(b/a)(b²x²−a²x⁴)dx。",
+        "计算得 V/π=2b⁵/(15a³)=4096/405。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "2048/405",
+          "why": "圆盘积分结果漏掉系数 2。"
+        },
+        {
+          "wrong": "1024/135",
+          "why": "代入交点后 a 的幂次少了一次。"
+        }
+      ],
+      "pet": "绕 x 轴先写外半径减内半径的平方差。",
+      "check": "独立验算：π[b²x³/3−a²x⁵/5]_0^(b/a)=kπ，k=4096/405。"
+    },
+    {
+      "id": "6.2:M03:V04",
+      "parentId": "M03",
+      "slot": 4,
+      "params": {
+        "a": 3,
+        "b": 1
+      },
+      "skill": "volume-washer-x-axis-coefficient",
+      "type": "number",
+      "stem": "由 y=(3)x² 与 y=(1)x 所围图形绕 x 轴旋转一周，所得体积为 kπ，求 k。",
+      "options": [],
+      "answer": "2/405",
+      "hints": [
+        "圆盘法体积微元为 π[(bx)²−(ax²)²]dx。",
+        "积分区间为 [0,b/a]。"
+      ],
+      "solution": [
+        "V/π=∫_0^(b/a)(b²x²−a²x⁴)dx。",
+        "计算得 V/π=2b⁵/(15a³)=2/405。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/405",
+          "why": "圆盘积分结果漏掉系数 2。"
+        },
+        {
+          "wrong": "2/135",
+          "why": "代入交点后 a 的幂次少了一次。"
+        }
+      ],
+      "pet": "绕 x 轴先写外半径减内半径的平方差。",
+      "check": "独立验算：π[b²x³/3−a²x⁵/5]_0^(b/a)=kπ，k=2/405。"
+    },
+    {
+      "id": "6.2:M03:V05",
+      "parentId": "M03",
+      "slot": 5,
+      "params": {
+        "a": "3/2",
+        "b": 2
+      },
+      "skill": "volume-washer-x-axis-coefficient",
+      "type": "number",
+      "stem": "由 y=(3/2)x² 与 y=(2)x 所围图形绕 x 轴旋转一周，所得体积为 kπ，求 k。",
+      "options": [],
+      "answer": "512/405",
+      "hints": [
+        "圆盘法体积微元为 π[(bx)²−(ax²)²]dx。",
+        "积分区间为 [0,b/a]。"
+      ],
+      "solution": [
+        "V/π=∫_0^(b/a)(b²x²−a²x⁴)dx。",
+        "计算得 V/π=2b⁵/(15a³)=512/405。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "256/405",
+          "why": "圆盘积分结果漏掉系数 2。"
+        },
+        {
+          "wrong": "256/135",
+          "why": "代入交点后 a 的幂次少了一次。"
+        }
+      ],
+      "pet": "绕 x 轴先写外半径减内半径的平方差。",
+      "check": "独立验算：π[b²x³/3−a²x⁵/5]_0^(b/a)=kπ，k=512/405。"
+    },
+    {
+      "id": "6.2:M03:V06",
+      "parentId": "M03",
+      "slot": 6,
+      "params": {
+        "a": 4,
+        "b": 1
+      },
+      "skill": "volume-washer-x-axis-coefficient",
+      "type": "number",
+      "stem": "由 y=(4)x² 与 y=(1)x 所围图形绕 x 轴旋转一周，所得体积为 kπ，求 k。",
+      "options": [],
+      "answer": "1/480",
+      "hints": [
+        "圆盘法体积微元为 π[(bx)²−(ax²)²]dx。",
+        "积分区间为 [0,b/a]。"
+      ],
+      "solution": [
+        "V/π=∫_0^(b/a)(b²x²−a²x⁴)dx。",
+        "计算得 V/π=2b⁵/(15a³)=1/480。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/960",
+          "why": "圆盘积分结果漏掉系数 2。"
+        },
+        {
+          "wrong": "1/120",
+          "why": "代入交点后 a 的幂次少了一次。"
+        }
+      ],
+      "pet": "绕 x 轴先写外半径减内半径的平方差。",
+      "check": "独立验算：π[b²x³/3−a²x⁵/5]_0^(b/a)=kπ，k=1/480。"
+    },
+    {
+      "id": "6.2:M04:V01",
+      "parentId": "M04",
+      "slot": 1,
+      "params": {
+        "a": 3,
+        "b": 3
+      },
+      "skill": "volume-shell-y-axis-coefficient",
+      "type": "number",
+      "stem": "由 y=(3)x² 与 y=(3)x 所围图形绕 y 轴旋转一周，所得体积为 kπ，求 k。",
+      "options": [],
+      "answer": "1/2",
+      "hints": [
+        "柱壳法取竖直条带，壳高为 bx−ax²，周长为 2πx。",
+        "V=2π∫_0^(b/a)x(bx−ax²)dx。"
+      ],
+      "solution": [
+        "V/π=2∫_0^(b/a)(b x²−a x³)dx。",
+        "计算得 V/π=b⁴/(6a³)=1/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1",
+          "why": "柱壳积分后漏掉分母 2。"
+        },
+        {
+          "wrong": "3/2",
+          "why": "代入交点后 a 的幂次少了一次。"
+        }
+      ],
+      "pet": "绕 y 轴旋转先想柱壳，壳高别弄反。",
+      "check": "独立验算：2π[b x³/3−a x⁴/4]_0^(b/a)=kπ，k=1/2。"
+    },
+    {
+      "id": "6.2:M04:V02",
+      "parentId": "M04",
+      "slot": 2,
+      "params": {
+        "a": 4,
+        "b": 3
+      },
+      "skill": "volume-shell-y-axis-coefficient",
+      "type": "number",
+      "stem": "由 y=(4)x² 与 y=(3)x 所围图形绕 y 轴旋转一周，所得体积为 kπ，求 k。",
+      "options": [],
+      "answer": "27/128",
+      "hints": [
+        "柱壳法取竖直条带，壳高为 bx−ax²，周长为 2πx。",
+        "V=2π∫_0^(b/a)x(bx−ax²)dx。"
+      ],
+      "solution": [
+        "V/π=2∫_0^(b/a)(b x²−a x³)dx。",
+        "计算得 V/π=b⁴/(6a³)=27/128。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "27/64",
+          "why": "柱壳积分后漏掉分母 2。"
+        },
+        {
+          "wrong": "27/32",
+          "why": "代入交点后 a 的幂次少了一次。"
+        }
+      ],
+      "pet": "绕 y 轴旋转先想柱壳，壳高别弄反。",
+      "check": "独立验算：2π[b x³/3−a x⁴/4]_0^(b/a)=kπ，k=27/128。"
+    },
+    {
+      "id": "6.2:M04:V03",
+      "parentId": "M04",
+      "slot": 3,
+      "params": {
+        "a": "3/4",
+        "b": 2
+      },
+      "skill": "volume-shell-y-axis-coefficient",
+      "type": "number",
+      "stem": "由 y=(3/4)x² 与 y=(2)x 所围图形绕 y 轴旋转一周，所得体积为 kπ，求 k。",
+      "options": [],
+      "answer": "512/81",
+      "hints": [
+        "柱壳法取竖直条带，壳高为 bx−ax²，周长为 2πx。",
+        "V=2π∫_0^(b/a)x(bx−ax²)dx。"
+      ],
+      "solution": [
+        "V/π=2∫_0^(b/a)(b x²−a x³)dx。",
+        "计算得 V/π=b⁴/(6a³)=512/81。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1024/81",
+          "why": "柱壳积分后漏掉分母 2。"
+        },
+        {
+          "wrong": "128/27",
+          "why": "代入交点后 a 的幂次少了一次。"
+        }
+      ],
+      "pet": "绕 y 轴旋转先想柱壳，壳高别弄反。",
+      "check": "独立验算：2π[b x³/3−a x⁴/4]_0^(b/a)=kπ，k=512/81。"
+    },
+    {
+      "id": "6.2:M04:V04",
+      "parentId": "M04",
+      "slot": 4,
+      "params": {
+        "a": 3,
+        "b": 1
+      },
+      "skill": "volume-shell-y-axis-coefficient",
+      "type": "number",
+      "stem": "由 y=(3)x² 与 y=(1)x 所围图形绕 y 轴旋转一周，所得体积为 kπ，求 k。",
+      "options": [],
+      "answer": "1/162",
+      "hints": [
+        "柱壳法取竖直条带，壳高为 bx−ax²，周长为 2πx。",
+        "V=2π∫_0^(b/a)x(bx−ax²)dx。"
+      ],
+      "solution": [
+        "V/π=2∫_0^(b/a)(b x²−a x³)dx。",
+        "计算得 V/π=b⁴/(6a³)=1/162。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/81",
+          "why": "柱壳积分后漏掉分母 2。"
+        },
+        {
+          "wrong": "1/54",
+          "why": "代入交点后 a 的幂次少了一次。"
+        }
+      ],
+      "pet": "绕 y 轴旋转先想柱壳，壳高别弄反。",
+      "check": "独立验算：2π[b x³/3−a x⁴/4]_0^(b/a)=kπ，k=1/162。"
+    },
+    {
+      "id": "6.2:M04:V05",
+      "parentId": "M04",
+      "slot": 5,
+      "params": {
+        "a": "3/2",
+        "b": 2
+      },
+      "skill": "volume-shell-y-axis-coefficient",
+      "type": "number",
+      "stem": "由 y=(3/2)x² 与 y=(2)x 所围图形绕 y 轴旋转一周，所得体积为 kπ，求 k。",
+      "options": [],
+      "answer": "64/81",
+      "hints": [
+        "柱壳法取竖直条带，壳高为 bx−ax²，周长为 2πx。",
+        "V=2π∫_0^(b/a)x(bx−ax²)dx。"
+      ],
+      "solution": [
+        "V/π=2∫_0^(b/a)(b x²−a x³)dx。",
+        "计算得 V/π=b⁴/(6a³)=64/81。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "128/81",
+          "why": "柱壳积分后漏掉分母 2。"
+        },
+        {
+          "wrong": "32/27",
+          "why": "代入交点后 a 的幂次少了一次。"
+        }
+      ],
+      "pet": "绕 y 轴旋转先想柱壳，壳高别弄反。",
+      "check": "独立验算：2π[b x³/3−a x⁴/4]_0^(b/a)=kπ，k=64/81。"
+    },
+    {
+      "id": "6.2:M04:V06",
+      "parentId": "M04",
+      "slot": 6,
+      "params": {
+        "a": 4,
+        "b": 1
+      },
+      "skill": "volume-shell-y-axis-coefficient",
+      "type": "number",
+      "stem": "由 y=(4)x² 与 y=(1)x 所围图形绕 y 轴旋转一周，所得体积为 kπ，求 k。",
+      "options": [],
+      "answer": "1/384",
+      "hints": [
+        "柱壳法取竖直条带，壳高为 bx−ax²，周长为 2πx。",
+        "V=2π∫_0^(b/a)x(bx−ax²)dx。"
+      ],
+      "solution": [
+        "V/π=2∫_0^(b/a)(b x²−a x³)dx。",
+        "计算得 V/π=b⁴/(6a³)=1/384。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/192",
+          "why": "柱壳积分后漏掉分母 2。"
+        },
+        {
+          "wrong": "1/96",
+          "why": "代入交点后 a 的幂次少了一次。"
+        }
+      ],
+      "pet": "绕 y 轴旋转先想柱壳，壳高别弄反。",
+      "check": "独立验算：2π[b x³/3−a x⁴/4]_0^(b/a)=kπ，k=1/384。"
+    },
+    {
+      "id": "6.2:M05:V01",
+      "parentId": "M05",
+      "slot": 1,
+      "params": {
+        "a": 1
+      },
+      "skill": "arc-length-astroid-parametric",
+      "type": "number",
+      "stem": "求星形线 x=(1)cos³t，y=(1)sin³t（0≤t≤2π）的全长。",
+      "options": [],
+      "answer": "6",
+      "hints": [
+        "参数方程弧长为 ∫_0^(2π)√(x′²+y′²)dt。",
+        "x′=−3a cos²t sin t，y′=3a sin²t cos t，速度化简为 3a|sin t cos t|。"
+      ],
+      "solution": [
+        "√(x′²+y′²)=3a|sin t cos t|。",
+        "全长=4∫_0^(π/2)3a sin t cos t dt=6a=6。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "3",
+          "why": "只计算了四个对称弧段中的两个。"
+        },
+        {
+          "wrong": "12",
+          "why": "速度公式误写成 6a|sin t cos t|。"
+        }
+      ],
+      "pet": "参数弧长先化简速度，再利用对称性分区间。",
+      "check": "独立验算：∫_0^(2π)3a|sin t cos t|dt=6a=6。"
+    },
+    {
+      "id": "6.2:M05:V02",
+      "parentId": "M05",
+      "slot": 2,
+      "params": {
+        "a": 2
+      },
+      "skill": "arc-length-astroid-parametric",
+      "type": "number",
+      "stem": "求星形线 x=(2)cos³t，y=(2)sin³t（0≤t≤2π）的全长。",
+      "options": [],
+      "answer": "12",
+      "hints": [
+        "参数方程弧长为 ∫_0^(2π)√(x′²+y′²)dt。",
+        "x′=−3a cos²t sin t，y′=3a sin²t cos t，速度化简为 3a|sin t cos t|。"
+      ],
+      "solution": [
+        "√(x′²+y′²)=3a|sin t cos t|。",
+        "全长=4∫_0^(π/2)3a sin t cos t dt=6a=12。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "6",
+          "why": "只计算了四个对称弧段中的两个。"
+        },
+        {
+          "wrong": "24",
+          "why": "速度公式误写成 6a|sin t cos t|。"
+        }
+      ],
+      "pet": "参数弧长先化简速度，再利用对称性分区间。",
+      "check": "独立验算：∫_0^(2π)3a|sin t cos t|dt=6a=12。"
+    },
+    {
+      "id": "6.2:M05:V03",
+      "parentId": "M05",
+      "slot": 3,
+      "params": {
+        "a": "1/2"
+      },
+      "skill": "arc-length-astroid-parametric",
+      "type": "number",
+      "stem": "求星形线 x=(1/2)cos³t，y=(1/2)sin³t（0≤t≤2π）的全长。",
+      "options": [],
+      "answer": "3",
+      "hints": [
+        "参数方程弧长为 ∫_0^(2π)√(x′²+y′²)dt。",
+        "x′=−3a cos²t sin t，y′=3a sin²t cos t，速度化简为 3a|sin t cos t|。"
+      ],
+      "solution": [
+        "√(x′²+y′²)=3a|sin t cos t|。",
+        "全长=4∫_0^(π/2)3a sin t cos t dt=6a=3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "3/2",
+          "why": "只计算了四个对称弧段中的两个。"
+        },
+        {
+          "wrong": "6",
+          "why": "速度公式误写成 6a|sin t cos t|。"
+        }
+      ],
+      "pet": "参数弧长先化简速度，再利用对称性分区间。",
+      "check": "独立验算：∫_0^(2π)3a|sin t cos t|dt=6a=3。"
+    },
+    {
+      "id": "6.2:M05:V04",
+      "parentId": "M05",
+      "slot": 4,
+      "params": {
+        "a": 3
+      },
+      "skill": "arc-length-astroid-parametric",
+      "type": "number",
+      "stem": "求星形线 x=(3)cos³t，y=(3)sin³t（0≤t≤2π）的全长。",
+      "options": [],
+      "answer": "18",
+      "hints": [
+        "参数方程弧长为 ∫_0^(2π)√(x′²+y′²)dt。",
+        "x′=−3a cos²t sin t，y′=3a sin²t cos t，速度化简为 3a|sin t cos t|。"
+      ],
+      "solution": [
+        "√(x′²+y′²)=3a|sin t cos t|。",
+        "全长=4∫_0^(π/2)3a sin t cos t dt=6a=18。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "9",
+          "why": "只计算了四个对称弧段中的两个。"
+        },
+        {
+          "wrong": "36",
+          "why": "速度公式误写成 6a|sin t cos t|。"
+        }
+      ],
+      "pet": "参数弧长先化简速度，再利用对称性分区间。",
+      "check": "独立验算：∫_0^(2π)3a|sin t cos t|dt=6a=18。"
+    },
+    {
+      "id": "6.2:M05:V05",
+      "parentId": "M05",
+      "slot": 5,
+      "params": {
+        "a": 4
+      },
+      "skill": "arc-length-astroid-parametric",
+      "type": "number",
+      "stem": "求星形线 x=(4)cos³t，y=(4)sin³t（0≤t≤2π）的全长。",
+      "options": [],
+      "answer": "24",
+      "hints": [
+        "参数方程弧长为 ∫_0^(2π)√(x′²+y′²)dt。",
+        "x′=−3a cos²t sin t，y′=3a sin²t cos t，速度化简为 3a|sin t cos t|。"
+      ],
+      "solution": [
+        "√(x′²+y′²)=3a|sin t cos t|。",
+        "全长=4∫_0^(π/2)3a sin t cos t dt=6a=24。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "12",
+          "why": "只计算了四个对称弧段中的两个。"
+        },
+        {
+          "wrong": "48",
+          "why": "速度公式误写成 6a|sin t cos t|。"
+        }
+      ],
+      "pet": "参数弧长先化简速度，再利用对称性分区间。",
+      "check": "独立验算：∫_0^(2π)3a|sin t cos t|dt=6a=24。"
+    },
+    {
+      "id": "6.2:M05:V06",
+      "parentId": "M05",
+      "slot": 6,
+      "params": {
+        "a": "3/2"
+      },
+      "skill": "arc-length-astroid-parametric",
+      "type": "number",
+      "stem": "求星形线 x=(3/2)cos³t，y=(3/2)sin³t（0≤t≤2π）的全长。",
+      "options": [],
+      "answer": "9",
+      "hints": [
+        "参数方程弧长为 ∫_0^(2π)√(x′²+y′²)dt。",
+        "x′=−3a cos²t sin t，y′=3a sin²t cos t，速度化简为 3a|sin t cos t|。"
+      ],
+      "solution": [
+        "√(x′²+y′²)=3a|sin t cos t|。",
+        "全长=4∫_0^(π/2)3a sin t cos t dt=6a=9。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "9/2",
+          "why": "只计算了四个对称弧段中的两个。"
+        },
+        {
+          "wrong": "18",
+          "why": "速度公式误写成 6a|sin t cos t|。"
+        }
+      ],
+      "pet": "参数弧长先化简速度，再利用对称性分区间。",
+      "check": "独立验算：∫_0^(2π)3a|sin t cos t|dt=6a=9。"
+    },
+    {
+      "id": "6.2:M06:V01",
+      "parentId": "M06",
+      "slot": 1,
+      "params": {
+        "a": 1
+      },
+      "skill": "arc-length-polar-circle-coefficient",
+      "type": "number",
+      "stem": "求极坐标曲线 r=(2)cos θ（0≤θ≤π）的弧长，结果记为 kπ，求 k。",
+      "options": [],
+      "answer": "2",
+      "hints": [
+        "极坐标弧长为 ∫_0^π√(r²+r′²)dθ。",
+        "r=2a cos θ、r′=−2a sin θ，故 √(r²+r′²)=2a。"
+      ],
+      "solution": [
+        "弧长=∫_0^π2a dθ=2aπ。",
+        "所以 k=2a=2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1",
+          "why": "把半径 a 的圆周长误写成 aπ。"
+        },
+        {
+          "wrong": "4",
+          "why": "角区间长度误用 2π，重复计算一周。"
+        }
+      ],
+      "pet": "极坐标弧长别忘了 r′ 项，本题恰好与 r 组成定长。",
+      "check": "独立验算：√((2a cosθ)²+(−2a sinθ)²)=2a，弧长=2aπ，故 k=2。"
+    },
+    {
+      "id": "6.2:M06:V02",
+      "parentId": "M06",
+      "slot": 2,
+      "params": {
+        "a": 2
+      },
+      "skill": "arc-length-polar-circle-coefficient",
+      "type": "number",
+      "stem": "求极坐标曲线 r=(4)cos θ（0≤θ≤π）的弧长，结果记为 kπ，求 k。",
+      "options": [],
+      "answer": "4",
+      "hints": [
+        "极坐标弧长为 ∫_0^π√(r²+r′²)dθ。",
+        "r=2a cos θ、r′=−2a sin θ，故 √(r²+r′²)=2a。"
+      ],
+      "solution": [
+        "弧长=∫_0^π2a dθ=2aπ。",
+        "所以 k=2a=4。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "2",
+          "why": "把半径 a 的圆周长误写成 aπ。"
+        },
+        {
+          "wrong": "8",
+          "why": "角区间长度误用 2π，重复计算一周。"
+        }
+      ],
+      "pet": "极坐标弧长别忘了 r′ 项，本题恰好与 r 组成定长。",
+      "check": "独立验算：√((2a cosθ)²+(−2a sinθ)²)=2a，弧长=2aπ，故 k=4。"
+    },
+    {
+      "id": "6.2:M06:V03",
+      "parentId": "M06",
+      "slot": 3,
+      "params": {
+        "a": "1/2"
+      },
+      "skill": "arc-length-polar-circle-coefficient",
+      "type": "number",
+      "stem": "求极坐标曲线 r=(1)cos θ（0≤θ≤π）的弧长，结果记为 kπ，求 k。",
+      "options": [],
+      "answer": "1",
+      "hints": [
+        "极坐标弧长为 ∫_0^π√(r²+r′²)dθ。",
+        "r=2a cos θ、r′=−2a sin θ，故 √(r²+r′²)=2a。"
+      ],
+      "solution": [
+        "弧长=∫_0^π2a dθ=2aπ。",
+        "所以 k=2a=1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/2",
+          "why": "把半径 a 的圆周长误写成 aπ。"
+        },
+        {
+          "wrong": "2",
+          "why": "角区间长度误用 2π，重复计算一周。"
+        }
+      ],
+      "pet": "极坐标弧长别忘了 r′ 项，本题恰好与 r 组成定长。",
+      "check": "独立验算：√((2a cosθ)²+(−2a sinθ)²)=2a，弧长=2aπ，故 k=1。"
+    },
+    {
+      "id": "6.2:M06:V04",
+      "parentId": "M06",
+      "slot": 4,
+      "params": {
+        "a": 3
+      },
+      "skill": "arc-length-polar-circle-coefficient",
+      "type": "number",
+      "stem": "求极坐标曲线 r=(6)cos θ（0≤θ≤π）的弧长，结果记为 kπ，求 k。",
+      "options": [],
+      "answer": "6",
+      "hints": [
+        "极坐标弧长为 ∫_0^π√(r²+r′²)dθ。",
+        "r=2a cos θ、r′=−2a sin θ，故 √(r²+r′²)=2a。"
+      ],
+      "solution": [
+        "弧长=∫_0^π2a dθ=2aπ。",
+        "所以 k=2a=6。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "3",
+          "why": "把半径 a 的圆周长误写成 aπ。"
+        },
+        {
+          "wrong": "12",
+          "why": "角区间长度误用 2π，重复计算一周。"
+        }
+      ],
+      "pet": "极坐标弧长别忘了 r′ 项，本题恰好与 r 组成定长。",
+      "check": "独立验算：√((2a cosθ)²+(−2a sinθ)²)=2a，弧长=2aπ，故 k=6。"
+    },
+    {
+      "id": "6.2:M06:V05",
+      "parentId": "M06",
+      "slot": 5,
+      "params": {
+        "a": 4
+      },
+      "skill": "arc-length-polar-circle-coefficient",
+      "type": "number",
+      "stem": "求极坐标曲线 r=(8)cos θ（0≤θ≤π）的弧长，结果记为 kπ，求 k。",
+      "options": [],
+      "answer": "8",
+      "hints": [
+        "极坐标弧长为 ∫_0^π√(r²+r′²)dθ。",
+        "r=2a cos θ、r′=−2a sin θ，故 √(r²+r′²)=2a。"
+      ],
+      "solution": [
+        "弧长=∫_0^π2a dθ=2aπ。",
+        "所以 k=2a=8。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "4",
+          "why": "把半径 a 的圆周长误写成 aπ。"
+        },
+        {
+          "wrong": "16",
+          "why": "角区间长度误用 2π，重复计算一周。"
+        }
+      ],
+      "pet": "极坐标弧长别忘了 r′ 项，本题恰好与 r 组成定长。",
+      "check": "独立验算：√((2a cosθ)²+(−2a sinθ)²)=2a，弧长=2aπ，故 k=8。"
+    },
+    {
+      "id": "6.2:M06:V06",
+      "parentId": "M06",
+      "slot": 6,
+      "params": {
+        "a": "3/2"
+      },
+      "skill": "arc-length-polar-circle-coefficient",
+      "type": "number",
+      "stem": "求极坐标曲线 r=(3)cos θ（0≤θ≤π）的弧长，结果记为 kπ，求 k。",
+      "options": [],
+      "answer": "3",
+      "hints": [
+        "极坐标弧长为 ∫_0^π√(r²+r′²)dθ。",
+        "r=2a cos θ、r′=−2a sin θ，故 √(r²+r′²)=2a。"
+      ],
+      "solution": [
+        "弧长=∫_0^π2a dθ=2aπ。",
+        "所以 k=2a=3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "3/2",
+          "why": "把半径 a 的圆周长误写成 aπ。"
+        },
+        {
+          "wrong": "6",
+          "why": "角区间长度误用 2π，重复计算一周。"
+        }
+      ],
+      "pet": "极坐标弧长别忘了 r′ 项，本题恰好与 r 组成定长。",
+      "check": "独立验算：√((2a cosθ)²+(−2a sinθ)²)=2a，弧长=2aπ，故 k=3。"
+    }
+  ]
+}

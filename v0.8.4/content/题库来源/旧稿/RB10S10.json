@@ -1,0 +1,93 @@
+{
+  "sectionId": "9.10",
+  "questions": [
+    {
+      "id": "mx-c09-s10-01",
+      "type": "number",
+      "stem": "用常数函数 y=c 对观测值 9、10、14 作最小二乘拟合。求 c。",
+      "options": [],
+      "answer": "11",
+      "origin": "练习场同 ID，采用在用版本",
+      "details": {
+        "id": "mx-c09-s10-01",
+        "sectionId": "9.10",
+        "skillId": "least-constant",
+        "role": "基础题",
+        "level": 1,
+        "kind": "numeric",
+        "prompt": "用常数函数 y=c 对观测值 9、10、14 作最小二乘拟合。求 c。",
+        "answer": {
+          "type": "number",
+          "value": "11"
+        },
+        "hints": [
+          "把每个预测值与观测值之差平方再相加。",
+          "将平方和对 c 求导并令导数为零。"
+        ],
+        "solution": [
+          "平方和的导数为 2(3c−33)，二阶导数为 6，故驻点给出唯一最小值。",
+          "解得 c=33/3=11。",
+          "自查：最小二乘拟合常数时残差之和应为零，用平均值可核对。"
+        ],
+        "commonErrors": [
+          {
+            "wrong": "直接取中间那个数",
+            "why": "最小二乘拟合常数时残差之和应为零，用平均值可核对。"
+          }
+        ],
+        "source": {
+          "type": "original",
+          "ref": "咪爱高数 · 离线规则 v1 · B10 · least-constant · k=9",
+          "url": "",
+          "verified": false
+        },
+        "work": "S(c)=\\sum(y_i-c)^2,\\ S'(c)=-2\\sum(y_i-c)=0\\Rightarrow c=\\frac{y_1+y_2+y_3}{3}=\\frac{9+10+14}3=11",
+        "key": "9.10:arena-mx-c09-s10-01"
+      }
+    },
+    {
+      "id": "mx-c09-s10-02",
+      "type": "number",
+      "stem": "用直线 y=a+bx 对 (−1,1)、(0,2)、(1,10) 作最小二乘拟合，求 b。",
+      "options": [],
+      "answer": "9/2",
+      "origin": "练习场同 ID，采用在用版本",
+      "details": {
+        "id": "mx-c09-s10-02",
+        "sectionId": "9.10",
+        "skillId": "least-slope",
+        "role": "变式题",
+        "level": 2,
+        "kind": "numeric",
+        "prompt": "用直线 y=a+bx 对 (−1,1)、(0,2)、(1,10) 作最小二乘拟合，求 b。",
+        "answer": {
+          "type": "number",
+          "value": "9/2"
+        },
+        "hints": [
+          "观察横坐标的和。",
+          "令平方和对 b 的偏导为零，看看含 a 的项是否抵消。"
+        ],
+        "solution": [
+          "正规方程为 aΣx+bΣx²=Σxy。这里 Σx=0，Σx²=2，Σxy=−1+10。",
+          "所以 2b=9，得 b=9/2。",
+          "自查：三点横坐标关于零对称，拟合直线两端的高度差 2b 应等于两端观测值之差。"
+        ],
+        "commonErrors": [
+          {
+            "wrong": "忘记除以横坐标平方和",
+            "why": "三点横坐标关于零对称，拟合直线两端的高度差 2b 应等于两端观测值之差。"
+          }
+        ],
+        "source": {
+          "type": "original",
+          "ref": "咪爱高数 · 离线规则 v1 · B10 · least-slope · k=6",
+          "url": "",
+          "verified": false
+        },
+        "work": "\\bar x=0,\\ \\bar y=\\frac{1+2+10}3;\\quad b=\\frac{\\sum(x_i-\\bar x)(y_i-\\bar y)}{\\sum(x_i-\\bar x)^2}=\\frac{(-1)\\cdot1+0\\cdot2+1\\cdot10}{(-1)^2+0^2+1^2}=\\frac{9}2=\\frac{9}{2}",
+        "key": "9.10:arena-mx-c09-s10-02"
+      }
+    }
+  ]
+}

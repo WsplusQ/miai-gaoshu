@@ -1,0 +1,49 @@
+{
+  "sectionId": "7.7",
+  "questions": [
+    {
+      "id": "mx-c07-s07-01",
+      "type": "number",
+      "stem": "方程 y″−10y′+9y=0 有解 exp(rx)，求两个实特征根中较大的一个。",
+      "options": [],
+      "answer": "9",
+      "origin": "练习场同 ID，采用在用版本",
+      "details": {
+        "id": "mx-c07-s07-01",
+        "sectionId": "7.7",
+        "skillId": "characteristic-root",
+        "role": "基础题",
+        "level": 1,
+        "kind": "numeric",
+        "prompt": "方程 y″−10y′+9y=0 有解 exp(rx)，求两个实特征根中较大的一个。",
+        "answer": {
+          "type": "number",
+          "value": "9"
+        },
+        "hints": [
+          "把指数解代回方程。",
+          "寻找乘积为 9、和为 10 的两个数。"
+        ],
+        "solution": [
+          "约去非零指数因子，得 r²−10r+9=0，即 (r−1)(r−9)=0。",
+          "两根为 1 和 9，较大根是 9。",
+          "自查：将较大根代回特征多项式应得到 0。"
+        ],
+        "commonErrors": [
+          {
+            "wrong": "直接填写两根之和",
+            "why": "将较大根代回特征多项式应得到 0。"
+          }
+        ],
+        "source": {
+          "type": "original",
+          "ref": "咪爱高数 · 离线规则 v1 · B08 · characteristic-root · k=9",
+          "url": "",
+          "verified": false
+        },
+        "work": "r^2-10r+9=0\\Rightarrow (r-9)(r-1)=0\\Rightarrow r=9\\text{ 或 }1;\\quad \\text{较大者 }9",
+        "key": "7.7:arena-mx-c07-s07-01"
+      }
+    }
+  ]
+}

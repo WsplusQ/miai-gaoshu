@@ -1,0 +1,406 @@
+{
+  "sectionId": "5.3",
+  "questions": [
+    {
+      "id": "N10",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "def-sub-linear-power-shift",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "计算 ∫₁² (3x−1)² dx。",
+      "options": [],
+      "answer": "13",
+      "hints": [
+        "令u=3x−1，du=3dx，dx=du/3；x=1→u=2，x=2→u=5。",
+        "原式=(1/3)∫₂⁵u²du，积分后再代上下限。"
+      ],
+      "solution": [
+        "令u=3x−1，则du=3dx；x=1时u=2，x=2时u=5。",
+        "∫₁²(3x−1)²dx=(1/3)∫₂⁵u²du=(1/3)[u³/3]₂⁵。",
+        "=(1/3)(125/3−8/3)=(1/3)(117/3)=13。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "39",
+          "why": "漏乘dx换元产生的1/3；应为13。"
+        },
+        {
+          "wrong": "13/3",
+          "why": "积分后忘乘1/3或漏代一项；正确13。"
+        }
+      ],
+      "pet": "u=3x−1：限2→5，dx=du/3；原式=(1/3)(125−8)/3=117/9=13。",
+      "check": "独立验证：展开9x²−6x+1，∫₁²=[3x³−3x²+x]₁²；在2为24−12+2=14，在1为3−3+1=1，差13，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §5.3 定积分换元法（PDF p.257–265 / 书页240–248）",
+        "solutionRef": "教材定积分换元法",
+        "solutionMode": "依据教材换元法独立推导并展开复核",
+        "verified": true
+      }
+    },
+    {
+      "id": "N11",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "def-sub-log-over-x",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "计算 ∫₁^{e} (ln x)/x dx。",
+      "options": [],
+      "answer": "1/2",
+      "hints": [
+        "令u=lnx，则du=dx/x；x=1→u=0，x=e→u=1。",
+        "原式=∫₀¹u du。"
+      ],
+      "solution": [
+        "令u=lnx，du=dx/x；上下限由1到e变为0到1。",
+        "∫₁ᵉ(lnx)/x dx=∫₀¹u du=[u²/2]₀¹=1/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1",
+          "why": "忘记积分u得u²/2；结果为1/2。"
+        },
+        {
+          "wrong": "e−1",
+          "why": "没有换元积分，误把dx/x当dx；正确1/2。"
+        }
+      ],
+      "pet": "u=lnx，du=dx/x，限0→1；∫₀¹u du=1/2。",
+      "check": "独立验证：(lnx)²/2求导=lnx/x；代e得1/2，代1得0，差1/2，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §5.3 定积分换元法（PDF p.257–265 / 书页240–248）",
+        "solutionRef": "教材定积分换元法",
+        "solutionMode": "依据教材换元法独立推导并求导复核",
+        "verified": true
+      }
+    },
+    {
+      "id": "N12",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "def-parts-x-sin-value",
+      "requires": [
+        "N08"
+      ],
+      "type": "number",
+      "stem": "计算 ∫₀^{π/2} x sin x dx。",
+      "options": [],
+      "answer": "1",
+      "hints": [
+        "分部积分取u=x，dv=sinx dx，得原式=[−xcosx]₀^{π/2}+∫₀^{π/2}cosx dx。",
+        "第一项在π/2为0、在0为0；第二项[sinx]₀^{π/2}。"
+      ],
+      "solution": [
+        "∫₀^{π/2}xsinx dx=[−xcosx]₀^{π/2}+∫₀^{π/2}cosx dx。",
+        "[−xcosx]₀^{π/2}=0−0=0；∫₀^{π/2}cosx dx=[sinx]₀^{π/2}=1。",
+        "所以原式=1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "π/2",
+          "why": "可能漏掉积分项或把第一项算成π/2；正确1。"
+        },
+        {
+          "wrong": "0",
+          "why": "只算了边界项；还有∫cosx=1。"
+        }
+      ],
+      "pet": "分部：u=x，v=−cosx；边界项[−xcosx]在0和π/2都为0，剩∫₀^{π/2}cosx=1。",
+      "check": "独立验证：原函数−xcosx+sinx求导得−cosx+xsinx+cosx=xsinx；代π/2得1，代0得0，差1，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §5.3 定积分分部积分法（PDF p.257–265 / 书页240–248）",
+        "solutionRef": "教材定积分分部积分公式",
+        "solutionMode": "依据教材公式独立推导并求导复核",
+        "verified": true
+      }
+    },
+    {
+      "id": "N13",
+      "category": "基础题",
+      "level": "L1",
+      "skill": "def-symmetric-even-cos",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "计算 ∫_{-π/2}^{π/2} cos x dx。",
+      "options": [],
+      "answer": "2",
+      "hints": [
+        "cosx是偶函数，对称区间可写成2∫₀^{π/2}cosx dx。",
+        "∫₀^{π/2}cosx dx=[sinx]₀^{π/2}=1。"
+      ],
+      "solution": [
+        "cosx为偶函数，所以∫_{−π/2}^{π/2}cosx dx=2∫₀^{π/2}cosx dx。",
+        "∫₀^{π/2}cosx dx=sin(π/2)−sin0=1。",
+        "乘2得2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "0",
+          "why": "误判cosx为奇函数；它是偶函数，积分为2。"
+        },
+        {
+          "wrong": "1",
+          "why": "漏对称区间因子2；答案2。"
+        }
+      ],
+      "pet": "cos偶函数，对称区间乘2：2∫₀^{π/2}cosx=2×1=2。",
+      "check": "独立验证：[sinx]_{−π/2}^{π/2}=1−(−1)=2，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §5.3 对称区间上的奇偶简化（PDF p.257–265 / 书页240–248）",
+        "solutionRef": "教材对称区间偶函数性质",
+        "solutionMode": "依据教材性质独立推导并原函数复核",
+        "verified": true
+      }
+    },
+    {
+      "id": "N14",
+      "category": "易错辨析",
+      "level": "L3",
+      "skill": "def-sub-nonmonotone-diagnosis",
+      "requires": [
+        "N01"
+      ],
+      "type": "choice",
+      "stem": "小苏用u=sinx计算∫₀^{π} sin x dx，把上下限都换成0后得到0。这个做法错在哪里？",
+      "options": [
+        {
+          "text": "u=sinx在[0,π]上不单调，x=π/2对应u=1；上下限都变0会漏掉中间区域，应分段或改用u=cosx",
+          "why": "对：换元要求u=φ(x)在区间上单调可逆；sinx在[0,π]先增后减，不能把x=0和π都简单映射到0后合并成一个积分。"
+        },
+        {
+          "text": "sinx的原函数不是−cosx",
+          "why": "错：∫sinx dx=−cosx+C是正确的，错在换元不单调而非原函数。"
+        },
+        {
+          "text": "定积分换元不能改变上下限",
+          "why": "错：定积分换元恰好必须换上下限；问题在于u=sinx在此区间不可逆。"
+        },
+        {
+          "text": "∫₀^{π}sinx dx本来就等于0，因为图形对称",
+          "why": "错：sinx在(0,π)恒正，面积为2，不是0。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "换元u=φ(x)要求φ在积分区间上单调。",
+        "sinx在[0,π/2]增、[π/2,π]减，不是一一对应。"
+      ],
+      "solution": [
+        "若u=sinx，x从0到π时u先由0增到1，再减回0，不单调。",
+        "因此不能把整个区间直接换成u从0到0；应分段或改用u=cosx。",
+        "直接算∫₀^πsinx dx=[−cosx]₀^π=1−(−1)=2，第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "没换限",
+          "why": "问题不是换不换限，而是u=sinx不单调。"
+        },
+        {
+          "wrong": "以为积分为0",
+          "why": "sinx在0π为正，面积2。"
+        }
+      ],
+      "pet": "换元前看单调：u=sinx在[0,π]不单调，不能上下限都写0；换u=cosx或分段，结果2。",
+      "check": "独立验证：[−cosx]₀^π=−cosπ−(−cos0)=1+1=2，第一项吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §5.3 定积分换元法的单调可逆条件（PDF p.257–265 / 书页240–248）",
+        "solutionRef": "教材定积分换元条件",
+        "solutionMode": "依据教材换元条件独立辨析并直接积分验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N15",
+      "category": "易错辨析",
+      "level": "L3",
+      "skill": "def-symmetry-x-pi-reflection",
+      "requires": [
+        "N01"
+      ],
+      "type": "choice",
+      "stem": "设 I=∫₀^{π} x sin x dx。令 x=π−t，下列关系正确的是哪一项？",
+      "options": [
+        {
+          "text": "I=π∫₀^{π} sin t dt−I",
+          "why": "对：x=π−t，dx=−dt，换限后I=∫₀^π(π−t)sin t dt=π∫₀^πsintdt−I。"
+        },
+        {
+          "text": "I=π∫₀^{π} sin t dt+I",
+          "why": "错：I=∫₀^π(π−t)sintdt拆开应为π∫sint−I，第二项是减号。"
+        },
+        {
+          "text": "I=−I",
+          "why": "错：漏了π∫₀^πsintdt这一项；完整关系是I=π∫₀^πsintdt−I。"
+        },
+        {
+          "text": "I=π∫₀^{π} sin t dt",
+          "why": "错：漏掉−I；移项后应2I=π∫₀^πsintdt，故I=π。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "x=π−t时，x=0→t=π，x=π→t=0，dx=−dt。",
+        "交换上下限消掉负号，得I=∫₀^π(π−t)sin t dt。"
+      ],
+      "solution": [
+        "令x=π−t，dx=−dt；x从0到π对应t从π到0。",
+        "I=∫_π^0(π−t)sin(π−t)(−dt)=∫₀^π(π−t)sin t dt。",
+        "拆开得I=π∫₀^πsin t dt−I。所以第一项正确，解出I=π。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "符号写成+I",
+          "why": "(π−t)拆开是π−t，t sin t项带负号。"
+        },
+        {
+          "wrong": "漏掉−I",
+          "why": "∫t sintdt正是原I，要移项。"
+        }
+      ],
+      "pet": "区间反射x=π−t：I=π∫sin−I，2I=2π，I=π。",
+      "check": "独立验证：直接分部I=[−xcosx+sinx]₀^π=π−0=π；代入关系2I=π×2=2π，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §5.3 定积分换元与对称性（PDF p.257–265 / 书页240–248）",
+        "solutionRef": "教材定积分换元法与分部积分",
+        "solutionMode": "依据教材方法独立推导并直接积分复核",
+        "verified": true
+      }
+    },
+    {
+      "id": "N16",
+      "category": "综合应用",
+      "level": "L2",
+      "skill": "def-sub-exp-double",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "计算 ∫₀^{ln 2} e^{2x} dx。",
+      "options": [],
+      "answer": "3/2",
+      "hints": [
+        "e^{2x}的原函数是(1/2)e^{2x}，或用u=2x换元。",
+        "上限ln2处e^{2ln2}=e^{ln4}=4；下限0处e⁰=1。"
+      ],
+      "solution": [
+        "∫₀^{ln2}e^{2x}dx=[(1/2)e^{2x}]₀^{ln2}。",
+        "e^{2ln2}=e^{ln4}=4，所以值为(1/2)(4−1)=3/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "3",
+          "why": "漏乘1/2；e^{2x}积分需除2。"
+        },
+        {
+          "wrong": "1/2",
+          "why": "把e^{2ln2}误算成2或漏下限；正确(4−1)/2=3/2。"
+        }
+      ],
+      "pet": "e^{2x}原函数e^{2x}/2；上限ln2时e^{2ln2}=4，下限1，得(4−1)/2=3/2。",
+      "check": "独立验证：u=2x，du=2dx，限0→2ln2；1/2∫₀^{2ln2}e^u du=1/2(e^{2ln2}−1)=1/2(4−1)=3/2，吻合。",
+      "source": {
+        "type": "original",
+        "ref": "《高等数学》第八版上册 §5.3 定积分换元法（PDF p.257–265 / 书页240–248）；原创题",
+        "solutionRef": "依据教材换元法与指数积分独立推导",
+        "solutionMode": "原创：指数定积分并换元复核",
+        "verified": true
+      }
+    },
+    {
+      "id": "N17",
+      "category": "综合应用",
+      "level": "L2",
+      "skill": "def-sub-cos-cube",
+      "requires": [
+        "N09"
+      ],
+      "type": "number",
+      "stem": "计算 ∫₀^{π/2} cos³x dx。",
+      "options": [],
+      "answer": "2/3",
+      "hints": [
+        "cos³x=cosx(1−sin²x)。",
+        "令u=sinx，du=cosx dx；x=0→u=0，x=π/2→u=1。"
+      ],
+      "solution": [
+        "∫₀^{π/2}cos³xdx=∫₀^{π/2}(1−sin²x)cosx dx。",
+        "令u=sinx，du=cosx dx，限0→1：∫₀¹(1−u²)du=[u−u³/3]₀¹=2/3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/3",
+          "why": "可能漏了∫1du的1项；1−1/3=2/3。"
+        },
+        {
+          "wrong": "4/3",
+          "why": "把0到π的sin³结果套过来；本题区间0到π/2，值2/3。"
+        }
+      ],
+      "pet": "cos³x=cosx(1−sin²x)，u=sinx限0→1，∫₀¹(1−u²)du=2/3。",
+      "check": "独立验证：[u−u³/3]₀¹=2/3，且cos³x在[0,π/2]为正小于1，积分2/3合理。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §5.3 定积分换元法（PDF p.257–265 / 书页240–248）",
+        "solutionRef": "教材定积分换元法",
+        "solutionMode": "依据教材换元法独立推导并估值复核",
+        "verified": true
+      }
+    },
+    {
+      "id": "N18",
+      "category": "综合应用",
+      "level": "L2",
+      "skill": "def-abs-sin-period",
+      "requires": [
+        "N01",
+        "N13"
+      ],
+      "type": "number",
+      "stem": "计算 ∫₀^{2π} |sin x| dx。",
+      "options": [],
+      "answer": "4",
+      "hints": [
+        "在[0,π]上sinx≥0，|sinx|=sinx；在[π,2π]上|sinx|=−sinx。",
+        "分两段积分后相加；也可利用周期对称一段的2倍。"
+      ],
+      "solution": [
+        "∫₀^{2π}|sinx|dx=∫₀^π sinx dx+∫_π^{2π}(−sinx)dx。",
+        "∫₀^π sinx dx=[−cosx]₀^π=2；∫_π^{2π}(−sinx)dx=[cosx]_π^{2π}=1−(−1)=2。",
+        "合计2+2=4。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "0",
+          "why": "直接积sinx会正负抵消；绝对值后应全为正，结果4。"
+        },
+        {
+          "wrong": "2",
+          "why": "只算了一个半周期[0,π]；完整0到2π应为4。"
+        }
+      ],
+      "pet": "绝对值分段：0π积2，π到2π把−sinx积2，总4；每半周期面积2。",
+      "check": "独立验证：|sinx|周期π，∫0^π|sinx|=2，两周期乘2得4，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §5.3 对称性与周期性（PDF p.257–265 / 书页240–248）",
+        "solutionRef": "教材定积分分段与周期性",
+        "solutionMode": "依据教材分段积分独立推导并周期性复核",
+        "verified": true
+      }
+    }
+  ]
+}

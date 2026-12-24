@@ -1,0 +1,1267 @@
+{
+  "sectionId": "10.2",
+  "methods": [
+    {
+      "id": "M01",
+      "skill": "triangle-iterated",
+      "source": "三角域累次积分；独立参数族。",
+      "boundary": "区域边界连续且积分限顺序明确；极坐标含 Jacobian r。"
+    },
+    {
+      "id": "M02",
+      "skill": "triangle-polynomial",
+      "source": "多项式三角域积分；独立参数族。",
+      "boundary": "区域边界连续且积分限顺序明确；极坐标含 Jacobian r。"
+    },
+    {
+      "id": "M03",
+      "skill": "order-switch",
+      "source": "交换积分次序；独立参数族。",
+      "boundary": "区域边界连续且积分限顺序明确；极坐标含 Jacobian r。"
+    },
+    {
+      "id": "M04",
+      "skill": "polar-radial",
+      "source": "极坐标径向积分；独立参数族。",
+      "boundary": "区域边界连续且积分限顺序明确；极坐标含 Jacobian r。"
+    },
+    {
+      "id": "M05",
+      "skill": "polar-angular",
+      "source": "极坐标角向积分；独立参数族。",
+      "boundary": "区域边界连续且积分限顺序明确；极坐标含 Jacobian r。"
+    },
+    {
+      "id": "M06",
+      "skill": "polar-moment",
+      "source": "极坐标二次矩；独立参数族。",
+      "boundary": "区域边界连续且积分限顺序明确；极坐标含 Jacobian r。"
+    }
+  ],
+  "variants": [
+    {
+      "id": "10.2:M01:V01",
+      "parentId": "M01",
+      "slot": 1,
+      "params": {
+        "a": 1,
+        "b": 2
+      },
+      "skill": "triangle-iterated",
+      "type": "number",
+      "stem": "D由 y=0、y=x、x=1 围成，求 ∬_D 2xy dA。",
+      "options": [],
+      "answer": "1/4",
+      "hints": [
+        "先写 0≤x≤a、0≤y≤x。",
+        "先对y积分，再对x积分。"
+      ],
+      "solution": [
+        "∫₀ᵃ∫₀ˣ 2xy dy dx。",
+        "积分值=1,4。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/3",
+          "why": "漏掉一次幂积分因子。"
+        },
+        {
+          "wrong": "1/2",
+          "why": "把内层积分结果多乘2。"
+        }
+      ],
+      "pet": "画出积分区域，确认积分限；极坐标别漏 Jacobian。",
+      "check": "独立复算：内积分为 bx³/2，外积分为 ba⁴/8。"
+    },
+    {
+      "id": "10.2:M01:V02",
+      "parentId": "M01",
+      "slot": 2,
+      "params": {
+        "a": 2,
+        "b": 3
+      },
+      "skill": "triangle-iterated",
+      "type": "number",
+      "stem": "D由 y=0、y=x、x=2 围成，求 ∬_D 3xy dA。",
+      "options": [],
+      "answer": "6",
+      "hints": [
+        "先写 0≤x≤a、0≤y≤x。",
+        "先对y积分，再对x积分。"
+      ],
+      "solution": [
+        "∫₀ᵃ∫₀ˣ 3xy dy dx。",
+        "积分值=6,1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "4",
+          "why": "漏掉一次幂积分因子。"
+        },
+        {
+          "wrong": "12",
+          "why": "把内层积分结果多乘2。"
+        }
+      ],
+      "pet": "画出积分区域，确认积分限；极坐标别漏 Jacobian。",
+      "check": "独立复算：内积分为 bx³/2，外积分为 ba⁴/8。"
+    },
+    {
+      "id": "10.2:M01:V03",
+      "parentId": "M01",
+      "slot": 3,
+      "params": {
+        "a": 3,
+        "b": 1
+      },
+      "skill": "triangle-iterated",
+      "type": "number",
+      "stem": "D由 y=0、y=x、x=3 围成，求 ∬_D 1xy dA。",
+      "options": [],
+      "answer": "81/8",
+      "hints": [
+        "先写 0≤x≤a、0≤y≤x。",
+        "先对y积分，再对x积分。"
+      ],
+      "solution": [
+        "∫₀ᵃ∫₀ˣ 1xy dy dx。",
+        "积分值=81,8。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "9/2",
+          "why": "漏掉一次幂积分因子。"
+        },
+        {
+          "wrong": "81/4",
+          "why": "把内层积分结果多乘2。"
+        }
+      ],
+      "pet": "画出积分区域，确认积分限；极坐标别漏 Jacobian。",
+      "check": "独立复算：内积分为 bx³/2，外积分为 ba⁴/8。"
+    },
+    {
+      "id": "10.2:M01:V04",
+      "parentId": "M01",
+      "slot": 4,
+      "params": {
+        "a": 4,
+        "b": 2
+      },
+      "skill": "triangle-iterated",
+      "type": "number",
+      "stem": "D由 y=0、y=x、x=4 围成，求 ∬_D 2xy dA。",
+      "options": [],
+      "answer": "64",
+      "hints": [
+        "先写 0≤x≤a、0≤y≤x。",
+        "先对y积分，再对x积分。"
+      ],
+      "solution": [
+        "∫₀ᵃ∫₀ˣ 2xy dy dx。",
+        "积分值=64,1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "64/3",
+          "why": "漏掉一次幂积分因子。"
+        },
+        {
+          "wrong": "128",
+          "why": "把内层积分结果多乘2。"
+        }
+      ],
+      "pet": "画出积分区域，确认积分限；极坐标别漏 Jacobian。",
+      "check": "独立复算：内积分为 bx³/2，外积分为 ba⁴/8。"
+    },
+    {
+      "id": "10.2:M01:V05",
+      "parentId": "M01",
+      "slot": 5,
+      "params": {
+        "a": 5,
+        "b": 3
+      },
+      "skill": "triangle-iterated",
+      "type": "number",
+      "stem": "D由 y=0、y=x、x=5 围成，求 ∬_D 3xy dA。",
+      "options": [],
+      "answer": "1875/8",
+      "hints": [
+        "先写 0≤x≤a、0≤y≤x。",
+        "先对y积分，再对x积分。"
+      ],
+      "solution": [
+        "∫₀ᵃ∫₀ˣ 3xy dy dx。",
+        "积分值=1875,8。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "125/2",
+          "why": "漏掉一次幂积分因子。"
+        },
+        {
+          "wrong": "1875/4",
+          "why": "把内层积分结果多乘2。"
+        }
+      ],
+      "pet": "画出积分区域，确认积分限；极坐标别漏 Jacobian。",
+      "check": "独立复算：内积分为 bx³/2，外积分为 ba⁴/8。"
+    },
+    {
+      "id": "10.2:M01:V06",
+      "parentId": "M01",
+      "slot": 6,
+      "params": {
+        "a": 6,
+        "b": 1
+      },
+      "skill": "triangle-iterated",
+      "type": "number",
+      "stem": "D由 y=0、y=x、x=6 围成，求 ∬_D 1xy dA。",
+      "options": [],
+      "answer": "162",
+      "hints": [
+        "先写 0≤x≤a、0≤y≤x。",
+        "先对y积分，再对x积分。"
+      ],
+      "solution": [
+        "∫₀ᵃ∫₀ˣ 1xy dy dx。",
+        "积分值=162,1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "36",
+          "why": "漏掉一次幂积分因子。"
+        },
+        {
+          "wrong": "324",
+          "why": "把内层积分结果多乘2。"
+        }
+      ],
+      "pet": "画出积分区域，确认积分限；极坐标别漏 Jacobian。",
+      "check": "独立复算：内积分为 bx³/2，外积分为 ba⁴/8。"
+    },
+    {
+      "id": "10.2:M02:V01",
+      "parentId": "M02",
+      "slot": 1,
+      "params": {
+        "a": 1,
+        "b": 2
+      },
+      "skill": "triangle-polynomial",
+      "type": "number",
+      "stem": "D为 0≤x≤1、0≤y≤x，计算 ∬_D (2x+y) dA。",
+      "options": [],
+      "answer": "5/6",
+      "hints": [
+        "内层对y从0到x积分。",
+        "分别积分 bx 与 y。"
+      ],
+      "solution": [
+        "∫₀ˣ(2x+y)dy=2x²+x²/2。",
+        "再对x积分得5,6。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "5/3",
+          "why": "把两项积分系数合并错误。"
+        },
+        {
+          "wrong": "5/2",
+          "why": "漏掉外层积分因子。"
+        }
+      ],
+      "pet": "画出积分区域，确认积分限；极坐标别漏 Jacobian。",
+      "check": "独立复算：被积函数的积分化为(2b+1)x²/2。"
+    },
+    {
+      "id": "10.2:M02:V02",
+      "parentId": "M02",
+      "slot": 2,
+      "params": {
+        "a": 2,
+        "b": 3
+      },
+      "skill": "triangle-polynomial",
+      "type": "number",
+      "stem": "D为 0≤x≤2、0≤y≤x，计算 ∬_D (3x+y) dA。",
+      "options": [],
+      "answer": "28/3",
+      "hints": [
+        "内层对y从0到x积分。",
+        "分别积分 bx 与 y。"
+      ],
+      "solution": [
+        "∫₀ˣ(3x+y)dy=3x²+x²/2。",
+        "再对x积分得28,3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "56/3",
+          "why": "把两项积分系数合并错误。"
+        },
+        {
+          "wrong": "7",
+          "why": "漏掉外层积分因子。"
+        }
+      ],
+      "pet": "画出积分区域，确认积分限；极坐标别漏 Jacobian。",
+      "check": "独立复算：被积函数的积分化为(2b+1)x²/2。"
+    },
+    {
+      "id": "10.2:M02:V03",
+      "parentId": "M02",
+      "slot": 3,
+      "params": {
+        "a": 3,
+        "b": 1
+      },
+      "skill": "triangle-polynomial",
+      "type": "number",
+      "stem": "D为 0≤x≤3、0≤y≤x，计算 ∬_D (1x+y) dA。",
+      "options": [],
+      "answer": "27/2",
+      "hints": [
+        "内层对y从0到x积分。",
+        "分别积分 bx 与 y。"
+      ],
+      "solution": [
+        "∫₀ˣ(1x+y)dy=1x²+x²/2。",
+        "再对x积分得27,2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "27",
+          "why": "把两项积分系数合并错误。"
+        },
+        {
+          "wrong": "9/2",
+          "why": "漏掉外层积分因子。"
+        }
+      ],
+      "pet": "画出积分区域，确认积分限；极坐标别漏 Jacobian。",
+      "check": "独立复算：被积函数的积分化为(2b+1)x²/2。"
+    },
+    {
+      "id": "10.2:M02:V04",
+      "parentId": "M02",
+      "slot": 4,
+      "params": {
+        "a": 4,
+        "b": 2
+      },
+      "skill": "triangle-polynomial",
+      "type": "number",
+      "stem": "D为 0≤x≤4、0≤y≤x，计算 ∬_D (2x+y) dA。",
+      "options": [],
+      "answer": "160/3",
+      "hints": [
+        "内层对y从0到x积分。",
+        "分别积分 bx 与 y。"
+      ],
+      "solution": [
+        "∫₀ˣ(2x+y)dy=2x²+x²/2。",
+        "再对x积分得160,3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "320/3",
+          "why": "把两项积分系数合并错误。"
+        },
+        {
+          "wrong": "10",
+          "why": "漏掉外层积分因子。"
+        }
+      ],
+      "pet": "画出积分区域，确认积分限；极坐标别漏 Jacobian。",
+      "check": "独立复算：被积函数的积分化为(2b+1)x²/2。"
+    },
+    {
+      "id": "10.2:M02:V05",
+      "parentId": "M02",
+      "slot": 5,
+      "params": {
+        "a": 5,
+        "b": 3
+      },
+      "skill": "triangle-polynomial",
+      "type": "number",
+      "stem": "D为 0≤x≤5、0≤y≤x，计算 ∬_D (3x+y) dA。",
+      "options": [],
+      "answer": "875/6",
+      "hints": [
+        "内层对y从0到x积分。",
+        "分别积分 bx 与 y。"
+      ],
+      "solution": [
+        "∫₀ˣ(3x+y)dy=3x²+x²/2。",
+        "再对x积分得875,6。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "875/3",
+          "why": "把两项积分系数合并错误。"
+        },
+        {
+          "wrong": "35/2",
+          "why": "漏掉外层积分因子。"
+        }
+      ],
+      "pet": "画出积分区域，确认积分限；极坐标别漏 Jacobian。",
+      "check": "独立复算：被积函数的积分化为(2b+1)x²/2。"
+    },
+    {
+      "id": "10.2:M02:V06",
+      "parentId": "M02",
+      "slot": 6,
+      "params": {
+        "a": 6,
+        "b": 1
+      },
+      "skill": "triangle-polynomial",
+      "type": "number",
+      "stem": "D为 0≤x≤6、0≤y≤x，计算 ∬_D (1x+y) dA。",
+      "options": [],
+      "answer": "108",
+      "hints": [
+        "内层对y从0到x积分。",
+        "分别积分 bx 与 y。"
+      ],
+      "solution": [
+        "∫₀ˣ(1x+y)dy=1x²+x²/2。",
+        "再对x积分得108,1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "216",
+          "why": "把两项积分系数合并错误。"
+        },
+        {
+          "wrong": "9",
+          "why": "漏掉外层积分因子。"
+        }
+      ],
+      "pet": "画出积分区域，确认积分限；极坐标别漏 Jacobian。",
+      "check": "独立复算：被积函数的积分化为(2b+1)x²/2。"
+    },
+    {
+      "id": "10.2:M03:V01",
+      "parentId": "M03",
+      "slot": 1,
+      "params": {
+        "a": 1,
+        "b": 2
+      },
+      "skill": "order-switch",
+      "type": "number",
+      "stem": "交换积分次序并计算 I=∫₀¹ dx ∫₀^{1x} 2y dy。",
+      "options": [],
+      "answer": "1/3",
+      "hints": [
+        "区域为0≤x≤1、0≤y≤ax。",
+        "改写为0≤y≤a、y/a≤x≤1。"
+      ],
+      "solution": [
+        "I=∫₀ᵃdy∫_{y/a}¹ 2y dx。",
+        "积分=1,3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1",
+          "why": "交换次序后忘记积分x长度随y变化。"
+        },
+        {
+          "wrong": "1/2",
+          "why": "把斜边斜率倒置错误。"
+        }
+      ],
+      "pet": "画出积分区域，确认积分限；极坐标别漏 Jacobian。",
+      "check": "独立复算：原次序积分为∫₀¹ ba²x²/2 dx。"
+    },
+    {
+      "id": "10.2:M03:V02",
+      "parentId": "M03",
+      "slot": 2,
+      "params": {
+        "a": 2,
+        "b": 3
+      },
+      "skill": "order-switch",
+      "type": "number",
+      "stem": "交换积分次序并计算 I=∫₀¹ dx ∫₀^{2x} 3y dy。",
+      "options": [],
+      "answer": "2",
+      "hints": [
+        "区域为0≤x≤1、0≤y≤ax。",
+        "改写为0≤y≤a、y/a≤x≤1。"
+      ],
+      "solution": [
+        "I=∫₀ᵃdy∫_{y/a}¹ 3y dx。",
+        "积分=2,1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "6",
+          "why": "交换次序后忘记积分x长度随y变化。"
+        },
+        {
+          "wrong": "3/2",
+          "why": "把斜边斜率倒置错误。"
+        }
+      ],
+      "pet": "画出积分区域，确认积分限；极坐标别漏 Jacobian。",
+      "check": "独立复算：原次序积分为∫₀¹ ba²x²/2 dx。"
+    },
+    {
+      "id": "10.2:M03:V03",
+      "parentId": "M03",
+      "slot": 3,
+      "params": {
+        "a": 3,
+        "b": 1
+      },
+      "skill": "order-switch",
+      "type": "number",
+      "stem": "交换积分次序并计算 I=∫₀¹ dx ∫₀^{3x} 1y dy。",
+      "options": [],
+      "answer": "3/2",
+      "hints": [
+        "区域为0≤x≤1、0≤y≤ax。",
+        "改写为0≤y≤a、y/a≤x≤1。"
+      ],
+      "solution": [
+        "I=∫₀ᵃdy∫_{y/a}¹ 1y dx。",
+        "积分=3,2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "9/2",
+          "why": "交换次序后忘记积分x长度随y变化。"
+        },
+        {
+          "wrong": "3/4",
+          "why": "把斜边斜率倒置错误。"
+        }
+      ],
+      "pet": "画出积分区域，确认积分限；极坐标别漏 Jacobian。",
+      "check": "独立复算：原次序积分为∫₀¹ ba²x²/2 dx。"
+    },
+    {
+      "id": "10.2:M03:V04",
+      "parentId": "M03",
+      "slot": 4,
+      "params": {
+        "a": 4,
+        "b": 2
+      },
+      "skill": "order-switch",
+      "type": "number",
+      "stem": "交换积分次序并计算 I=∫₀¹ dx ∫₀^{4x} 2y dy。",
+      "options": [],
+      "answer": "16/3",
+      "hints": [
+        "区域为0≤x≤1、0≤y≤ax。",
+        "改写为0≤y≤a、y/a≤x≤1。"
+      ],
+      "solution": [
+        "I=∫₀ᵃdy∫_{y/a}¹ 2y dx。",
+        "积分=16,3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "16",
+          "why": "交换次序后忘记积分x长度随y变化。"
+        },
+        {
+          "wrong": "2",
+          "why": "把斜边斜率倒置错误。"
+        }
+      ],
+      "pet": "画出积分区域，确认积分限；极坐标别漏 Jacobian。",
+      "check": "独立复算：原次序积分为∫₀¹ ba²x²/2 dx。"
+    },
+    {
+      "id": "10.2:M03:V05",
+      "parentId": "M03",
+      "slot": 5,
+      "params": {
+        "a": 5,
+        "b": 3
+      },
+      "skill": "order-switch",
+      "type": "number",
+      "stem": "交换积分次序并计算 I=∫₀¹ dx ∫₀^{5x} 3y dy。",
+      "options": [],
+      "answer": "25/2",
+      "hints": [
+        "区域为0≤x≤1、0≤y≤ax。",
+        "改写为0≤y≤a、y/a≤x≤1。"
+      ],
+      "solution": [
+        "I=∫₀ᵃdy∫_{y/a}¹ 3y dx。",
+        "积分=25,2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "75/2",
+          "why": "交换次序后忘记积分x长度随y变化。"
+        },
+        {
+          "wrong": "15/4",
+          "why": "把斜边斜率倒置错误。"
+        }
+      ],
+      "pet": "画出积分区域，确认积分限；极坐标别漏 Jacobian。",
+      "check": "独立复算：原次序积分为∫₀¹ ba²x²/2 dx。"
+    },
+    {
+      "id": "10.2:M03:V06",
+      "parentId": "M03",
+      "slot": 6,
+      "params": {
+        "a": 6,
+        "b": 1
+      },
+      "skill": "order-switch",
+      "type": "number",
+      "stem": "交换积分次序并计算 I=∫₀¹ dx ∫₀^{6x} 1y dy。",
+      "options": [],
+      "answer": "6",
+      "hints": [
+        "区域为0≤x≤1、0≤y≤ax。",
+        "改写为0≤y≤a、y/a≤x≤1。"
+      ],
+      "solution": [
+        "I=∫₀ᵃdy∫_{y/a}¹ 1y dx。",
+        "积分=6,1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "18",
+          "why": "交换次序后忘记积分x长度随y变化。"
+        },
+        {
+          "wrong": "3/2",
+          "why": "把斜边斜率倒置错误。"
+        }
+      ],
+      "pet": "画出积分区域，确认积分限；极坐标别漏 Jacobian。",
+      "check": "独立复算：原次序积分为∫₀¹ ba²x²/2 dx。"
+    },
+    {
+      "id": "10.2:M04:V01",
+      "parentId": "M04",
+      "slot": 1,
+      "params": {
+        "a": 1,
+        "b": 2
+      },
+      "skill": "polar-radial",
+      "type": "number",
+      "stem": "用极坐标计算圆盘 r≤1 上 ∬_D 2(x²+y²)dA。",
+      "options": [],
+      "answer": "1",
+      "hints": [
+        "x²+y²=r²，面积元为r dr dθ。",
+        "积分为2π∫₀ᵃ br³dr。"
+      ],
+      "solution": [
+        "I=2π2∫₀ᵃr³dr。",
+        "I=1π。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "2/3",
+          "why": "漏掉 Jacobian r。"
+        },
+        {
+          "wrong": "1/2",
+          "why": "径向幂次积分系数错误。"
+        }
+      ],
+      "pet": "画出积分区域，确认积分限；极坐标别漏 Jacobian。",
+      "check": "独立复算：∬r²dA=2π·a⁴/4。"
+    },
+    {
+      "id": "10.2:M04:V02",
+      "parentId": "M04",
+      "slot": 2,
+      "params": {
+        "a": 2,
+        "b": 3
+      },
+      "skill": "polar-radial",
+      "type": "number",
+      "stem": "用极坐标计算圆盘 r≤2 上 ∬_D 3(x²+y²)dA。",
+      "options": [],
+      "answer": "24",
+      "hints": [
+        "x²+y²=r²，面积元为r dr dθ。",
+        "积分为2π∫₀ᵃ br³dr。"
+      ],
+      "solution": [
+        "I=2π3∫₀ᵃr³dr。",
+        "I=24π。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "8",
+          "why": "漏掉 Jacobian r。"
+        },
+        {
+          "wrong": "12",
+          "why": "径向幂次积分系数错误。"
+        }
+      ],
+      "pet": "画出积分区域，确认积分限；极坐标别漏 Jacobian。",
+      "check": "独立复算：∬r²dA=2π·a⁴/4。"
+    },
+    {
+      "id": "10.2:M04:V03",
+      "parentId": "M04",
+      "slot": 3,
+      "params": {
+        "a": 3,
+        "b": 1
+      },
+      "skill": "polar-radial",
+      "type": "number",
+      "stem": "用极坐标计算圆盘 r≤3 上 ∬_D 1(x²+y²)dA。",
+      "options": [],
+      "answer": "81/2",
+      "hints": [
+        "x²+y²=r²，面积元为r dr dθ。",
+        "积分为2π∫₀ᵃ br³dr。"
+      ],
+      "solution": [
+        "I=2π1∫₀ᵃr³dr。",
+        "I=81/2π。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "9",
+          "why": "漏掉 Jacobian r。"
+        },
+        {
+          "wrong": "81/4",
+          "why": "径向幂次积分系数错误。"
+        }
+      ],
+      "pet": "画出积分区域，确认积分限；极坐标别漏 Jacobian。",
+      "check": "独立复算：∬r²dA=2π·a⁴/4。"
+    },
+    {
+      "id": "10.2:M04:V04",
+      "parentId": "M04",
+      "slot": 4,
+      "params": {
+        "a": 4,
+        "b": 2
+      },
+      "skill": "polar-radial",
+      "type": "number",
+      "stem": "用极坐标计算圆盘 r≤4 上 ∬_D 2(x²+y²)dA。",
+      "options": [],
+      "answer": "256",
+      "hints": [
+        "x²+y²=r²，面积元为r dr dθ。",
+        "积分为2π∫₀ᵃ br³dr。"
+      ],
+      "solution": [
+        "I=2π2∫₀ᵃr³dr。",
+        "I=256π。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "128/3",
+          "why": "漏掉 Jacobian r。"
+        },
+        {
+          "wrong": "128",
+          "why": "径向幂次积分系数错误。"
+        }
+      ],
+      "pet": "画出积分区域，确认积分限；极坐标别漏 Jacobian。",
+      "check": "独立复算：∬r²dA=2π·a⁴/4。"
+    },
+    {
+      "id": "10.2:M04:V05",
+      "parentId": "M04",
+      "slot": 5,
+      "params": {
+        "a": 5,
+        "b": 3
+      },
+      "skill": "polar-radial",
+      "type": "number",
+      "stem": "用极坐标计算圆盘 r≤5 上 ∬_D 3(x²+y²)dA。",
+      "options": [],
+      "answer": "1875/2",
+      "hints": [
+        "x²+y²=r²，面积元为r dr dθ。",
+        "积分为2π∫₀ᵃ br³dr。"
+      ],
+      "solution": [
+        "I=2π3∫₀ᵃr³dr。",
+        "I=1875/2π。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "125",
+          "why": "漏掉 Jacobian r。"
+        },
+        {
+          "wrong": "1875/4",
+          "why": "径向幂次积分系数错误。"
+        }
+      ],
+      "pet": "画出积分区域，确认积分限；极坐标别漏 Jacobian。",
+      "check": "独立复算：∬r²dA=2π·a⁴/4。"
+    },
+    {
+      "id": "10.2:M04:V06",
+      "parentId": "M04",
+      "slot": 6,
+      "params": {
+        "a": 6,
+        "b": 1
+      },
+      "skill": "polar-radial",
+      "type": "number",
+      "stem": "用极坐标计算圆盘 r≤6 上 ∬_D 1(x²+y²)dA。",
+      "options": [],
+      "answer": "648",
+      "hints": [
+        "x²+y²=r²，面积元为r dr dθ。",
+        "积分为2π∫₀ᵃ br³dr。"
+      ],
+      "solution": [
+        "I=2π1∫₀ᵃr³dr。",
+        "I=648π。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "72",
+          "why": "漏掉 Jacobian r。"
+        },
+        {
+          "wrong": "324",
+          "why": "径向幂次积分系数错误。"
+        }
+      ],
+      "pet": "画出积分区域，确认积分限；极坐标别漏 Jacobian。",
+      "check": "独立复算：∬r²dA=2π·a⁴/4。"
+    },
+    {
+      "id": "10.2:M05:V01",
+      "parentId": "M05",
+      "slot": 1,
+      "params": {
+        "a": 1,
+        "b": 2
+      },
+      "skill": "polar-angular",
+      "type": "number",
+      "stem": "在单位圆盘上用极坐标计算 ∬_D 1x²+2y² dA=kπ，求 k。",
+      "options": [],
+      "answer": "3/4",
+      "hints": [
+        "x=r cosθ、y=r sinθ。",
+        "单位圆盘上 cos²、sin²角积分均为π。"
+      ],
+      "solution": [
+        "∫₀¹r³dr=1/4，且∫₀²πcos²θdθ=∫₀²πsin²θdθ=π。",
+        "积分=(a+b)π/4，故k=3/4。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/2",
+          "why": "只保留 x² 项。"
+        },
+        {
+          "wrong": "1",
+          "why": "只保留 y² 项。"
+        }
+      ],
+      "pet": "画出积分区域，确认积分限；极坐标别漏 Jacobian。",
+      "check": "独立复算：圆盘对称性给出∬x²=∬y²=π/4。"
+    },
+    {
+      "id": "10.2:M05:V02",
+      "parentId": "M05",
+      "slot": 2,
+      "params": {
+        "a": 2,
+        "b": 3
+      },
+      "skill": "polar-angular",
+      "type": "number",
+      "stem": "在单位圆盘上用极坐标计算 ∬_D 2x²+3y² dA=kπ，求 k。",
+      "options": [],
+      "answer": "5/4",
+      "hints": [
+        "x=r cosθ、y=r sinθ。",
+        "单位圆盘上 cos²、sin²角积分均为π。"
+      ],
+      "solution": [
+        "∫₀¹r³dr=1/4，且∫₀²πcos²θdθ=∫₀²πsin²θdθ=π。",
+        "积分=(a+b)π/4，故k=5/4。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1",
+          "why": "只保留 x² 项。"
+        },
+        {
+          "wrong": "3/2",
+          "why": "只保留 y² 项。"
+        }
+      ],
+      "pet": "画出积分区域，确认积分限；极坐标别漏 Jacobian。",
+      "check": "独立复算：圆盘对称性给出∬x²=∬y²=π/4。"
+    },
+    {
+      "id": "10.2:M05:V03",
+      "parentId": "M05",
+      "slot": 3,
+      "params": {
+        "a": 3,
+        "b": 1
+      },
+      "skill": "polar-angular",
+      "type": "number",
+      "stem": "在单位圆盘上用极坐标计算 ∬_D 3x²+1y² dA=kπ，求 k。",
+      "options": [],
+      "answer": "1",
+      "hints": [
+        "x=r cosθ、y=r sinθ。",
+        "单位圆盘上 cos²、sin²角积分均为π。"
+      ],
+      "solution": [
+        "∫₀¹r³dr=1/4，且∫₀²πcos²θdθ=∫₀²πsin²θdθ=π。",
+        "积分=(a+b)π/4，故k=1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "3/2",
+          "why": "只保留 x² 项。"
+        },
+        {
+          "wrong": "1/2",
+          "why": "只保留 y² 项。"
+        }
+      ],
+      "pet": "画出积分区域，确认积分限；极坐标别漏 Jacobian。",
+      "check": "独立复算：圆盘对称性给出∬x²=∬y²=π/4。"
+    },
+    {
+      "id": "10.2:M05:V04",
+      "parentId": "M05",
+      "slot": 4,
+      "params": {
+        "a": 4,
+        "b": 2
+      },
+      "skill": "polar-angular",
+      "type": "number",
+      "stem": "在单位圆盘上用极坐标计算 ∬_D 4x²+2y² dA=kπ，求 k。",
+      "options": [],
+      "answer": "3/2",
+      "hints": [
+        "x=r cosθ、y=r sinθ。",
+        "单位圆盘上 cos²、sin²角积分均为π。"
+      ],
+      "solution": [
+        "∫₀¹r³dr=1/4，且∫₀²πcos²θdθ=∫₀²πsin²θdθ=π。",
+        "积分=(a+b)π/4，故k=3/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "2",
+          "why": "只保留 x² 项。"
+        },
+        {
+          "wrong": "1",
+          "why": "只保留 y² 项。"
+        }
+      ],
+      "pet": "画出积分区域，确认积分限；极坐标别漏 Jacobian。",
+      "check": "独立复算：圆盘对称性给出∬x²=∬y²=π/4。"
+    },
+    {
+      "id": "10.2:M05:V05",
+      "parentId": "M05",
+      "slot": 5,
+      "params": {
+        "a": 5,
+        "b": 3
+      },
+      "skill": "polar-angular",
+      "type": "number",
+      "stem": "在单位圆盘上用极坐标计算 ∬_D 5x²+3y² dA=kπ，求 k。",
+      "options": [],
+      "answer": "2",
+      "hints": [
+        "x=r cosθ、y=r sinθ。",
+        "单位圆盘上 cos²、sin²角积分均为π。"
+      ],
+      "solution": [
+        "∫₀¹r³dr=1/4，且∫₀²πcos²θdθ=∫₀²πsin²θdθ=π。",
+        "积分=(a+b)π/4，故k=2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "5/2",
+          "why": "只保留 x² 项。"
+        },
+        {
+          "wrong": "3/2",
+          "why": "只保留 y² 项。"
+        }
+      ],
+      "pet": "画出积分区域，确认积分限；极坐标别漏 Jacobian。",
+      "check": "独立复算：圆盘对称性给出∬x²=∬y²=π/4。"
+    },
+    {
+      "id": "10.2:M05:V06",
+      "parentId": "M05",
+      "slot": 6,
+      "params": {
+        "a": 6,
+        "b": 1
+      },
+      "skill": "polar-angular",
+      "type": "number",
+      "stem": "在单位圆盘上用极坐标计算 ∬_D 6x²+1y² dA=kπ，求 k。",
+      "options": [],
+      "answer": "7/4",
+      "hints": [
+        "x=r cosθ、y=r sinθ。",
+        "单位圆盘上 cos²、sin²角积分均为π。"
+      ],
+      "solution": [
+        "∫₀¹r³dr=1/4，且∫₀²πcos²θdθ=∫₀²πsin²θdθ=π。",
+        "积分=(a+b)π/4，故k=7/4。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "3",
+          "why": "只保留 x² 项。"
+        },
+        {
+          "wrong": "1/2",
+          "why": "只保留 y² 项。"
+        }
+      ],
+      "pet": "画出积分区域，确认积分限；极坐标别漏 Jacobian。",
+      "check": "独立复算：圆盘对称性给出∬x²=∬y²=π/4。"
+    },
+    {
+      "id": "10.2:M06:V01",
+      "parentId": "M06",
+      "slot": 1,
+      "params": {
+        "a": 1,
+        "b": 2
+      },
+      "skill": "polar-moment",
+      "type": "number",
+      "stem": "计算单位圆盘 D 上 ∬_D 1(x²+y²)+2 dA=kπ，求 k。",
+      "options": [],
+      "answer": "5/2",
+      "hints": [
+        "拆成径向二次矩和常数面积项。",
+        "∬_D r²dA=π/2，|D|=π。"
+      ],
+      "solution": [
+        "I=1·π/2+2·π。",
+        "k=(1+2×2)/2=5/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "3/2",
+          "why": "常数项系数少乘2。"
+        },
+        {
+          "wrong": "5/4",
+          "why": "把径向矩再除以2。"
+        }
+      ],
+      "pet": "画出积分区域，确认积分限；极坐标别漏 Jacobian。",
+      "check": "独立复算：径向积分2π∫₀¹(ar²+b)r dr。"
+    },
+    {
+      "id": "10.2:M06:V02",
+      "parentId": "M06",
+      "slot": 2,
+      "params": {
+        "a": 2,
+        "b": 3
+      },
+      "skill": "polar-moment",
+      "type": "number",
+      "stem": "计算单位圆盘 D 上 ∬_D 2(x²+y²)+3 dA=kπ，求 k。",
+      "options": [],
+      "answer": "4",
+      "hints": [
+        "拆成径向二次矩和常数面积项。",
+        "∬_D r²dA=π/2，|D|=π。"
+      ],
+      "solution": [
+        "I=2·π/2+3·π。",
+        "k=(2+2×3)/2=4。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "5/2",
+          "why": "常数项系数少乘2。"
+        },
+        {
+          "wrong": "2",
+          "why": "把径向矩再除以2。"
+        }
+      ],
+      "pet": "画出积分区域，确认积分限；极坐标别漏 Jacobian。",
+      "check": "独立复算：径向积分2π∫₀¹(ar²+b)r dr。"
+    },
+    {
+      "id": "10.2:M06:V03",
+      "parentId": "M06",
+      "slot": 3,
+      "params": {
+        "a": 3,
+        "b": 1
+      },
+      "skill": "polar-moment",
+      "type": "number",
+      "stem": "计算单位圆盘 D 上 ∬_D 3(x²+y²)+1 dA=kπ，求 k。",
+      "options": [],
+      "answer": "5/2",
+      "hints": [
+        "拆成径向二次矩和常数面积项。",
+        "∬_D r²dA=π/2，|D|=π。"
+      ],
+      "solution": [
+        "I=3·π/2+1·π。",
+        "k=(3+2×1)/2=5/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "2",
+          "why": "常数项系数少乘2。"
+        },
+        {
+          "wrong": "5/4",
+          "why": "把径向矩再除以2。"
+        }
+      ],
+      "pet": "画出积分区域，确认积分限；极坐标别漏 Jacobian。",
+      "check": "独立复算：径向积分2π∫₀¹(ar²+b)r dr。"
+    },
+    {
+      "id": "10.2:M06:V04",
+      "parentId": "M06",
+      "slot": 4,
+      "params": {
+        "a": 4,
+        "b": 2
+      },
+      "skill": "polar-moment",
+      "type": "number",
+      "stem": "计算单位圆盘 D 上 ∬_D 4(x²+y²)+2 dA=kπ，求 k。",
+      "options": [],
+      "answer": "4",
+      "hints": [
+        "拆成径向二次矩和常数面积项。",
+        "∬_D r²dA=π/2，|D|=π。"
+      ],
+      "solution": [
+        "I=4·π/2+2·π。",
+        "k=(4+2×2)/2=4。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "3",
+          "why": "常数项系数少乘2。"
+        },
+        {
+          "wrong": "2",
+          "why": "把径向矩再除以2。"
+        }
+      ],
+      "pet": "画出积分区域，确认积分限；极坐标别漏 Jacobian。",
+      "check": "独立复算：径向积分2π∫₀¹(ar²+b)r dr。"
+    },
+    {
+      "id": "10.2:M06:V05",
+      "parentId": "M06",
+      "slot": 5,
+      "params": {
+        "a": 5,
+        "b": 3
+      },
+      "skill": "polar-moment",
+      "type": "number",
+      "stem": "计算单位圆盘 D 上 ∬_D 5(x²+y²)+3 dA=kπ，求 k。",
+      "options": [],
+      "answer": "11/2",
+      "hints": [
+        "拆成径向二次矩和常数面积项。",
+        "∬_D r²dA=π/2，|D|=π。"
+      ],
+      "solution": [
+        "I=5·π/2+3·π。",
+        "k=(5+2×3)/2=11/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "4",
+          "why": "常数项系数少乘2。"
+        },
+        {
+          "wrong": "11/4",
+          "why": "把径向矩再除以2。"
+        }
+      ],
+      "pet": "画出积分区域，确认积分限；极坐标别漏 Jacobian。",
+      "check": "独立复算：径向积分2π∫₀¹(ar²+b)r dr。"
+    },
+    {
+      "id": "10.2:M06:V06",
+      "parentId": "M06",
+      "slot": 6,
+      "params": {
+        "a": 6,
+        "b": 1
+      },
+      "skill": "polar-moment",
+      "type": "number",
+      "stem": "计算单位圆盘 D 上 ∬_D 6(x²+y²)+1 dA=kπ，求 k。",
+      "options": [],
+      "answer": "4",
+      "hints": [
+        "拆成径向二次矩和常数面积项。",
+        "∬_D r²dA=π/2，|D|=π。"
+      ],
+      "solution": [
+        "I=6·π/2+1·π。",
+        "k=(6+2×1)/2=4。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "7/2",
+          "why": "常数项系数少乘2。"
+        },
+        {
+          "wrong": "2",
+          "why": "把径向矩再除以2。"
+        }
+      ],
+      "pet": "画出积分区域，确认积分限；极坐标别漏 Jacobian。",
+      "check": "独立复算：径向积分2π∫₀¹(ar²+b)r dr。"
+    }
+  ]
+}

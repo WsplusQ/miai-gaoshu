@@ -1,0 +1,390 @@
+{
+  "sectionId": "7.5",
+  "questions": [
+    {
+      "id": "N09",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "ode-reducible-missing-y-p-square",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "微分方程 y″=(y′)² 满足 y′(0)=1，求 y′(1/2)。",
+      "options": [],
+      "answer": "2",
+      "hints": [
+        "缺y型，令p=y′，则p′=p²。",
+        "分离dp/p²=dx，积分−1/p=x+C，代p(0)=1定C=−1。"
+      ],
+      "solution": [
+        "令p=y′，方程化为p′=p²，分离得dp/p²=dx。",
+        "积分−1/p=x+C；p(0)=1⇒−1=C。",
+        "所以p=1/(1−x)，p(1/2)=1/(1/2)=2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/2",
+          "why": "把p误写成1−x；正确p=1/(1−x)，结果2。"
+        },
+        {
+          "wrong": "1",
+          "why": "可能漏定常数或代错；p(1/2)=2。"
+        }
+      ],
+      "pet": "p′=p²→−1/p=x−1→p=1/(1−x)；p(1/2)=2。",
+      "check": "独立验证：y′=1/(1−x)，y″=1/(1−x)²=(y′)²，y′(0)=1，y′(1/2)=2，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §7.5 缺y型降阶（PDF p.330–337 / 书页313–320）",
+        "solutionRef": "教材令p=y′降阶法",
+        "solutionMode": "依据教材方法独立求解并求导代回验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N10",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "ode-reducible-missing-x-product-derivative",
+      "requires": [
+        "N05"
+      ],
+      "type": "number",
+      "stem": "微分方程 y·y″+(y′)²=0 满足 y(0)=1，y′(0)=2，求 y(1)²。",
+      "options": [],
+      "answer": "5",
+      "hints": [
+        "观察(y·y′)′=y·y″+(y′)²，所以y·y′=C。",
+        "代y(0)=1,y′(0)=2得C=2，再积分y²/2=2x+C₂。"
+      ],
+      "solution": [
+        "(y y′)′=0⇒y y′=C；y(0)=1,y′(0)=2⇒C=2。",
+        "y dy=2dx⇒y²/2=2x+C₂⇒y²=4x+2C₂。",
+        "y(0)=1⇒1=2C₂⇒C₂=1/2，y²=4x+1。",
+        "y(1)²=5。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "4",
+          "why": "漏了y(0)=1给出的常数1；y²=4x+1，结果5。"
+        },
+        {
+          "wrong": "1",
+          "why": "把C算错或漏积分；正确5。"
+        }
+      ],
+      "pet": "(y y′)′=0→y y′=2→y²=4x+1→y(1)²=5。",
+      "check": "独立验证：y=√(4x+1)，y′=2/√(4x+1)；y y″+(y′)²=0成立，y(0)=1,y′(0)=2,y(1)²=5，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §7.5 缺x型降阶（PDF p.330–337 / 书页313–320）",
+        "solutionRef": "教材缺x型与乘积求导",
+        "solutionMode": "依据教材方法独立求解并代回验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N11",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "ode-reducible-y-prime-over-x",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "在 x>0 上，微分方程 y″=y′/x 满足 y(1)=0，y′(1)=2，求 y(2)。",
+      "options": [],
+      "answer": "3",
+      "hints": [
+        "缺y型，令p=y′，p′=p/x，解得p=Cx。",
+        "p(1)=2⇒C=2，积分y=x²+C₂，由y(1)=0定C₂=−1。"
+      ],
+      "solution": [
+        "令p=y′，p′=p/x⇒dp/p=dx/x⇒p=Cx。",
+        "p(1)=2⇒C=2，y′=2x，积分y=x²+C₂。",
+        "y(1)=0⇒1+C₂=0⇒C₂=−1，y=x²−1。",
+        "y(2)=4−1=3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "4",
+          "why": "漏了常数−1或y(1)=0；y(2)=3。"
+        },
+        {
+          "wrong": "2",
+          "why": "把p当y；正确y(2)=3。"
+        }
+      ],
+      "pet": "p′=p/x→p=Cx；p(1)=2给C=2，y=x²−1，y(2)=3。",
+      "check": "独立验证：y=x²−1，y′=2x，y″=2，y′/x=2，y(1)=0，y′(1)=2，y(2)=3，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §7.5 缺y型降阶（PDF p.330–337 / 书页313–320）",
+        "solutionRef": "教材令p=y′降阶法",
+        "solutionMode": "依据教材方法独立求解并代回验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N12",
+      "category": "易错辨析",
+      "level": "L1",
+      "skill": "ode-reducible-wrong-replacement-diagnosis",
+      "requires": [
+        "N01",
+        "N03"
+      ],
+      "type": "choice",
+      "stem": "小苏解 y″=4y′ 时令 p=y′，却写成 p′=4y。他错在哪里？",
+      "options": [
+        {
+          "text": "方程右边4y′中含的是y′，应替换为p，得p′=4p；他误把y′写成了y",
+          "why": "对：p=y′，y″=p′，原式y″=4y′变为p′=4p，不是4y。"
+        },
+        {
+          "text": "p′=4y是对的，因为y和y′一样",
+          "why": "错：y与y′是不同函数，不能互换。"
+        },
+        {
+          "text": "应令p=y，得p′=4p",
+          "why": "错：缺y型应令p=y′；令p=y无法把y″直接写成p′。"
+        },
+        {
+          "text": "方程应化为p′=4y′，保留y′不换",
+          "why": "错：换元后不能同时留p和y′，应全部换成p。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "p=y′把方程里所有y′都换成p。",
+        "y″=p′。"
+      ],
+      "solution": [
+        "令p=y′，则y″=p′，y′=p。",
+        "代入y″=4y′得p′=4p。",
+        "小苏把y′误抄为y，第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "y和y′混写",
+          "why": "两者是不同的函数。"
+        },
+        {
+          "wrong": "令p=y",
+          "why": "缺y型用p=y′。"
+        }
+      ],
+      "pet": "y″=4y′令p=y′：y″=p′，y′=p，得p′=4p；不能写成4y。",
+      "check": "独立验证：若误用p′=4y，而p=y′，则y″=4y与原方程y″=4y′不符，第一项吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §7.5 缺y型降阶（PDF p.330–337 / 书页313–320）",
+        "solutionRef": "教材令p=y′降阶法",
+        "solutionMode": "依据教材方法独立辨析并代回验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N13",
+      "category": "易错辨析",
+      "level": "L2",
+      "skill": "ode-reducible-branch-sign-diagnosis",
+      "requires": [
+        "N05",
+        "N06"
+      ],
+      "type": "choice",
+      "stem": "解 y″=y 且 y(0)=1，y′(0)=1 时，降阶得 p²=y²+C，代初始条件得 C=0，于是 p²=y²。下一步开方应怎样取符号？",
+      "options": [
+        {
+          "text": "由y′(0)=1>0，在y=1处取正支p=y，得y=e^x；负支p=−y不满足y′(0)=1",
+          "why": "对：p(0)=1为正，所以在初值附近取p=y，解得y=e^x并满足两个初值。"
+        },
+        {
+          "text": "只能取负支p=−y，得y=e^{−x}",
+          "why": "错：y=e^{−x}满足y(0)=1，但y′(0)=−1，不满足y′(0)=1。"
+        },
+        {
+          "text": "两支p=±y都要同时保留，写成y=±e^x",
+          "why": "错：特解是单值函数，且初值y′(0)=1只允许正支。"
+        },
+        {
+          "text": "直接取p=y²",
+          "why": "错：p²=y²开方得p=±y，不是p=y²。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "把x=0,y=1代入两支看哪支满足y′(0)=1。",
+        "p(0)=1>0，取p=+y。"
+      ],
+      "solution": [
+        "p²=y²开方得p=±y。",
+        "y(0)=1时p(0)=y′(0)=1>0，只能取p=y。",
+        "dy/dx=y得y=Ce^x，y(0)=1⇒y=e^x，第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "取p=−y",
+          "why": "得y=e^{−x}，y′(0)=−1不符。"
+        },
+        {
+          "wrong": "两支都取",
+          "why": "特解需单值且满足初值符号。"
+        }
+      ],
+      "pet": "p²=y²开方看p(0)符号；y′(0)=1>0取p=y，y=e^x；负支给y′(0)=−1不符。",
+      "check": "独立验证：y=e^x满足y″=y,y(0)=1,y′(0)=1；y=e^{−x}的y′(0)=−1不符，第一项吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §7.5 缺x型降阶与初始条件（PDF p.330–337 / 书页313–320）",
+        "solutionRef": "教材降阶法与初值定支",
+        "solutionMode": "依据教材方法独立辨析并代回验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N14",
+      "category": "易错辨析",
+      "level": "L2",
+      "skill": "ode-reducible-missing-p-factor-diagnosis",
+      "requires": [
+        "N07"
+      ],
+      "type": "choice",
+      "stem": "解缺x型方程 y″=y 时，小苏令p=y′后写成 dp/dy=y，得到p=y²/2+C。他错在哪里？",
+      "options": [
+        {
+          "text": "缺x型应为y″=p·dp/dy，所以方程是p dp/dy=y；他漏乘了因子p",
+          "why": "对：链式法则y″=dp/dx=(dp/dy)(dy/dx)=p dp/dy，漏p会使方程降阶后错误。"
+        },
+        {
+          "text": "应写成dp/dx=y，继续对x积分",
+          "why": "错：p与y的关系缺x，p应看作y的函数，且要乘p。"
+        },
+        {
+          "text": "应写成p dp/dx=y",
+          "why": "错：分母应为dy，且缺x时以y为自变量。"
+        },
+        {
+          "text": "dp/dy=y是对的，只是积分算错",
+          "why": "错：降阶公式先天漏乘p；即使积分正确也不是原方程。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "y″=dp/dx，而dp/dx=(dp/dy)(dy/dx)。",
+        "dy/dx=p，所以会多乘一个p。"
+      ],
+      "solution": [
+        "p=y′，y″=dp/dx=(dp/dy)(dy/dx)=p dp/dy。",
+        "代入y″=y得p dp/dy=y，不是dp/dy=y。",
+        "小苏漏乘p，第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "漏乘p",
+          "why": "链式法则带出dy/dx=p。"
+        },
+        {
+          "wrong": "分母写dx",
+          "why": "缺x型以y为自变量。"
+        }
+      ],
+      "pet": "缺x型必须记y″=p dp/dy；解y″=y应写p dp/dy=y，不能漏p。",
+      "check": "独立验证：漏p得p=y²/2+C，初值y=1,p=1给C=1/2，则y′=y²/2+1/2；该式对x求导y″=y y′≠y，不满足原方程，第一项吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §7.5 缺x型降阶公式（PDF p.330–337 / 书页313–320）",
+        "solutionRef": "教材缺x型代换",
+        "solutionMode": "依据教材方法独立辨析并求导反验",
+        "verified": true
+      }
+    },
+    {
+      "id": "N15",
+      "category": "综合应用",
+      "level": "L2",
+      "skill": "ode-reducible-third-constant-poly",
+      "requires": [
+        "N02"
+      ],
+      "type": "number",
+      "stem": "微分方程 y‴=12 满足 y″(0)=0，y′(0)=3，y(0)=1，求 y(1)。",
+      "options": [],
+      "answer": "6",
+      "hints": [
+        "逐次积分：y″=12x+C₁，由y″(0)=0定C₁=0。",
+        "y′=6x²+C₂，y(0)定常数；再由y=2x³+3x+1代x=1。"
+      ],
+      "solution": [
+        "y‴=12⇒y″=12x+C₁；y″(0)=0⇒C₁=0。",
+        "y′=6x²+C₂；y′(0)=3⇒C₂=3。",
+        "y=2x³+3x+C₃；y(0)=1⇒C₃=1。",
+        "y(1)=2+3+1=6。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "5",
+          "why": "漏了y(0)=1常数；y(1)=6。"
+        },
+        {
+          "wrong": "4",
+          "why": "积分系数错或漏3x项；正确6。"
+        }
+      ],
+      "pet": "三次积分：y″=12x，y′=6x²+3，y=2x³+3x+1，y(1)=6。",
+      "check": "独立验证：y′=6x²+3，y″=12x，y‴=12；y(0)=1,y′(0)=3,y″(0)=0，y(1)=6，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §7.5 y⁽ⁿ⁾=f(x)型逐次积分（PDF p.330–337 / 书页313–320）",
+        "solutionRef": "教材逐次积分法",
+        "solutionMode": "依据教材方法独立求解并求导代回验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N16",
+      "category": "综合应用",
+      "level": "L2",
+      "skill": "ode-reducible-motion-polynomial",
+      "requires": [
+        "N01",
+        "N15"
+      ],
+      "type": "number",
+      "stem": "一质点沿直线运动，位移 s(t) 满足 s″(t)=12t（单位：m，s），初始 s(0)=0，v(0)=s′(0)=2 m/s。求 s(2)。",
+      "options": [],
+      "answer": "20",
+      "hints": [
+        "积分s″=12t得s′=6t²+C₁，由v(0)=2定C₁。",
+        "再积分s=2t³+2t+C₂，由s(0)=0定C₂，代t=2。"
+      ],
+      "solution": [
+        "s″=12t⇒s′=6t²+C₁；s′(0)=2⇒C₁=2。",
+        "s=2t³+2t+C₂；s(0)=0⇒C₂=0。",
+        "s(2)=2×8+2×2=16+4=20 m。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "16",
+          "why": "漏了初速度2t项；s(2)=20。"
+        },
+        {
+          "wrong": "18",
+          "why": "把s′(0)=2误当积分后常数加错；正确20。"
+        }
+      ],
+      "pet": "s′=6t²+2，s=2t³+2t；s(2)=16+4=20m。",
+      "check": "独立验证：s=2t³+2t，s′=6t²+2，s″=12t，s(0)=0，s′(0)=2，s(2)=20，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §7.5 y″=f(x)型逐次积分与应用（PDF p.330–337 / 书页313–320）",
+        "solutionRef": "教材逐次积分法",
+        "solutionMode": "依据教材方法独立求解并求导代回验证",
+        "verified": true
+      }
+    }
+  ]
+}

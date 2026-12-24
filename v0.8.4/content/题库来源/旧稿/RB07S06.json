@@ -1,0 +1,93 @@
+{
+  "sectionId": "7.6",
+  "questions": [
+    {
+      "id": "mx-c07-s06-01",
+      "type": "number",
+      "stem": "L[y]=y″+y。若 L[u]=2，L[v]=1，要使 y=u+c v 满足 L[y]=11，求 c。",
+      "options": [],
+      "answer": "9",
+      "origin": "练习场同 ID，采用在用版本",
+      "details": {
+        "id": "mx-c07-s06-01",
+        "sectionId": "7.6",
+        "skillId": "linear-superposition",
+        "role": "基础题",
+        "level": 1,
+        "kind": "numeric",
+        "prompt": "L[y]=y″+y。若 L[u]=2，L[v]=1，要使 y=u+c v 满足 L[y]=11，求 c。",
+        "answer": {
+          "type": "number",
+          "value": "9"
+        },
+        "hints": [
+          "右端也要参与线性组合。",
+          "先将 L[u+c v] 拆开。"
+        ],
+        "solution": [
+          "因为求导和加法都是线性的，L[u+c v]=L[u]+cL[v]=2+c。",
+          "令 2+c=11，解得 c=9。",
+          "自查：代回右端检查，只有加上齐次解时原右端才一定保持不变。"
+        ],
+        "commonErrors": [
+          {
+            "wrong": "将非齐次解任意相加",
+            "why": "代回右端检查，只有加上齐次解时原右端才一定保持不变。"
+          }
+        ],
+        "source": {
+          "type": "original",
+          "ref": "咪爱高数 · 离线规则 v1 · B07 · linear-superposition · k=7",
+          "url": "",
+          "verified": false
+        },
+        "work": "L[u+cv]=L[u]+cL[v]=2+c=11\\Rightarrow c=9",
+        "key": "7.6:arena-mx-c07-s06-01"
+      }
+    },
+    {
+      "id": "mx-c07-s06-02",
+      "type": "number",
+      "stem": "令 u=exp(4x)，v=exp(−x)。求 W(0)，其中 W=uv′−u′v。",
+      "options": [],
+      "answer": "-5",
+      "origin": "练习场同 ID，采用在用版本",
+      "details": {
+        "id": "mx-c07-s06-02",
+        "sectionId": "7.6",
+        "skillId": "wronskian",
+        "role": "变式题",
+        "level": 2,
+        "kind": "numeric",
+        "prompt": "令 u=exp(4x)，v=exp(−x)。求 W(0)，其中 W=uv′−u′v。",
+        "answer": {
+          "type": "number",
+          "value": "-5"
+        },
+        "hints": [
+          "先分别列出函数值和导数值。",
+          "按给定顺序作二阶行列式。"
+        ],
+        "solution": [
+          "在 0 处，u=v=1，u′=4，v′=−1。",
+          "于是 W(0)=1×(−1)−4×1=-5。",
+          "自查：按题目给定顺序，负数再减正数，结果必须为负。"
+        ],
+        "commonErrors": [
+          {
+            "wrong": "交换两列导致变号",
+            "why": "按题目给定顺序，负数再减正数，结果必须为负。"
+          }
+        ],
+        "source": {
+          "type": "original",
+          "ref": "咪爱高数 · 离线规则 v1 · B07 · wronskian · k=4",
+          "url": "",
+          "verified": false
+        },
+        "work": "u(0)=1,\\ v(0)=1;\\quad u'(0)=4,\\ v'(0)=-1;\\quad W(0)=u(0)v'(0)-u'(0)v(0)=1\\cdot(-1)-4\\cdot1=-5",
+        "key": "7.6:arena-mx-c07-s06-02"
+      }
+    }
+  ]
+}

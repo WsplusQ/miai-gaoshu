@@ -1,0 +1,93 @@
+{
+  "sectionId": "9.9",
+  "questions": [
+    {
+      "id": "mx-c09-s09-01",
+      "type": "number",
+      "stem": "求 exp(x+7y) 在原点的二阶泰勒多项式中 xy 的系数。",
+      "options": [],
+      "answer": "7",
+      "origin": "练习场同 ID，采用在用版本",
+      "details": {
+        "id": "mx-c09-s09-01",
+        "sectionId": "9.9",
+        "skillId": "taylor-mixed",
+        "role": "基础题",
+        "level": 1,
+        "kind": "numeric",
+        "prompt": "求 exp(x+7y) 在原点的二阶泰勒多项式中 xy 的系数。",
+        "answer": {
+          "type": "number",
+          "value": "7"
+        },
+        "hints": [
+          "把指数整体看成一个小量。",
+          "展开 (x+7y)² 时找交叉项。"
+        ],
+        "solution": [
+          "令 u=x+7y，二阶多项式为 1+u+u²/2。只有末项含 xy。",
+          "平方产生 14xy，除以 2 后系数为 7。",
+          "自查：对原函数先求 x 再求 y 的偏导，在原点也得到这个系数。"
+        ],
+        "commonErrors": [
+          {
+            "wrong": "忘记平方中的两项交叉乘积",
+            "why": "对原函数先求 x 再求 y 的偏导，在原点也得到这个系数。"
+          }
+        ],
+        "source": {
+          "type": "original",
+          "ref": "咪爱高数 · 离线规则 v1 · B10 · taylor-mixed · k=7",
+          "url": "",
+          "verified": false
+        },
+        "work": "u=x+7y,\\quad e^u=1+u+\\frac{u^2}{2}+o(u^2);\\quad \\frac{(x+7y)^2}{2}\\text{ 中的 }xy\\text{ 项为 }\\frac{2\\cdot7}2xy=7xy\\Rightarrow \\text{系数 }7",
+        "key": "9.9:arena-mx-c09-s09-01"
+      }
+    },
+    {
+      "id": "mx-c09-s09-02",
+      "type": "number",
+      "stem": "求 ln(1+4x+y) 在原点的二阶泰勒多项式中 x² 的系数。",
+      "options": [],
+      "answer": "-8",
+      "origin": "练习场同 ID，采用在用版本",
+      "details": {
+        "id": "mx-c09-s09-02",
+        "sectionId": "9.9",
+        "skillId": "taylor-diagonal",
+        "role": "变式题",
+        "level": 2,
+        "kind": "numeric",
+        "prompt": "求 ln(1+4x+y) 在原点的二阶泰勒多项式中 x² 的系数。",
+        "answer": {
+          "type": "number",
+          "value": "-8"
+        },
+        "hints": [
+          "只看纯 x 项时可以令 y=0。",
+          "回忆 ln(1+u) 的二阶展开。"
+        ],
+        "solution": [
+          "原点附近对数有定义。令 y=0 后，二阶多项式为 4x−(4x)²/2。",
+          "所以 x² 的系数是 −16/2，化简得 -8。",
+          "自查：二阶纯平方项的系数还要除以 2!，对多项式求两次导可核实。"
+        ],
+        "commonErrors": [
+          {
+            "wrong": "直接使用二阶偏导数值",
+            "why": "二阶纯平方项的系数还要除以 2!，对多项式求两次导可核实。"
+          }
+        ],
+        "source": {
+          "type": "original",
+          "ref": "咪爱高数 · 离线规则 v1 · B10 · taylor-diagonal · k=4",
+          "url": "",
+          "verified": false
+        },
+        "work": "u=4x+y,\\quad \\ln(1+u)=u-\\frac{u^2}{2}+o(u^2);\\quad -\\frac{(4x)^2}{2}=--8x^2\\Rightarrow \\text{系数 }-8",
+        "key": "9.9:arena-mx-c09-s09-02"
+      }
+    }
+  ]
+}

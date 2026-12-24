@@ -1,0 +1,786 @@
+{
+  "contract": "miai.lab.more.1.B",
+  "scenes": [
+    {
+      "id": "S13",
+      "section": "6.2",
+      "title": "把三角形转成圆锥",
+      "controls": "deg 扫过角度，h 高度",
+      "params": {
+        "deg": {
+          "real": [
+            0,
+            360
+          ]
+        },
+        "h": {
+          "real": [
+            1,
+            3
+          ]
+        }
+      },
+      "start": {
+        "deg": 0,
+        "h": 2
+      },
+      "first": {
+        "deg": 180,
+        "h": 2
+      },
+      "second": {
+        "deg": 360,
+        "h": 2
+      },
+      "transfer": {
+        "deg": 360,
+        "h": 1
+      },
+      "read": [
+        "volume",
+        "volume"
+      ],
+      "math": "volume=(deg/360)πh³/3 radius=h full=πh³/3",
+      "domain": {
+        "t": {
+          "real": [
+            0,
+            1
+          ]
+        },
+        "u": {
+          "real": [
+            0,
+            1
+          ]
+        }
+      },
+      "plot": "x=ht y=ht·cos(θ) z=ht·sin(θ)，θ=u·deg·π/180",
+      "caution": "绕x轴转动0≤y≤x≤h，体积按扫过比例，probe为侧面，角度控件用度。",
+      "readings": [
+        "volume",
+        "radius",
+        "full"
+      ],
+      "channels": [
+        "x",
+        "y",
+        "z"
+      ],
+      "lessonTitle": "定积分在几何学上的应用"
+    },
+    {
+      "id": "S14",
+      "section": "8.2",
+      "title": "向量的影子与面积",
+      "controls": "deg 从a到b的有向角",
+      "params": {
+        "deg": {
+          "real": [
+            -180,
+            180
+          ]
+        }
+      },
+      "start": {
+        "deg": 0
+      },
+      "first": {
+        "deg": 60
+      },
+      "second": {
+        "deg": -60
+      },
+      "transfer": {
+        "deg": 90
+      },
+      "read": [
+        "dot",
+        "crossZ"
+      ],
+      "math": "dot=6cos(θ) crossZ=6sin(θ) area=|crossZ| bx=3cos(θ) by=3sin(θ)",
+      "domain": {
+        "u": {
+          "real": [
+            0,
+            1
+          ]
+        },
+        "v": {
+          "real": [
+            0,
+            1
+          ]
+        }
+      },
+      "plot": "x=2u+3v·cos(θ) y=3v·sin(θ) z=0",
+      "caution": "a=(2,0,0)，b在xy平面，θ=deg·π/180。叉积a×b的z分量可负，面积非负。",
+      "readings": [
+        "dot",
+        "crossZ",
+        "area",
+        "bx",
+        "by"
+      ],
+      "channels": [
+        "x",
+        "y",
+        "z"
+      ],
+      "lessonTitle": "数量积 向量积 *混合积"
+    },
+    {
+      "id": "S15",
+      "section": "8.3",
+      "title": "法向量怎样控制平面",
+      "controls": "a 斜率，c 截距",
+      "params": {
+        "a": {
+          "real": [
+            -2,
+            2
+          ]
+        },
+        "c": {
+          "real": [
+            -2,
+            2
+          ]
+        }
+      },
+      "start": {
+        "a": 0,
+        "c": 1
+      },
+      "first": {
+        "a": 1,
+        "c": 1
+      },
+      "second": {
+        "a": 1,
+        "c": -1
+      },
+      "transfer": {
+        "a": -2,
+        "c": 1
+      },
+      "read": [
+        "height",
+        "distance"
+      ],
+      "math": "height=a+c distance=|c|/√(a²+1) nx=−a ny=0 nz=1",
+      "domain": {
+        "x": {
+          "real": [
+            -2,
+            2
+          ]
+        },
+        "y": {
+          "real": [
+            -2,
+            2
+          ]
+        }
+      },
+      "plot": "z=ax+c",
+      "caution": "平面z=ax+c，height在(1,0)测量，distance从原点到平面。平移不改变法向量，截距绝对值不总等于距离。",
+      "readings": [
+        "height",
+        "distance",
+        "nx",
+        "ny",
+        "nz"
+      ],
+      "channels": [
+        "z"
+      ],
+      "lessonTitle": "平面及其方程"
+    },
+    {
+      "id": "S16",
+      "section": "8.5",
+      "title": "球面被水平切开",
+      "controls": "h 截面高度",
+      "params": {
+        "h": {
+          "real": [
+            -2,
+            2
+          ]
+        }
+      },
+      "start": {
+        "h": 0
+      },
+      "first": {
+        "h": 1
+      },
+      "second": {
+        "h": 2
+      },
+      "transfer": {
+        "h": -1
+      },
+      "read": [
+        "radius",
+        "area"
+      ],
+      "math": "radius=√(4−h²) area=π(4−h²)",
+      "domain": {
+        "t": {
+          "real": [
+            0,
+            1
+          ]
+        }
+      },
+      "plot": "x=radius·cos(2πt) y=radius·sin(2πt) z=h",
+      "caution": "原点为球心、半径2。probe仅画截面边缘。相切时半径为零，截面退化为点。",
+      "readings": [
+        "radius",
+        "area"
+      ],
+      "channels": [
+        "x",
+        "y",
+        "z"
+      ],
+      "lessonTitle": "曲面及其方程"
+    },
+    {
+      "id": "S17",
+      "section": "9.2",
+      "title": "只许沿一个方向切",
+      "controls": "axis 沿哪条轴移动，a 基点横坐标",
+      "params": {
+        "axis": {
+          "oneOf": [
+            "x",
+            "y"
+          ]
+        },
+        "a": {
+          "real": [
+            -2,
+            2
+          ]
+        }
+      },
+      "start": {
+        "axis": "x",
+        "a": 1
+      },
+      "first": {
+        "axis": "y",
+        "a": 1
+      },
+      "second": {
+        "axis": "y",
+        "a": -1
+      },
+      "transfer": {
+        "axis": "x",
+        "a": -1
+      },
+      "read": [
+        "slope",
+        "slope"
+      ],
+      "math": "value=a²+2a dx=2a+2 dy=2a slope=axis所选偏导",
+      "domain": {
+        "x": {
+          "real": [
+            -2,
+            2
+          ]
+        },
+        "y": {
+          "real": [
+            -2,
+            2
+          ]
+        }
+      },
+      "plot": "z=x²+2xy",
+      "caution": "曲面z=x²+2xy，基点(a,1)。沿x时固定y，沿y时固定x。probe给完整曲面。",
+      "readings": [
+        "value",
+        "dx",
+        "dy",
+        "slope"
+      ],
+      "channels": [
+        "z"
+      ],
+      "lessonTitle": "偏导数"
+    },
+    {
+      "id": "S18",
+      "section": "9.7",
+      "title": "大肥鱼朝哪边爬",
+      "controls": "deg 行进方向角，a 当前位置横坐标",
+      "params": {
+        "deg": {
+          "real": [
+            -180,
+            180
+          ]
+        },
+        "a": {
+          "real": [
+            -2,
+            2
+          ]
+        }
+      },
+      "start": {
+        "deg": 90,
+        "a": 1
+      },
+      "first": {
+        "deg": 180,
+        "a": 1
+      },
+      "second": {
+        "deg": 0,
+        "a": 1
+      },
+      "transfer": {
+        "deg": 0,
+        "a": 0
+      },
+      "read": [
+        "direction",
+        "direction"
+      ],
+      "math": "height=4−a² gx=−2a gy=0 direction=−2a·cos(θ) maxRate=2|a|",
+      "domain": {
+        "x": {
+          "real": [
+            -2,
+            2
+          ]
+        },
+        "y": {
+          "real": [
+            -2,
+            2
+          ]
+        }
+      },
+      "plot": "z=4−x²−y²",
+      "caution": "从(a,0)出发，θ=deg·π/180，从正x轴逆时针。方向向量单位化。a=0时没有唯一最速方向。",
+      "readings": [
+        "height",
+        "gx",
+        "gy",
+        "direction",
+        "maxRate"
+      ],
+      "channels": [
+        "z"
+      ],
+      "lessonTitle": "方向导数与梯度"
+    },
+    {
+      "id": "S19",
+      "section": "9.8",
+      "title": "碗底还是马鞍",
+      "controls": "b 曲面参数，t 观察距离",
+      "params": {
+        "b": {
+          "real": [
+            -2,
+            2
+          ]
+        },
+        "t": {
+          "real": [
+            0.1,
+            1
+          ]
+        }
+      },
+      "start": {
+        "b": 1,
+        "t": 1
+      },
+      "first": {
+        "b": -1,
+        "t": 1
+      },
+      "second": {
+        "b": 0,
+        "t": 1
+      },
+      "transfer": {
+        "b": 0.5,
+        "t": 0.5
+      },
+      "read": [
+        "alongY",
+        "det"
+      ],
+      "math": "alongX=t² alongY=bt² det=4b",
+      "domain": {
+        "x": {
+          "real": [
+            -2,
+            2
+          ]
+        },
+        "y": {
+          "real": [
+            -2,
+            2
+          ]
+        }
+      },
+      "plot": "z=x²+by²",
+      "caution": "沿两轴比较原点。det为原点黑塞行列式。b=0判别式失效，由原式仍知非严格极小，不能断言无极值。",
+      "readings": [
+        "alongX",
+        "alongY",
+        "det"
+      ],
+      "channels": [
+        "z"
+      ],
+      "lessonTitle": "多元函数的极值及其求法"
+    },
+    {
+      "id": "S20",
+      "section": "10.1",
+      "title": "小柱子堆出体积",
+      "controls": "n 每边等分数，pick 取样方式",
+      "params": {
+        "n": {
+          "int": [
+            1,
+            32
+          ]
+        },
+        "pick": {
+          "oneOf": [
+            "left",
+            "mid"
+          ]
+        }
+      },
+      "start": {
+        "n": 1,
+        "pick": "left"
+      },
+      "first": {
+        "n": 2,
+        "pick": "left"
+      },
+      "second": {
+        "n": 2,
+        "pick": "mid"
+      },
+      "transfer": {
+        "n": 4,
+        "pick": "mid"
+      },
+      "read": [
+        "sum",
+        "error"
+      ],
+      "math": "sum=所有柱体体积和 exact=2/3 error=|sum−exact| count=n²",
+      "domain": {
+        "x": {
+          "real": [
+            0,
+            1
+          ]
+        },
+        "y": {
+          "real": [
+            0,
+            1
+          ]
+        }
+      },
+      "plot": "z=x²+y²",
+      "caution": "单位正方形分n×n格，单柱体积是取样高度/n²。left取每格左下角，mid取中心。probe可在任意网格点取高。",
+      "readings": [
+        "sum",
+        "exact",
+        "error",
+        "count"
+      ],
+      "channels": [
+        "z"
+      ],
+      "lessonTitle": "二重积分的概念与性质"
+    },
+    {
+      "id": "S21",
+      "section": "10.2",
+      "title": "横切和竖切一样宽吗",
+      "controls": "axis 外层变量，a 切片位置",
+      "params": {
+        "axis": {
+          "oneOf": [
+            "x",
+            "y"
+          ]
+        },
+        "a": {
+          "real": [
+            0,
+            1
+          ]
+        }
+      },
+      "start": {
+        "axis": "x",
+        "a": 0.25
+      },
+      "first": {
+        "axis": "y",
+        "a": 0.25
+      },
+      "second": {
+        "axis": "y",
+        "a": 1
+      },
+      "transfer": {
+        "axis": "x",
+        "a": 0.5
+      },
+      "read": [
+        "width",
+        "width"
+      ],
+      "math": "lo=内层下限 hi=内层上限 width=hi−lo area=1/6",
+      "domain": {
+        "t": {
+          "real": [
+            0,
+            1
+          ]
+        }
+      },
+      "plot": "lo=外层为t时内层下限 hi=对应上限",
+      "caution": "区域0≤x≤1且x²≤y≤x，外层x时界为[x²,x]，外层y时界为[y,√y]。readings取外层=a，probe取外层=t。不要混淆切片宽与面积。",
+      "readings": [
+        "lo",
+        "hi",
+        "width",
+        "area"
+      ],
+      "channels": [
+        "lo",
+        "hi"
+      ],
+      "lessonTitle": "二重积分的计算法"
+    },
+    {
+      "id": "S22",
+      "section": "10.2",
+      "title": "极坐标小格子怎么变大",
+      "controls": "r 内半径，dr 半径增量，deg 扇形张角",
+      "params": {
+        "r": {
+          "real": [
+            0,
+            3
+          ]
+        },
+        "dr": {
+          "real": [
+            0.01,
+            1
+          ]
+        },
+        "deg": {
+          "real": [
+            1,
+            90
+          ]
+        }
+      },
+      "start": {
+        "r": 0,
+        "dr": 0.5,
+        "deg": 30
+      },
+      "first": {
+        "r": 1,
+        "dr": 0.5,
+        "deg": 30
+      },
+      "second": {
+        "r": 1,
+        "dr": 0.1,
+        "deg": 30
+      },
+      "transfer": {
+        "r": 2,
+        "dr": 0.1,
+        "deg": 30
+      },
+      "read": [
+        "exact",
+        "approx"
+      ],
+      "math": "exact=((r+dr)²−r²)θ/2 approx=r·dr·θ error=exact−approx",
+      "domain": {
+        "u": {
+          "real": [
+            0,
+            1
+          ]
+        },
+        "v": {
+          "real": [
+            0,
+            1
+          ]
+        }
+      },
+      "plot": "x=(r+u·dr)cos(vθ) y=(r+u·dr)sin(vθ)",
+      "caution": "θ=deg·π/180。实际小扇环与一阶面积近似相差θ·dr²/2，r=0时尤其注意。",
+      "readings": [
+        "exact",
+        "approx",
+        "error"
+      ],
+      "channels": [
+        "x",
+        "y"
+      ],
+      "lessonTitle": "二重积分的计算法"
+    },
+    {
+      "id": "S23",
+      "section": "11.2",
+      "title": "同一目的地做功相同吗",
+      "controls": "k 路径幂次，reverse 是否反向",
+      "params": {
+        "k": {
+          "int": [
+            1,
+            4
+          ]
+        },
+        "reverse": {
+          "oneOf": [
+            false,
+            true
+          ]
+        }
+      },
+      "start": {
+        "k": 1,
+        "reverse": false
+      },
+      "first": {
+        "k": 2,
+        "reverse": false
+      },
+      "second": {
+        "k": 2,
+        "reverse": true
+      },
+      "transfer": {
+        "k": 3,
+        "reverse": false
+      },
+      "read": [
+        "work",
+        "work"
+      ],
+      "math": "work=沿所选路径的∫x dy startX=起点横坐标 endX=终点横坐标",
+      "domain": {
+        "t": {
+          "real": [
+            0,
+            1
+          ]
+        }
+      },
+      "plot": "x=s y=s^k fx=0 fy=s",
+      "caution": "向量场(0,x)，路径y=x^k。正向s=t，反向s=1−t。路径形状和方向分别比较。",
+      "readings": [
+        "work",
+        "startX",
+        "endX"
+      ],
+      "channels": [
+        "x",
+        "y",
+        "fx",
+        "fy"
+      ],
+      "lessonTitle": "对坐标的曲线积分"
+    },
+    {
+      "id": "S24",
+      "section": "11.3",
+      "title": "绕边界一圈和内部旋转",
+      "controls": "r 圆半径，sign 定向",
+      "params": {
+        "r": {
+          "real": [
+            0.1,
+            3
+          ]
+        },
+        "sign": {
+          "oneOf": [
+            1,
+            -1
+          ]
+        }
+      },
+      "start": {
+        "r": 1,
+        "sign": 1
+      },
+      "first": {
+        "r": 2,
+        "sign": 1
+      },
+      "second": {
+        "r": 2,
+        "sign": -1
+      },
+      "transfer": {
+        "r": 0.5,
+        "sign": 1
+      },
+      "read": [
+        "line",
+        "signedArea"
+      ],
+      "math": "line=∮(−y dx+x dy) curl=2 area=πr² signedArea=sign·area",
+      "domain": {
+        "t": {
+          "real": [
+            0,
+            1
+          ]
+        }
+      },
+      "plot": "x=r·cos(θ) y=r·sin(θ) fx=−y fy=x",
+      "caution": "θ=sign·2πt，正号逆时针。正向用格林公式，反向线积分变号，普通面积不变。signedArea指带方向的面积，line=2·signedArea。",
+      "readings": [
+        "line",
+        "curl",
+        "area",
+        "signedArea"
+      ],
+      "channels": [
+        "x",
+        "y",
+        "fx",
+        "fy"
+      ],
+      "lessonTitle": "格林公式及其应用"
+    }
+  ]
+}

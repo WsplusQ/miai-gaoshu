@@ -1,0 +1,67 @@
+.cal.lab{
+ --sea:#087e77;--warm:#be551b;--ocean:#3164ce;--plot:#f6faff;
+ --rule:var(--mi-border);--soft:var(--mi-blue-light);
+ container-type:inline-size;max-width:840px
+}
+:root[data-theme='dark'] .cal.lab{--sea:#57d5c9;--warm:#ffb475;--ocean:#95b7ff;--plot:#182638}
+.lab .lab-row,.lab .tabs,.lab .switches,.lab .controls,.lab .adjust,.lab .keyline,.lab .metrics,.lab .coach,.lab .predictions,.lab .labnav{display:flex;align-items:center;gap:8px}
+.lab .lab-row{justify-content:space-between;flex-wrap:wrap;row-gap:3px}
+.lab header{margin:0 2px 12px}
+.lab h1{font-size:22px;letter-spacing:.04em}
+.lab .labnav{gap:5px;background:var(--mi-border);border-radius:13px;padding:4px;margin:0 0 12px}
+.lab .labnav button{flex:1;color:var(--mi-text);padding:6px;line-height:1.6}
+.lab .labnav small{display:inline;margin-left:6px}
+.lab button[aria-pressed=true]{font-weight:700;color:var(--mi-blue-ink);background:var(--soft)}
+.lab .labnav button[aria-pressed=true]{background:var(--mi-card);box-shadow:0 1px 5px #14294d12}
+.lab .workbench{padding:16px 19px 18px;overflow:hidden}
+.lab .tabs{gap:4px;flex-wrap:wrap}
+.lab .tabs button,.lab .switches button,.lab .coach button,.lab #lab-reset,.lab #zoom-local{padding:5px 9px;line-height:1.5;font-size:13px}
+.lab .tabs button{font-size:14px}
+.lab .formula-line{margin:10px 0 6px;min-height:32px}
+.lab .formula-line strong{font-size:15px;letter-spacing:.02em}
+.lab .plotbox{background:var(--plot);border:1px solid var(--rule);border-radius:13px;padding:4px 6px 7px}
+.lab .labplot{display:block;width:100%;user-select:none;overflow:visible}
+.labplot.drag{cursor:ew-resize;touch-action:none}
+.labplot .grid{stroke:var(--rule);stroke-width:1}
+.labplot .axis{stroke:var(--mi-text-3);stroke-width:1.1}
+.labplot text{font:12px system-ui;fill:var(--mi-text-3)}
+.lab .keyline{justify-content:center;gap:15px;font-size:12px;line-height:1.55;flex-wrap:wrap}
+.lab .sea,.lab .observation{color:var(--sea)}
+.lab .warm{color:var(--warm)}
+.lab .ocean{color:var(--ocean)}
+.lab .metrics{font-variant-numeric:tabular-nums;margin:12px 0;text-align:center;gap:0}
+.lab .metrics>div{flex:1;min-width:0;line-height:1.3}
+.lab .metrics>div+div{border-left:1px solid var(--rule)}
+.lab .metrics strong{font-size:16px;overflow-wrap:anywhere}
+.lab .controls{padding:8px 0;margin:0 0 12px;min-width:0;border:0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);gap:14px;flex-wrap:wrap}
+.lab .adjust{flex:1;min-width:216px;gap:4px}
+.lab .adjust strong{min-width:72px;font-size:14px;font-variant-numeric:tabular-nums}
+.lab .adjust button{padding:0;width:27px;height:27px;line-height:1;border:1px solid var(--rule)}
+.lab .adjust input{flex:1;min-width:54px;height:25px;border:none;margin:0;padding:0;accent-color:var(--ocean);cursor:pointer}
+.lab .switches{gap:1px}
+.lab .controls[disabled]{opacity:.73}
+.lab .controls[disabled] input{cursor:default}
+.lab .coach{padding:12px 14px 14px;border-radius:14px;align-items:flex-start;background:var(--soft)}
+.lab .coach{scroll-margin-bottom:50px}
+.lab .coachbody{flex:1;min-width:0}
+.lab .coachbody p{margin:4px 0 9px;font-size:14px;line-height:1.62;overflow-wrap:anywhere}
+.lab .coachbody strong,.lab .coachbody button:not(.primary){color:var(--mi-blue-ink)}
+.lab .coachbody .lab-row{min-height:27px}
+.lab .coachbody .predictions button{flex:1;min-width:0;background:var(--mi-card);border:1px solid var(--rule);overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.lab .coachbody button:not(.primary):hover{background:var(--mi-card);border-color:var(--mi-blue)}
+.lab .coachbody p.feedback,.lab .coachbody p.transfer{margin:10px 0 0;font-size:13px;border-top:1px solid var(--rule);padding-top:8px}
+.lab .observation,.lab .fishhint{background:var(--mi-card);border-radius:9px;padding:8px 11px}
+.lab .labfoot{text-align:center}
+@container(max-width:540px){
+ .lab .workbench{padding:11px}
+ .lab .tabs button{font-size:12px;padding:4px 6px}
+ .lab .switches{justify-content:center}
+ .lab .keyline{gap:6px}
+ .lab .coach{padding:10px;gap:0}
+ .lab .coach>:first-child{display:none}
+ .lab .predictions{flex-wrap:wrap}
+ .lab .predictions button{flex-basis:90px}
+ .lab .labnav small{display:none}
+ .lab .metrics strong{font-size:14px}
+ .lab .controls{gap:6px}
+}

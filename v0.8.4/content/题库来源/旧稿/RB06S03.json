@@ -1,0 +1,93 @@
+{
+  "sectionId": "6.3",
+  "questions": [
+    {
+      "id": "mx-c06-s03-01",
+      "type": "number",
+      "stem": "理想弹簧的劲度系数为 4 N/m。从伸长 1 米缓慢拉到伸长 2 米，求外力做功的焦耳数。",
+      "options": [],
+      "answer": "6",
+      "origin": "练习场同 ID，采用在用版本",
+      "details": {
+        "id": "mx-c06-s03-01",
+        "sectionId": "6.3",
+        "skillId": "spring-work",
+        "role": "基础题",
+        "level": 1,
+        "kind": "numeric",
+        "prompt": "理想弹簧的劲度系数为 4 N/m。从伸长 1 米缓慢拉到伸长 2 米，求外力做功的焦耳数。",
+        "answer": {
+          "type": "number",
+          "value": "6"
+        },
+        "hints": [
+          "弹力大小与伸长量成正比。",
+          "用伸长量作为积分变量，注意起点。"
+        ],
+        "solution": [
+          "缓慢拉伸时外力大小为 4x 牛。功元素为 4x dx，应从 1 积到 2。",
+          "功为 4×(2²−1²)/2=6 焦耳。",
+          "自查：外力由 4 增至 8 牛，平均值乘以 1 米也能得到相同的功。"
+        ],
+        "commonErrors": [
+          {
+            "wrong": "从自然长度开始算",
+            "why": "外力由 4 增至 8 牛，平均值乘以 1 米也能得到相同的功。"
+          }
+        ],
+        "source": {
+          "type": "original",
+          "ref": "咪爱高数 · 离线规则 v1 · B06 · spring-work · k=4",
+          "url": "",
+          "verified": false
+        },
+        "work": "F(x)=4x,\\quad W=\\int_1^2 4x\\,dx=\\left[\\frac{4}{2}x^2\\right]_1^2=\\frac{4}{2}(4-1)=6",
+        "key": "6.3:arena-mx-c06-s03-01"
+      }
+    },
+    {
+      "id": "mx-c06-s03-02",
+      "type": "number",
+      "stem": "一块宽 9 米、高 2 米的竖直矩形板上沿齐水面。水的重度取 10 kN/m³，求单侧静水表压力的合力大小，单位 kN。",
+      "options": [],
+      "answer": "180",
+      "origin": "练习场同 ID，采用在用版本",
+      "details": {
+        "id": "mx-c06-s03-02",
+        "sectionId": "6.3",
+        "skillId": "water-pressure",
+        "role": "变式题",
+        "level": 2,
+        "kind": "numeric",
+        "prompt": "一块宽 9 米、高 2 米的竖直矩形板上沿齐水面。水的重度取 10 kN/m³，求单侧静水表压力的合力大小，单位 kN。",
+        "answer": {
+          "type": "number",
+          "value": "180"
+        },
+        "hints": [
+          "同一深度的水压相同。",
+          "取深度 h 处的水平窄条，水压为 10h。"
+        ],
+        "solution": [
+          "条带面积为 9 dh，压力元素为 90h dh。深度从 0 到 2 米。",
+          "积分得 90×2²/2=180 kN。",
+          "自查：底部压强最大。线性分布时平均压强只有底部的一半。"
+        ],
+        "commonErrors": [
+          {
+            "wrong": "用底部压强乘总面积",
+            "why": "底部压强最大。线性分布时平均压强只有底部的一半。"
+          }
+        ],
+        "source": {
+          "type": "original",
+          "ref": "咪爱高数 · 离线规则 v1 · B06 · water-pressure · k=9",
+          "url": "",
+          "verified": false
+        },
+        "work": "dF=(10\\cdot h)\\cdot 9\\,dh;\\quad F=\\int_0^2 10\\cdot 9h\\,dh=10\\cdot9\\cdot\\frac{2^2}{2}=180",
+        "key": "6.3:arena-mx-c06-s03-02"
+      }
+    }
+  ]
+}

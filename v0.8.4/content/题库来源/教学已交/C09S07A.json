@@ -1,0 +1,519 @@
+{
+  "sectionId": "9.7",
+  "questions": [
+    {
+      "id": "N01",
+      "category": "概念辨析",
+      "level": "L1",
+      "skill": "directional-derivative-definition",
+      "requires": [],
+      "type": "choice",
+      "stem": "设e=(cosα,cosβ)是平面上的单位向量，函数f(x,y)在点P(x₀,y₀)沿方向e的方向导数定义为哪一项？",
+      "options": [
+        {
+          "text": "lim_{t→0⁺}[f(x₀+t cosα,y₀+t cosβ)−f(x₀,y₀)]/t",
+          "why": "对：从P沿单位方向e走距离t，考察函数值变化率。"
+        },
+        {
+          "text": "lim_{t→0}[f(x₀+t,y₀)−f(x₀,y₀)]/t",
+          "why": "错：那是沿x轴正方向的偏导数f_x，不是任意方向e。"
+        },
+        {
+          "text": "f(x₀+t cosα,y₀+t cosβ)−f(x₀,y₀)",
+          "why": "错：这是函数增量，未除以t取极限。"
+        },
+        {
+          "text": "lim_{t→0}[f(x₀+t cosα,y₀+t cosβ)−f(x₀,y₀)]×t",
+          "why": "错：应除以t而不是乘t。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "方向导数是沿射线方向的变化率。",
+        "用单位方向e构造点P+t e，再取差商极限。"
+      ],
+      "solution": [
+        "沿单位方向e=(cosα,cosβ)移动t，点为(x₀+t cosα,y₀+t cosβ)。",
+        "变化率=lim_{t→0⁺}[f(P+t e)−f(P)]/t。",
+        "第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "与偏导混淆",
+          "why": "偏导只对应坐标轴方向。"
+        },
+        {
+          "wrong": "漏除t",
+          "why": "导数需差商极限。"
+        }
+      ],
+      "pet": "方向导数=沿单位方向e的差商极限lim[f(P+t e)−f(P)]/t。",
+      "check": "独立验证：取方向e=(1,0)时定义退化为f_x，与偏导一致，第一项吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §9.7 方向导数的定义（PDF p.107–114 / 书页100–107）",
+        "solutionRef": "教材方向导数定义",
+        "solutionMode": "依据教材定义独立辨析并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N02",
+      "category": "概念辨析",
+      "level": "L1",
+      "skill": "directional-derivative-gradient-formula",
+      "requires": [
+        "N01"
+      ],
+      "type": "choice",
+      "stem": "若f(x,y)在点P可微，e=(cosα,sinα)是单位向量，则方向导数D_e f(P)等于哪一项？",
+      "options": [
+        {
+          "text": "f_x(P)cosα+f_y(P)sinα",
+          "why": "对：可微时方向导数等于梯度与单位方向向量的点积。"
+        },
+        {
+          "text": "f_x(P)sinα+f_y(P)cosα",
+          "why": "错：cosα配x偏导，sinα配y偏导，不能互换。"
+        },
+        {
+          "text": "f_x(P)+f_y(P)",
+          "why": "错：漏掉方向余弦权重。"
+        },
+        {
+          "text": "√(f_x²+f_y²)",
+          "why": "错：那是方向导数的最大值，不是给定方向e的值。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "方向导数公式=∇f·e。",
+        "∇f=(f_x,f_y)，e=(cosα,sinα)。"
+      ],
+      "solution": [
+        "可微时D_e f=∇f(P)·e。",
+        "=f_x(P)cosα+f_y(P)sinα。",
+        "第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "cos,sin配错",
+          "why": "x配cosα，y配sinα。"
+        },
+        {
+          "wrong": "与最大值混淆",
+          "why": "最大值是|∇f|。"
+        }
+      ],
+      "pet": "方向导数=梯度点乘单位方向：f_x cosα+f_y sinα。",
+      "check": "独立验证：e=(1,0)时公式给f_x，与偏导一致，第一项吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §9.7 方向导数计算公式（PDF p.107–114 / 书页100–107）",
+        "solutionRef": "教材方向导数与梯度关系",
+        "solutionMode": "依据教材公式独立辨析并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N03",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "directional-derivative-unit-fraction",
+      "requires": [
+        "N02"
+      ],
+      "type": "number",
+      "stem": "求f(x,y)=x²+xy在点(1,1)处沿单位方向e=(3/5,4/5)的方向导数。",
+      "options": [],
+      "answer": "13/5",
+      "hints": [
+        "f_x=2x+y=3，f_y=x=1。",
+        "D_e=f_x×(3/5)+f_y×(4/5)。"
+      ],
+      "solution": [
+        "在(1,1)：f_x=3，f_y=1。",
+        "D_e=3×3/5+1×4/5=9/5+4/5=13/5。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "13",
+          "why": "忘记e是单位向量已含分母；结果13/5。"
+        },
+        {
+          "wrong": "13/25",
+          "why": "多除了一个5；结果13/5。"
+        }
+      ],
+      "pet": "梯度(3,1)点乘(3/5,4/5)=13/5。",
+      "check": "独立验证：e模为√(9/25+16/25)=1；点积3×3/5+1×4/5=13/5，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §9.7 方向导数计算（PDF p.107–114 / 书页100–107）",
+        "solutionRef": "教材方向导数公式",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N04",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "directional-derivative-negative-component",
+      "requires": [
+        "N02"
+      ],
+      "type": "number",
+      "stem": "求f(x,y)=x²+y²在点(2,1)处沿单位方向e=(3/5,−4/5)的方向导数。",
+      "options": [],
+      "answer": "4/5",
+      "hints": [
+        "∇f=(2x,2y)，在(2,1)为(4,2)。",
+        "D_e=4×(3/5)+2×(−4/5)。"
+      ],
+      "solution": [
+        "∇f(2,1)=(4,2)。",
+        "D_e=(4,2)·(3/5,−4/5)=12/5−8/5=4/5。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "4",
+          "why": "漏掉负号或分母；结果为4/5。"
+        },
+        {
+          "wrong": "−4/5",
+          "why": "符号算错；12/5−8/5=+4/5。"
+        }
+      ],
+      "pet": "梯度(4,2)点乘(3/5,−4/5)=12/5−8/5=4/5。",
+      "check": "独立验证：方向向量单位长度；点积得4/5，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §9.7 方向导数计算（PDF p.107–114 / 书页100–107）",
+        "solutionRef": "教材方向导数公式",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N05",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "gradient-poly-point-sum",
+      "requires": [
+        "N02"
+      ],
+      "type": "number",
+      "stem": "设f(x,y)=x²y+y²，在点(1,2)处的梯度为(a,b)，求a+b。",
+      "options": [],
+      "answer": "9",
+      "hints": [
+        "f_x=2xy，f_y=x²+2y。",
+        "在(1,2)：a=4，b=1+4=5。"
+      ],
+      "solution": [
+        "f_x=2xy，f_y=x²+2y。",
+        "在(1,2)：a=4，b=5。",
+        "a+b=9。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "8",
+          "why": "漏加x²项；b=5，总和9。"
+        },
+        {
+          "wrong": "5",
+          "why": "只算b；还有a=4，总和9。"
+        }
+      ],
+      "pet": "∇f=(4,5)，和为9。",
+      "check": "独立验证：f_x(1,2)=4，f_y(1,2)=1+4=5，和9，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §9.7 梯度的计算（PDF p.107–114 / 书页100–107）",
+        "solutionRef": "教材梯度定义",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N06",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "gradient-xyz-point-sum",
+      "requires": [
+        "N05"
+      ],
+      "type": "number",
+      "stem": "设f(x,y,z)=xyz，在点(1,1,2)处的梯度为(a,b,c)，求a+b+c。",
+      "options": [],
+      "answer": "5",
+      "hints": [
+        "f_x=yz，f_y=xz，f_z=xy。",
+        "在(1,1,2)：a=2，b=2，c=1。"
+      ],
+      "solution": [
+        "∇f=(yz,xz,xy)。",
+        "在(1,1,2)：(2,2,1)。",
+        "和为5。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "4",
+          "why": "漏掉c=1；2+2+1=5。"
+        },
+        {
+          "wrong": "3",
+          "why": "把x,y,z直接当梯度；应为偏导值。"
+        }
+      ],
+      "pet": "∇(xyz)=(yz,xz,xy)=(2,2,1)，和5。",
+      "check": "独立验证：三个偏导在(1,1,2)分别2,2,1，和5，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §9.7 三元函数梯度（PDF p.107–114 / 书页100–107）",
+        "solutionRef": "教材梯度定义",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N07",
+      "category": "概念辨析",
+      "level": "L1",
+      "skill": "gradient-geometric-meaning",
+      "requires": [
+        "N02"
+      ],
+      "type": "choice",
+      "stem": "若f在点P可微且∇f(P)≠0，关于梯度下列说法正确的是哪项？",
+      "options": [
+        {
+          "text": "∇f(P)的方向是函数在P增长最快的方向，|∇f(P)|是方向导数的最大值",
+          "why": "对：D_e=∇f·e=|∇f|cosθ，e与∇f同向时取最大。"
+        },
+        {
+          "text": "∇f(P)是函数值下降最快的方向",
+          "why": "错：负梯度才是下降最快方向。"
+        },
+        {
+          "text": "∇f(P)方向的方向导数为0",
+          "why": "错：该方向方向导数等于|∇f|最大。"
+        },
+        {
+          "text": "∇f(P)垂直于梯度方向",
+          "why": "错：说法矛盾，梯度与自身不垂直。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "D_e=|∇f|cosθ，最大当e与∇f同向。",
+        "梯度指向函数值增加最快的方向。"
+      ],
+      "solution": [
+        "D_e=∇f·e=|∇f|cosθ。",
+        "cosθ=1时最大，e沿∇f方向。",
+        "第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "与负梯度混淆",
+          "why": "负梯度才是下降最快。"
+        },
+        {
+          "wrong": "最大值为0",
+          "why": "最大值为|∇f|。"
+        }
+      ],
+      "pet": "梯度指最速上升方向，模=最大方向导数。",
+      "check": "独立验证：f=x²+y²在(1,0)梯度(2,0)，沿x正方向方向导数2最大，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §9.7 梯度的几何意义（PDF p.107–114 / 书页100–107）",
+        "solutionRef": "教材梯度几何意义",
+        "solutionMode": "依据教材公式独立辨析并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N08",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "max-directional-derivative-norm",
+      "requires": [
+        "N07"
+      ],
+      "type": "number",
+      "stem": "求f(x,y)=3x²+4y²在点(1,1)处方向导数的最大值。",
+      "options": [],
+      "answer": "10",
+      "hints": [
+        "∇f=(6x,8y)，在(1,1)为(6,8)。",
+        "最大值=|∇f|=√(36+64)。"
+      ],
+      "solution": [
+        "∇f(1,1)=(6,8)。",
+        "最大方向导数=|∇f|=√(36+64)=10。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "14",
+          "why": "把分量相加；最大值是模长10。"
+        },
+        {
+          "wrong": "√6+√8",
+          "why": "不是分量模相加；√(36+64)=10。"
+        }
+      ],
+      "pet": "梯度(6,8)，最大方向导数=模10。",
+      "check": "独立验证：|∇f|=√(6²+8²)=10，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §9.7 方向导数最大值（PDF p.107–114 / 书页100–107）",
+        "solutionRef": "教材梯度模长",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N09",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "steepest-ascent-unit-component",
+      "requires": [
+        "N07",
+        "N08"
+      ],
+      "type": "number",
+      "stem": "函数f(x,y)=x²+y²在点(3,4)处增长最快的单位方向向量为e=(a,b)，求a。",
+      "options": [],
+      "answer": "3/5",
+      "hints": [
+        "∇f=(2x,2y)在(3,4)为(6,8)。",
+        "单位化：e=(6,8)/10=(3/5,4/5)。"
+      ],
+      "solution": [
+        "∇f(3,4)=(6,8)。",
+        "增长最快方向沿梯度，单位化后e=(6/10,8/10)=(3/5,4/5)。",
+        "所以a=3/5。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "6",
+          "why": "忘记单位化；a=6/10=3/5。"
+        },
+        {
+          "wrong": "4/5",
+          "why": "那是b分量；a=3/5。"
+        }
+      ],
+      "pet": "梯度(6,8)单位化为(3/5,4/5)，a=3/5。",
+      "check": "独立验证：e是单位向量且与(6,8)同向，a=3/5，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §9.7 最速上升方向（PDF p.107–114 / 书页100–107）",
+        "solutionRef": "教材梯度方向",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N10",
+      "category": "概念辨析",
+      "level": "L2",
+      "skill": "gradient-zero-consequence",
+      "requires": [
+        "N07"
+      ],
+      "type": "choice",
+      "stem": "若f在点P可微且∇f(P)=0，则下列哪项一定成立？",
+      "options": [
+        {
+          "text": "f沿任意方向的方向导数都为0",
+          "why": "对：D_e=∇f·e=0对所有方向e成立。"
+        },
+        {
+          "text": "P一定是f的极大值点",
+          "why": "错：驻点也可能是极小值点或鞍点。"
+        },
+        {
+          "text": "P一定是f的极小值点",
+          "why": "错：同样不一定。"
+        },
+        {
+          "text": "f在P一定不连续",
+          "why": "错：可微必连续。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "方向导数=∇f·e。",
+        "梯度为0向量时点乘任何单位向量都为0。"
+      ],
+      "solution": [
+        "D_e f(P)=∇f(P)·e=0·e=0。",
+        "但驻点不一定是极值点。",
+        "第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "驻点必极值",
+          "why": "可能是鞍点。"
+        },
+        {
+          "wrong": "方向导数不一定0",
+          "why": "公式给0。"
+        }
+      ],
+      "pet": "∇f=0⇒所有方向导数为0；但可能是鞍点，不一定极值。",
+      "check": "独立验证：f=x²−y²在原点梯度0，沿各方向方向导数0，但原点是鞍点，第一项吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §9.7 梯度为零的几何含义（PDF p.107–114 / 书页100–107）",
+        "solutionRef": "教材梯度与方向导数关系",
+        "solutionMode": "依据教材公式独立辨析并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N11",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "directional-derivative-negative-axis",
+      "requires": [
+        "N02"
+      ],
+      "type": "number",
+      "stem": "求f(x,y)=xy²在点(1,2)处沿y轴负方向的方向导数。",
+      "options": [],
+      "answer": "-4",
+      "hints": [
+        "y轴负方向单位向量e=(0,−1)。",
+        "∇f=(y²,2xy)，在(1,2)为(4,4)。"
+      ],
+      "solution": [
+        "∇f(1,2)=(4,4)，e=(0,−1)。",
+        "D_e=(4,4)·(0,−1)=−4。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "4",
+          "why": "用了y轴正方向；负方向要乘−1，得−4。"
+        },
+        {
+          "wrong": "0",
+          "why": "漏掉y分量点积；−4。"
+        }
+      ],
+      "pet": "梯度(4,4)点乘(0,−1)=−4。",
+      "check": "独立验证：沿y减小方向，固定x=1时f=y²，在y=2处dy方向导数=−f_y=−4，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §9.7 坐标轴方向的方向导数（PDF p.107–114 / 书页100–107）",
+        "solutionRef": "教材方向导数公式",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,448 @@
+{
+  "sectionId": "9.1",
+  "questions": [
+    {
+      "id": "N10",
+      "category": "易错辨析",
+      "level": "L2",
+      "skill": "multivar-limit-indeterminate-path",
+      "requires": [
+        "N04",
+        "N06"
+      ],
+      "type": "choice",
+      "stem": "小明求 lim_{(x,y)→(0,0)} (x+y)/(x−y) 时写：x→0且y→0，分子分母都趋于0，所以极限为0。他的主要问题是什么？",
+      "options": [
+        {
+          "text": "0/0不能直接判为0；沿y=kx得(1+k)/(1−k)，随k不同而不同，极限不存在",
+          "why": "对：需沿各种路径检验，结果依赖k，所以二重极限不存在。"
+        },
+        {
+          "text": "运算全对，极限确实是0",
+          "why": "错：0/0未定式不能直接得0；沿不同斜率结果不同。"
+        },
+        {
+          "text": "只需改算沿x轴结果为1",
+          "why": "错：沿x轴确为1，但沿y轴为−1，不相等，说明不存在。"
+        },
+        {
+          "text": "极限存在但等于1",
+          "why": "错：沿y=0得1，沿y=2x得−3，结果不同，极限不存在。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "0/0型不能直接确定值。",
+        "取y=kx代入，看结果是否随k变化。"
+      ],
+      "solution": [
+        "令y=kx，k≠1，则(x+y)/(x−y)=x(1+k)/[x(1−k)]=(1+k)/(1−k)。",
+        "结果随k变化，例如k=0得1，k=2得−3。",
+        "二重极限不存在，第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "把0/0算成0",
+          "why": "未定式不能直接定值。"
+        },
+        {
+          "wrong": "只验证一条路径",
+          "why": "一条路径极限存在不代表二重极限存在。"
+        }
+      ],
+      "pet": "0/0不是0；取y=kx，结果随k变，极限不存在。",
+      "check": "独立验证：沿y=0得1，沿x=0得−1，两路径极限不等，二重极限不存在，第一项吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §9.1 二重极限与路径判别（PDF p.59–69 / 书页52–62）",
+        "solutionRef": "教材二重极限性质",
+        "solutionMode": "依据教材方法独立辨析并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N11",
+      "category": "基础题",
+      "level": "L1",
+      "skill": "multivar-polynomial-direct-limit",
+      "requires": [
+        "N02"
+      ],
+      "type": "number",
+      "stem": "求 lim_{(x,y)→(1,2)} (x²y+xy²)。",
+      "options": [],
+      "answer": "6",
+      "hints": [
+        "多项式在(1,2)连续，可直接代入。",
+        "1²×2+1×2²。"
+      ],
+      "solution": [
+        "多项式连续，直接代入x=1,y=2。",
+        "x²y+xy²=1×2+1×4=6。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "4",
+          "why": "漏掉x²y=2；总和6。"
+        },
+        {
+          "wrong": "8",
+          "why": "把x²y算成4；x²y=2，总和6。"
+        }
+      ],
+      "pet": "多项式直接代：2+4=6。",
+      "check": "独立验证：代入(1,2)得2+4=6，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §9.1 二重极限直接代入（PDF p.59–69 / 书页52–62）",
+        "solutionRef": "教材连续函数求极限",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N12",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "multivar-limit-rationalize",
+      "requires": [
+        "N11"
+      ],
+      "type": "number",
+      "stem": "求 lim_{(x,y)→(0,0)} xy/(√(xy+1)−1)。",
+      "options": [],
+      "answer": "2",
+      "hints": [
+        "分母有理化，分子分母乘√(xy+1)+1。",
+        "分母变为xy，与分子约去。"
+      ],
+      "solution": [
+        "原式=xy[√(xy+1)+1]/[(xy+1)−1]=xy[√(xy+1)+1]/(xy)。",
+        "约去xy得√(xy+1)+1。",
+        "令(x,y)→(0,0)，得1+1=2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "0",
+          "why": "0/0需有理化；约分后为2。"
+        },
+        {
+          "wrong": "1",
+          "why": "漏掉加1的另一项；√(1)+1=2。"
+        }
+      ],
+      "pet": "有理化：分子分母乘√(xy+1)+1，约掉xy，剩√(xy+1)+1→2。",
+      "check": "独立验证：xy=t→0，t/(√(1+t)−1)=√(1+t)+1→2，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §9.1 二重极限有理化（PDF p.59–69 / 书页52–62）",
+        "solutionRef": "教材二重极限计算方法",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N13",
+      "category": "概念辨析",
+      "level": "L2",
+      "skill": "multivar-parabola-path",
+      "requires": [
+        "N06",
+        "N10"
+      ],
+      "type": "choice",
+      "stem": "对f(x,y)=x²y/(x⁴+y²)（(x,y)≠(0,0)），沿y=kx²趋近原点得k/(1+k²)。这能说明什么？",
+      "options": [
+        {
+          "text": "k取不同值结果不同（如k=1得1/2，k=0得0），所以二重极限不存在",
+          "why": "对：路径极限不唯一，故二重极限不存在。"
+        },
+        {
+          "text": "对每个k结果相同，所以极限存在",
+          "why": "错：k/(1+k²)随k变，例如k=1为1/2，k=0为0。"
+        },
+        {
+          "text": "极限存在且等于1/2",
+          "why": "错：仅k=1时为1/2，其他k不同。"
+        },
+        {
+          "text": "必须只沿直线y=kx检验",
+          "why": "错：路径不限于直线，x=y²等曲线也是有效路径。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "代入x=y²（即k=1）得1/2，代入y=0得0。",
+        "两条路径结果不同。"
+      ],
+      "solution": [
+        "沿y=kx²，f=kx⁴/[(1+k²)x⁴]=k/(1+k²)。",
+        "沿y=0时f=0，沿y=x²时f=1/2，不相等。",
+        "二重极限不存在，第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "以为k无关",
+          "why": "k/(1+k²)依赖k。"
+        },
+        {
+          "wrong": "只试直线",
+          "why": "曲线y=kx²更能暴露差异。"
+        }
+      ],
+      "pet": "代y=kx²得k/(1+k²)，随k变，极限不存在。",
+      "check": "独立验证：y=0路径极限0，y=x²路径极限1/2，不相等，第一项吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §9.1 曲线路径判别极限不存在（PDF p.59–69 / 书页52–62）",
+        "solutionRef": "教材二重极限路径法",
+        "solutionMode": "依据教材方法独立辨析并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N14",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "multivar-limit-homogeneous-bound",
+      "requires": [
+        "N05",
+        "N10"
+      ],
+      "type": "number",
+      "stem": "求 lim_{(x,y)→(0,0)} (x³+y³)/(x²+y²)。",
+      "options": [],
+      "answer": "0",
+      "hints": [
+        "|x³|/(x²+y²)≤|x|，因为x²≤x²+y²。",
+        "同理|y³|/(x²+y²)≤|y|。"
+      ],
+      "solution": [
+        "|(x³+y³)/(x²+y²)|≤|x³|/(x²+y²)+|y³|/(x²+y²)。",
+        "≤|x|·x²/(x²+y²)+|y|·y²/(x²+y²)≤|x|+|y|。",
+        "令(x,y)→(0,0)，右边趋于0，由夹逼极限为0。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "不存在",
+          "why": "分子三次、分母二次，整体有界乘趋零量，极限为0。"
+        },
+        {
+          "wrong": "1",
+          "why": "误把x³/(x²+y²)当作x；分母还含y²，需放缩。"
+        }
+      ],
+      "pet": "拆成两项，各被|x|或|y|控制，夹逼得0。",
+      "check": "独立验证：极坐标r→0时分子r³(cos³θ+sin³θ)，分母r²(cos²θ+sin²θ)，比值r(cos³θ+sin³θ)→0，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §9.1 二重极限的放缩与夹逼（PDF p.59–69 / 书页52–62）",
+        "solutionRef": "教材二重极限性质",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N15",
+      "category": "概念辨析",
+      "level": "L1",
+      "skill": "multivar-compact-extreme-value",
+      "requires": [
+        "N08"
+      ],
+      "type": "choice",
+      "stem": "若函数f(x,y)在有界闭区域D上连续，则下列哪项一定成立？",
+      "options": [
+        {
+          "text": "f在D上有界，并且能取到最大值和最小值",
+          "why": "对：有界闭区域上连续函数满足最值定理和有界性定理。"
+        },
+        {
+          "text": "f在D上一定可导",
+          "why": "错：连续不推出可导。"
+        },
+        {
+          "text": "f在D上一定取不到最大值，只能取上确界",
+          "why": "错：有界闭区域上连续函数能取到最值。"
+        },
+        {
+          "text": "f在D上一定是常数",
+          "why": "错：连续函数可以变化，例如f=x+y。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "这是多元函数在有界闭区域上的性质。",
+        "最值定理：连续函数在紧区域上取得最大最小。"
+      ],
+      "solution": [
+        "有界闭区域上的连续函数有界，并取得最大值与最小值。",
+        "连续不保证可导，也不保证为常数。",
+        "第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "连续即可导",
+          "why": "多元函数中连续和可导无此蕴含。"
+        },
+        {
+          "wrong": "只能取上确界",
+          "why": "紧致性保证最值可达。"
+        }
+      ],
+      "pet": "有界闭区域+连续⇒有界且取得最大值、最小值。",
+      "check": "独立验证：f(x,y)=x在单位闭圆盘连续，有界且取到±1；符合第一项，其他项均可举反例，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §9.1 有界闭区域上连续函数的性质（PDF p.59–69 / 书页52–62）",
+        "solutionRef": "教材最值定理与有界性定理",
+        "solutionMode": "依据教材定理独立辨析并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N16",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "multivar-sine-composite-limit",
+      "requires": [
+        "N09",
+        "N11"
+      ],
+      "type": "number",
+      "stem": "求 lim_{(x,y)→(0,0)} sin(x²+y²)/(x²+y²)。",
+      "options": [],
+      "answer": "1",
+      "hints": [
+        "令u=x²+y²→0+。",
+        "原式化为lim_{u→0+} sin u/u。"
+      ],
+      "solution": [
+        "令u=x²+y²，当(x,y)→(0,0)时u→0+。",
+        "sin u/u→1。",
+        "所以原极限为1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "0",
+          "why": "sin u与u同阶，比值趋于1。"
+        },
+        {
+          "wrong": "不存在",
+          "why": "等价无穷小给出有限极限1。"
+        }
+      ],
+      "pet": "看成一元的u=x²+y²：sin u/u→1。",
+      "check": "独立验证：sin u/u→1（u→0+），复合极限为1，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §9.1 二重极限与一元极限复合（PDF p.59–69 / 书页52–62）",
+        "solutionRef": "教材复合函数极限",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N17",
+      "category": "易错辨析",
+      "level": "L2",
+      "skill": "multivar-discontinuity-path",
+      "requires": [
+        "N08",
+        "N10"
+      ],
+      "type": "choice",
+      "stem": "设f(x,y)=(x²−y²)/(x²+y²)（(x,y)≠(0,0)），且f(0,0)=0。关于它在(0,0)的连续性，正确的是哪项？",
+      "options": [
+        {
+          "text": "不连续，因为沿x轴趋近极限为1，不等于f(0,0)=0",
+          "why": "对：沿y=0得x²/x²=1，极限1≠0，故不连续。"
+        },
+        {
+          "text": "连续，因为f(0,0)=0",
+          "why": "错：仅定义不够，需极限也等于0。"
+        },
+        {
+          "text": "连续，因为沿任意直线极限都存在",
+          "why": "错：沿y=kx得(1−k²)/(1+k²)，随k变，连二重极限都不存在。"
+        },
+        {
+          "text": "不连续，因为沿x轴极限不存在",
+          "why": "错：沿x轴极限为1存在，只是不等于函数值。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "沿y=0代入，得到1。",
+        "极限1是否等于f(0,0)=0。"
+      ],
+      "solution": [
+        "沿y=0：f(x,0)=x²/x²=1（x≠0），沿此路径极限1。",
+        "若二重极限存在必须等于1，但f(0,0)=0。",
+        "故在原点不连续，第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "只看函数有定义就连续",
+          "why": "还需极限等于函数值。"
+        },
+        {
+          "wrong": "说沿x轴极限不存在",
+          "why": "沿x轴极限为1。"
+        }
+      ],
+      "pet": "沿x轴极限1≠f(0,0)=0，不连续。",
+      "check": "独立验证：沿y=0极限1；f(0,0)=0，1≠0，不连续，第一项吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §9.1 连续性判定（PDF p.59–69 / 书页52–62）",
+        "solutionRef": "教材连续性定义",
+        "solutionMode": "依据教材方法独立辨析并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N18",
+      "category": "综合应用",
+      "level": "L3",
+      "skill": "multivar-path-sum-limit",
+      "requires": [
+        "N10",
+        "N13",
+        "N17"
+      ],
+      "type": "number",
+      "stem": "设f(x,y)=(x+y)²/(x²+y²)（(x,y)≠(0,0)）。沿x轴的路径极限为L₁，沿直线y=x的路径极限为L₂，求L₁+L₂。",
+      "options": [],
+      "answer": "3",
+      "hints": [
+        "沿x轴即y=0，f=x²/x²=1。",
+        "沿y=x，f=(2x)²/(2x²)=4x²/(2x²)=2。"
+      ],
+      "solution": [
+        "沿y=0：f(x,0)=x²/x²=1，所以L₁=1。",
+        "沿y=x：f(x,x)=4x²/(2x²)=2，所以L₂=2。",
+        "L₁+L₂=3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "2",
+          "why": "漏掉x轴路径值1；1+2=3。"
+        },
+        {
+          "wrong": "5",
+          "why": "将y=x时分母误算x²；分母x²+y²=2x²，值为2。"
+        }
+      ],
+      "pet": "两条路径分别得1和2，和为3；不等也再次说明极限不存在。",
+      "check": "独立验证：y=0得1，y=x得4/2=2，和3，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §9.1 沿不同路径求极限（PDF p.59–69 / 书页52–62）",
+        "solutionRef": "教材路径法",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    }
+  ]
+}

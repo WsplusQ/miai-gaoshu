@@ -1,0 +1,507 @@
+{
+  "sectionId": "4.4",
+  "questions": [
+    {
+      "id": "N12",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "rational-linear-numerator-coeff",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "已知 (2x+1)/[(x−1)(x+1)]=A/(x−1)+B/(x+1)，求 A。",
+      "options": [],
+      "answer": "3/2",
+      "hints": [
+        "去分母：2x+1=A(x+1)+B(x−1)。",
+        "令x=1：3=2A；令x=−1：−1=−2B。"
+      ],
+      "solution": [
+        "通分得 2x+1=A(x+1)+B(x−1)。",
+        "x=1：3=2A ⇒A=3/2；x=−1：−1=−2B ⇒B=1/2。",
+        "所以 A=3/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "3",
+          "why": "漏除以2；x=1时x+1=2，3=2A⇒A=3/2。"
+        },
+        {
+          "wrong": "1/2",
+          "why": "1/2是B；题目问A=3/2。"
+        }
+      ],
+      "pet": "覆盖法：x=1代A得3=2A⇒A=3/2；x=−1得B=1/2。",
+      "check": "独立验证：(3/2)/(x−1)+(1/2)/(x+1)=[3(x+1)+(x−1)]/[2(x²−1)]=(4x+2)/[2(x²−1)]=(2x+1)/(x²−1)，A=3/2吻合。",
+      "source": {
+        "type": "original",
+        "ref": "《高等数学》第八版上册 §4.4 部分分式分解（PDF p.225–229 / 书页208–212）；原创题",
+        "solutionRef": "依据教材待定系数法独立推导",
+        "solutionMode": "原创：一次分子互异因式拆分并通分复核",
+        "verified": true
+      }
+    },
+    {
+      "id": "N13",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "rational-improper-x3-over-x2p1",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "已知 ∫x³/(x²+1)dx=x²/2+A ln(x²+1)+C，求 A。",
+      "options": [],
+      "answer": "-1/2",
+      "hints": [
+        "先除法：x³/(x²+1)=x−x/(x²+1)。",
+        "∫x dx=x²/2；∫x/(x²+1)dx=1/2 ln(x²+1)。"
+      ],
+      "solution": [
+        "x³/(x²+1)=x(x²+1−1)/(x²+1)=x−x/(x²+1)。",
+        "积分得 x²/2−1/2 ln(x²+1)+C。",
+        "所以 A=−1/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/2",
+          "why": "符号错；分子是x−x/(x²+1)，第二项带负号，A=−1/2。"
+        },
+        {
+          "wrong": "−1",
+          "why": "漏掉∫x/(x²+1)的1/2；A=−1/2。"
+        }
+      ],
+      "pet": "假分式先除：x³/(x²+1)=x−x/(x²+1)；积分x²/2−1/2ln(x²+1)，A=−1/2。",
+      "check": "独立验证：d[x²/2−1/2ln(x²+1)]/dx=x−x/(x²+1)=x(x²+1−1)/(x²+1)=x³/(x²+1)，A=−1/2吻合。",
+      "source": {
+        "type": "original",
+        "ref": "《高等数学》第八版上册 §4.4 假分式积分（PDF p.225–229 / 书页208–212）；原创题",
+        "solutionRef": "依据教材除法与逐项积分独立推导",
+        "solutionMode": "原创：假分式除法并对数项求导复核",
+        "verified": true
+      }
+    },
+    {
+      "id": "N14",
+      "category": "基础题",
+      "level": "L3",
+      "skill": "rational-repeated-linear-partial",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "已知 ∫dx/[x(x+1)²]=ln|x|−ln|x+1|+A/(x+1)+C，求 A。",
+      "options": [],
+      "answer": "1",
+      "hints": [
+        "设 1/[x(x+1)²]=A/x+B/(x+1)+C/(x+1)²。",
+        "通分：1=A(x+1)²+Bx(x+1)+Cx；令x=0得A=1，令x=−1得C=−1，再比较x²系数得B=−1。"
+      ],
+      "solution": [
+        "分解得 1/[x(x+1)²]=1/x−1/(x+1)−1/(x+1)²。",
+        "积分：∫1/x dx−∫1/(x+1)dx−∫1/(x+1)²dx=ln|x|−ln|x+1|+1/(x+1)+C。",
+        "对照得 A=1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "−1",
+          "why": "符号错；∫−1/(x+1)²dx=+1/(x+1)，A=1。"
+        },
+        {
+          "wrong": "0",
+          "why": "漏掉重复因式项；A=1。"
+        }
+      ],
+      "pet": "重因式拆1/x−1/(x+1)−1/(x+1)²；积分最后一项得+1/(x+1)，A=1。",
+      "check": "独立验证：d[ln|x|−ln|x+1|+1/(x+1)]/dx=1/x−1/(x+1)−1/(x+1)²=[(x+1)²−x(x+1)−x]/[x(x+1)²]=1/[x(x+1)²]，A=1吻合。",
+      "source": {
+        "type": "original",
+        "ref": "《高等数学》第八版上册 §4.4 重复线性因式部分分式（PDF p.225–229 / 书页208–212）；原创题",
+        "solutionRef": "依据教材部分分式分解独立推导",
+        "solutionMode": "原创：含重复一次因式拆分并求导复核",
+        "verified": true
+      }
+    },
+    {
+      "id": "N15",
+      "category": "易错辨析",
+      "level": "L2",
+      "skill": "rational-repeated-factor-form-diagnosis",
+      "requires": [
+        "N01"
+      ],
+      "type": "choice",
+      "stem": "小苏把 1/[x²(x+1)] 设为 A/x+B/(x+1)。正确设置还应包含哪一项？",
+      "options": [
+        {
+          "text": "还缺 x² 对应的项：应为 A/x+B/x²+C/(x+1)",
+          "why": "对：重复因式x²(x+1)中x是二重因式，需出现A/x与B/x²两项；x+1为一次因式对应C/(x+1)。"
+        },
+        {
+          "text": "完全正确，不需要加项",
+          "why": "错：只设A/x+B/(x+1)通分分母为x(x+1)，缺x²因式，无法恒等表示原分式。"
+        },
+        {
+          "text": "应设为 A/x²+B/(x+1)²",
+          "why": "错：x+1不是重复因式，没有平方项；且还缺x的一次分母。"
+        },
+        {
+          "text": "应设为 A/x²+B/(x−1)",
+          "why": "错：分母因式是x+1不是x−1，且仍缺x的一次项。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "分母x²(x+1)中，x是二重因式。",
+        "二重一次因式x²要拆成A/x+B/x²两项；x+1对应C/(x+1)。"
+      ],
+      "solution": [
+        "分母因式：x是二重因式，x+1是一次因式。",
+        "正确形式：1/[x²(x+1)]=A/x+B/x²+C/(x+1)。",
+        "所以第一项正确，缺B/x²项。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "不加项",
+          "why": "漏重因式的低次项B/x²。"
+        },
+        {
+          "wrong": "平方x+1",
+          "why": "x+1只有一次，不应有平方项。"
+        }
+      ],
+      "pet": "重因式有几重就写几项：x²→A/x+B/x²；x+1→C/(x+1)。",
+      "check": "独立验证：设x=1处二重极点，原式在x→0主部需含1/x²项；只设A/x通分分母x(x+1)不可能等于原式，第一项吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §4.4 重复因式部分分式形式（PDF p.225–229 / 书页208–212）",
+        "solutionRef": "教材重复因式分解规则",
+        "solutionMode": "依据教材规则独立改写并极点阶数复核",
+        "verified": true
+      }
+    },
+    {
+      "id": "N16",
+      "category": "易错辨析",
+      "level": "L1",
+      "skill": "rational-irreducible-quadratic-real",
+      "requires": [
+        "N01"
+      ],
+      "type": "choice",
+      "stem": "关于 x²+1 在实数范围内的分解及部分分式设置，下列判断正确的是哪一项？",
+      "options": [
+        {
+          "text": "x²+1 在实数上不可约，不能分解为两个实系数一次因式；对应部分分式应设为 (Bx+C)/(x²+1)",
+          "why": "对：x²+1没有实根，属于不可约二次因式；其部分分式分子须设为一次式Bx+C。"
+        },
+        {
+          "text": "x²+1 可分解为 (x−1)(x+1)",
+          "why": "错：(x−1)(x+1)=x²−1，不是x²+1。"
+        },
+        {
+          "text": "1/(x²+1) 应拆成 A/(x−1)+B/(x+1)",
+          "why": "错：x²+1没有实根，不能拆成这两个一次实分母。"
+        },
+        {
+          "text": "x²+1 可分解为 (x+i)(x−i)，所以实数积分中也要拆成两个一次实分式",
+          "why": "错：这是复数分解，所需部分分式是实系数的(Bx+C)/(x²+1)，不是复一次分式。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "判别式Δ=0²−4×1×1=−4<0，所以x²+1在实数上无根、不可约。",
+        "不可约二次因式对应分子设为一次式Bx+C。"
+      ],
+      "solution": [
+        "x²+1判别式为负，在实数域不可约。",
+        "因此部分分式中保留分母x²+1，分子设为Bx+C。",
+        "所以第一项正确；x²−1才是(x−1)(x+1)。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "分解成x²−1",
+          "why": "符号记错；x²−1=(x−1)(x+1)。"
+        },
+        {
+          "wrong": "拆成两个一次实分母",
+          "why": "x²+1无实根，实数域不能拆。"
+        }
+      ],
+      "pet": "x²+1判别式<0，在实数上不可约；部分分式设(Bx+C)/(x²+1)，别硬拆成(x±1)。",
+      "check": "独立验证：x²+1=0无实根，不能写为两个实一次因式积；∫dx/(x²+1)=arctanx+C也说明它作为整体处理，第一项吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §4.4 不可约二次因式（PDF p.225–229 / 书页208–212）",
+        "solutionRef": "教材不可约二次因式与部分分式形式",
+        "solutionMode": "依据教材规则独立改写并判别式复核",
+        "verified": true
+      }
+    },
+    {
+      "id": "N17",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "rational-trig-csc",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "已知 ∫dx/sin x=A ln|tan(x/2)|+C（在sinx≠0的连续区间内），求 A。",
+      "options": [],
+      "answer": "1",
+      "hints": [
+        "令 t=tan(x/2)，则 sinx=2t/(1+t²)，dx=2dt/(1+t²)。",
+        "原积分=∫[2dt/(1+t²)]/[2t/(1+t²)]=∫dt/t=ln|t|+C。"
+      ],
+      "solution": [
+        "万能代换t=tan(x/2)：sinx=2t/(1+t²)，dx=2dt/(1+t²)。",
+        "∫dx/sinx=∫dt/t=ln|t|+C=ln|tan(x/2)|+C。",
+        "所以 A=1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "2",
+          "why": "万能代换中dx分子2与sin分子2约掉，系数为1。"
+        },
+        {
+          "wrong": "1/2",
+          "why": "约分后只剩dt/t，系数1不是1/2。"
+        }
+      ],
+      "pet": "t=tan(x/2)：sin=2t/(1+t²)，dx=2dt/(1+t²)；相除得dt/t，积分ln|t|，A=1。",
+      "check": "独立验证：d[ln|tan(x/2)|]/dx=sec²(x/2)/(2tan(x/2))=1/[2sin(x/2)cos(x/2)]=1/sinx，A=1吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §4.4 可化为有理函数的三角积分（PDF p.225–229 / 书页208–212）",
+        "solutionRef": "教材万能代换t=tan(x/2)",
+        "solutionMode": "依据教材万能代换独立推导并求导验算",
+        "verified": true
+      }
+    },
+    {
+      "id": "N18",
+      "category": "综合应用",
+      "level": "L3",
+      "skill": "rational-quadratic-arctan-mix",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "已知 ∫(2x+3)/(x²+2x+2)dx=ln(x²+2x+2)+a arctan(x+1)+C，求 a。",
+      "options": [],
+      "answer": "1",
+      "hints": [
+        "分母导数：(x²+2x+2)′=2x+2；把分子写成(2x+2)+1。",
+        "积分拆成∫(2x+2)/(x²+2x+2)dx+∫dx/[(x+1)²+1]。"
+      ],
+      "solution": [
+        "2x+3=(2x+2)+1，且x²+2x+2=(x+1)²+1。",
+        "∫(2x+3)/(x²+2x+2)dx=ln(x²+2x+2)+∫dx/[(x+1)²+1]=ln(x²+2x+2)+arctan(x+1)+C。",
+        "所以 a=1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/2",
+          "why": "分母导数正好是2x+2，系数为1不是1/2。"
+        },
+        {
+          "wrong": "3",
+          "why": "拆分后常数项1配成arctan，前面系数1；不是分子常数3。"
+        }
+      ],
+      "pet": "2x+3=(2x+2)+1；分母配方(x+1)²+1；积分ln(...)+arctan(x+1)+C，a=1。",
+      "check": "独立验证：d[ln(x²+2x+2)+arctan(x+1)]/dx=(2x+2)/(x²+2x+2)+1/[(x+1)²+1]=(2x+3)/(x²+2x+2)，a=1吻合。",
+      "source": {
+        "type": "original",
+        "ref": "《高等数学》第八版上册 §4.4 有理函数积分综合（PDF p.225–229 / 书页208–212）；原创题",
+        "solutionRef": "依据教材有理函数拆分与配方独立推导",
+        "solutionMode": "原创：分母导数加余项配arctan并求导复核",
+        "verified": true
+      }
+    },
+    {
+      "id": "N19",
+      "category": "综合应用",
+      "level": "L2",
+      "skill": "rational-repeated-linear-num",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "已知 ∫(2x+1)/(x−1)²dx=2ln|x−1|+A/(x−1)+C，求 A。",
+      "options": [],
+      "answer": "-3",
+      "hints": [
+        "令u=x−1，则x=u+1，2x+1=2u+3。",
+        "被积式=(2u+3)/u²=2/u+3/u²；积分为2ln|u|−3/u+C。"
+      ],
+      "solution": [
+        "令u=x−1，x=u+1，2x+1=2u+3。",
+        "∫(2x+1)/(x−1)²dx=∫(2/u+3/u²)du=2ln|u|−3/u+C。",
+        "回代得 2ln|x−1|−3/(x−1)+C，A=−3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "3",
+          "why": "符号错；∫3u^{−2}du=−3u^{−1}，A=−3。"
+        },
+        {
+          "wrong": "−1",
+          "why": "系数3来自分子2x+1换元后的常数3，A=−3。"
+        }
+      ],
+      "pet": "u=x−1，2x+1=2u+3；∫(2/u+3/u²)du=2ln|u|−3/u+C，A=−3。",
+      "check": "独立验证：d[2ln|x−1|−3/(x−1)]/dx=2/(x−1)+3/(x−1)²=[2(x−1)+3]/(x−1)²=(2x+1)/(x−1)²，A=−3吻合。",
+      "source": {
+        "type": "original",
+        "ref": "《高等数学》第八版上册 §4.4 重复线性因式积分（PDF p.225–229 / 书页208–212）；原创题",
+        "solutionRef": "依据教材换元与拆分独立推导",
+        "solutionMode": "原创：重因式分子线性换元并求导复核",
+        "verified": true
+      }
+    },
+    {
+      "id": "N20",
+      "category": "概念辨析",
+      "level": "L2",
+      "skill": "rational-trig-universal-sub",
+      "requires": [
+        "N01"
+      ],
+      "type": "choice",
+      "stem": "在三角有理积分中令 t=tan(x/2)，下列关系正确的是哪一项？",
+      "options": [
+        {
+          "text": "sin x=2t/(1+t²)，cos x=(1−t²)/(1+t²)，dx=2dt/(1+t²)",
+          "why": "对：由半角公式和t=tan(x/2)得到万能代换关系，三者配套使用。"
+        },
+        {
+          "text": "sin x=(1−t²)/(1+t²)，cos x=2t/(1+t²)，dx=2dt/(1+t²)",
+          "why": "错：sin与cos的表达式写反了；sin=2t/(1+t²)。"
+        },
+        {
+          "text": "dx=dt/(1+t²)",
+          "why": "错：漏了分子2；dx=2dt/(1+t²)。"
+        },
+        {
+          "text": "t=tan x",
+          "why": "错：万能代换是t=tan(x/2)，不是tanx。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "用半角：sinx=2sin(x/2)cos(x/2)，cosx=cos²(x/2)−sin²(x/2)。",
+        "除以1=sin²(x/2)+cos²(x/2)，并用t=tan(x/2)及dx=2dt/(1+t²)。"
+      ],
+      "solution": [
+        "设t=tan(x/2)，则sinx=2t/(1+t²)，cosx=(1−t²)/(1+t²)，dx=2dt/(1+t²)。",
+        "这些式子可把三角有理积分化为关于t的有理函数积分。",
+        "所以第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "sin/cos互换",
+          "why": "记忆颠倒了；x=0时t=0，sin应为0，2t/(1+t²)符合。"
+        },
+        {
+          "wrong": "dx漏2",
+          "why": "d(2arctan t)=2dt/(1+t²)。"
+        }
+      ],
+      "pet": "万能代换三件套：sin=2t/(1+t²)，cos=(1−t²)/(1+t²)，dx=2dt/(1+t²)，t=tan(x/2)。",
+      "check": "独立验证：x=0对应t=0，sin=0吻合2t/(1+t²)，cos=(1−0)=1吻合；dx/dt=2/(1+t²)，第一项吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §4.4 三角有理式万能代换（PDF p.225–229 / 书页208–212）",
+        "solutionRef": "教材万能代换公式",
+        "solutionMode": "依据教材公式独立改写并特殊点复核",
+        "verified": true
+      }
+    },
+    {
+      "id": "N21",
+      "category": "综合应用",
+      "level": "L2",
+      "skill": "rational-difference-squares",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "已知 ∫dx/(x²−4)=A ln|(x−2)/(x+2)|+C，求 A。",
+      "options": [],
+      "answer": "1/4",
+      "hints": [
+        "分解：1/(x²−4)=1/[(x−2)(x+2)]=A/(x−2)+B/(x+2)。",
+        "覆盖法：x=2得A=1/4；x=−2得B=−1/4。"
+      ],
+      "solution": [
+        "1/[(x−2)(x+2)]=1/4·1/(x−2)−1/4·1/(x+2)。",
+        "积分得 1/4 ln|x−2|−1/4 ln|x+2|+C=1/4 ln|(x−2)/(x+2)|+C。",
+        "所以 A=1/4。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/2",
+          "why": "差平方分解系数为1/4不是1/2；A=1/4。"
+        },
+        {
+          "wrong": "−1/4",
+          "why": "符号错；对数比为(x−2)/(x+2)，系数+1/4。"
+        }
+      ],
+      "pet": "1/(x²−4)=1/4[1/(x−2)−1/(x+2)]；积分1/4 ln|(x−2)/(x+2)|+C，A=1/4。",
+      "check": "独立验证：d[1/4 ln|(x−2)/(x+2)|]/dx=1/4[1/(x−2)−1/(x+2)]=1/[(x−2)(x+2)]=1/(x²−4)，A=1/4吻合。",
+      "source": {
+        "type": "original",
+        "ref": "《高等数学》第八版上册 §4.4 部分分式积分（PDF p.225–229 / 书页208–212）；原创题",
+        "solutionRef": "依据教材待定系数法独立推导",
+        "solutionMode": "原创：平方差分母有理分式积分并求导复核",
+        "verified": true
+      }
+    },
+    {
+      "id": "N22",
+      "category": "综合应用",
+      "level": "L3",
+      "skill": "rational-improper-x4-over-x2p1",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "已知 ∫x⁴/(x²+1)dx=x³/3−x+A arctan x+C，求 A。",
+      "options": [],
+      "answer": "1",
+      "hints": [
+        "做多项式除法：x⁴÷(x²+1)。x⁴=(x²+1)(x²−1)+1。",
+        "所以 x⁴/(x²+1)=x²−1+1/(x²+1)，逐项积分。"
+      ],
+      "solution": [
+        "x⁴=(x²+1)(x²−1)+1，所以 x⁴/(x²+1)=x²−1+1/(x²+1)。",
+        "积分得 x³/3−x+arctanx+C。",
+        "对照得 A=1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "0",
+          "why": "漏了余项1/(x²+1)；还有arctan项，A=1。"
+        },
+        {
+          "wrong": "1/2",
+          "why": "arctan前系数是1，不是1/2。"
+        }
+      ],
+      "pet": "x⁴=(x²+1)(x²−1)+1；商x²−1+余项1/(x²+1)，积分多出arctanx，A=1。",
+      "check": "独立验证：d[x³/3−x+arctanx]/dx=x²−1+1/(x²+1)=[(x²−1)(x²+1)+1]/(x²+1)=x⁴/(x²+1)，A=1吻合。",
+      "source": {
+        "type": "original",
+        "ref": "《高等数学》第八版上册 §4.4 假分式积分（PDF p.225–229 / 书页208–212）；原创题",
+        "solutionRef": "依据教材多项式除法与逐项积分独立推导",
+        "solutionMode": "原创：四次假分式分离arctan项并求导复核",
+        "verified": true
+      }
+    }
+  ]
+}

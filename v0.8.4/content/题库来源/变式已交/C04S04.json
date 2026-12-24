@@ -1,0 +1,1327 @@
+{
+  "sectionId": "4.4",
+  "methods": [
+    {
+      "id": "M01",
+      "skill": "rational-partial-fractions-distinct-linear",
+      "source": "由两个不同一次因式分解确定对数项系数。",
+      "boundary": "b≠c，积分区间避开两个极点。"
+    },
+    {
+      "id": "M02",
+      "skill": "rational-repeated-linear-coefficient",
+      "source": "由重一次因式积分确定幂函数项系数。",
+      "boundary": "n≥2，积分区间避开 x=−b。"
+    },
+    {
+      "id": "M03",
+      "skill": "rational-irreducible-quadratic-log-coefficient",
+      "source": "由二次因式配方法确定对数项系数。",
+      "boundary": "4d−c²>0，二次因式无实根。"
+    },
+    {
+      "id": "M04",
+      "skill": "rational-quadratic-arctan-coefficient",
+      "source": "由二次因式配方法确定反正切项系数。",
+      "boundary": "k>0，d=(c²+k²)/4。"
+    },
+    {
+      "id": "M05",
+      "skill": "rational-polynomial-division-linear-coefficient",
+      "source": "由假分式多项式除法确定原函数一次项系数。",
+      "boundary": "分母首项系数为 1。"
+    },
+    {
+      "id": "M06",
+      "skill": "rational-trigonometric-half-angle-coefficient",
+      "source": "由半角公式将三角分式化为正切积分。",
+      "boundary": "积分区间避开 cos(x/2)=0 的点。"
+    }
+  ],
+  "variants": [
+    {
+      "id": "4.4:M01:V01",
+      "parentId": "M01",
+      "slot": 1,
+      "params": {
+        "a": 2,
+        "b": 1,
+        "c": -2
+      },
+      "skill": "rational-partial-fractions-distinct-linear",
+      "type": "number",
+      "stem": "设 ∫ (2)/[(x−(1))(x−(-2))] dx=A ln|x−(1)|+B ln|x−(-2)|+C，求 A。",
+      "options": [],
+      "answer": "2/3",
+      "hints": [
+        "设 A/(x−b)+B/(x−c)，比较分子。",
+        "令 x=b，可得 A=a/(b−c)。"
+      ],
+      "solution": [
+        "部分分式为 a/(b−c)·1/(x−b)−a/(b−c)·1/(x−c)。",
+        "因此 A=a/(b−c)=2/3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-2/3",
+          "why": "两个极点之差的方向写反。"
+        },
+        {
+          "wrong": "2",
+          "why": "忽略部分分式分解产生的极点差分母。"
+        }
+      ],
+      "pet": "部分分式系数用极点代值法，方向别写反。",
+      "check": "独立验算：A(b−c)=a，且 A/(x−b) 与另一项合并后分子恒为 a。"
+    },
+    {
+      "id": "4.4:M01:V02",
+      "parentId": "M01",
+      "slot": 2,
+      "params": {
+        "a": -1,
+        "b": -1,
+        "c": 2
+      },
+      "skill": "rational-partial-fractions-distinct-linear",
+      "type": "number",
+      "stem": "设 ∫ (-1)/[(x−(-1))(x−(2))] dx=A ln|x−(-1)|+B ln|x−(2)|+C，求 A。",
+      "options": [],
+      "answer": "1/3",
+      "hints": [
+        "设 A/(x−b)+B/(x−c)，比较分子。",
+        "令 x=b，可得 A=a/(b−c)。"
+      ],
+      "solution": [
+        "部分分式为 a/(b−c)·1/(x−b)−a/(b−c)·1/(x−c)。",
+        "因此 A=a/(b−c)=1/3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-1/3",
+          "why": "两个极点之差的方向写反。"
+        },
+        {
+          "wrong": "-1",
+          "why": "忽略部分分式分解产生的极点差分母。"
+        }
+      ],
+      "pet": "部分分式系数用极点代值法，方向别写反。",
+      "check": "独立验算：A(b−c)=a，且 A/(x−b) 与另一项合并后分子恒为 a。"
+    },
+    {
+      "id": "4.4:M01:V03",
+      "parentId": "M01",
+      "slot": 3,
+      "params": {
+        "a": 3,
+        "b": 2,
+        "c": -1
+      },
+      "skill": "rational-partial-fractions-distinct-linear",
+      "type": "number",
+      "stem": "设 ∫ (3)/[(x−(2))(x−(-1))] dx=A ln|x−(2)|+B ln|x−(-1)|+C，求 A。",
+      "options": [],
+      "answer": "1",
+      "hints": [
+        "设 A/(x−b)+B/(x−c)，比较分子。",
+        "令 x=b，可得 A=a/(b−c)。"
+      ],
+      "solution": [
+        "部分分式为 a/(b−c)·1/(x−b)−a/(b−c)·1/(x−c)。",
+        "因此 A=a/(b−c)=1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-1",
+          "why": "两个极点之差的方向写反。"
+        },
+        {
+          "wrong": "3",
+          "why": "忽略部分分式分解产生的极点差分母。"
+        }
+      ],
+      "pet": "部分分式系数用极点代值法，方向别写反。",
+      "check": "独立验算：A(b−c)=a，且 A/(x−b) 与另一项合并后分子恒为 a。"
+    },
+    {
+      "id": "4.4:M01:V04",
+      "parentId": "M01",
+      "slot": 4,
+      "params": {
+        "a": "1/2",
+        "b": -2,
+        "c": 3
+      },
+      "skill": "rational-partial-fractions-distinct-linear",
+      "type": "number",
+      "stem": "设 ∫ (1/2)/[(x−(-2))(x−(3))] dx=A ln|x−(-2)|+B ln|x−(3)|+C，求 A。",
+      "options": [],
+      "answer": "-1/10",
+      "hints": [
+        "设 A/(x−b)+B/(x−c)，比较分子。",
+        "令 x=b，可得 A=a/(b−c)。"
+      ],
+      "solution": [
+        "部分分式为 a/(b−c)·1/(x−b)−a/(b−c)·1/(x−c)。",
+        "因此 A=a/(b−c)=-1/10。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/10",
+          "why": "两个极点之差的方向写反。"
+        },
+        {
+          "wrong": "1/2",
+          "why": "忽略部分分式分解产生的极点差分母。"
+        }
+      ],
+      "pet": "部分分式系数用极点代值法，方向别写反。",
+      "check": "独立验算：A(b−c)=a，且 A/(x−b) 与另一项合并后分子恒为 a。"
+    },
+    {
+      "id": "4.4:M01:V05",
+      "parentId": "M01",
+      "slot": 5,
+      "params": {
+        "a": -2,
+        "b": 4,
+        "c": "1/2"
+      },
+      "skill": "rational-partial-fractions-distinct-linear",
+      "type": "number",
+      "stem": "设 ∫ (-2)/[(x−(4))(x−(1/2))] dx=A ln|x−(4)|+B ln|x−(1/2)|+C，求 A。",
+      "options": [],
+      "answer": "-4/7",
+      "hints": [
+        "设 A/(x−b)+B/(x−c)，比较分子。",
+        "令 x=b，可得 A=a/(b−c)。"
+      ],
+      "solution": [
+        "部分分式为 a/(b−c)·1/(x−b)−a/(b−c)·1/(x−c)。",
+        "因此 A=a/(b−c)=-4/7。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "4/7",
+          "why": "两个极点之差的方向写反。"
+        },
+        {
+          "wrong": "-2",
+          "why": "忽略部分分式分解产生的极点差分母。"
+        }
+      ],
+      "pet": "部分分式系数用极点代值法，方向别写反。",
+      "check": "独立验算：A(b−c)=a，且 A/(x−b) 与另一项合并后分子恒为 a。"
+    },
+    {
+      "id": "4.4:M01:V06",
+      "parentId": "M01",
+      "slot": 6,
+      "params": {
+        "a": 4,
+        "b": -3,
+        "c": 2
+      },
+      "skill": "rational-partial-fractions-distinct-linear",
+      "type": "number",
+      "stem": "设 ∫ (4)/[(x−(-3))(x−(2))] dx=A ln|x−(-3)|+B ln|x−(2)|+C，求 A。",
+      "options": [],
+      "answer": "-4/5",
+      "hints": [
+        "设 A/(x−b)+B/(x−c)，比较分子。",
+        "令 x=b，可得 A=a/(b−c)。"
+      ],
+      "solution": [
+        "部分分式为 a/(b−c)·1/(x−b)−a/(b−c)·1/(x−c)。",
+        "因此 A=a/(b−c)=-4/5。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "4/5",
+          "why": "两个极点之差的方向写反。"
+        },
+        {
+          "wrong": "4",
+          "why": "忽略部分分式分解产生的极点差分母。"
+        }
+      ],
+      "pet": "部分分式系数用极点代值法，方向别写反。",
+      "check": "独立验算：A(b−c)=a，且 A/(x−b) 与另一项合并后分子恒为 a。"
+    },
+    {
+      "id": "4.4:M02:V01",
+      "parentId": "M02",
+      "slot": 1,
+      "params": {
+        "a": 2,
+        "b": 1,
+        "n": 2
+      },
+      "skill": "rational-repeated-linear-coefficient",
+      "type": "number",
+      "stem": "求不定积分 ∫ (2)/(x+(1))^2 dx 的一个原函数中 (x+(1))^-1 项的系数。",
+      "options": [],
+      "answer": "-2",
+      "hints": [
+        "幂函数积分时指数加 1，再除以新指数。",
+        "新指数为 1−n，所以系数为 a/(1−n)。"
+      ],
+      "solution": [
+        "∫a(x+b)^(−n)dx=a/(1−n)·(x+b)^(1−n)+C。",
+        "所求系数为 -2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "2",
+          "why": "分母写成 n−1，漏掉积分产生的负号。"
+        },
+        {
+          "wrong": "2",
+          "why": "把除以 1−n 误写成乘以 n−1。"
+        }
+      ],
+      "pet": "幂积分先看新指数，负指数最容易被符号坑。",
+      "check": "独立验算：系数乘以 (1−n) 等于 a，求导后还原被积函数。"
+    },
+    {
+      "id": "4.4:M02:V02",
+      "parentId": "M02",
+      "slot": 2,
+      "params": {
+        "a": -1,
+        "b": -2,
+        "n": 3
+      },
+      "skill": "rational-repeated-linear-coefficient",
+      "type": "number",
+      "stem": "求不定积分 ∫ (-1)/(x+(-2))^3 dx 的一个原函数中 (x+(-2))^-2 项的系数。",
+      "options": [],
+      "answer": "1/2",
+      "hints": [
+        "幂函数积分时指数加 1，再除以新指数。",
+        "新指数为 1−n，所以系数为 a/(1−n)。"
+      ],
+      "solution": [
+        "∫a(x+b)^(−n)dx=a/(1−n)·(x+b)^(1−n)+C。",
+        "所求系数为 1/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-1/2",
+          "why": "分母写成 n−1，漏掉积分产生的负号。"
+        },
+        {
+          "wrong": "-2",
+          "why": "把除以 1−n 误写成乘以 n−1。"
+        }
+      ],
+      "pet": "幂积分先看新指数，负指数最容易被符号坑。",
+      "check": "独立验算：系数乘以 (1−n) 等于 a，求导后还原被积函数。"
+    },
+    {
+      "id": "4.4:M02:V03",
+      "parentId": "M02",
+      "slot": 3,
+      "params": {
+        "a": 3,
+        "b": 2,
+        "n": 4
+      },
+      "skill": "rational-repeated-linear-coefficient",
+      "type": "number",
+      "stem": "求不定积分 ∫ (3)/(x+(2))^4 dx 的一个原函数中 (x+(2))^-3 项的系数。",
+      "options": [],
+      "answer": "-1",
+      "hints": [
+        "幂函数积分时指数加 1，再除以新指数。",
+        "新指数为 1−n，所以系数为 a/(1−n)。"
+      ],
+      "solution": [
+        "∫a(x+b)^(−n)dx=a/(1−n)·(x+b)^(1−n)+C。",
+        "所求系数为 -1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1",
+          "why": "分母写成 n−1，漏掉积分产生的负号。"
+        },
+        {
+          "wrong": "9",
+          "why": "把除以 1−n 误写成乘以 n−1。"
+        }
+      ],
+      "pet": "幂积分先看新指数，负指数最容易被符号坑。",
+      "check": "独立验算：系数乘以 (1−n) 等于 a，求导后还原被积函数。"
+    },
+    {
+      "id": "4.4:M02:V04",
+      "parentId": "M02",
+      "slot": 4,
+      "params": {
+        "a": "1/2",
+        "b": -1,
+        "n": 2
+      },
+      "skill": "rational-repeated-linear-coefficient",
+      "type": "number",
+      "stem": "求不定积分 ∫ (1/2)/(x+(-1))^2 dx 的一个原函数中 (x+(-1))^-1 项的系数。",
+      "options": [],
+      "answer": "-1/2",
+      "hints": [
+        "幂函数积分时指数加 1，再除以新指数。",
+        "新指数为 1−n，所以系数为 a/(1−n)。"
+      ],
+      "solution": [
+        "∫a(x+b)^(−n)dx=a/(1−n)·(x+b)^(1−n)+C。",
+        "所求系数为 -1/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/2",
+          "why": "分母写成 n−1，漏掉积分产生的负号。"
+        },
+        {
+          "wrong": "1/2",
+          "why": "把除以 1−n 误写成乘以 n−1。"
+        }
+      ],
+      "pet": "幂积分先看新指数，负指数最容易被符号坑。",
+      "check": "独立验算：系数乘以 (1−n) 等于 a，求导后还原被积函数。"
+    },
+    {
+      "id": "4.4:M02:V05",
+      "parentId": "M02",
+      "slot": 5,
+      "params": {
+        "a": -2,
+        "b": 3,
+        "n": 5
+      },
+      "skill": "rational-repeated-linear-coefficient",
+      "type": "number",
+      "stem": "求不定积分 ∫ (-2)/(x+(3))^5 dx 的一个原函数中 (x+(3))^-4 项的系数。",
+      "options": [],
+      "answer": "1/2",
+      "hints": [
+        "幂函数积分时指数加 1，再除以新指数。",
+        "新指数为 1−n，所以系数为 a/(1−n)。"
+      ],
+      "solution": [
+        "∫a(x+b)^(−n)dx=a/(1−n)·(x+b)^(1−n)+C。",
+        "所求系数为 1/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-1/2",
+          "why": "分母写成 n−1，漏掉积分产生的负号。"
+        },
+        {
+          "wrong": "-8",
+          "why": "把除以 1−n 误写成乘以 n−1。"
+        }
+      ],
+      "pet": "幂积分先看新指数，负指数最容易被符号坑。",
+      "check": "独立验算：系数乘以 (1−n) 等于 a，求导后还原被积函数。"
+    },
+    {
+      "id": "4.4:M02:V06",
+      "parentId": "M02",
+      "slot": 6,
+      "params": {
+        "a": 4,
+        "b": "1/2",
+        "n": 3
+      },
+      "skill": "rational-repeated-linear-coefficient",
+      "type": "number",
+      "stem": "求不定积分 ∫ (4)/(x+(1/2))^3 dx 的一个原函数中 (x+(1/2))^-2 项的系数。",
+      "options": [],
+      "answer": "-2",
+      "hints": [
+        "幂函数积分时指数加 1，再除以新指数。",
+        "新指数为 1−n，所以系数为 a/(1−n)。"
+      ],
+      "solution": [
+        "∫a(x+b)^(−n)dx=a/(1−n)·(x+b)^(1−n)+C。",
+        "所求系数为 -2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "2",
+          "why": "分母写成 n−1，漏掉积分产生的负号。"
+        },
+        {
+          "wrong": "8",
+          "why": "把除以 1−n 误写成乘以 n−1。"
+        }
+      ],
+      "pet": "幂积分先看新指数，负指数最容易被符号坑。",
+      "check": "独立验算：系数乘以 (1−n) 等于 a，求导后还原被积函数。"
+    },
+    {
+      "id": "4.4:M03:V01",
+      "parentId": "M03",
+      "slot": 1,
+      "params": {
+        "a": 2,
+        "b": 3,
+        "c": 2,
+        "d": 5
+      },
+      "skill": "rational-irreducible-quadratic-log-coefficient",
+      "type": "number",
+      "stem": "设 Q=x²+(2)x+(5)，且 4d−c²>0。若 ∫ [(2)x+(3)]/Q dx=A ln Q+…+C，求 A。",
+      "options": [],
+      "answer": "1",
+      "hints": [
+        "把分子拆成 Q′ 的倍数加常数。",
+        "Q′=2x+c，因此 x 项对应 Q′/2。"
+      ],
+      "solution": [
+        "ax+b=(a/2)(2x+c)+(b−ac/2)。",
+        "第一项积分给出 (a/2)ln Q，所以 A=1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "2",
+          "why": "把 Q′=2x+c 中的系数 2 漏掉。"
+        },
+        {
+          "wrong": "2",
+          "why": "误用一次项系数 c 作为对数项分母。"
+        }
+      ],
+      "pet": "二次分母先拆 Q′，对数系数自然出现。",
+      "check": "独立验算：对 A ln Q 求导得到 A Q′/Q，匹配分子一次项得 2A=a。"
+    },
+    {
+      "id": "4.4:M03:V02",
+      "parentId": "M03",
+      "slot": 2,
+      "params": {
+        "a": -1,
+        "b": 2,
+        "c": -2,
+        "d": 2
+      },
+      "skill": "rational-irreducible-quadratic-log-coefficient",
+      "type": "number",
+      "stem": "设 Q=x²+(-2)x+(2)，且 4d−c²>0。若 ∫ [(-1)x+(2)]/Q dx=A ln Q+…+C，求 A。",
+      "options": [],
+      "answer": "-1/2",
+      "hints": [
+        "把分子拆成 Q′ 的倍数加常数。",
+        "Q′=2x+c，因此 x 项对应 Q′/2。"
+      ],
+      "solution": [
+        "ax+b=(a/2)(2x+c)+(b−ac/2)。",
+        "第一项积分给出 (a/2)ln Q，所以 A=-1/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-1",
+          "why": "把 Q′=2x+c 中的系数 2 漏掉。"
+        },
+        {
+          "wrong": "1/2",
+          "why": "误用一次项系数 c 作为对数项分母。"
+        }
+      ],
+      "pet": "二次分母先拆 Q′，对数系数自然出现。",
+      "check": "独立验算：对 A ln Q 求导得到 A Q′/Q，匹配分子一次项得 2A=a。"
+    },
+    {
+      "id": "4.4:M03:V03",
+      "parentId": "M03",
+      "slot": 3,
+      "params": {
+        "a": 3,
+        "b": -1,
+        "c": 0,
+        "d": 1
+      },
+      "skill": "rational-irreducible-quadratic-log-coefficient",
+      "type": "number",
+      "stem": "设 Q=x²+(0)x+(1)，且 4d−c²>0。若 ∫ [(3)x+(-1)]/Q dx=A ln Q+…+C，求 A。",
+      "options": [],
+      "answer": "3/2",
+      "hints": [
+        "把分子拆成 Q′ 的倍数加常数。",
+        "Q′=2x+c，因此 x 项对应 Q′/2。"
+      ],
+      "solution": [
+        "ax+b=(a/2)(2x+c)+(b−ac/2)。",
+        "第一项积分给出 (a/2)ln Q，所以 A=3/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "3",
+          "why": "把 Q′=2x+c 中的系数 2 漏掉。"
+        },
+        {
+          "wrong": "6",
+          "why": "误用一次项系数 c 作为对数项分母。"
+        }
+      ],
+      "pet": "二次分母先拆 Q′，对数系数自然出现。",
+      "check": "独立验算：对 A ln Q 求导得到 A Q′/Q，匹配分子一次项得 2A=a。"
+    },
+    {
+      "id": "4.4:M03:V04",
+      "parentId": "M03",
+      "slot": 4,
+      "params": {
+        "a": "1/2",
+        "b": 4,
+        "c": -3,
+        "d": 3
+      },
+      "skill": "rational-irreducible-quadratic-log-coefficient",
+      "type": "number",
+      "stem": "设 Q=x²+(-3)x+(3)，且 4d−c²>0。若 ∫ [(1/2)x+(4)]/Q dx=A ln Q+…+C，求 A。",
+      "options": [],
+      "answer": "1/4",
+      "hints": [
+        "把分子拆成 Q′ 的倍数加常数。",
+        "Q′=2x+c，因此 x 项对应 Q′/2。"
+      ],
+      "solution": [
+        "ax+b=(a/2)(2x+c)+(b−ac/2)。",
+        "第一项积分给出 (a/2)ln Q，所以 A=1/4。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/2",
+          "why": "把 Q′=2x+c 中的系数 2 漏掉。"
+        },
+        {
+          "wrong": "-1/6",
+          "why": "误用一次项系数 c 作为对数项分母。"
+        }
+      ],
+      "pet": "二次分母先拆 Q′，对数系数自然出现。",
+      "check": "独立验算：对 A ln Q 求导得到 A Q′/Q，匹配分子一次项得 2A=a。"
+    },
+    {
+      "id": "4.4:M03:V05",
+      "parentId": "M03",
+      "slot": 5,
+      "params": {
+        "a": -2,
+        "b": "1/2",
+        "c": 1,
+        "d": 2
+      },
+      "skill": "rational-irreducible-quadratic-log-coefficient",
+      "type": "number",
+      "stem": "设 Q=x²+(1)x+(2)，且 4d−c²>0。若 ∫ [(-2)x+(1/2)]/Q dx=A ln Q+…+C，求 A。",
+      "options": [],
+      "answer": "-1",
+      "hints": [
+        "把分子拆成 Q′ 的倍数加常数。",
+        "Q′=2x+c，因此 x 项对应 Q′/2。"
+      ],
+      "solution": [
+        "ax+b=(a/2)(2x+c)+(b−ac/2)。",
+        "第一项积分给出 (a/2)ln Q，所以 A=-1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-2",
+          "why": "把 Q′=2x+c 中的系数 2 漏掉。"
+        },
+        {
+          "wrong": "-2",
+          "why": "误用一次项系数 c 作为对数项分母。"
+        }
+      ],
+      "pet": "二次分母先拆 Q′，对数系数自然出现。",
+      "check": "独立验算：对 A ln Q 求导得到 A Q′/Q，匹配分子一次项得 2A=a。"
+    },
+    {
+      "id": "4.4:M03:V06",
+      "parentId": "M03",
+      "slot": 6,
+      "params": {
+        "a": 4,
+        "b": -3,
+        "c": -1,
+        "d": 3
+      },
+      "skill": "rational-irreducible-quadratic-log-coefficient",
+      "type": "number",
+      "stem": "设 Q=x²+(-1)x+(3)，且 4d−c²>0。若 ∫ [(4)x+(-3)]/Q dx=A ln Q+…+C，求 A。",
+      "options": [],
+      "answer": "2",
+      "hints": [
+        "把分子拆成 Q′ 的倍数加常数。",
+        "Q′=2x+c，因此 x 项对应 Q′/2。"
+      ],
+      "solution": [
+        "ax+b=(a/2)(2x+c)+(b−ac/2)。",
+        "第一项积分给出 (a/2)ln Q，所以 A=2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "4",
+          "why": "把 Q′=2x+c 中的系数 2 漏掉。"
+        },
+        {
+          "wrong": "-4",
+          "why": "误用一次项系数 c 作为对数项分母。"
+        }
+      ],
+      "pet": "二次分母先拆 Q′，对数系数自然出现。",
+      "check": "独立验算：对 A ln Q 求导得到 A Q′/Q，匹配分子一次项得 2A=a。"
+    },
+    {
+      "id": "4.4:M04:V01",
+      "parentId": "M04",
+      "slot": 1,
+      "params": {
+        "a": 2,
+        "b": 3,
+        "c": 2,
+        "k": 4,
+        "d": "5"
+      },
+      "skill": "rational-quadratic-arctan-coefficient",
+      "type": "number",
+      "stem": "设 Q=x²+(2)x+(5)=(x+(1))²+(4)。若 ∫ [(2)x+(3)]/Q dx=A arctan((2x+(2))/(4))+…+C，求 A。",
+      "options": [],
+      "answer": "1/2",
+      "hints": [
+        "分子拆为 (a/2)Q′+(b−ac/2)。",
+        "常数部分积分得到 2(b−ac/2)/k·arctan((2x+c)/k)。"
+      ],
+      "solution": [
+        "剩余分子为 b−ac/2，配方后 ∫dx/Q=2/k·arctan((2x+c)/k)。",
+        "故 A=(2b−ac)/k=1/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-1/4",
+          "why": "把 2b−ac 误写成 b−ac，漏掉剩余分子的系数 2。"
+        },
+        {
+          "wrong": "3/2",
+          "why": "忽略拆分分子时产生的 −ac 项。"
+        }
+      ],
+      "pet": "二次分母配方法，常数分子也要乘 2/k。",
+      "check": "独立验算：arctan 项的导数为 2/(kQ)，匹配剩余分子得 A·2=2b−ac。"
+    },
+    {
+      "id": "4.4:M04:V02",
+      "parentId": "M04",
+      "slot": 2,
+      "params": {
+        "a": -1,
+        "b": 2,
+        "c": -2,
+        "k": 2,
+        "d": "2"
+      },
+      "skill": "rational-quadratic-arctan-coefficient",
+      "type": "number",
+      "stem": "设 Q=x²+(-2)x+(2)=(x+(-1))²+(1)。若 ∫ [(-1)x+(2)]/Q dx=A arctan((2x+(-2))/(2))+…+C，求 A。",
+      "options": [],
+      "answer": "1",
+      "hints": [
+        "分子拆为 (a/2)Q′+(b−ac/2)。",
+        "常数部分积分得到 2(b−ac/2)/k·arctan((2x+c)/k)。"
+      ],
+      "solution": [
+        "剩余分子为 b−ac/2，配方后 ∫dx/Q=2/k·arctan((2x+c)/k)。",
+        "故 A=(2b−ac)/k=1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "0",
+          "why": "把 2b−ac 误写成 b−ac，漏掉剩余分子的系数 2。"
+        },
+        {
+          "wrong": "2",
+          "why": "忽略拆分分子时产生的 −ac 项。"
+        }
+      ],
+      "pet": "二次分母配方法，常数分子也要乘 2/k。",
+      "check": "独立验算：arctan 项的导数为 2/(kQ)，匹配剩余分子得 A·2=2b−ac。"
+    },
+    {
+      "id": "4.4:M04:V03",
+      "parentId": "M04",
+      "slot": 3,
+      "params": {
+        "a": 3,
+        "b": -1,
+        "c": 0,
+        "k": 3,
+        "d": "9/4"
+      },
+      "skill": "rational-quadratic-arctan-coefficient",
+      "type": "number",
+      "stem": "设 Q=x²+(0)x+(9/4)=(x+(0))²+(9/4)。若 ∫ [(3)x+(-1)]/Q dx=A arctan((2x+(0))/(3))+…+C，求 A。",
+      "options": [],
+      "answer": "-2/3",
+      "hints": [
+        "分子拆为 (a/2)Q′+(b−ac/2)。",
+        "常数部分积分得到 2(b−ac/2)/k·arctan((2x+c)/k)。"
+      ],
+      "solution": [
+        "剩余分子为 b−ac/2，配方后 ∫dx/Q=2/k·arctan((2x+c)/k)。",
+        "故 A=(2b−ac)/k=-2/3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-1/3",
+          "why": "把 2b−ac 误写成 b−ac，漏掉剩余分子的系数 2。"
+        },
+        {
+          "wrong": "1/3",
+          "why": "忽略拆分分子时产生的 −ac 项。"
+        }
+      ],
+      "pet": "二次分母配方法，常数分子也要乘 2/k。",
+      "check": "独立验算：arctan 项的导数为 2/(kQ)，匹配剩余分子得 A·2=2b−ac。"
+    },
+    {
+      "id": "4.4:M04:V04",
+      "parentId": "M04",
+      "slot": 4,
+      "params": {
+        "a": "1/2",
+        "b": 4,
+        "c": -3,
+        "k": 1,
+        "d": "5/2"
+      },
+      "skill": "rational-quadratic-arctan-coefficient",
+      "type": "number",
+      "stem": "设 Q=x²+(-3)x+(5/2)=(x+(-3/2))²+(1/4)。若 ∫ [(1/2)x+(4)]/Q dx=A arctan((2x+(-3))/(1))+…+C，求 A。",
+      "options": [],
+      "answer": "19/2",
+      "hints": [
+        "分子拆为 (a/2)Q′+(b−ac/2)。",
+        "常数部分积分得到 2(b−ac/2)/k·arctan((2x+c)/k)。"
+      ],
+      "solution": [
+        "剩余分子为 b−ac/2，配方后 ∫dx/Q=2/k·arctan((2x+c)/k)。",
+        "故 A=(2b−ac)/k=19/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "11/2",
+          "why": "把 2b−ac 误写成 b−ac，漏掉剩余分子的系数 2。"
+        },
+        {
+          "wrong": "8",
+          "why": "忽略拆分分子时产生的 −ac 项。"
+        }
+      ],
+      "pet": "二次分母配方法，常数分子也要乘 2/k。",
+      "check": "独立验算：arctan 项的导数为 2/(kQ)，匹配剩余分子得 A·2=2b−ac。"
+    },
+    {
+      "id": "4.4:M04:V05",
+      "parentId": "M04",
+      "slot": 5,
+      "params": {
+        "a": -2,
+        "b": 5,
+        "c": 2,
+        "k": 4,
+        "d": "5"
+      },
+      "skill": "rational-quadratic-arctan-coefficient",
+      "type": "number",
+      "stem": "设 Q=x²+(2)x+(5)=(x+(1))²+(4)。若 ∫ [(-2)x+(5)]/Q dx=A arctan((2x+(2))/(4))+…+C，求 A。",
+      "options": [],
+      "answer": "7/2",
+      "hints": [
+        "分子拆为 (a/2)Q′+(b−ac/2)。",
+        "常数部分积分得到 2(b−ac/2)/k·arctan((2x+c)/k)。"
+      ],
+      "solution": [
+        "剩余分子为 b−ac/2，配方后 ∫dx/Q=2/k·arctan((2x+c)/k)。",
+        "故 A=(2b−ac)/k=7/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "9/4",
+          "why": "把 2b−ac 误写成 b−ac，漏掉剩余分子的系数 2。"
+        },
+        {
+          "wrong": "5/2",
+          "why": "忽略拆分分子时产生的 −ac 项。"
+        }
+      ],
+      "pet": "二次分母配方法，常数分子也要乘 2/k。",
+      "check": "独立验算：arctan 项的导数为 2/(kQ)，匹配剩余分子得 A·2=2b−ac。"
+    },
+    {
+      "id": "4.4:M04:V06",
+      "parentId": "M04",
+      "slot": 6,
+      "params": {
+        "a": 4,
+        "b": -1,
+        "c": -2,
+        "k": 2,
+        "d": "2"
+      },
+      "skill": "rational-quadratic-arctan-coefficient",
+      "type": "number",
+      "stem": "设 Q=x²+(-2)x+(2)=(x+(-1))²+(1)。若 ∫ [(4)x+(-1)]/Q dx=A arctan((2x+(-2))/(2))+…+C，求 A。",
+      "options": [],
+      "answer": "3",
+      "hints": [
+        "分子拆为 (a/2)Q′+(b−ac/2)。",
+        "常数部分积分得到 2(b−ac/2)/k·arctan((2x+c)/k)。"
+      ],
+      "solution": [
+        "剩余分子为 b−ac/2，配方后 ∫dx/Q=2/k·arctan((2x+c)/k)。",
+        "故 A=(2b−ac)/k=3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "7/2",
+          "why": "把 2b−ac 误写成 b−ac，漏掉剩余分子的系数 2。"
+        },
+        {
+          "wrong": "-1",
+          "why": "忽略拆分分子时产生的 −ac 项。"
+        }
+      ],
+      "pet": "二次分母配方法，常数分子也要乘 2/k。",
+      "check": "独立验算：arctan 项的导数为 2/(kQ)，匹配剩余分子得 A·2=2b−ac。"
+    },
+    {
+      "id": "4.4:M05:V01",
+      "parentId": "M05",
+      "slot": 1,
+      "params": {
+        "a": 2,
+        "b": 3,
+        "c": -1,
+        "d": 4,
+        "e": 4,
+        "f": 1
+      },
+      "skill": "rational-polynomial-division-linear-coefficient",
+      "type": "number",
+      "stem": "求不定积分 ∫ [(2)x³+(3)x²+(-1)x+(4)]/[x²+(4)x+(1)] dx 的一个原函数中 x 项的系数。",
+      "options": [],
+      "answer": "-5",
+      "hints": [
+        "先做多项式除法，商为 ax+(b−ae)。",
+        "余式真分式只产生对数、反正切等项，不产生 x 项。"
+      ],
+      "solution": [
+        "多项式除法的商为 ax+(b−ae)。",
+        "积分后一次项系数为 b−ae=-5。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-5/2",
+          "why": "把商的一次项积分误写成除以 2。"
+        },
+        {
+          "wrong": "3",
+          "why": "忽略长除法中消去二次项产生的 −ae。"
+        }
+      ],
+      "pet": "假分式先除后积，商的一次项积分不要多除。",
+      "check": "独立验算：(ax+b−ae)(x²+ex+f) 的二次项系数为 b，与分子二次项一致。"
+    },
+    {
+      "id": "4.4:M05:V02",
+      "parentId": "M05",
+      "slot": 2,
+      "params": {
+        "a": -1,
+        "b": 2,
+        "c": 3,
+        "d": -2,
+        "e": -2,
+        "f": 5
+      },
+      "skill": "rational-polynomial-division-linear-coefficient",
+      "type": "number",
+      "stem": "求不定积分 ∫ [(-1)x³+(2)x²+(3)x+(-2)]/[x²+(-2)x+(5)] dx 的一个原函数中 x 项的系数。",
+      "options": [],
+      "answer": "0",
+      "hints": [
+        "先做多项式除法，商为 ax+(b−ae)。",
+        "余式真分式只产生对数、反正切等项，不产生 x 项。"
+      ],
+      "solution": [
+        "多项式除法的商为 ax+(b−ae)。",
+        "积分后一次项系数为 b−ae=0。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1",
+          "why": "把商的一次项积分误写成除以 2。"
+        },
+        {
+          "wrong": "2",
+          "why": "忽略长除法中消去二次项产生的 −ae。"
+        }
+      ],
+      "pet": "假分式先除后积，商的一次项积分不要多除。",
+      "check": "独立验算：(ax+b−ae)(x²+ex+f) 的二次项系数为 b，与分子二次项一致。"
+    },
+    {
+      "id": "4.4:M05:V03",
+      "parentId": "M05",
+      "slot": 3,
+      "params": {
+        "a": 3,
+        "b": -1,
+        "c": 4,
+        "d": 1,
+        "e": 1,
+        "f": -2
+      },
+      "skill": "rational-polynomial-division-linear-coefficient",
+      "type": "number",
+      "stem": "求不定积分 ∫ [(3)x³+(-1)x²+(4)x+(1)]/[x²+(1)x+(-2)] dx 的一个原函数中 x 项的系数。",
+      "options": [],
+      "answer": "-4",
+      "hints": [
+        "先做多项式除法，商为 ax+(b−ae)。",
+        "余式真分式只产生对数、反正切等项，不产生 x 项。"
+      ],
+      "solution": [
+        "多项式除法的商为 ax+(b−ae)。",
+        "积分后一次项系数为 b−ae=-4。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-2",
+          "why": "把商的一次项积分误写成除以 2。"
+        },
+        {
+          "wrong": "-1",
+          "why": "忽略长除法中消去二次项产生的 −ae。"
+        }
+      ],
+      "pet": "假分式先除后积，商的一次项积分不要多除。",
+      "check": "独立验算：(ax+b−ae)(x²+ex+f) 的二次项系数为 b，与分子二次项一致。"
+    },
+    {
+      "id": "4.4:M05:V04",
+      "parentId": "M05",
+      "slot": 4,
+      "params": {
+        "a": "1/2",
+        "b": 4,
+        "c": -3,
+        "d": 2,
+        "e": -3,
+        "f": 4
+      },
+      "skill": "rational-polynomial-division-linear-coefficient",
+      "type": "number",
+      "stem": "求不定积分 ∫ [(1/2)x³+(4)x²+(-3)x+(2)]/[x²+(-3)x+(4)] dx 的一个原函数中 x 项的系数。",
+      "options": [],
+      "answer": "11/2",
+      "hints": [
+        "先做多项式除法，商为 ax+(b−ae)。",
+        "余式真分式只产生对数、反正切等项，不产生 x 项。"
+      ],
+      "solution": [
+        "多项式除法的商为 ax+(b−ae)。",
+        "积分后一次项系数为 b−ae=11/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "11/4",
+          "why": "把商的一次项积分误写成除以 2。"
+        },
+        {
+          "wrong": "4",
+          "why": "忽略长除法中消去二次项产生的 −ae。"
+        }
+      ],
+      "pet": "假分式先除后积，商的一次项积分不要多除。",
+      "check": "独立验算：(ax+b−ae)(x²+ex+f) 的二次项系数为 b，与分子二次项一致。"
+    },
+    {
+      "id": "4.4:M05:V05",
+      "parentId": "M05",
+      "slot": 5,
+      "params": {
+        "a": -2,
+        "b": "1/2",
+        "c": 3,
+        "d": -1,
+        "e": 2,
+        "f": 3
+      },
+      "skill": "rational-polynomial-division-linear-coefficient",
+      "type": "number",
+      "stem": "求不定积分 ∫ [(-2)x³+(1/2)x²+(3)x+(-1)]/[x²+(2)x+(3)] dx 的一个原函数中 x 项的系数。",
+      "options": [],
+      "answer": "9/2",
+      "hints": [
+        "先做多项式除法，商为 ax+(b−ae)。",
+        "余式真分式只产生对数、反正切等项，不产生 x 项。"
+      ],
+      "solution": [
+        "多项式除法的商为 ax+(b−ae)。",
+        "积分后一次项系数为 b−ae=9/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "9/4",
+          "why": "把商的一次项积分误写成除以 2。"
+        },
+        {
+          "wrong": "1/2",
+          "why": "忽略长除法中消去二次项产生的 −ae。"
+        }
+      ],
+      "pet": "假分式先除后积，商的一次项积分不要多除。",
+      "check": "独立验算：(ax+b−ae)(x²+ex+f) 的二次项系数为 b，与分子二次项一致。"
+    },
+    {
+      "id": "4.4:M05:V06",
+      "parentId": "M05",
+      "slot": 6,
+      "params": {
+        "a": 4,
+        "b": -3,
+        "c": 1,
+        "d": 2,
+        "e": -1,
+        "f": -4
+      },
+      "skill": "rational-polynomial-division-linear-coefficient",
+      "type": "number",
+      "stem": "求不定积分 ∫ [(4)x³+(-3)x²+(1)x+(2)]/[x²+(-1)x+(-4)] dx 的一个原函数中 x 项的系数。",
+      "options": [],
+      "answer": "1",
+      "hints": [
+        "先做多项式除法，商为 ax+(b−ae)。",
+        "余式真分式只产生对数、反正切等项，不产生 x 项。"
+      ],
+      "solution": [
+        "多项式除法的商为 ax+(b−ae)。",
+        "积分后一次项系数为 b−ae=1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/2",
+          "why": "把商的一次项积分误写成除以 2。"
+        },
+        {
+          "wrong": "-3",
+          "why": "忽略长除法中消去二次项产生的 −ae。"
+        }
+      ],
+      "pet": "假分式先除后积，商的一次项积分不要多除。",
+      "check": "独立验算：(ax+b−ae)(x²+ex+f) 的二次项系数为 b，与分子二次项一致。"
+    },
+    {
+      "id": "4.4:M06:V01",
+      "parentId": "M06",
+      "slot": 1,
+      "params": {
+        "a": 2
+      },
+      "skill": "rational-trigonometric-half-angle-coefficient",
+      "type": "number",
+      "stem": "求不定积分 ∫ (2)/(1+cos x) dx 的一个原函数中 tan(x/2) 项的系数。",
+      "options": [],
+      "answer": "1",
+      "hints": [
+        "利用半角公式 1+cos x=2cos²(x/2)。",
+        "∫a/(1+cos x)dx=(a/2)tan(x/2)+C。"
+      ],
+      "solution": [
+        "被积函数化为 (a/2)sec²(x/2)。",
+        "积分得 (a/2)tan(x/2)+C，系数为 1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "2",
+          "why": "半角公式中的系数 2 处理错误。"
+        },
+        {
+          "wrong": "4",
+          "why": "把除以 2 误写成乘以 2。"
+        }
+      ],
+      "pet": "三角有理化先找半角公式，系数最好配。",
+      "check": "独立验算：d[(a/2)tan(x/2)]/dx=a/(1+cos x)。"
+    },
+    {
+      "id": "4.4:M06:V02",
+      "parentId": "M06",
+      "slot": 2,
+      "params": {
+        "a": -1
+      },
+      "skill": "rational-trigonometric-half-angle-coefficient",
+      "type": "number",
+      "stem": "求不定积分 ∫ (-1)/(1+cos x) dx 的一个原函数中 tan(x/2) 项的系数。",
+      "options": [],
+      "answer": "-1/2",
+      "hints": [
+        "利用半角公式 1+cos x=2cos²(x/2)。",
+        "∫a/(1+cos x)dx=(a/2)tan(x/2)+C。"
+      ],
+      "solution": [
+        "被积函数化为 (a/2)sec²(x/2)。",
+        "积分得 (a/2)tan(x/2)+C，系数为 -1/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-1",
+          "why": "半角公式中的系数 2 处理错误。"
+        },
+        {
+          "wrong": "-2",
+          "why": "把除以 2 误写成乘以 2。"
+        }
+      ],
+      "pet": "三角有理化先找半角公式，系数最好配。",
+      "check": "独立验算：d[(a/2)tan(x/2)]/dx=a/(1+cos x)。"
+    },
+    {
+      "id": "4.4:M06:V03",
+      "parentId": "M06",
+      "slot": 3,
+      "params": {
+        "a": 3
+      },
+      "skill": "rational-trigonometric-half-angle-coefficient",
+      "type": "number",
+      "stem": "求不定积分 ∫ (3)/(1+cos x) dx 的一个原函数中 tan(x/2) 项的系数。",
+      "options": [],
+      "answer": "3/2",
+      "hints": [
+        "利用半角公式 1+cos x=2cos²(x/2)。",
+        "∫a/(1+cos x)dx=(a/2)tan(x/2)+C。"
+      ],
+      "solution": [
+        "被积函数化为 (a/2)sec²(x/2)。",
+        "积分得 (a/2)tan(x/2)+C，系数为 3/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "3",
+          "why": "半角公式中的系数 2 处理错误。"
+        },
+        {
+          "wrong": "6",
+          "why": "把除以 2 误写成乘以 2。"
+        }
+      ],
+      "pet": "三角有理化先找半角公式，系数最好配。",
+      "check": "独立验算：d[(a/2)tan(x/2)]/dx=a/(1+cos x)。"
+    },
+    {
+      "id": "4.4:M06:V04",
+      "parentId": "M06",
+      "slot": 4,
+      "params": {
+        "a": "1/2"
+      },
+      "skill": "rational-trigonometric-half-angle-coefficient",
+      "type": "number",
+      "stem": "求不定积分 ∫ (1/2)/(1+cos x) dx 的一个原函数中 tan(x/2) 项的系数。",
+      "options": [],
+      "answer": "1/4",
+      "hints": [
+        "利用半角公式 1+cos x=2cos²(x/2)。",
+        "∫a/(1+cos x)dx=(a/2)tan(x/2)+C。"
+      ],
+      "solution": [
+        "被积函数化为 (a/2)sec²(x/2)。",
+        "积分得 (a/2)tan(x/2)+C，系数为 1/4。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/2",
+          "why": "半角公式中的系数 2 处理错误。"
+        },
+        {
+          "wrong": "1",
+          "why": "把除以 2 误写成乘以 2。"
+        }
+      ],
+      "pet": "三角有理化先找半角公式，系数最好配。",
+      "check": "独立验算：d[(a/2)tan(x/2)]/dx=a/(1+cos x)。"
+    },
+    {
+      "id": "4.4:M06:V05",
+      "parentId": "M06",
+      "slot": 5,
+      "params": {
+        "a": -2
+      },
+      "skill": "rational-trigonometric-half-angle-coefficient",
+      "type": "number",
+      "stem": "求不定积分 ∫ (-2)/(1+cos x) dx 的一个原函数中 tan(x/2) 项的系数。",
+      "options": [],
+      "answer": "-1",
+      "hints": [
+        "利用半角公式 1+cos x=2cos²(x/2)。",
+        "∫a/(1+cos x)dx=(a/2)tan(x/2)+C。"
+      ],
+      "solution": [
+        "被积函数化为 (a/2)sec²(x/2)。",
+        "积分得 (a/2)tan(x/2)+C，系数为 -1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-2",
+          "why": "半角公式中的系数 2 处理错误。"
+        },
+        {
+          "wrong": "-4",
+          "why": "把除以 2 误写成乘以 2。"
+        }
+      ],
+      "pet": "三角有理化先找半角公式，系数最好配。",
+      "check": "独立验算：d[(a/2)tan(x/2)]/dx=a/(1+cos x)。"
+    },
+    {
+      "id": "4.4:M06:V06",
+      "parentId": "M06",
+      "slot": 6,
+      "params": {
+        "a": "3/2"
+      },
+      "skill": "rational-trigonometric-half-angle-coefficient",
+      "type": "number",
+      "stem": "求不定积分 ∫ (3/2)/(1+cos x) dx 的一个原函数中 tan(x/2) 项的系数。",
+      "options": [],
+      "answer": "3/4",
+      "hints": [
+        "利用半角公式 1+cos x=2cos²(x/2)。",
+        "∫a/(1+cos x)dx=(a/2)tan(x/2)+C。"
+      ],
+      "solution": [
+        "被积函数化为 (a/2)sec²(x/2)。",
+        "积分得 (a/2)tan(x/2)+C，系数为 3/4。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "3/2",
+          "why": "半角公式中的系数 2 处理错误。"
+        },
+        {
+          "wrong": "3",
+          "why": "把除以 2 误写成乘以 2。"
+        }
+      ],
+      "pet": "三角有理化先找半角公式，系数最好配。",
+      "check": "独立验算：d[(a/2)tan(x/2)]/dx=a/(1+cos x)。"
+    }
+  ]
+}

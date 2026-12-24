@@ -1,0 +1,351 @@
+{
+  "sectionId": "7.6",
+  "questions": [
+    {
+      "id": "N09",
+      "category": "易错辨析",
+      "level": "L2",
+      "skill": "ode-nonhom-superposition-diagnosis",
+      "requires": [
+        "N01",
+        "N06"
+      ],
+      "type": "choice",
+      "stem": "设线性算子L[y₁]=f(x)，L[y₂]=f(x)（f不恒为0）。关于y₁、y₂的组合，下列说法正确的是哪一项？",
+      "options": [
+        {
+          "text": "y₁−y₂是对应齐次方程L[y]=0的解；2y₁−y₂是非齐次方程L[y]=f的一个特解",
+          "why": "对：L[y₁−y₂]=f−f=0；L[2y₁−y₂]=2f−f=f。"
+        },
+        {
+          "text": "y₁+y₂仍满足L[y]=f",
+          "why": "错：L[y₁+y₂]=f+f=2f，不是f。"
+        },
+        {
+          "text": "y₁−y₂仍满足L[y]=f",
+          "why": "错：L[y₁−y₂]=f−f=0，是齐次解。"
+        },
+        {
+          "text": "y₁+y₂是对应齐次方程的解",
+          "why": "错：L[y₁+y₂]=2f≠0，不是齐次解。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "线性算子满足L[ay₁+by₂]=aL[y₁]+bL[y₂]。",
+        "分别算f−f、2f−f、f+f。"
+      ],
+      "solution": [
+        "L[y₁−y₂]=L[y₁]−L[y₂]=f−f=0，所以y₁−y₂是齐次解。",
+        "L[2y₁−y₂]=2f−f=f，所以2y₁−y₂仍是非齐次特解。",
+        "第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "y₁+y₂满足f",
+          "why": "叠加得2f。"
+        },
+        {
+          "wrong": "y₁−y₂满足f",
+          "why": "实际得0。"
+        }
+      ],
+      "pet": "两非齐次特解之差→齐次解；系数和a+b=1的线性组合仍是L[y]=f的特解。",
+      "check": "独立验证：取L[y]=y″−y，y₁=−1，y₂=e^x−1，则L[y₁]=L[y₂]=1；L[y₁−y₂]=L[−e^x]=0，L[2y₁−y₂]=L[−e^x−1]=1，第一项吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §7.6 非齐次线性方程解的结构与叠加原理（PDF p.338–346 / 书页321–329）",
+        "solutionRef": "教材线性算子叠加性质",
+        "solutionMode": "依据教材性质独立辨析并代数验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N10",
+      "category": "易错辨析",
+      "level": "L1",
+      "skill": "ode-forgot-particular-solution-diagnosis",
+      "requires": [
+        "N01",
+        "N06"
+      ],
+      "type": "choice",
+      "stem": "小苏求 y″−y=1 的通解，知道−1是一个特解，却写成“通解为 y=C₁e^x+C₂e^{−x}”。他错在哪里？",
+      "options": [
+        {
+          "text": "漏加了非齐次特解−1；通解应为 y=C₁e^x+C₂e^{−x}−1",
+          "why": "对：C₁e^x+C₂e^{−x}只是齐次通解，代入左边得0不是1；须加特解−1。"
+        },
+        {
+          "text": "特解−1应乘C，写成C(e^x+e^{−x}−1)",
+          "why": "错：非齐次特解不乘任意常数，任意常数只配齐次通解。"
+        },
+        {
+          "text": "通解应只写特解y=−1",
+          "why": "错：−1只是一个特解，不含两个任意常数，不是通解。"
+        },
+        {
+          "text": "y=C₁e^x+C₂e^{−x}就是通解，因为右边常数可以吸收进C",
+          "why": "错：非齐次项1不能被任意常数吸收，代回左边为0恒不等于1。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "齐次通解加一个非齐次特解。",
+        "把C₁e^x+C₂e^{−x}代入y″−y，算出来是0还是1。"
+      ],
+      "solution": [
+        "y″−y=0的齐次通解为C₁e^x+C₂e^{−x}。",
+        "−1满足y″−y=0−(−1)=1，是非齐次特解。",
+        "所以通解为C₁e^x+C₂e^{−x}−1，第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "漏特解",
+          "why": "齐次通解代回右边是0。"
+        },
+        {
+          "wrong": "特解乘C",
+          "why": "特解不需任意常数。"
+        }
+      ],
+      "pet": "非齐次通解=齐次通解+特解；y″−y=1应写C₁e^x+C₂e^{−x}−1。",
+      "check": "独立验证：C₁e^x+C₂e^{−x}代入左边为0；加−1后为1，吻合，第一项正确。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §7.6 非齐次通解结构（PDF p.338–346 / 书页321–329）",
+        "solutionRef": "教材非齐次通解结构",
+        "solutionMode": "依据教材定理独立辨析并代回验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N11",
+      "category": "易错辨析",
+      "level": "L1",
+      "skill": "ode-wronskian-sign-diagnosis",
+      "requires": [
+        "N02"
+      ],
+      "type": "choice",
+      "stem": "小苏计算 u=e^x、v=e^{−x} 的朗斯基行列式，写成 W=uv′+u′v=−1+1=0。错在哪里？",
+      "options": [
+        {
+          "text": "朗斯基行列式定义是W=uv′−u′v，不是加号；应W=−1−1=−2，而uv′+u′v是(uv)′不是W",
+          "why": "对：W=uv′−u′v=e^x(−e^{−x})−e^x e^{−x}=−2，说明e^x与e^{−x}线性无关。"
+        },
+        {
+          "text": "定义没问题，只是v′算错",
+          "why": "错：v′=−e^{−x}算对，问题在把减号写成加号。"
+        },
+        {
+          "text": "应写成W=uv′−u′v=−2；u′v−uv′=2是W的相反数，也不能当W",
+          "why": "错：定义是uv′−u′v=−2；u′v−uv′=1−(−1)=2恰为W相反数。"
+        },
+        {
+          "text": "W=0说明e^x和e^{−x}线性相关",
+          "why": "错：二者线性无关；W实际为−2。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "W=u v′−u′ v。",
+        "u v′=e^x(−e^{−x})=−1，u′v=e^x e^{−x}=1。"
+      ],
+      "solution": [
+        "W=uv′−u′v=1×(−1)−1×1=−2。",
+        "uv′+u′v=(uv)′，而uv=e^0=1导数为0，所以那个加法式不是W。",
+        "所以第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "加号当定义",
+          "why": "uv′+u′v不是W。"
+        },
+        {
+          "wrong": "符号反成2",
+          "why": "定义顺序为uv′−u′v=−2。"
+        }
+      ],
+      "pet": "W=uv′−u′v；e^x与e^{−x}的W=−1−1=−2≠0，线性无关。",
+      "check": "独立验证：W=e^x(−e^{−x})−e^x e^{−x}=−2，吻合；W≠0表明线性无关。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §7.6 朗斯基行列式定义（PDF p.338–346 / 书页321–329）",
+        "solutionRef": "教材朗斯基行列式定义",
+        "solutionMode": "依据教材定义独立辨析并计算验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N12",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "ode-wronskian-x-xlnx",
+      "requires": [
+        "N02",
+        "N03"
+      ],
+      "type": "number",
+      "stem": "在 x>0 上，令 u=x，v=x ln x，求 W(2)，其中 W=u v′−u′ v。",
+      "options": [],
+      "answer": "2",
+      "hints": [
+        "v′=ln x+1，u′=1。",
+        "W=x(lnx+1)−xlnx=x，代x=2。"
+      ],
+      "solution": [
+        "v′=lnx+1，u′=1。",
+        "W=x(lnx+1)−1×xlnx=xlnx+x−xlnx=x。",
+        "W(2)=2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "2ln2",
+          "why": "没抵消xlnx项；W=x，结果2。"
+        },
+        {
+          "wrong": "3",
+          "why": "把v′的+1乘错；W=x，结果2。"
+        }
+      ],
+      "pet": "W=x(lnx+1)−xlnx=x；W(2)=2，且W≠0说明x与xlnx线性无关。",
+      "check": "独立验证：u=x,v=xlnx，W=x(lnx+1)−1·xlnx=x；x=2时2，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §7.6 朗斯基行列式（PDF p.338–346 / 书页321–329）",
+        "solutionRef": "教材朗斯基行列式定义",
+        "solutionMode": "依据教材定义独立计算并化简验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N13",
+      "category": "综合应用",
+      "level": "L2",
+      "skill": "ode-euler-second-order-initial",
+      "requires": [
+        "N01",
+        "N05"
+      ],
+      "type": "number",
+      "stem": "二阶齐次线性方程 x²y″−2xy′+2y=0（x>0）有线性无关解 y₁=x，y₂=x²。若 y(1)=2，y′(1)=5，求 y(2)。",
+      "options": [],
+      "answer": "10",
+      "hints": [
+        "通解为y=C₁x+C₂x²。",
+        "y(1)=C₁+C₂=2；y′(1)=C₁+2C₂=5，解得C₁、C₂。"
+      ],
+      "solution": [
+        "通解y=C₁x+C₂x²，y′=C₁+2C₂x。",
+        "x=1代入：C₁+C₂=2，C₁+2C₂=5。",
+        "相减得C₂=3，C₁=−1，所以y=−x+3x²。",
+        "y(2)=−2+12=10。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "8",
+          "why": "把C₁算成0或漏−x项；正确10。"
+        },
+        {
+          "wrong": "12",
+          "why": "只算3x²项漏−2；正确10。"
+        }
+      ],
+      "pet": "通解C₁x+C₂x²；由初值C₂=3,C₁=−1，y=−x+3x²，y(2)=10。",
+      "check": "独立验证：y=−x+3x²，y′=−1+6x，y″=6；x²·6−2x(−1+6x)+2(−x+3x²)=6x²+2x−12x²−2x+6x²=0，y(1)=2,y′(1)=5,y(2)=10，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §7.6 齐次线性方程通解与初值（PDF p.338–346 / 书页321–329）",
+        "solutionRef": "教材解的结构与初值定常数",
+        "solutionMode": "依据教材方法独立求解并代回验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N14",
+      "category": "综合应用",
+      "level": "L2",
+      "skill": "ode-trig-nonhom-initial",
+      "requires": [
+        "N01",
+        "N06",
+        "N10"
+      ],
+      "type": "number",
+      "stem": "已知 y=C₁cos x+C₂sin x+1 是 y″+y=1 的通解。若 y(0)=2，y′(0)=1，求 y(π/2)。",
+      "options": [],
+      "answer": "2",
+      "hints": [
+        "y(0)=C₁+1=2⇒C₁=1。",
+        "y′=−C₁sinx+C₂cosx，y′(0)=C₂=1；再代x=π/2。"
+      ],
+      "solution": [
+        "y(0)=C₁·1+C₂·0+1=2⇒C₁=1。",
+        "y′=−C₁sinx+C₂cosx，y′(0)=C₂=1。",
+        "y=cosx+sinx+1，y(π/2)=0+1+1=2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/2",
+          "why": "可能把sin(π/2)误算1/2；应为1，y(π/2)=0+1+1=2。"
+        },
+        {
+          "wrong": "1",
+          "why": "漏了特解+1；结果2。"
+        }
+      ],
+      "pet": "由初值C₁=1,C₂=1；y=cosx+sinx+1，x=π/2时y=0+1+1=2。",
+      "check": "独立验证：y=cosx+sinx+1，y″+y=1，y(0)=2，y′(0)=1，y(π/2)=2，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §7.6 非齐次线性方程通解与初值（PDF p.338–346 / 书页321–329）",
+        "solutionRef": "教材非齐次通解结构",
+        "solutionMode": "依据教材方法独立求解并代回验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N15",
+      "category": "综合应用",
+      "level": "L2",
+      "skill": "ode-wronskian-exp-trig",
+      "requires": [
+        "N02",
+        "N03"
+      ],
+      "type": "number",
+      "stem": "令 u=e^x sin x，v=e^x cos x，求 W(0)，其中 W=u v′−u′ v。",
+      "options": [],
+      "answer": "-1",
+      "hints": [
+        "u′=e^x(sinx+cosx)，v′=e^x(cosx−sinx)。",
+        "提出e^{2x}，展开括号：sin(cos−sin)−(sin+cos)cos=−1。"
+      ],
+      "solution": [
+        "W=e^{2x}[sinx(cosx−sinx)−(sinx+cosx)cosx]。",
+        "括号内=sinxcosx−sin²x−sinxcosx−cos²x=−1。",
+        "所以W=−e^{2x}，W(0)=−1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1",
+          "why": "符号算反；W=−e^{2x}，W(0)=−1。"
+        },
+        {
+          "wrong": "0",
+          "why": "可能误以为两项抵消；实际用到sin²+cos²=1，结果−1。"
+        }
+      ],
+      "pet": "W=e^{2x}[sin(cos−sin)−(sin+cos)cos]=−e^{2x}；W(0)=−1。",
+      "check": "独立验证：u(0)=0，v(0)=1，u′(0)=1，v′(0)=1；W(0)=0×1−1×1=−1，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §7.6 朗斯基行列式计算（PDF p.338–346 / 书页321–329）",
+        "solutionRef": "教材朗斯基行列式定义",
+        "solutionMode": "依据教材定义独立计算并代值验证",
+        "verified": true
+      }
+    }
+  ]
+}

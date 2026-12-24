@@ -1,0 +1,93 @@
+{
+  "sectionId": "12.8",
+  "questions": [
+    {
+      "id": "mx-c12-s08-01",
+      "type": "number",
+      "stem": "周期为 6 的傅里叶展开中，第三次谐波写作 sin(Aπx)，规定 A>0。求 A。",
+      "options": [],
+      "answer": "1",
+      "origin": "练习场同 ID，采用在用版本",
+      "details": {
+        "id": "mx-c12-s08-01",
+        "sectionId": "12.8",
+        "skillId": "fourier-period",
+        "role": "基础题",
+        "level": 1,
+        "kind": "numeric",
+        "prompt": "周期为 6 的傅里叶展开中，第三次谐波写作 sin(Aπx)，规定 A>0。求 A。",
+        "answer": {
+          "type": "number",
+          "value": "1"
+        },
+        "hints": [
+          "先区分整个周期与半周期。",
+          "第三次谐波的角频率是基频的三倍。"
+        ],
+        "solution": [
+          "周期 T=6，所以基频为 2π/T=π/3。",
+          "第三次谐波角频率为 3π/3，故 A=1。",
+          "自查：让 x 增加一个周期，正弦相位应增加 6π。"
+        ],
+        "commonErrors": [
+          {
+            "wrong": "把整个周期直接用作半周期",
+            "why": "让 x 增加一个周期，正弦相位应增加 6π。"
+          }
+        ],
+        "source": {
+          "type": "original",
+          "ref": "咪爱高数 · 离线规则 v1 · B14 · fourier-period · k=3",
+          "url": "",
+          "verified": false
+        },
+        "work": "\\omega_1=\\frac{2\\pi}{T}=\\frac{2\\pi}{6},\\quad \\omega_3=3\\omega_1=\\frac{6\\pi}{6}=A\\pi\\Rightarrow A=\\frac66=1",
+        "key": "12.8:arena-mx-c12-s08-01"
+      }
+    },
+    {
+      "id": "mx-c12-s08-02",
+      "type": "number",
+      "stem": "一个 16 周期函数在 [0,8) 上取 8，在 [8,16) 上取 12。求傅里叶展开式的常数项 a₀/2。",
+      "options": [],
+      "answer": "10",
+      "origin": "练习场同 ID，采用在用版本",
+      "details": {
+        "id": "mx-c12-s08-02",
+        "sectionId": "12.8",
+        "skillId": "fourier-mean",
+        "role": "变式题",
+        "level": 2,
+        "kind": "numeric",
+        "prompt": "一个 16 周期函数在 [0,8) 上取 8，在 [8,16) 上取 12。求傅里叶展开式的常数项 a₀/2。",
+        "answer": {
+          "type": "number",
+          "value": "10"
+        },
+        "hints": [
+          "常数项等于一个周期内的平均值。",
+          "两个常值区间的长度相等。"
+        ],
+        "solution": [
+          "在一整个周期上积分，得 8×8+12×8，还要除以周期 16。",
+          "常数项为 (8+12)/2=10。",
+          "自查：平均值在两段高度正中间，若结果高于最大高度则要检查归一化系数。"
+        ],
+        "commonErrors": [
+          {
+            "wrong": "把 a₀ 当成常数项",
+            "why": "平均值在两段高度正中间，若结果高于最大高度则要检查归一化系数。"
+          }
+        ],
+        "source": {
+          "type": "original",
+          "ref": "咪爱高数 · 离线规则 v1 · B14 · fourier-mean · k=8",
+          "url": "",
+          "verified": false
+        },
+        "work": "\\frac{a_0}{2}=\\frac1{16}\\left(\\int_0^{8}8\\,dx+\\int_{8}^{16}12\\,dx\\right)=\\frac{8\\cdot8+12\\cdot8}{16}=\\frac{8+12}2=10",
+        "key": "12.8:arena-mx-c12-s08-02"
+      }
+    }
+  ]
+}

@@ -1,0 +1,322 @@
+{
+  "sectionId": "8.1",
+  "questions": [
+    {
+      "id": "N01",
+      "category": "概念辨析",
+      "level": "L1",
+      "skill": "vector-coordinate-from-points",
+      "requires": [],
+      "type": "choice",
+      "stem": "已知空间中两点A(x₁,y₁,z₁)、B(x₂,y₂,z₂)，向量AB的坐标表示是哪一项？",
+      "options": [
+        {
+          "text": "AB=(x₂−x₁, y₂−y₁, z₂−z₁)",
+          "why": "对：向量坐标等于终点坐标减起点坐标。"
+        },
+        {
+          "text": "AB=(x₁−x₂, y₁−y₂, z₁−z₂)",
+          "why": "错：这是向量BA的坐标，方向反了。"
+        },
+        {
+          "text": "AB=(x₁+x₂, y₁+y₂, z₁+z₂)",
+          "why": "错：向量坐标是差不是和。"
+        },
+        {
+          "text": "AB=(x₂−x₁, y₂−y₁, z₂−z₁)的相反数",
+          "why": "错：相反数是BA，不是AB。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "向量坐标用终点减起点。",
+        "AB是从A指向B的向量。"
+      ],
+      "solution": [
+        "AB=OB−OA。",
+        "=(x₂,y₂,z₂)−(x₁,y₁,z₁)=(x₂−x₁,y₂−y₁,z₂−z₁)。",
+        "第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "起点减终点",
+          "why": "那是BA。"
+        },
+        {
+          "wrong": "坐标相加",
+          "why": "向量差要对应坐标相减。"
+        }
+      ],
+      "pet": "AB坐标记住终点减起点：B坐标减去A坐标，别写反。",
+      "check": "独立验证：A(1,2,3)、B(4,5,6)，AB=(3,3,3)，从A到B坐标各增3，与终点减起点吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §8.1 空间向量的坐标表示（PDF p.8–20 / 书页1–13）",
+        "solutionRef": "教材向量坐标定义",
+        "solutionMode": "依据教材定义独立辨析并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N02",
+      "category": "基础题",
+      "level": "L1",
+      "skill": "vector-coordinate-difference-sum",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "已知A(2,−1,3)，B(0,4,1)，向量AB=(x,y,z)，求x+y+z。",
+      "options": [],
+      "answer": "1",
+      "hints": [
+        "AB=B−A=(0−2,4−(−1),1−3)。",
+        "先算坐标(−2,5,−2)，再求和。"
+      ],
+      "solution": [
+        "AB=(0−2,4−(−1),1−3)=(−2,5,−2)。",
+        "x+y+z=−2+5−2=1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "−1",
+          "why": "符号错；−2+5−2=1。"
+        },
+        {
+          "wrong": "9",
+          "why": "把y坐标4−(−1)=5算成3；正确和1。"
+        }
+      ],
+      "pet": "B减A得AB=(−2,5,−2)，坐标和1。",
+      "check": "独立验证：AB=(−2,5,−2)，从A(2,−1,3)走(−2,5,−2)到(0,4,1)=B，和1吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §8.1 向量的坐标表示（PDF p.8–20 / 书页1–13）",
+        "solutionRef": "教材向量坐标运算",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N03",
+      "category": "概念辨析",
+      "level": "L1",
+      "skill": "vector-direction-cosine-identity",
+      "requires": [
+        "N01"
+      ],
+      "type": "choice",
+      "stem": "非零向量a与x轴、y轴、z轴正向的夹角分别为α、β、γ，其方向余弦cosα、cosβ、cosγ满足哪一项？",
+      "options": [
+        {
+          "text": "cos²α+cos²β+cos²γ=1",
+          "why": "对：方向余弦是a的单位向量坐标，单位向量模为1，所以平方和为1。"
+        },
+        {
+          "text": "cosα+cosβ+cosγ=1",
+          "why": "错：是平方和为1，不是一次方和。"
+        },
+        {
+          "text": "cos²α+cos²β+cos²γ=0",
+          "why": "错：非零向量的方向余弦平方和不能为0。"
+        },
+        {
+          "text": "cosα·cosβ·cosγ=1",
+          "why": "错：方向余弦可以含负值，乘积没有恒等于1的结论。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "方向余弦就是单位向量的三个坐标。",
+        "单位向量的模等于1。"
+      ],
+      "solution": [
+        "设a=(x,y,z)，|a|=r，则cosα=x/r，cosβ=y/r，cosγ=z/r。",
+        "平方和=(x²+y²+z²)/r²=r²/r²=1。",
+        "所以第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "一次方和为1",
+          "why": "应为平方和。"
+        },
+        {
+          "wrong": "平方和为0",
+          "why": "单位向量不可能模为0。"
+        }
+      ],
+      "pet": "方向余弦平方和恒为1：cos²α+cos²β+cos²γ=1。",
+      "check": "独立验证：取a=(1,2,2)，r=3，cos=(1/3,2/3,2/3)，平方和(1+4+4)/9=1，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §8.1 方向角与方向余弦（PDF p.8–20 / 书页1–13）",
+        "solutionRef": "教材方向余弦性质",
+        "solutionMode": "依据教材性质独立辨析并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N04",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "vector-direction-cosine-component",
+      "requires": [
+        "N01",
+        "N03"
+      ],
+      "type": "number",
+      "stem": "向量a=(6,−2,9)与y轴正向的夹角为β，求cosβ。",
+      "options": [],
+      "answer": "-2/11",
+      "hints": [
+        "先求|a|=√(36+4+81)。",
+        "cosβ=a的y坐标除以|a|。"
+      ],
+      "solution": [
+        "|a|=√(6²+(−2)²+9²)=√121=11。",
+        "cosβ=y/|a|=−2/11。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "2/11",
+          "why": "符号错；y坐标为−2。"
+        },
+        {
+          "wrong": "−2/9",
+          "why": "分母不是z坐标，模为11。"
+        }
+      ],
+      "pet": "先算模11，y坐标−2，cosβ=−2/11。",
+      "check": "独立验证：|a|=11，单位向量(6/11,−2/11,9/11)，平方和(36+4+81)/121=1，y分量为−2/11，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §8.1 方向余弦（PDF p.8–20 / 书页1–13）",
+        "solutionRef": "教材方向余弦公式",
+        "solutionMode": "依据教材公式独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N05",
+      "category": "基础题",
+      "level": "L1",
+      "skill": "vector-unit-same-direction-component",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "与向量a=(3,−4,12)同向的单位向量为e，求e的z坐标。",
+      "options": [],
+      "answer": "12/13",
+      "hints": [
+        "|a|=√(9+16+144)=13。",
+        "同向单位向量e=a/|a|。"
+      ],
+      "solution": [
+        "|a|=√(3²+(−4)²+12²)=√169=13。",
+        "e=a/13=(3/13,−4/13,12/13)。",
+        "z坐标=12/13。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "12/5",
+          "why": "模算错；|a|=13。"
+        },
+        {
+          "wrong": "−12/13",
+          "why": "符号错；z坐标为+12。"
+        }
+      ],
+      "pet": "模13，e=a/13，z分量12/13。",
+      "check": "独立验证：e=(3/13,−4/13,12/13)，模√(9+16+144)/13=1，与a同向，z=12/13，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §8.1 单位向量（PDF p.8–20 / 书页1–13）",
+        "solutionRef": "教材向量的模与单位化",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N06",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "vector-linear-combination-component",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "已知a=(1,−1,2)，b=(2,0,−3)，求向量2a−b的y坐标。",
+      "options": [],
+      "answer": "-2",
+      "hints": [
+        "先算2a=(2,−2,4)。",
+        "再逐坐标减b：y坐标为−2−0。"
+      ],
+      "solution": [
+        "2a=(2,−2,4)。",
+        "2a−b=(2−2,−2−0,4−(−3))=(0,−2,7)。",
+        "y坐标=−2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "2",
+          "why": "符号错；−2−0=−2。"
+        },
+        {
+          "wrong": "7",
+          "why": "那是z坐标；y坐标为−2。"
+        }
+      ],
+      "pet": "2a=(2,−2,4)，减b=(2,0,−3)得(0,−2,7)，y是−2。",
+      "check": "独立验证：2a−b=(0,−2,7)，逐坐标代回2(1,−1,2)−(2,0,−3)=(0,−2,7)，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §8.1 向量的线性运算（PDF p.8–20 / 书页1–13）",
+        "solutionRef": "教材向量线性运算",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N07",
+      "category": "基础题",
+      "level": "L1",
+      "skill": "vector-projection-axis-basic",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "求向量a=(2,−1,3)在y轴上的投影。",
+      "options": [],
+      "answer": "-1",
+      "hints": [
+        "在y轴上的投影等于向量的y坐标。",
+        "也可写成Prj_y a=a·j，j=(0,1,0)。"
+      ],
+      "solution": [
+        "y轴单位向量j=(0,1,0)。",
+        "Prj_y a=a·j=2×0+(−1)×1+3×0=−1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1",
+          "why": "符号错；y坐标是−1。"
+        },
+        {
+          "wrong": "3",
+          "why": "那是z轴投影；y轴投影是−1。"
+        }
+      ],
+      "pet": "在y轴上的投影就是y坐标−1，等于a点乘(0,1,0)。",
+      "check": "独立验证：a·j=−1，与a的y分量−1一致，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §8.1 向量在轴上的投影（PDF p.8–20 / 书页1–13）",
+        "solutionRef": "教材投影定义",
+        "solutionMode": "依据教材定义独立求解并验证",
+        "verified": true
+      }
+    }
+  ]
+}

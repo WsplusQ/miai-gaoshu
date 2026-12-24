@@ -1,0 +1,447 @@
+{
+  "sectionId": "10.1",
+  "questions": [
+    {
+      "id": "N01",
+      "category": "基础题",
+      "level": "L1",
+      "skill": "double-integral-unit-area",
+      "requires": [],
+      "type": "number",
+      "stem": "设D为矩形0≤x≤2,0≤y≤3，求∬_D 1 dσ。",
+      "options": [],
+      "answer": "6",
+      "hints": [
+        "被积函数为1时，二重积分等于区域D的面积。",
+        "矩形面积=长×宽。"
+      ],
+      "solution": [
+        "∬_D 1 dσ=矩形面积。",
+        "面积=2×3=6。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "5",
+          "why": "把面积误算成2+3；应为2×3=6。"
+        },
+        {
+          "wrong": "12",
+          "why": "多乘了2；面积是6。"
+        }
+      ],
+      "pet": "被积函数是1，积分就是区域面积2×3=6。",
+      "check": "独立验证：矩形面积6，且常数1积分=面积，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §10.1 二重积分几何意义（PDF p.137–142 / 书页130–135）",
+        "solutionRef": "教材二重积分定义",
+        "solutionMode": "依据教材定义独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N02",
+      "category": "概念辨析",
+      "level": "L1",
+      "skill": "double-integral-volume-meaning",
+      "requires": [
+        "N01"
+      ],
+      "type": "choice",
+      "stem": "设f(x,y)在闭区域D上连续且f(x,y)≥0，则∬_D f(x,y)dσ的几何意义是什么？",
+      "options": [
+        {
+          "text": "以D为底、以曲面z=f(x,y)为顶的曲顶柱体体积",
+          "why": "对：非负连续函数在区域上的二重积分就是曲顶柱体体积。"
+        },
+        {
+          "text": "区域D的周长",
+          "why": "错：二重积分给的是体积或面积，不是周长。"
+        },
+        {
+          "text": "曲面z=f(x,y)的表面积",
+          "why": "错：曲面面积要用另一公式，不是二重积分直接所得体积。"
+        },
+        {
+          "text": "区域D的面积",
+          "why": "错：只有f恒等于1时才等于D的面积。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "把积分分成小柱体求和取极限。",
+        "小柱体体积≈f(x_i,y_i)Δσ_i。"
+      ],
+      "solution": [
+        "二重积分是曲顶柱体体积的黎曼和极限。",
+        "当f≥0时，∬_D f dσ等于该曲顶柱体体积。",
+        "第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "区域面积",
+          "why": "仅f=1时成立。"
+        },
+        {
+          "wrong": "曲面面积",
+          "why": "体积与曲面面积概念不同。"
+        }
+      ],
+      "pet": "f≥0时，二重积分=以D为底的曲顶柱体体积。",
+      "check": "独立验证：取f=1，体积=底面积×高1=面积，与二重积分∬1dσ一致，第一项吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §10.1 二重积分的几何意义（PDF p.137–142 / 书页130–135）",
+        "solutionRef": "教材二重积分几何意义",
+        "solutionMode": "依据教材定义独立辨析并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N03",
+      "category": "基础题",
+      "level": "L1",
+      "skill": "double-integral-constant-property",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "设D为矩形1≤x≤3,0≤y≤2，求∬_D 5 dσ。",
+      "options": [],
+      "answer": "20",
+      "hints": [
+        "常数因子5可以提到积分号外。",
+        "∬_D 1 dσ=面积=(3−1)×(2−0)=4。"
+      ],
+      "solution": [
+        "常数5提到积分号外：5∬_D 1 dσ。",
+        "区域面积=(3−1)×(2−0)=4。",
+        "5×4=20。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "10",
+          "why": "面积误算成2；实际4，结果20。"
+        },
+        {
+          "wrong": "5",
+          "why": "漏乘区域面积4；结果20。"
+        }
+      ],
+      "pet": "常数5×面积4=20。",
+      "check": "独立验证：面积2×2=4，乘5得20，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §10.1 二重积分性质（PDF p.137–142 / 书页130–135）",
+        "solutionRef": "教材二重积分性质",
+        "solutionMode": "依据教材性质独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N04",
+      "category": "基础题",
+      "level": "L1",
+      "skill": "double-integral-antisym-rectangle",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "设D为矩形−2≤x≤2,−1≤y≤3，求∬_D x y² dσ。",
+      "options": [],
+      "answer": "0",
+      "hints": [
+        "D关于y轴对称，被积函数x y²关于x是奇函数。",
+        "对称区域上奇函数积分为0。"
+      ],
+      "solution": [
+        "D关于y轴对称，f(−x,y)=−x y²=−f(x,y)。",
+        "奇函数在关于y轴对称的区域上二重积分为0。",
+        "所以原积分为0。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "24",
+          "why": "忽略x的奇对称直接算成区域面积×最大值；对称性给0。"
+        },
+        {
+          "wrong": "8",
+          "why": "只算了x正半部分；整体抵消为0。"
+        }
+      ],
+      "pet": "关于y轴对称，x y²是x的奇函数，积分直接为0。",
+      "check": "独立验证：∬x y²=∫−2^2 x dx∫−1^3 y²dy=0×非零=0，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §10.1 对称性（PDF p.137–142 / 书页130–135）",
+        "solutionRef": "教材二重积分对称性",
+        "solutionMode": "依据教材性质独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N05",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "double-integral-linearity-rectangle",
+      "requires": [
+        "N03"
+      ],
+      "type": "number",
+      "stem": "设D为矩形0≤x≤1,0≤y≤2，求∬_D (x+2y+3)dσ。",
+      "options": [],
+      "answer": "11",
+      "hints": [
+        "拆成∬x、∬2y、∬3三项。",
+        "矩形上∫0^1x dx=1/2，∫0^2y dy=2。"
+      ],
+      "solution": [
+        "∬_D x dσ=(∫0^1xdx)×2=1/2×2=1。",
+        "∬_D 2y dσ=1×(∫0^2 2y dy)=4。",
+        "∬_D 3dσ=3×2=6。",
+        "总和=1+4+6=11。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "8",
+          "why": "漏算xy交叉中的部分或常数项；结果11。"
+        },
+        {
+          "wrong": "6",
+          "why": "只算了常数项3×面积2；还有x与2y的积分5。"
+        }
+      ],
+      "pet": "拆三项：1+4+6=11。",
+      "check": "独立验证：逐项积分1+4+6=11，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §10.1 线性性质与区域面积（PDF p.137–142 / 书页130–135）",
+        "solutionRef": "教材二重积分性质",
+        "solutionMode": "依据教材性质独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N06",
+      "category": "概念辨析",
+      "level": "L1",
+      "skill": "double-integral-comparison-property",
+      "requires": [],
+      "type": "choice",
+      "stem": "设f、g在闭区域D上可积，且在D上f(x,y)≤g(x,y)，则下列哪项一定成立？",
+      "options": [
+        {
+          "text": "∬_D f dσ≤∬_D g dσ",
+          "why": "对：被积函数大小关系保持到积分大小关系。"
+        },
+        {
+          "text": "∬_D f dσ≥∬_D g dσ",
+          "why": "错：比较方向反了。"
+        },
+        {
+          "text": "∬_D f dσ=∬_D g dσ",
+          "why": "错：只有f=g处处成立时才必然相等。"
+        },
+        {
+          "text": "∬_D f dσ<0",
+          "why": "错：不能由f≤g推出f的积分为负。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "若f≤g，则g−f≥0。",
+        "非负函数的二重积分非负：∬(g−f)≥0。"
+      ],
+      "solution": [
+        "g−f≥0，积分∬(g−f)dσ≥0。",
+        "由线性性质得∬g dσ−∬f dσ≥0，即∬f≤∬g。",
+        "第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "方向反",
+          "why": "积分是保序的，f小则积分小。"
+        },
+        {
+          "wrong": "一定相等",
+          "why": "仅在几乎处处相等时成立。"
+        }
+      ],
+      "pet": "f≤g⇒∬f≤∬g，积分保序。",
+      "check": "独立验证：取f=1,g=2于面积4区域，∬f=4≤8=∬g，第一项吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §10.1 比较性质（PDF p.137–142 / 书页130–135）",
+        "solutionRef": "教材二重积分性质",
+        "solutionMode": "依据教材性质独立辨析并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N07",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "double-integral-estimate-upper-bound",
+      "requires": [
+        "N06"
+      ],
+      "type": "number",
+      "stem": "利用二重积分的估值性质，求∬_D (x+y)dσ在D=[0,1]×[0,1]上的一个上界值（用0≤x+y≤2）。",
+      "options": [],
+      "answer": "2",
+      "hints": [
+        "在D上0≤x+y≤2。",
+        "积分≤最大值×区域面积。"
+      ],
+      "solution": [
+        "D上x+y的最大值为2，面积=1。",
+        "由估值性质∬_D(x+y)dσ≤2×1=2。",
+        "所以上界为2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1",
+          "why": "1是精确积分值，不是按最大值的上界；按估值给出2。"
+        },
+        {
+          "wrong": "4",
+          "why": "把面积误算成2；方形面积1。"
+        }
+      ],
+      "pet": "最大值2×面积1=2。",
+      "check": "独立验证：∬(x+y)=1/2+1/2=1≤2，估值上界成立且为最大值×面积，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §10.1 估值性质（PDF p.137–142 / 书页130–135）",
+        "solutionRef": "教材估值性质",
+        "solutionMode": "依据教材性质独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N08",
+      "category": "综合应用",
+      "level": "L2",
+      "skill": "double-integral-mean-value",
+      "requires": [
+        "N05"
+      ],
+      "type": "number",
+      "stem": "设D为矩形0≤x≤1,0≤y≤2，求f(x,y)=2x+3y在D上的二重积分中值定理中的平均值。",
+      "options": [],
+      "answer": "4",
+      "hints": [
+        "平均值=∬_D f dσ / D的面积。",
+        "分别积分：∬2x、∬3y、面积。"
+      ],
+      "solution": [
+        "面积=1×2=2。",
+        "∬2x dσ=2×1=2，∬3y dσ=1×∫0^2 3y dy=1×6=6，总积分8。",
+        "平均值=8/2=4。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "8",
+          "why": "忘记除以区域面积2；平均值4。"
+        },
+        {
+          "wrong": "2",
+          "why": "只算了一个方向；总积分8，均值4。"
+        }
+      ],
+      "pet": "总积分8÷面积2=平均值4。",
+      "check": "独立验证：∬2x=2，∬3y=6，总积分8；面积2，商8/2=4，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §10.1 中值定理（PDF p.137–142 / 书页130–135）",
+        "solutionRef": "教材中值定理",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N09",
+      "category": "综合应用",
+      "level": "L3",
+      "skill": "double-integral-symmetric-square-expand",
+      "requires": [
+        "N04",
+        "N05"
+      ],
+      "type": "number",
+      "stem": "设D=[−1,1]×[−1,1]，求∬_D (x+y+1)²dσ。",
+      "options": [],
+      "answer": "20/3",
+      "hints": [
+        "展开：(x+y+1)²=x²+y²+1+2xy+2x+2y。",
+        "D关于坐标轴都对称，奇函数的项2xy、2x、2y积分为0。"
+      ],
+      "solution": [
+        "展开被积函数。",
+        "对称区域上2xy、2x、2y的积分均为0。",
+        "剩下∬x²=∫−1^1x²dx×2=4/3，同理∬y²=4/3，∬1=4。",
+        "总和=4/3+4/3+4=20/3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "4",
+          "why": "只算了常数1的积分；还有x²+y²共8/3。"
+        },
+        {
+          "wrong": "28/3",
+          "why": "把2xy等奇项也加上了；这些在对称区域积分为0。"
+        }
+      ],
+      "pet": "展开后奇项全消，剩x²+y²+1：4/3+4/3+4=20/3。",
+      "check": "独立验证：逐项积分4/3+4/3+4+0+0+0=20/3，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §10.1 对称性与线性性质（PDF p.137–142 / 书页130–135）",
+        "solutionRef": "教材二重积分性质",
+        "solutionMode": "依据教材性质独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N10",
+      "category": "综合应用",
+      "level": "L2",
+      "skill": "double-integral-linear-volume",
+      "requires": [
+        "N05"
+      ],
+      "type": "number",
+      "stem": "求以矩形0≤x≤1,0≤y≤1为底、平面z=1+x+y为顶的曲顶柱体体积。",
+      "options": [],
+      "answer": "2",
+      "hints": [
+        "体积=∬_D (1+x+y)dσ。",
+        "分别积1、x、y。"
+      ],
+      "solution": [
+        "V=∬_D(1+x+y)dσ。",
+        "∬1=1，∬x=1/2，∬y=1/2。",
+        "V=1+1/2+1/2=2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1",
+          "why": "只算了常数1部分；还要加x和y的积分1。"
+        },
+        {
+          "wrong": "3",
+          "why": "把x、y的积分各当成1；每个是1/2。"
+        }
+      ],
+      "pet": "体积=1+1/2+1/2=2。",
+      "check": "独立验证：逐项积分1+0.5+0.5=2，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §10.1 曲顶柱体体积（PDF p.137–142 / 书页130–135）",
+        "solutionRef": "教材二重积分几何意义",
+        "solutionMode": "依据教材几何意义独立求解并验证",
+        "verified": true
+      }
+    }
+  ]
+}

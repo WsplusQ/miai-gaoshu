@@ -1,0 +1,479 @@
+{
+  "sectionId": "10.4",
+  "questions": [
+    {
+      "id": "N01",
+      "category": "概念辨析",
+      "level": "L1",
+      "skill": "surface-area-graph-formula",
+      "requires": [],
+      "type": "choice",
+      "stem": "设曲面z=f(x,y)在区域D上连续可偏导，则其面积A的公式是哪项？",
+      "options": [
+        {
+          "text": "A=∬_D √(1+f_x²+f_y²)dσ",
+          "why": "对：曲面面积元素dS=√(1+f_x²+f_y²)dσ。"
+        },
+        {
+          "text": "A=∬_D (1+f_x+f_y)dσ",
+          "why": "错：面积元素是根号平方和。"
+        },
+        {
+          "text": "A=∬_D √(f_x²+f_y²)dσ",
+          "why": "错：根号内漏掉常数1。"
+        },
+        {
+          "text": "A=∬_D f(x,y)dσ",
+          "why": "错：那是曲顶柱体体积，不是曲面面积。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "曲面面积元素dS=√(1+f_x²+f_y²)dσ。",
+        "水平面f_x=f_y=0时面积应等于底面积。"
+      ],
+      "solution": [
+        "由曲面面积公式A=∬_D√(1+f_x²+f_y²)dσ。",
+        "第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "漏1",
+          "why": "水平面会算成0面积。"
+        },
+        {
+          "wrong": "∫∫f",
+          "why": "那是体积。"
+        }
+      ],
+      "pet": "曲面面积公式根号里是1+fx²+fy²。",
+      "check": "独立验证：取f=3，公式给∬1=底面积，与水平面实际面积一致，第一项吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §10.4 曲面面积（PDF p.168–177 / 书页161–170）",
+        "solutionRef": "教材曲面面积公式",
+        "solutionMode": "依据教材公式独立辨析并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N02",
+      "category": "基础题",
+      "level": "L1",
+      "skill": "surface-area-plane-unit-square",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "平面z=2x+3y在单位正方形D=[0,1]×[0,1]上的面积为√k，求k。",
+      "options": [],
+      "answer": "14",
+      "hints": [
+        "z_x=2，z_y=3。",
+        "面积=∬_D√(1+4+9)dσ。"
+      ],
+      "solution": [
+        "z_x=2,z_y=3，面积元素√14 dσ。",
+        "D面积1，所以面积=√14，k=14。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "13",
+          "why": "根号内漏加1；应为1+4+9=14。"
+        },
+        {
+          "wrong": "5",
+          "why": "漏了z_x或z_y的平方；k=14。"
+        }
+      ],
+      "pet": "√(1+2²+3²)=√14，k=14。",
+      "check": "独立验证：sqrt(1+4+9)=√14，k=14，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §10.4 平面曲面面积（PDF p.168–177 / 书页161–170）",
+        "solutionRef": "教材曲面面积公式",
+        "solutionMode": "依据教材公式独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N03",
+      "category": "基础题",
+      "level": "L1",
+      "skill": "surface-area-horizontal-disk",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "平面z=3在圆盘x²+y²≤1上的面积=kπ，求k。",
+      "options": [],
+      "answer": "1",
+      "hints": [
+        "水平面z_x=z_y=0。",
+        "曲面面积等于底圆盘面积。"
+      ],
+      "solution": [
+        "面积=∬_D√(1+0+0)dσ=圆盘面积π。",
+        "所以k=1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "3",
+          "why": "把高度当面积；水平面面积仅取决于底面积。"
+        },
+        {
+          "wrong": "4",
+          "why": "圆的半径是1，不是2。"
+        }
+      ],
+      "pet": "水平面面积=底面积π，k=1。",
+      "check": "独立验证：单位圆盘面积π，k=1，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §10.4 曲面面积（PDF p.168–177 / 书页161–170）",
+        "solutionRef": "教材曲面面积公式",
+        "solutionMode": "依据教材公式独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N04",
+      "category": "基础题",
+      "level": "L1",
+      "skill": "lamina-mass-constant",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "平面薄片D=[0,3]×[0,4]的面密度为常数ρ=2，求其质量。",
+      "options": [],
+      "answer": "24",
+      "hints": [
+        "质量=∬_D ρ dσ。",
+        "矩形面积3×4=12。"
+      ],
+      "solution": [
+        "质量=∬_D 2 dσ=2×区域面积。",
+        "面积3×4=12，质量=2×12=24。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "14",
+          "why": "把面积算成3+4；应为12，质量24。"
+        },
+        {
+          "wrong": "12",
+          "why": "漏乘密度2。"
+        }
+      ],
+      "pet": "质量=密度2×面积12=24。",
+      "check": "独立验证：2×12=24，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §10.4 平面薄片质量（PDF p.168–177 / 书页161–170）",
+        "solutionRef": "教材质量公式",
+        "solutionMode": "依据教材公式独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N05",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "lamina-mass-density-x",
+      "requires": [
+        "N04"
+      ],
+      "type": "number",
+      "stem": "平面薄片D=[0,2]×[0,3]的面密度为ρ(x,y)=x，求其质量。",
+      "options": [],
+      "answer": "6",
+      "hints": [
+        "质量=∬_D x dσ。",
+        "∫0²x dx=2，y方向长度3。"
+      ],
+      "solution": [
+        "m=∬_D x dσ=(∫0²x dx)(∫0³dy)。",
+        "=2×3=6。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "12",
+          "why": "把密度当1或面积算错；积分结果6。"
+        },
+        {
+          "wrong": "2",
+          "why": "只算了x积分，漏乘y方向长度3。"
+        }
+      ],
+      "pet": "m=∫0²x dx×3=2×3=6。",
+      "check": "独立验证：2×3=6，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §10.4 非均匀薄片质量（PDF p.168–177 / 书页161–170）",
+        "solutionRef": "教材质量公式",
+        "solutionMode": "依据教材公式独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N06",
+      "category": "基础题",
+      "level": "L1",
+      "skill": "lamina-mass-unit-triangle",
+      "requires": [
+        "N04"
+      ],
+      "type": "number",
+      "stem": "均匀薄片D由x=0,y=0,x+y=1围成，面密度为1，求质量。",
+      "options": [],
+      "answer": "1/2",
+      "hints": [
+        "密度为1时质量等于面积。",
+        "直角三角形两条直角边都为1。"
+      ],
+      "solution": [
+        "面积=1/2×1×1=1/2。",
+        "质量=1×1/2=1/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1",
+          "why": "把三角形当正方形；面积1/2。"
+        },
+        {
+          "wrong": "1/4",
+          "why": "面积公式漏1/2或边长算错；质量1/2。"
+        }
+      ],
+      "pet": "直角三角形面积1/2，质量1/2。",
+      "check": "独立验证：面积1/2，密度1，质量1/2，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §10.4 均匀薄片质量（PDF p.168–177 / 书页161–170）",
+        "solutionRef": "教材质量公式",
+        "solutionMode": "依据教材公式独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N07",
+      "category": "概念辨析",
+      "level": "L1",
+      "skill": "lamina-centroid-symmetry",
+      "requires": [
+        "N04"
+      ],
+      "type": "choice",
+      "stem": "均匀薄片D关于y轴对称，则其质心横坐标x̄满足什么性质？",
+      "options": [
+        {
+          "text": "x̄=0",
+          "why": "对：质量分布关于y轴对称，质心必在对称轴y轴上，横坐标为0。"
+        },
+        {
+          "text": "x̄=1",
+          "why": "错：没有依据说质心在x=1；对称性给x̄=0。"
+        },
+        {
+          "text": "x̄等于区域面积",
+          "why": "错：质心是坐标，不是面积。"
+        },
+        {
+          "text": "无法确定",
+          "why": "错：对称性和均匀性足以确定x̄=0。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "均匀且关于y轴对称。",
+        "质心落在对称轴y轴上。"
+      ],
+      "solution": [
+        "均匀薄片关于y轴对称，质量分布在x正负两侧抵消。",
+        "所以x̄=0。",
+        "第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "x̄=1",
+          "why": "把对称轴x=0误当x=1。"
+        },
+        {
+          "wrong": "无法确定",
+          "why": "对称性已确定x̄。"
+        }
+      ],
+      "pet": "关于y轴对称且均匀，质心横坐标x̄=0。",
+      "check": "独立验证：取半圆盘x²+y²≤1,x≥0，其质心x̄=4/(3π)不为0；完整圆盘对称时x̄=0，第一项吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §10.4 质心与对称性（PDF p.168–177 / 书页161–170）",
+        "solutionRef": "教材质心公式",
+        "solutionMode": "依据教材性质独立辨析并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N08",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "lamina-inertia-rect-xaxis",
+      "requires": [
+        "N04"
+      ],
+      "type": "number",
+      "stem": "均匀矩形薄片D=[0,2]×[0,1]的面密度为1，求关于x轴的转动惯量I_x。",
+      "options": [],
+      "answer": "2/3",
+      "hints": [
+        "I_x=∬_D y²ρ dσ。",
+        "∫0¹y²dy=1/3，x方向长度2。"
+      ],
+      "solution": [
+        "I_x=∬_D y²dσ=∫0²dx∫0¹y²dy。",
+        "=2×1/3=2/3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/3",
+          "why": "漏乘x方向长度2；结果2/3。"
+        },
+        {
+          "wrong": "2",
+          "why": "把转动惯量当成面积；结果2/3。"
+        }
+      ],
+      "pet": "I_x=长度2×∫0¹y²dy=2/3。",
+      "check": "独立验证：2×1/3=2/3，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §10.4 转动惯量（PDF p.168–177 / 书页161–170）",
+        "solutionRef": "教材转动惯量公式",
+        "solutionMode": "依据教材公式独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N09",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "lamina-inertia-disk-radius2",
+      "requires": [
+        "N08"
+      ],
+      "type": "number",
+      "stem": "均匀圆盘D：x²+y²≤4，面密度为1，关于原点的转动惯量I₀=kπ，求k。",
+      "options": [],
+      "answer": "8",
+      "hints": [
+        "I₀=∬_D (x²+y²)dσ。",
+        "极坐标0≤r≤2，被积式r²·r dr dθ。"
+      ],
+      "solution": [
+        "I₀=∫0^{2π}dθ∫0²r³dr。",
+        "=2π×[r⁴/4]_0²=2π×4=8π，所以k=8。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "2",
+          "why": "漏乘半径四次方系数；r=2给8π，k=8。"
+        },
+        {
+          "wrong": "1/2",
+          "why": "用了单位圆盘结果；半径2放大16倍关系后k=8。"
+        }
+      ],
+      "pet": "I₀=2π×4=8π，k=8。",
+      "check": "独立验证：2π×16/4=8π，k=8，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §10.4 极坐标转动惯量（PDF p.168–177 / 书页161–170）",
+        "solutionRef": "教材转动惯量公式",
+        "solutionMode": "依据教材公式独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N10",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "lamina-centroid-triangle-sum",
+      "requires": [
+        "N06"
+      ],
+      "type": "number",
+      "stem": "均匀薄片D是以(0,0)、(3,0)、(0,3)为顶点的三角形，求其质心横、纵坐标之和x̄+ȳ。",
+      "options": [],
+      "answer": "2",
+      "hints": [
+        "均匀三角形质心是三个顶点坐标的平均值。",
+        "x̄=(0+3+0)/3，ȳ=(0+0+3)/3。"
+      ],
+      "solution": [
+        "x̄=1，ȳ=1。",
+        "x̄+ȳ=2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "3",
+          "why": "只取了一个坐标或比值算错；和2。"
+        },
+        {
+          "wrong": "1",
+          "why": "只算了x̄；还要加ȳ=1，得2。"
+        }
+      ],
+      "pet": "质心(1,1)，坐标和2。",
+      "check": "独立验证：顶点平均得(1,1)，和2，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §10.4 均匀三角形质心（PDF p.168–177 / 书页161–170）",
+        "solutionRef": "教材质心公式",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N11",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "volume-between-paraboloid-plane",
+      "requires": [
+        "N03"
+      ],
+      "type": "number",
+      "stem": "求由曲面z=1+x²+y²与平面z=2所围立体的体积（体积=kπ）。",
+      "options": [],
+      "answer": "1/2",
+      "hints": [
+        "高度=2−(1+x²+y²)=1−r²，投影x²+y²≤1。",
+        "极坐标体积=∫0^{2π}∫0¹(1−r²)r dr dθ。"
+      ],
+      "solution": [
+        "交线1+r²=2得r=1。",
+        "体积=2π∫0¹(r−r³)dr=2π(1/2−1/4)=π/2。",
+        "所以k=1/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1",
+          "why": "把高度当1或漏减r²；实际π/2，k=1/2。"
+        },
+        {
+          "wrong": "1/3",
+          "why": "与圆锥体积混淆；抛物面顶体积π/2。"
+        }
+      ],
+      "pet": "高度1−r²积分得π/2，k=1/2。",
+      "check": "独立验证：2π×1/4=π/2，k=1/2，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §10.4 立体体积（PDF p.168–177 / 书页161–170）",
+        "solutionRef": "教材体积公式",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    }
+  ]
+}

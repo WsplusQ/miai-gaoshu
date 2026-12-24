@@ -1,0 +1,1261 @@
+{
+  "sectionId": "5.4",
+  "methods": [
+    {
+      "id": "M01",
+      "skill": "improper-tail-power-lower-limit",
+      "source": "由无穷限 p 积分公式计算带一般下限与系数的收敛值。",
+      "boundary": "a>0，p>1。"
+    },
+    {
+      "id": "M02",
+      "skill": "improper-zero-power-singularity",
+      "source": "由瑕积分幂函数公式计算零点奇点的收敛值。",
+      "boundary": "0<q<1。"
+    },
+    {
+      "id": "M03",
+      "skill": "improper-log-power-moment",
+      "source": "由换元与 Gamma 整数矩计算对数奇点积分。",
+      "boundary": "n 为正奇数。"
+    },
+    {
+      "id": "M04",
+      "skill": "improper-rational-pi-coefficient",
+      "source": "由 x=a tan t 换元计算无穷有理积分并提取 π 系数。",
+      "boundary": "a>0。"
+    },
+    {
+      "id": "M05",
+      "skill": "improper-log-substitution-pi-coefficient",
+      "source": "由 u=ln x 换元计算对数奇点积分并提取 π 系数。",
+      "boundary": "x=0 与 x=1 均为奇点，a 为实数。"
+    },
+    {
+      "id": "M06",
+      "skill": "improper-rational-difference-log-coefficient",
+      "source": "由部分分式与无穷限端点计算两个有理项之差的积分。",
+      "boundary": "a>0，n 为正整数。"
+    }
+  ],
+  "variants": [
+    {
+      "id": "5.4:M01:V01",
+      "parentId": "M01",
+      "slot": 1,
+      "params": {
+        "a": 1,
+        "p": 2,
+        "k": 2
+      },
+      "skill": "improper-tail-power-lower-limit",
+      "type": "number",
+      "stem": "计算反常积分 ∫_(1)^∞ (2)x^(−2) dx。",
+      "options": [],
+      "answer": "2",
+      "hints": [
+        "先取截限 b，计算 ∫_a^b kx^(−p)dx，再令 b→∞。",
+        "p>1 时 b^(1−p)→0，故积分值为 k a^(1−p)/(p−1)。"
+      ],
+      "solution": [
+        "∫_a^b kx^(−p)dx=k[b^(1−p)−a^(1−p)]/(1−p)。",
+        "令 b→∞，得原式=k a^(1−p)/(p−1)=2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "2/3",
+          "why": "原函数分母误写为 p+1。"
+        },
+        {
+          "wrong": "3",
+          "why": "下限 a 的指数误写为 −p，漏掉一个 a 因子。"
+        }
+      ],
+      "pet": "无穷限积分先写截限，极限和原函数各算一步。",
+      "check": "独立验算：p>1 时无穷远项消失，余下 k a^(1−p)/(p−1)=2。"
+    },
+    {
+      "id": "5.4:M01:V02",
+      "parentId": "M01",
+      "slot": 2,
+      "params": {
+        "a": 3,
+        "p": 3,
+        "k": -1
+      },
+      "skill": "improper-tail-power-lower-limit",
+      "type": "number",
+      "stem": "计算反常积分 ∫_(3)^∞ (-1)x^(−3) dx。",
+      "options": [],
+      "answer": "-1/18",
+      "hints": [
+        "先取截限 b，计算 ∫_a^b kx^(−p)dx，再令 b→∞。",
+        "p>1 时 b^(1−p)→0，故积分值为 k a^(1−p)/(p−1)。"
+      ],
+      "solution": [
+        "∫_a^b kx^(−p)dx=k[b^(1−p)−a^(1−p)]/(1−p)。",
+        "令 b→∞，得原式=k a^(1−p)/(p−1)=-1/18。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-1/36",
+          "why": "原函数分母误写为 p+1。"
+        },
+        {
+          "wrong": "-1/54",
+          "why": "下限 a 的指数误写为 −p，漏掉一个 a 因子。"
+        }
+      ],
+      "pet": "无穷限积分先写截限，极限和原函数各算一步。",
+      "check": "独立验算：p>1 时无穷远项消失，余下 k a^(1−p)/(p−1)=-1/18。"
+    },
+    {
+      "id": "5.4:M01:V03",
+      "parentId": "M01",
+      "slot": 3,
+      "params": {
+        "a": "1/2",
+        "p": 4,
+        "k": "1/2"
+      },
+      "skill": "improper-tail-power-lower-limit",
+      "type": "number",
+      "stem": "计算反常积分 ∫_(1/2)^∞ (1/2)x^(−4) dx。",
+      "options": [],
+      "answer": "4/3",
+      "hints": [
+        "先取截限 b，计算 ∫_a^b kx^(−p)dx，再令 b→∞。",
+        "p>1 时 b^(1−p)→0，故积分值为 k a^(1−p)/(p−1)。"
+      ],
+      "solution": [
+        "∫_a^b kx^(−p)dx=k[b^(1−p)−a^(1−p)]/(1−p)。",
+        "令 b→∞，得原式=k a^(1−p)/(p−1)=4/3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "4/5",
+          "why": "原函数分母误写为 p+1。"
+        },
+        {
+          "wrong": "8/3",
+          "why": "下限 a 的指数误写为 −p，漏掉一个 a 因子。"
+        }
+      ],
+      "pet": "无穷限积分先写截限，极限和原函数各算一步。",
+      "check": "独立验算：p>1 时无穷远项消失，余下 k a^(1−p)/(p−1)=4/3。"
+    },
+    {
+      "id": "5.4:M01:V04",
+      "parentId": "M01",
+      "slot": 4,
+      "params": {
+        "a": 3,
+        "p": 5,
+        "k": 3
+      },
+      "skill": "improper-tail-power-lower-limit",
+      "type": "number",
+      "stem": "计算反常积分 ∫_(3)^∞ (3)x^(−5) dx。",
+      "options": [],
+      "answer": "1/108",
+      "hints": [
+        "先取截限 b，计算 ∫_a^b kx^(−p)dx，再令 b→∞。",
+        "p>1 时 b^(1−p)→0，故积分值为 k a^(1−p)/(p−1)。"
+      ],
+      "solution": [
+        "∫_a^b kx^(−p)dx=k[b^(1−p)−a^(1−p)]/(1−p)。",
+        "令 b→∞，得原式=k a^(1−p)/(p−1)=1/108。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/162",
+          "why": "原函数分母误写为 p+1。"
+        },
+        {
+          "wrong": "1/324",
+          "why": "下限 a 的指数误写为 −p，漏掉一个 a 因子。"
+        }
+      ],
+      "pet": "无穷限积分先写截限，极限和原函数各算一步。",
+      "check": "独立验算：p>1 时无穷远项消失，余下 k a^(1−p)/(p−1)=1/108。"
+    },
+    {
+      "id": "5.4:M01:V05",
+      "parentId": "M01",
+      "slot": 5,
+      "params": {
+        "a": 4,
+        "p": 6,
+        "k": "-3/2"
+      },
+      "skill": "improper-tail-power-lower-limit",
+      "type": "number",
+      "stem": "计算反常积分 ∫_(4)^∞ (-3/2)x^(−6) dx。",
+      "options": [],
+      "answer": "-3/10240",
+      "hints": [
+        "先取截限 b，计算 ∫_a^b kx^(−p)dx，再令 b→∞。",
+        "p>1 时 b^(1−p)→0，故积分值为 k a^(1−p)/(p−1)。"
+      ],
+      "solution": [
+        "∫_a^b kx^(−p)dx=k[b^(1−p)−a^(1−p)]/(1−p)。",
+        "令 b→∞，得原式=k a^(1−p)/(p−1)=-3/10240。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-3/14336",
+          "why": "原函数分母误写为 p+1。"
+        },
+        {
+          "wrong": "-3/40960",
+          "why": "下限 a 的指数误写为 −p，漏掉一个 a 因子。"
+        }
+      ],
+      "pet": "无穷限积分先写截限，极限和原函数各算一步。",
+      "check": "独立验算：p>1 时无穷远项消失，余下 k a^(1−p)/(p−1)=-3/10240。"
+    },
+    {
+      "id": "5.4:M01:V06",
+      "parentId": "M01",
+      "slot": 6,
+      "params": {
+        "a": "3/2",
+        "p": 7,
+        "k": "2/3"
+      },
+      "skill": "improper-tail-power-lower-limit",
+      "type": "number",
+      "stem": "计算反常积分 ∫_(3/2)^∞ (2/3)x^(−7) dx。",
+      "options": [],
+      "answer": "64/6561",
+      "hints": [
+        "先取截限 b，计算 ∫_a^b kx^(−p)dx，再令 b→∞。",
+        "p>1 时 b^(1−p)→0，故积分值为 k a^(1−p)/(p−1)。"
+      ],
+      "solution": [
+        "∫_a^b kx^(−p)dx=k[b^(1−p)−a^(1−p)]/(1−p)。",
+        "令 b→∞，得原式=k a^(1−p)/(p−1)=64/6561。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "16/2187",
+          "why": "原函数分母误写为 p+1。"
+        },
+        {
+          "wrong": "128/19683",
+          "why": "下限 a 的指数误写为 −p，漏掉一个 a 因子。"
+        }
+      ],
+      "pet": "无穷限积分先写截限，极限和原函数各算一步。",
+      "check": "独立验算：p>1 时无穷远项消失，余下 k a^(1−p)/(p−1)=64/6561。"
+    },
+    {
+      "id": "5.4:M02:V01",
+      "parentId": "M02",
+      "slot": 1,
+      "params": {
+        "q": "1/3",
+        "k": 2
+      },
+      "skill": "improper-zero-power-singularity",
+      "type": "number",
+      "stem": "计算瑕积分 ∫_0^1 (2)x^(−1/3) dx。",
+      "options": [],
+      "answer": "3",
+      "hints": [
+        "x=0 是奇点，先计算 ∫_ε^1 kx^(−q)dx。",
+        "0<q<1 时 ε^(1−q)→0。"
+      ],
+      "solution": [
+        "∫_ε^1 kx^(−q)dx=k(1−ε^(1−q))/(1−q)。",
+        "令 ε→0⁺，得原式=k/(1−q)=3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "6",
+          "why": "分母误用 q，未使用 1−q。"
+        },
+        {
+          "wrong": "3/2",
+          "why": "分母误写为 1+q。"
+        }
+      ],
+      "pet": "瑕积分先认奇点，再检查幂次是否落在收敛区间。",
+      "check": "独立验算：0<q<1，故 ε^(1−q)→0，原式=k/(1−q)=3。"
+    },
+    {
+      "id": "5.4:M02:V02",
+      "parentId": "M02",
+      "slot": 2,
+      "params": {
+        "q": "1/2",
+        "k": -1
+      },
+      "skill": "improper-zero-power-singularity",
+      "type": "number",
+      "stem": "计算瑕积分 ∫_0^1 (-1)x^(−1/2) dx。",
+      "options": [],
+      "answer": "-2",
+      "hints": [
+        "x=0 是奇点，先计算 ∫_ε^1 kx^(−q)dx。",
+        "0<q<1 时 ε^(1−q)→0。"
+      ],
+      "solution": [
+        "∫_ε^1 kx^(−q)dx=k(1−ε^(1−q))/(1−q)。",
+        "令 ε→0⁺，得原式=k/(1−q)=-2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-1",
+          "why": "分母误用 q，未使用 1−q。"
+        },
+        {
+          "wrong": "-2/3",
+          "why": "分母误写为 1+q。"
+        }
+      ],
+      "pet": "瑕积分先认奇点，再检查幂次是否落在收敛区间。",
+      "check": "独立验算：0<q<1，故 ε^(1−q)→0，原式=k/(1−q)=-2。"
+    },
+    {
+      "id": "5.4:M02:V03",
+      "parentId": "M02",
+      "slot": 3,
+      "params": {
+        "q": "2/3",
+        "k": "1/2"
+      },
+      "skill": "improper-zero-power-singularity",
+      "type": "number",
+      "stem": "计算瑕积分 ∫_0^1 (1/2)x^(−2/3) dx。",
+      "options": [],
+      "answer": "3/2",
+      "hints": [
+        "x=0 是奇点，先计算 ∫_ε^1 kx^(−q)dx。",
+        "0<q<1 时 ε^(1−q)→0。"
+      ],
+      "solution": [
+        "∫_ε^1 kx^(−q)dx=k(1−ε^(1−q))/(1−q)。",
+        "令 ε→0⁺，得原式=k/(1−q)=3/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "3/4",
+          "why": "分母误用 q，未使用 1−q。"
+        },
+        {
+          "wrong": "3/10",
+          "why": "分母误写为 1+q。"
+        }
+      ],
+      "pet": "瑕积分先认奇点，再检查幂次是否落在收敛区间。",
+      "check": "独立验算：0<q<1，故 ε^(1−q)→0，原式=k/(1−q)=3/2。"
+    },
+    {
+      "id": "5.4:M02:V04",
+      "parentId": "M02",
+      "slot": 4,
+      "params": {
+        "q": "1/4",
+        "k": 3
+      },
+      "skill": "improper-zero-power-singularity",
+      "type": "number",
+      "stem": "计算瑕积分 ∫_0^1 (3)x^(−1/4) dx。",
+      "options": [],
+      "answer": "4",
+      "hints": [
+        "x=0 是奇点，先计算 ∫_ε^1 kx^(−q)dx。",
+        "0<q<1 时 ε^(1−q)→0。"
+      ],
+      "solution": [
+        "∫_ε^1 kx^(−q)dx=k(1−ε^(1−q))/(1−q)。",
+        "令 ε→0⁺，得原式=k/(1−q)=4。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "12",
+          "why": "分母误用 q，未使用 1−q。"
+        },
+        {
+          "wrong": "12/5",
+          "why": "分母误写为 1+q。"
+        }
+      ],
+      "pet": "瑕积分先认奇点，再检查幂次是否落在收敛区间。",
+      "check": "独立验算：0<q<1，故 ε^(1−q)→0，原式=k/(1−q)=4。"
+    },
+    {
+      "id": "5.4:M02:V05",
+      "parentId": "M02",
+      "slot": 5,
+      "params": {
+        "q": "3/4",
+        "k": "-3/2"
+      },
+      "skill": "improper-zero-power-singularity",
+      "type": "number",
+      "stem": "计算瑕积分 ∫_0^1 (-3/2)x^(−3/4) dx。",
+      "options": [],
+      "answer": "-6",
+      "hints": [
+        "x=0 是奇点，先计算 ∫_ε^1 kx^(−q)dx。",
+        "0<q<1 时 ε^(1−q)→0。"
+      ],
+      "solution": [
+        "∫_ε^1 kx^(−q)dx=k(1−ε^(1−q))/(1−q)。",
+        "令 ε→0⁺，得原式=k/(1−q)=-6。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-2",
+          "why": "分母误用 q，未使用 1−q。"
+        },
+        {
+          "wrong": "-6/7",
+          "why": "分母误写为 1+q。"
+        }
+      ],
+      "pet": "瑕积分先认奇点，再检查幂次是否落在收敛区间。",
+      "check": "独立验算：0<q<1，故 ε^(1−q)→0，原式=k/(1−q)=-6。"
+    },
+    {
+      "id": "5.4:M02:V06",
+      "parentId": "M02",
+      "slot": 6,
+      "params": {
+        "q": "2/5",
+        "k": "2/3"
+      },
+      "skill": "improper-zero-power-singularity",
+      "type": "number",
+      "stem": "计算瑕积分 ∫_0^1 (2/3)x^(−2/5) dx。",
+      "options": [],
+      "answer": "10/9",
+      "hints": [
+        "x=0 是奇点，先计算 ∫_ε^1 kx^(−q)dx。",
+        "0<q<1 时 ε^(1−q)→0。"
+      ],
+      "solution": [
+        "∫_ε^1 kx^(−q)dx=k(1−ε^(1−q))/(1−q)。",
+        "令 ε→0⁺，得原式=k/(1−q)=10/9。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "5/3",
+          "why": "分母误用 q，未使用 1−q。"
+        },
+        {
+          "wrong": "10/21",
+          "why": "分母误写为 1+q。"
+        }
+      ],
+      "pet": "瑕积分先认奇点，再检查幂次是否落在收敛区间。",
+      "check": "独立验算：0<q<1，故 ε^(1−q)→0，原式=k/(1−q)=10/9。"
+    },
+    {
+      "id": "5.4:M03:V01",
+      "parentId": "M03",
+      "slot": 1,
+      "params": {
+        "n": 1,
+        "k": 2
+      },
+      "skill": "improper-log-power-moment",
+      "type": "number",
+      "stem": "计算反常积分 ∫_0^1 (2)(ln x)^(1) dx。",
+      "options": [],
+      "answer": "-2",
+      "hints": [
+        "令 t=−ln x，则 x=e^(−t)，dx=−e^(−t)dt。",
+        "积分化为 k(−1)^n∫_0^∞t^n e^(−t)dt=k(−1)^n n!。"
+      ],
+      "solution": [
+        "换元后原式=k(−1)^n∫_0^∞t^1e^(−t)dt。",
+        "由整数 Gamma 值 n!，得原式=-2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "2",
+          "why": "忽略 (−1)^n 的符号。"
+        },
+        {
+          "wrong": "-4",
+          "why": "把 Gamma 整数矩 n! 误写成 (n+1)!。"
+        }
+      ],
+      "pet": "对数奇点用 t=−ln x，常能化成 Gamma 整数矩。",
+      "check": "独立验算：∫_0^∞t^n e^(−t)dt=n!，再乘 k(−1)^n，得到 -2。"
+    },
+    {
+      "id": "5.4:M03:V02",
+      "parentId": "M03",
+      "slot": 2,
+      "params": {
+        "n": 3,
+        "k": -1
+      },
+      "skill": "improper-log-power-moment",
+      "type": "number",
+      "stem": "计算反常积分 ∫_0^1 (-1)(ln x)^(3) dx。",
+      "options": [],
+      "answer": "6",
+      "hints": [
+        "令 t=−ln x，则 x=e^(−t)，dx=−e^(−t)dt。",
+        "积分化为 k(−1)^n∫_0^∞t^n e^(−t)dt=k(−1)^n n!。"
+      ],
+      "solution": [
+        "换元后原式=k(−1)^n∫_0^∞t^3e^(−t)dt。",
+        "由整数 Gamma 值 n!，得原式=6。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-6",
+          "why": "忽略 (−1)^n 的符号。"
+        },
+        {
+          "wrong": "24",
+          "why": "把 Gamma 整数矩 n! 误写成 (n+1)!。"
+        }
+      ],
+      "pet": "对数奇点用 t=−ln x，常能化成 Gamma 整数矩。",
+      "check": "独立验算：∫_0^∞t^n e^(−t)dt=n!，再乘 k(−1)^n，得到 6。"
+    },
+    {
+      "id": "5.4:M03:V03",
+      "parentId": "M03",
+      "slot": 3,
+      "params": {
+        "n": 5,
+        "k": "1/2"
+      },
+      "skill": "improper-log-power-moment",
+      "type": "number",
+      "stem": "计算反常积分 ∫_0^1 (1/2)(ln x)^(5) dx。",
+      "options": [],
+      "answer": "-60",
+      "hints": [
+        "令 t=−ln x，则 x=e^(−t)，dx=−e^(−t)dt。",
+        "积分化为 k(−1)^n∫_0^∞t^n e^(−t)dt=k(−1)^n n!。"
+      ],
+      "solution": [
+        "换元后原式=k(−1)^n∫_0^∞t^5e^(−t)dt。",
+        "由整数 Gamma 值 n!，得原式=-60。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "60",
+          "why": "忽略 (−1)^n 的符号。"
+        },
+        {
+          "wrong": "-360",
+          "why": "把 Gamma 整数矩 n! 误写成 (n+1)!。"
+        }
+      ],
+      "pet": "对数奇点用 t=−ln x，常能化成 Gamma 整数矩。",
+      "check": "独立验算：∫_0^∞t^n e^(−t)dt=n!，再乘 k(−1)^n，得到 -60。"
+    },
+    {
+      "id": "5.4:M03:V04",
+      "parentId": "M03",
+      "slot": 4,
+      "params": {
+        "n": 7,
+        "k": 3
+      },
+      "skill": "improper-log-power-moment",
+      "type": "number",
+      "stem": "计算反常积分 ∫_0^1 (3)(ln x)^(7) dx。",
+      "options": [],
+      "answer": "-15120",
+      "hints": [
+        "令 t=−ln x，则 x=e^(−t)，dx=−e^(−t)dt。",
+        "积分化为 k(−1)^n∫_0^∞t^n e^(−t)dt=k(−1)^n n!。"
+      ],
+      "solution": [
+        "换元后原式=k(−1)^n∫_0^∞t^7e^(−t)dt。",
+        "由整数 Gamma 值 n!，得原式=-15120。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "15120",
+          "why": "忽略 (−1)^n 的符号。"
+        },
+        {
+          "wrong": "-120960",
+          "why": "把 Gamma 整数矩 n! 误写成 (n+1)!。"
+        }
+      ],
+      "pet": "对数奇点用 t=−ln x，常能化成 Gamma 整数矩。",
+      "check": "独立验算：∫_0^∞t^n e^(−t)dt=n!，再乘 k(−1)^n，得到 -15120。"
+    },
+    {
+      "id": "5.4:M03:V05",
+      "parentId": "M03",
+      "slot": 5,
+      "params": {
+        "n": 9,
+        "k": "-3/2"
+      },
+      "skill": "improper-log-power-moment",
+      "type": "number",
+      "stem": "计算反常积分 ∫_0^1 (-3/2)(ln x)^(9) dx。",
+      "options": [],
+      "answer": "544320",
+      "hints": [
+        "令 t=−ln x，则 x=e^(−t)，dx=−e^(−t)dt。",
+        "积分化为 k(−1)^n∫_0^∞t^n e^(−t)dt=k(−1)^n n!。"
+      ],
+      "solution": [
+        "换元后原式=k(−1)^n∫_0^∞t^9e^(−t)dt。",
+        "由整数 Gamma 值 n!，得原式=544320。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-544320",
+          "why": "忽略 (−1)^n 的符号。"
+        },
+        {
+          "wrong": "5443200",
+          "why": "把 Gamma 整数矩 n! 误写成 (n+1)!。"
+        }
+      ],
+      "pet": "对数奇点用 t=−ln x，常能化成 Gamma 整数矩。",
+      "check": "独立验算：∫_0^∞t^n e^(−t)dt=n!，再乘 k(−1)^n，得到 544320。"
+    },
+    {
+      "id": "5.4:M03:V06",
+      "parentId": "M03",
+      "slot": 6,
+      "params": {
+        "n": 11,
+        "k": "2/3"
+      },
+      "skill": "improper-log-power-moment",
+      "type": "number",
+      "stem": "计算反常积分 ∫_0^1 (2/3)(ln x)^(11) dx。",
+      "options": [],
+      "answer": "-26611200",
+      "hints": [
+        "令 t=−ln x，则 x=e^(−t)，dx=−e^(−t)dt。",
+        "积分化为 k(−1)^n∫_0^∞t^n e^(−t)dt=k(−1)^n n!。"
+      ],
+      "solution": [
+        "换元后原式=k(−1)^n∫_0^∞t^11e^(−t)dt。",
+        "由整数 Gamma 值 n!，得原式=-26611200。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "26611200",
+          "why": "忽略 (−1)^n 的符号。"
+        },
+        {
+          "wrong": "-319334400",
+          "why": "把 Gamma 整数矩 n! 误写成 (n+1)!。"
+        }
+      ],
+      "pet": "对数奇点用 t=−ln x，常能化成 Gamma 整数矩。",
+      "check": "独立验算：∫_0^∞t^n e^(−t)dt=n!，再乘 k(−1)^n，得到 -26611200。"
+    },
+    {
+      "id": "5.4:M04:V01",
+      "parentId": "M04",
+      "slot": 1,
+      "params": {
+        "a": 1
+      },
+      "skill": "improper-rational-pi-coefficient",
+      "type": "number",
+      "stem": "计算 ∫_0^∞ dx/(x²+(1))²，结果等于 kπ，求 k。",
+      "options": [],
+      "answer": "1/4",
+      "hints": [
+        "令 x=a tan t，则 dx=a sec²t dt，x²+a²=a²sec²t。",
+        "积分化为 (1/a³)∫_0^(π/2)cos²t dt=π/(4a³)。"
+      ],
+      "solution": [
+        "换元得原式=(1/a³)∫_0^(π/2)cos²t dt。",
+        "cos²t 在 [0,π/2] 的积分为 π/4，所以 k=1/(4a³)=1/4。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/2",
+          "why": "把 cos²t 的积分系数误写成 1/2π。"
+        },
+        {
+          "wrong": "5/4",
+          "why": "换元系数中 a 的幂次少了一次。"
+        }
+      ],
+      "pet": "无穷有理积分先试三角换元，再提取 π 系数。",
+      "check": "独立验算：∫_0^(π/2)cos²t dt=π/4，故 k=1/(4a³)=1/4。"
+    },
+    {
+      "id": "5.4:M04:V02",
+      "parentId": "M04",
+      "slot": 2,
+      "params": {
+        "a": "5/2"
+      },
+      "skill": "improper-rational-pi-coefficient",
+      "type": "number",
+      "stem": "计算 ∫_0^∞ dx/(x²+(25/4))²，结果等于 kπ，求 k。",
+      "options": [],
+      "answer": "2/125",
+      "hints": [
+        "令 x=a tan t，则 dx=a sec²t dt，x²+a²=a²sec²t。",
+        "积分化为 (1/a³)∫_0^(π/2)cos²t dt=π/(4a³)。"
+      ],
+      "solution": [
+        "换元得原式=(1/a³)∫_0^(π/2)cos²t dt。",
+        "cos²t 在 [0,π/2] 的积分为 π/4，所以 k=1/(4a³)=2/125。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "4/125",
+          "why": "把 cos²t 的积分系数误写成 1/2π。"
+        },
+        {
+          "wrong": "1/25",
+          "why": "换元系数中 a 的幂次少了一次。"
+        }
+      ],
+      "pet": "无穷有理积分先试三角换元，再提取 π 系数。",
+      "check": "独立验算：∫_0^(π/2)cos²t dt=π/4，故 k=1/(4a³)=2/125。"
+    },
+    {
+      "id": "5.4:M04:V03",
+      "parentId": "M04",
+      "slot": 3,
+      "params": {
+        "a": "1/2"
+      },
+      "skill": "improper-rational-pi-coefficient",
+      "type": "number",
+      "stem": "计算 ∫_0^∞ dx/(x²+(1/4))²，结果等于 kπ，求 k。",
+      "options": [],
+      "answer": "2",
+      "hints": [
+        "令 x=a tan t，则 dx=a sec²t dt，x²+a²=a²sec²t。",
+        "积分化为 (1/a³)∫_0^(π/2)cos²t dt=π/(4a³)。"
+      ],
+      "solution": [
+        "换元得原式=(1/a³)∫_0^(π/2)cos²t dt。",
+        "cos²t 在 [0,π/2] 的积分为 π/4，所以 k=1/(4a³)=2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "4",
+          "why": "把 cos²t 的积分系数误写成 1/2π。"
+        },
+        {
+          "wrong": "1",
+          "why": "换元系数中 a 的幂次少了一次。"
+        }
+      ],
+      "pet": "无穷有理积分先试三角换元，再提取 π 系数。",
+      "check": "独立验算：∫_0^(π/2)cos²t dt=π/4，故 k=1/(4a³)=2。"
+    },
+    {
+      "id": "5.4:M04:V04",
+      "parentId": "M04",
+      "slot": 4,
+      "params": {
+        "a": 3
+      },
+      "skill": "improper-rational-pi-coefficient",
+      "type": "number",
+      "stem": "计算 ∫_0^∞ dx/(x²+(9))²，结果等于 kπ，求 k。",
+      "options": [],
+      "answer": "1/108",
+      "hints": [
+        "令 x=a tan t，则 dx=a sec²t dt，x²+a²=a²sec²t。",
+        "积分化为 (1/a³)∫_0^(π/2)cos²t dt=π/(4a³)。"
+      ],
+      "solution": [
+        "换元得原式=(1/a³)∫_0^(π/2)cos²t dt。",
+        "cos²t 在 [0,π/2] 的积分为 π/4，所以 k=1/(4a³)=1/108。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/54",
+          "why": "把 cos²t 的积分系数误写成 1/2π。"
+        },
+        {
+          "wrong": "1/36",
+          "why": "换元系数中 a 的幂次少了一次。"
+        }
+      ],
+      "pet": "无穷有理积分先试三角换元，再提取 π 系数。",
+      "check": "独立验算：∫_0^(π/2)cos²t dt=π/4，故 k=1/(4a³)=1/108。"
+    },
+    {
+      "id": "5.4:M04:V05",
+      "parentId": "M04",
+      "slot": 5,
+      "params": {
+        "a": 4
+      },
+      "skill": "improper-rational-pi-coefficient",
+      "type": "number",
+      "stem": "计算 ∫_0^∞ dx/(x²+(16))²，结果等于 kπ，求 k。",
+      "options": [],
+      "answer": "1/256",
+      "hints": [
+        "令 x=a tan t，则 dx=a sec²t dt，x²+a²=a²sec²t。",
+        "积分化为 (1/a³)∫_0^(π/2)cos²t dt=π/(4a³)。"
+      ],
+      "solution": [
+        "换元得原式=(1/a³)∫_0^(π/2)cos²t dt。",
+        "cos²t 在 [0,π/2] 的积分为 π/4，所以 k=1/(4a³)=1/256。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/128",
+          "why": "把 cos²t 的积分系数误写成 1/2π。"
+        },
+        {
+          "wrong": "1/64",
+          "why": "换元系数中 a 的幂次少了一次。"
+        }
+      ],
+      "pet": "无穷有理积分先试三角换元，再提取 π 系数。",
+      "check": "独立验算：∫_0^(π/2)cos²t dt=π/4，故 k=1/(4a³)=1/256。"
+    },
+    {
+      "id": "5.4:M04:V06",
+      "parentId": "M04",
+      "slot": 6,
+      "params": {
+        "a": "3/2"
+      },
+      "skill": "improper-rational-pi-coefficient",
+      "type": "number",
+      "stem": "计算 ∫_0^∞ dx/(x²+(9/4))²，结果等于 kπ，求 k。",
+      "options": [],
+      "answer": "2/27",
+      "hints": [
+        "令 x=a tan t，则 dx=a sec²t dt，x²+a²=a²sec²t。",
+        "积分化为 (1/a³)∫_0^(π/2)cos²t dt=π/(4a³)。"
+      ],
+      "solution": [
+        "换元得原式=(1/a³)∫_0^(π/2)cos²t dt。",
+        "cos²t 在 [0,π/2] 的积分为 π/4，所以 k=1/(4a³)=2/27。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "4/27",
+          "why": "把 cos²t 的积分系数误写成 1/2π。"
+        },
+        {
+          "wrong": "1/9",
+          "why": "换元系数中 a 的幂次少了一次。"
+        }
+      ],
+      "pet": "无穷有理积分先试三角换元，再提取 π 系数。",
+      "check": "独立验算：∫_0^(π/2)cos²t dt=π/4，故 k=1/(4a³)=2/27。"
+    },
+    {
+      "id": "5.4:M05:V01",
+      "parentId": "M05",
+      "slot": 1,
+      "params": {
+        "a": 1
+      },
+      "skill": "improper-log-substitution-pi-coefficient",
+      "type": "number",
+      "stem": "计算反常积分 ∫_0^1 (1)dx/[x(1+(ln x)²)]，结果等于 kπ，求 k。",
+      "options": [],
+      "answer": "1/2",
+      "hints": [
+        "令 u=ln x，则 dx/x=du，x→0⁺ 对应 u→−∞。",
+        "原式=a∫_(−∞)^0 du/(1+u²)=aπ/2。"
+      ],
+      "solution": [
+        "换元得原式=a[arctan u]_(−∞)^0。",
+        "arctan 0−arctan(−∞)=π/2，所以 k=a/2=1/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1",
+          "why": "把反正切端点差误写成 π。"
+        },
+        {
+          "wrong": "3/2",
+          "why": "把系数 a 误放到分母。"
+        }
+      ],
+      "pet": "dx/x 出现时，先想 u=ln x，端点会变成无穷。",
+      "check": "独立验算：a 倍反正切从 −∞ 到 0 的增量为 aπ/2，故 k=1/2。"
+    },
+    {
+      "id": "5.4:M05:V02",
+      "parentId": "M05",
+      "slot": 2,
+      "params": {
+        "a": 2
+      },
+      "skill": "improper-log-substitution-pi-coefficient",
+      "type": "number",
+      "stem": "计算反常积分 ∫_0^1 (2)dx/[x(1+(ln x)²)]，结果等于 kπ，求 k。",
+      "options": [],
+      "answer": "1",
+      "hints": [
+        "令 u=ln x，则 dx/x=du，x→0⁺ 对应 u→−∞。",
+        "原式=a∫_(−∞)^0 du/(1+u²)=aπ/2。"
+      ],
+      "solution": [
+        "换元得原式=a[arctan u]_(−∞)^0。",
+        "arctan 0−arctan(−∞)=π/2，所以 k=a/2=1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "2",
+          "why": "把反正切端点差误写成 π。"
+        },
+        {
+          "wrong": "1/4",
+          "why": "把系数 a 误放到分母。"
+        }
+      ],
+      "pet": "dx/x 出现时，先想 u=ln x，端点会变成无穷。",
+      "check": "独立验算：a 倍反正切从 −∞ 到 0 的增量为 aπ/2，故 k=1。"
+    },
+    {
+      "id": "5.4:M05:V03",
+      "parentId": "M05",
+      "slot": 3,
+      "params": {
+        "a": "1/2"
+      },
+      "skill": "improper-log-substitution-pi-coefficient",
+      "type": "number",
+      "stem": "计算反常积分 ∫_0^1 (1/2)dx/[x(1+(ln x)²)]，结果等于 kπ，求 k。",
+      "options": [],
+      "answer": "1/4",
+      "hints": [
+        "令 u=ln x，则 dx/x=du，x→0⁺ 对应 u→−∞。",
+        "原式=a∫_(−∞)^0 du/(1+u²)=aπ/2。"
+      ],
+      "solution": [
+        "换元得原式=a[arctan u]_(−∞)^0。",
+        "arctan 0−arctan(−∞)=π/2，所以 k=a/2=1/4。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/2",
+          "why": "把反正切端点差误写成 π。"
+        },
+        {
+          "wrong": "1",
+          "why": "把系数 a 误放到分母。"
+        }
+      ],
+      "pet": "dx/x 出现时，先想 u=ln x，端点会变成无穷。",
+      "check": "独立验算：a 倍反正切从 −∞ 到 0 的增量为 aπ/2，故 k=1/4。"
+    },
+    {
+      "id": "5.4:M05:V04",
+      "parentId": "M05",
+      "slot": 4,
+      "params": {
+        "a": 3
+      },
+      "skill": "improper-log-substitution-pi-coefficient",
+      "type": "number",
+      "stem": "计算反常积分 ∫_0^1 (3)dx/[x(1+(ln x)²)]，结果等于 kπ，求 k。",
+      "options": [],
+      "answer": "3/2",
+      "hints": [
+        "令 u=ln x，则 dx/x=du，x→0⁺ 对应 u→−∞。",
+        "原式=a∫_(−∞)^0 du/(1+u²)=aπ/2。"
+      ],
+      "solution": [
+        "换元得原式=a[arctan u]_(−∞)^0。",
+        "arctan 0−arctan(−∞)=π/2，所以 k=a/2=3/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "3",
+          "why": "把反正切端点差误写成 π。"
+        },
+        {
+          "wrong": "1/6",
+          "why": "把系数 a 误放到分母。"
+        }
+      ],
+      "pet": "dx/x 出现时，先想 u=ln x，端点会变成无穷。",
+      "check": "独立验算：a 倍反正切从 −∞ 到 0 的增量为 aπ/2，故 k=3/2。"
+    },
+    {
+      "id": "5.4:M05:V05",
+      "parentId": "M05",
+      "slot": 5,
+      "params": {
+        "a": 4
+      },
+      "skill": "improper-log-substitution-pi-coefficient",
+      "type": "number",
+      "stem": "计算反常积分 ∫_0^1 (4)dx/[x(1+(ln x)²)]，结果等于 kπ，求 k。",
+      "options": [],
+      "answer": "2",
+      "hints": [
+        "令 u=ln x，则 dx/x=du，x→0⁺ 对应 u→−∞。",
+        "原式=a∫_(−∞)^0 du/(1+u²)=aπ/2。"
+      ],
+      "solution": [
+        "换元得原式=a[arctan u]_(−∞)^0。",
+        "arctan 0−arctan(−∞)=π/2，所以 k=a/2=2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "4",
+          "why": "把反正切端点差误写成 π。"
+        },
+        {
+          "wrong": "1/8",
+          "why": "把系数 a 误放到分母。"
+        }
+      ],
+      "pet": "dx/x 出现时，先想 u=ln x，端点会变成无穷。",
+      "check": "独立验算：a 倍反正切从 −∞ 到 0 的增量为 aπ/2，故 k=2。"
+    },
+    {
+      "id": "5.4:M05:V06",
+      "parentId": "M05",
+      "slot": 6,
+      "params": {
+        "a": "3/2"
+      },
+      "skill": "improper-log-substitution-pi-coefficient",
+      "type": "number",
+      "stem": "计算反常积分 ∫_0^1 (3/2)dx/[x(1+(ln x)²)]，结果等于 kπ，求 k。",
+      "options": [],
+      "answer": "3/4",
+      "hints": [
+        "令 u=ln x，则 dx/x=du，x→0⁺ 对应 u→−∞。",
+        "原式=a∫_(−∞)^0 du/(1+u²)=aπ/2。"
+      ],
+      "solution": [
+        "换元得原式=a[arctan u]_(−∞)^0。",
+        "arctan 0−arctan(−∞)=π/2，所以 k=a/2=3/4。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "3/2",
+          "why": "把反正切端点差误写成 π。"
+        },
+        {
+          "wrong": "1/3",
+          "why": "把系数 a 误放到分母。"
+        }
+      ],
+      "pet": "dx/x 出现时，先想 u=ln x，端点会变成无穷。",
+      "check": "独立验算：a 倍反正切从 −∞ 到 0 的增量为 aπ/2，故 k=3/4。"
+    },
+    {
+      "id": "5.4:M06:V01",
+      "parentId": "M06",
+      "slot": 1,
+      "params": {
+        "a": 1,
+        "n": 1
+      },
+      "skill": "improper-rational-difference-log-coefficient",
+      "type": "number",
+      "stem": "计算反常积分 ∫_0^∞ [1/(x+(1))−1/(x+(2))] dx，结果等于 k ln 2，求 k。",
+      "options": [],
+      "answer": "1",
+      "hints": [
+        "两个积分单独都发散，但差在被积函数中相消，必须先合并再取极限。",
+        "∫[1/(x+a)−1/(x+b)]dx=ln|x+a|−ln|x+b|。"
+      ],
+      "solution": [
+        "原式=lim_(R→∞)[ln((R+a)/(R+b))−ln(a/b)]。",
+        "第一项趋于 0，且 b/a=2^1，故原式=n ln 2，k=1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-1",
+          "why": "把 −ln(a/b) 的符号写反。"
+        },
+        {
+          "wrong": "2",
+          "why": "把 b/a=2^n 的对数误写成 2n。"
+        }
+      ],
+      "pet": "两个发散积分相减时，先合并被积函数再取极限。",
+      "check": "独立验算：无穷远对数项消失，余下 ln(b/a)=ln(2^1)=1ln2。"
+    },
+    {
+      "id": "5.4:M06:V02",
+      "parentId": "M06",
+      "slot": 2,
+      "params": {
+        "a": 2,
+        "n": 2
+      },
+      "skill": "improper-rational-difference-log-coefficient",
+      "type": "number",
+      "stem": "计算反常积分 ∫_0^∞ [1/(x+(2))−1/(x+(8))] dx，结果等于 k ln 2，求 k。",
+      "options": [],
+      "answer": "2",
+      "hints": [
+        "两个积分单独都发散，但差在被积函数中相消，必须先合并再取极限。",
+        "∫[1/(x+a)−1/(x+b)]dx=ln|x+a|−ln|x+b|。"
+      ],
+      "solution": [
+        "原式=lim_(R→∞)[ln((R+a)/(R+b))−ln(a/b)]。",
+        "第一项趋于 0，且 b/a=2^2，故原式=n ln 2，k=2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-2",
+          "why": "把 −ln(a/b) 的符号写反。"
+        },
+        {
+          "wrong": "4",
+          "why": "把 b/a=2^n 的对数误写成 2n。"
+        }
+      ],
+      "pet": "两个发散积分相减时，先合并被积函数再取极限。",
+      "check": "独立验算：无穷远对数项消失，余下 ln(b/a)=ln(2^2)=2ln2。"
+    },
+    {
+      "id": "5.4:M06:V03",
+      "parentId": "M06",
+      "slot": 3,
+      "params": {
+        "a": "1/2",
+        "n": 3
+      },
+      "skill": "improper-rational-difference-log-coefficient",
+      "type": "number",
+      "stem": "计算反常积分 ∫_0^∞ [1/(x+(1/2))−1/(x+(4))] dx，结果等于 k ln 2，求 k。",
+      "options": [],
+      "answer": "3",
+      "hints": [
+        "两个积分单独都发散，但差在被积函数中相消，必须先合并再取极限。",
+        "∫[1/(x+a)−1/(x+b)]dx=ln|x+a|−ln|x+b|。"
+      ],
+      "solution": [
+        "原式=lim_(R→∞)[ln((R+a)/(R+b))−ln(a/b)]。",
+        "第一项趋于 0，且 b/a=2^3，故原式=n ln 2，k=3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-3",
+          "why": "把 −ln(a/b) 的符号写反。"
+        },
+        {
+          "wrong": "6",
+          "why": "把 b/a=2^n 的对数误写成 2n。"
+        }
+      ],
+      "pet": "两个发散积分相减时，先合并被积函数再取极限。",
+      "check": "独立验算：无穷远对数项消失，余下 ln(b/a)=ln(2^3)=3ln2。"
+    },
+    {
+      "id": "5.4:M06:V04",
+      "parentId": "M06",
+      "slot": 4,
+      "params": {
+        "a": 3,
+        "n": 4
+      },
+      "skill": "improper-rational-difference-log-coefficient",
+      "type": "number",
+      "stem": "计算反常积分 ∫_0^∞ [1/(x+(3))−1/(x+(48))] dx，结果等于 k ln 2，求 k。",
+      "options": [],
+      "answer": "4",
+      "hints": [
+        "两个积分单独都发散，但差在被积函数中相消，必须先合并再取极限。",
+        "∫[1/(x+a)−1/(x+b)]dx=ln|x+a|−ln|x+b|。"
+      ],
+      "solution": [
+        "原式=lim_(R→∞)[ln((R+a)/(R+b))−ln(a/b)]。",
+        "第一项趋于 0，且 b/a=2^4，故原式=n ln 2，k=4。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-4",
+          "why": "把 −ln(a/b) 的符号写反。"
+        },
+        {
+          "wrong": "8",
+          "why": "把 b/a=2^n 的对数误写成 2n。"
+        }
+      ],
+      "pet": "两个发散积分相减时，先合并被积函数再取极限。",
+      "check": "独立验算：无穷远对数项消失，余下 ln(b/a)=ln(2^4)=4ln2。"
+    },
+    {
+      "id": "5.4:M06:V05",
+      "parentId": "M06",
+      "slot": 5,
+      "params": {
+        "a": 4,
+        "n": 5
+      },
+      "skill": "improper-rational-difference-log-coefficient",
+      "type": "number",
+      "stem": "计算反常积分 ∫_0^∞ [1/(x+(4))−1/(x+(128))] dx，结果等于 k ln 2，求 k。",
+      "options": [],
+      "answer": "5",
+      "hints": [
+        "两个积分单独都发散，但差在被积函数中相消，必须先合并再取极限。",
+        "∫[1/(x+a)−1/(x+b)]dx=ln|x+a|−ln|x+b|。"
+      ],
+      "solution": [
+        "原式=lim_(R→∞)[ln((R+a)/(R+b))−ln(a/b)]。",
+        "第一项趋于 0，且 b/a=2^5，故原式=n ln 2，k=5。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-5",
+          "why": "把 −ln(a/b) 的符号写反。"
+        },
+        {
+          "wrong": "10",
+          "why": "把 b/a=2^n 的对数误写成 2n。"
+        }
+      ],
+      "pet": "两个发散积分相减时，先合并被积函数再取极限。",
+      "check": "独立验算：无穷远对数项消失，余下 ln(b/a)=ln(2^5)=5ln2。"
+    },
+    {
+      "id": "5.4:M06:V06",
+      "parentId": "M06",
+      "slot": 6,
+      "params": {
+        "a": "3/2",
+        "n": 6
+      },
+      "skill": "improper-rational-difference-log-coefficient",
+      "type": "number",
+      "stem": "计算反常积分 ∫_0^∞ [1/(x+(3/2))−1/(x+(96))] dx，结果等于 k ln 2，求 k。",
+      "options": [],
+      "answer": "6",
+      "hints": [
+        "两个积分单独都发散，但差在被积函数中相消，必须先合并再取极限。",
+        "∫[1/(x+a)−1/(x+b)]dx=ln|x+a|−ln|x+b|。"
+      ],
+      "solution": [
+        "原式=lim_(R→∞)[ln((R+a)/(R+b))−ln(a/b)]。",
+        "第一项趋于 0，且 b/a=2^6，故原式=n ln 2，k=6。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-6",
+          "why": "把 −ln(a/b) 的符号写反。"
+        },
+        {
+          "wrong": "12",
+          "why": "把 b/a=2^n 的对数误写成 2n。"
+        }
+      ],
+      "pet": "两个发散积分相减时，先合并被积函数再取极限。",
+      "check": "独立验算：无穷远对数项消失，余下 ln(b/a)=ln(2^6)=6ln2。"
+    }
+  ]
+}

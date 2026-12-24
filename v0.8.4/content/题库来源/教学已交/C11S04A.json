@@ -1,0 +1,456 @@
+{
+  "sectionId": "11.4",
+  "questions": [
+    {
+      "id": "N01",
+      "category": "概念辨析",
+      "level": "L1",
+      "skill": "surface-first-kind-definition",
+      "requires": [],
+      "type": "choice",
+      "stem": "关于对面积的曲面积分∬_Σ f(x,y,z)dS，下列说法正确的是哪项？",
+      "options": [
+        {
+          "text": "它是标量积分，与曲面选取哪一侧无关",
+          "why": "对：第一类曲面积分元素是面积dS，本身非负，不涉及方向。"
+        },
+        {
+          "text": "曲面上侧取正号，下侧取负号",
+          "why": "错：那是第二类曲面积分的方向性，不是对面积积分。"
+        },
+        {
+          "text": "它等于把曲面投影到平面的面积",
+          "why": "错：投影面积不是曲面面积，更不是带权积分。"
+        },
+        {
+          "text": "被积函数必须大于0",
+          "why": "错：被积函数可以为负或为0。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "对面积用dS，对坐标用dxdy等。",
+        "第一类曲面积分与侧面无关。"
+      ],
+      "solution": [
+        "第一类曲面积分∬f dS是标量积分。",
+        "不指定曲面的侧，也不因上下侧改变符号。",
+        "第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "分上下侧变号",
+          "why": "那是第二类曲面积分。"
+        },
+        {
+          "wrong": "投影面积",
+          "why": "dS是曲面面积元素，不等于dxdy。"
+        }
+      ],
+      "pet": "对面积积分是标量，不分侧，恒取正dS。",
+      "check": "独立验证：常函数1在球面的积分是正表面积4πR²，与侧无关，第一项吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §11.4 对面积的曲面积分概念（PDF p.216–219 / 书页209–212）",
+        "solutionRef": "教材第一类曲面积分定义",
+        "solutionMode": "依据教材定义独立辨析并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N02",
+      "category": "概念辨析",
+      "level": "L1",
+      "skill": "surface-ds-formula",
+      "requires": [
+        "N01"
+      ],
+      "type": "choice",
+      "stem": "若曲面Σ由z=z(x,y)给出且偏导数连续，投影区域为D_xy，则dS等于哪项？",
+      "options": [
+        {
+          "text": "√(1+z_x²+z_y²)dxdy",
+          "why": "对：曲面面积元素等于偏导平方和加1再开方乘dxdy。"
+        },
+        {
+          "text": "dxdy",
+          "why": "错：平面倾斜时dS大于投影dxdy。"
+        },
+        {
+          "text": "(1+z_x+z_y)dxdy",
+          "why": "错：不能直接加偏导。"
+        },
+        {
+          "text": "√(z_x²+z_y²)dxdy",
+          "why": "错：漏掉根号内的1。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "把微元看成小切平面三角形。",
+        "z=f时，dS=√(1+f_x²+f_y²)dxdy。"
+      ],
+      "solution": [
+        "曲面z=z(x,y)上面积微元dS=√(1+z_x²+z_y²)dxdy。",
+        "第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "漏1",
+          "why": "水平平面z=3时也会算出0，显然错。"
+        },
+        {
+          "wrong": "dxdy",
+          "why": "只适用于水平平面。"
+        }
+      ],
+      "pet": "dS=√(1+z_x²+z_y²)dxdy，根号里别忘1。",
+      "check": "独立验证：z=3时z_x=z_y=0，公式给dS=dxdy，与水平面吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §11.4 曲面积分计算法（PDF p.216–219 / 书页209–212）",
+        "solutionRef": "教材面积元素公式",
+        "solutionMode": "依据教材公式独立辨析并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N03",
+      "category": "基础题",
+      "level": "L1",
+      "skill": "surface-horizontal-area",
+      "requires": [
+        "N02"
+      ],
+      "type": "number",
+      "stem": "设Σ为平面z=3在正方形0≤x≤1,0≤y≤1上方的部分，求∬_Σ 1 dS。",
+      "options": [],
+      "answer": "1",
+      "hints": [
+        "z=3时z_x=z_y=0。",
+        "dS=dxdy，积分等于投影面积。"
+      ],
+      "solution": [
+        "水平面面积等于投影面积。",
+        "正方形面积1，所以积分1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "3",
+          "why": "把z=3当面积元素；dS=dxdy。"
+        },
+        {
+          "wrong": "0",
+          "why": "把高度当0。"
+        }
+      ],
+      "pet": "水平面dS=dxdy，面积1。",
+      "check": "独立验证：单位正方形面积1，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §11.4 第一类曲面积分计算（PDF p.216–219 / 书页209–212）",
+        "solutionRef": "教材面积元素公式",
+        "solutionMode": "依据教材公式独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N04",
+      "category": "基础题",
+      "level": "L1",
+      "skill": "surface-plane-zx-rectangle",
+      "requires": [
+        "N02"
+      ],
+      "type": "number",
+      "stem": "设Σ为平面z=x在矩形0≤x≤2,0≤y≤1上方的部分，若∬_Σ 1 dS=k√2，求k。",
+      "options": [],
+      "answer": "2",
+      "hints": [
+        "z_x=1,z_y=0，dS=√2 dxdy。",
+        "投影矩形面积2×1=2。"
+      ],
+      "solution": [
+        "dS=√(1+1) dxdy=√2 dxdy。",
+        "积分=√2×2=2√2，k=2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1",
+          "why": "只算投影面积；还要乘√2。"
+        },
+        {
+          "wrong": "4",
+          "why": "投影面积算成4；矩形面积2。"
+        }
+      ],
+      "pet": "dS=√2dxdy，面积2，k=2。",
+      "check": "独立验证：√2×2=2√2，k=2，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §11.4 第一类曲面积分计算（PDF p.216–219 / 书页209–212）",
+        "solutionRef": "教材面积元素公式",
+        "solutionMode": "依据教材公式独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N05",
+      "category": "基础题",
+      "level": "L1",
+      "skill": "surface-plane-linear-unit-square",
+      "requires": [
+        "N02"
+      ],
+      "type": "number",
+      "stem": "设Σ为平面z=x+2y在正方形0≤x≤1,0≤y≤1上方的部分，若∬_Σ 1 dS=k√6，求k。",
+      "options": [],
+      "answer": "1",
+      "hints": [
+        "z_x=1,z_y=2。",
+        "dS=√(1+1+4)dxdy=√6dxdy。"
+      ],
+      "solution": [
+        "积分=√6×正方形面积1。",
+        "=√6，k=1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "4",
+          "why": "直接把偏导相加成3再开方思路不对；平方和为5，加1为6。"
+        },
+        {
+          "wrong": "2",
+          "why": "漏dS中的1；根号内应为6。"
+        }
+      ],
+      "pet": "z_x=1,z_y=2，dS=√6dxdy，面积1，k=1。",
+      "check": "独立验证：√(1+1+4)=√6，k=1，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §11.4 第一类曲面积分计算（PDF p.216–219 / 书页209–212）",
+        "solutionRef": "教材面积元素公式",
+        "solutionMode": "依据教材公式独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N06",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "surface-plane-steeper",
+      "requires": [
+        "N05"
+      ],
+      "type": "number",
+      "stem": "设Σ为平面z=3x+4y在正方形0≤x≤1,0≤y≤1上方的部分，若∬_Σ 1 dS=k√26，求k。",
+      "options": [],
+      "answer": "1",
+      "hints": [
+        "z_x=3,z_y=4。",
+        "dS=√(1+9+16)dxdy=√26dxdy。"
+      ],
+      "solution": [
+        "积分=√26×面积1。",
+        "k=1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "5",
+          "why": "漏根号内1；√(9+16+1)=√26。"
+        },
+        {
+          "wrong": "25",
+          "why": "把平方和当结果；需开方并加1。"
+        }
+      ],
+      "pet": "√(1+9+16)=√26，k=1。",
+      "check": "独立验证：√26×1=√26，k=1，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §11.4 第一类曲面积分计算（PDF p.216–219 / 书页209–212）",
+        "solutionRef": "教材面积元素公式",
+        "solutionMode": "依据教材公式独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N07",
+      "category": "概念辨析",
+      "level": "L2",
+      "skill": "surface-paraboloid-ds",
+      "requires": [
+        "N02"
+      ],
+      "type": "choice",
+      "stem": "曲面Σ为抛物面z=x²+y²在圆盘x²+y²≤1上方的部分，把∬_Σ f(x,y,z)dS化成二重积分时，dS应换成哪项？",
+      "options": [
+        {
+          "text": "√(1+4x²+4y²)dxdy",
+          "why": "对：z_x=2x,z_y=2y，代入dS公式。"
+        },
+        {
+          "text": "√(1+x²+y²)dxdy",
+          "why": "错：漏了偏导系数2。"
+        },
+        {
+          "text": "(1+4x²+4y²)dxdy",
+          "why": "错：漏开平方。"
+        },
+        {
+          "text": "√(4x²+4y²)dxdy",
+          "why": "错：根号内漏1。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "先算z_x和z_y。",
+        "z=x²+y²偏导为2x和2y。"
+      ],
+      "solution": [
+        "z_x=2x,z_y=2y。",
+        "dS=√(1+4x²+4y²)dxdy，第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "√(1+x²+y²)",
+          "why": "把z_x误当x。"
+        },
+        {
+          "wrong": "漏1",
+          "why": "在原点dS不能为0。"
+        }
+      ],
+      "pet": "z_x=2x,z_y=2y，dS=√(1+4x²+4y²)dxdy。",
+      "check": "独立验证：原点处dS=dxdy，第一项给1，其余项给0或错，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §11.4 曲面积分计算法（PDF p.216–219 / 书页209–212）",
+        "solutionRef": "教材面积元素公式",
+        "solutionMode": "依据教材公式独立辨析并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N08",
+      "category": "基础题",
+      "level": "L1",
+      "skill": "surface-sphere-area",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "设Σ为球面x²+y²+z²=4，若∬_Σ 1 dS=kπ，求k。",
+      "options": [],
+      "answer": "16",
+      "hints": [
+        "∬1dS就是球面面积。",
+        "半径R的球面积4πR²。"
+      ],
+      "solution": [
+        "R=2，面积4π×4=16π。",
+        "所以k=16。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "4",
+          "why": "漏乘4；球面积4πR²。"
+        },
+        {
+          "wrong": "8",
+          "why": "把4πR当面积；应为平方。"
+        }
+      ],
+      "pet": "球面积4πR²=16π，k=16。",
+      "check": "独立验证：4π×2²=16π，k=16，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §11.4 曲面积分的几何意义（PDF p.216–219 / 书页209–212）",
+        "solutionRef": "教材球面积结论",
+        "solutionMode": "依据教材公式独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N09",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "surface-sphere-constant-on-surface",
+      "requires": [
+        "N08"
+      ],
+      "type": "number",
+      "stem": "设Σ为单位球面x²+y²+z²=1，若∬_Σ (x²+y²+z²)dS=kπ，求k。",
+      "options": [],
+      "answer": "4",
+      "hints": [
+        "在球面上x²+y²+z²=1。",
+        "积分化为∬1dS，即表面积。"
+      ],
+      "solution": [
+        "被积函数在Σ上恒为1。",
+        "单位球面面积4π，k=4。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1",
+          "why": "把被积函数1误当结果1；还要乘面积。"
+        },
+        {
+          "wrong": "8/3",
+          "why": "把曲面积分当成球体三重积分。"
+        }
+      ],
+      "pet": "球面上平方和=1，积分=表面积4π，k=4。",
+      "check": "独立验证：单位球面积4π，k=4，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §11.4 利用曲面方程化简（PDF p.216–219 / 书页209–212）",
+        "solutionRef": "教材第一类曲面积分性质",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N10",
+      "category": "综合应用",
+      "level": "L2",
+      "skill": "surface-hemisphere-z-ds",
+      "requires": [
+        "N02"
+      ],
+      "type": "number",
+      "stem": "设Σ为上半球面z=√(1−x²−y²)，若∬_Σ z dS=kπ，求k。",
+      "options": [],
+      "answer": "1",
+      "hints": [
+        "z_x=−x/z,z_y=−y/z。",
+        "dS=dxdy/z，所以z dS=dxdy。"
+      ],
+      "solution": [
+        "由dS=√(1+z_x²+z_y²)dxdy=dxdy/z。",
+        "所以∬z dS=∬_{x²+y²≤1}dxdy=π。",
+        "k=1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "2",
+          "why": "把半球投影当球面全投影；上半球投影单位圆面积π。"
+        },
+        {
+          "wrong": "1/2",
+          "why": "漏去z与dS中1/z相消；结果为π。"
+        }
+      ],
+      "pet": "上半球dS=dxdy/z，z dS=dxdy，积出π，k=1。",
+      "check": "独立验证：投影单位圆面积π，k=1，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §11.4 球面曲面积分计算（PDF p.216–219 / 书页209–212）",
+        "solutionRef": "教材面积元素公式",
+        "solutionMode": "依据教材公式独立求解并验证",
+        "verified": true
+      }
+    }
+  ]
+}

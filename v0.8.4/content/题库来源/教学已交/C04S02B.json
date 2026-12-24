@@ -1,0 +1,467 @@
+{
+  "sectionId": "4.2",
+  "questions": [
+    {
+      "id": "N11",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "substitution-exp2x-log",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "已知 ∫e^{2x}/(1+e^{2x})dx=A ln(1+e^{2x})+C，求 A。",
+      "options": [],
+      "answer": "1/2",
+      "hints": [
+        "令 u=1+e^{2x}，则 du=2e^{2x}dx，e^{2x}dx=du/2。",
+        "原式=1/2∫du/u。"
+      ],
+      "solution": [
+        "令u=1+e^{2x}，du=2e^{2x}dx ⇒ e^{2x}dx=du/2。",
+        "∫e^{2x}/(1+e^{2x})dx=1/2∫du/u=1/2 ln|u|+C=1/2 ln(1+e^{2x})+C。",
+        "所以 A=1/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "2",
+          "why": "漏了du=2e^{2x}dx中的因子1/2；A=1/2。"
+        },
+        {
+          "wrong": "1",
+          "why": "漏凑微分系数；分母1+e^{2x}导数2e^{2x}，需补1/2。"
+        }
+      ],
+      "pet": "u=1+e^{2x}，du=2e^{2x}dx；原式=(1/2)∫du/u，A=1/2。",
+      "check": "独立验证：[(1/2)ln(1+e^{2x})]′=(1/2)·2e^{2x}/(1+e^{2x})=e^{2x}/(1+e^{2x})，A=1/2吻合。",
+      "source": {
+        "type": "original",
+        "ref": "《高等数学》第八版上册 §4.2 第一类换元法（PDF p.206–220 / 书页189–203）；原创题",
+        "solutionRef": "依据教材凑微分法独立推导",
+        "solutionMode": "原创：指数有理式凑微分并求导验算",
+        "verified": true
+      }
+    },
+    {
+      "id": "N12",
+      "category": "综合应用",
+      "level": "L3",
+      "skill": "substitution-radical-rationalize",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "用换元 t=√x 求 ∫dx/(1+√x)，结果写成 2√x−2ln(1+√x)+C 时，求 √x 项的系数。",
+      "options": [],
+      "answer": "2",
+      "hints": [
+        "令t=√x，则x=t²，dx=2t dt。",
+        "原式=∫2t/(1+t)dt=2∫[1−1/(1+t)]dt=2t−2ln(1+t)+C。"
+      ],
+      "solution": [
+        "令t=√x（x≥0），x=t²，dx=2t dt。",
+        "∫dx/(1+√x)=∫2t/(1+t)dt=2∫(1−1/(1+t))dt=2t−2ln|1+t|+C。",
+        "回代t=√x得 2√x−2ln(1+√x)+C；√x的系数为2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1",
+          "why": "漏了dx=2t dt中的因子2；系数应为2。"
+        },
+        {
+          "wrong": "−2",
+          "why": "−2是ln项系数；问√x项系数是+2。"
+        }
+      ],
+      "pet": "t=√x，dx=2t dt；∫2t/(1+t)dt=2t−2ln(1+t)+C，√x项系数2。",
+      "check": "独立验证：d[2√x−2ln(1+√x)]/dx=1/√x−(2/(1+√x))·(1/(2√x))=(1+√x−1)/(√x(1+√x))=1/(1+√x)，吻合。",
+      "source": {
+        "type": "original",
+        "ref": "《高等数学》第八版上册 §4.2 根式换元（PDF p.206–220 / 书页189–203）；原创题",
+        "solutionRef": "依据教材第二类换元法独立推导",
+        "solutionMode": "原创：根式有理化换元并求导复核",
+        "verified": true
+      }
+    },
+    {
+      "id": "N13",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "substitution-x-over-sqrt",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "已知 ∫x/√(1−x²)dx=a√(1−x²)+C，求 a。",
+      "options": [],
+      "answer": "-1",
+      "hints": [
+        "令 u=1−x²，du=−2x dx，所以 x dx=−du/2。",
+        "∫x/√(1−x²)dx=−1/2∫u^{−1/2}du=−u^{1/2}+C。"
+      ],
+      "solution": [
+        "令u=1−x²，du=−2xdx ⇒ xdx=−du/2。",
+        "∫x/√(1−x²)dx=−1/2∫u^{−1/2}du=−1/2·2u^{1/2}+C=−√(1−x²)+C。",
+        "所以 a=−1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1",
+          "why": "漏了du=−2xdx的负号；a=−1。"
+        },
+        {
+          "wrong": "2",
+          "why": "只看到1/2与2约掉，忽略负号；应为−1。"
+        }
+      ],
+      "pet": "u=1−x²，du=−2xdx；∫=−√(1−x²)+C，a=−1，别丢负号。",
+      "check": "独立验证：d[−√(1−x²)]/dx=−(1/(2√(1−x²)))·(−2x)=x/√(1−x²)，a=−1吻合。",
+      "source": {
+        "type": "original",
+        "ref": "《高等数学》第八版上册 §4.2 第一类换元法（PDF p.206–220 / 书页189–203）；原创题",
+        "solutionRef": "依据教材凑微分法独立推导",
+        "solutionMode": "原创：根式凑微分含负号并求导复核",
+        "verified": true
+      }
+    },
+    {
+      "id": "N14",
+      "category": "概念辨析",
+      "level": "L2",
+      "skill": "trig-sub-sin-transformation",
+      "requires": [
+        "N01"
+      ],
+      "type": "choice",
+      "stem": "求 ∫√(1−x²)dx，令 x=sin t，取 t∈[−π/2,π/2]。换元后积分变为哪一项？",
+      "options": [
+        {
+          "text": "∫cos²t dt",
+          "why": "对：√(1−sin²t)=√(cos²t)=|cost|=cost（该区间cost≥0）；dx=cost dt，故√(1−x²)dx=cos²t dt。"
+        },
+        {
+          "text": "∫sin²t dt",
+          "why": "错：√(1−x²)=√(1−sin²t)=cost，不是sint；dx还是costdt。"
+        },
+        {
+          "text": "∫cos t dt",
+          "why": "错：漏了dx=costdt里的cost；根式一个cost乘dx一个cost得cos²t。"
+        },
+        {
+          "text": "∫√(1−sin²t)dt",
+          "why": "错：没有把dx=costdt乘进去；dx不是dt。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "x=sin t ⇒ dx=cos t dt。",
+        "√(1−x²)=√(1−sin²t)=√(cos²t)=cost（t在−π/2到π/2）。"
+      ],
+      "solution": [
+        "令x=sint，dx=cost dt；在t∈[−π/2,π/2]上cost≥0。",
+        "√(1−x²)=√(cos²t)=cost。",
+        "所以∫√(1−x²)dx=∫cost·cost dt=∫cos²t dt；第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "∫cos t dt",
+          "why": "漏乘dx中的cost。"
+        },
+        {
+          "wrong": "∫sin²t dt",
+          "why": "把√(1−sin²t)错写成sint。"
+        }
+      ],
+      "pet": "x=sint时：根式变cost，dx变costdt，两者相乘得cos²t dt。",
+      "check": "独立验证：t∈[−π/2,π/2]时cost≥0，√(cos²t)=cost；dx=costdt，乘积cos²t dt；代回结果 t/2+sin2t/4+C 可积分，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §4.2 第二类换元法三角代换（PDF p.206–220 / 书页189–203）",
+        "solutionRef": "教材正弦代换步骤",
+        "solutionMode": "依据教材三角代换独立改写并区间符号复核",
+        "verified": true
+      }
+    },
+    {
+      "id": "N15",
+      "category": "易错辨析",
+      "level": "L1",
+      "skill": "substitution-dx-omission-diagnosis",
+      "requires": [
+        "N01"
+      ],
+      "type": "choice",
+      "stem": "小苏做换元 x=t² 的积分时，只把被积式中的 x 换成 t²，却写 dx=dt。主要问题是什么？",
+      "options": [
+        {
+          "text": "漏了微分变换：x=t² ⇒ dx=2t dt，必须把 dx 换成 2t dt",
+          "why": "对：换元不仅要换函数表达式，还要对微分换元dx=x′(t)dt=2t dt。"
+        },
+        {
+          "text": "没有问题，换元只要换被积函数里的x",
+          "why": "错：dx也必须换成2t dt，否则积分变量不匹配。"
+        },
+        {
+          "text": "应写 dx=t dt",
+          "why": "错：(t²)′=2t，所以dx=2tdt，不是tdt。"
+        },
+        {
+          "text": "应写 dx=t² dt",
+          "why": "错：dx是微分不是函数值；dx=2t dt。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "第二类换元：x=φ(t)时，dx=φ′(t)dt。",
+        "本题x=t²，φ′(t)=2t，所以dx=2t dt。"
+      ],
+      "solution": [
+        "换元法除了替换被积表达式，还必须替换微分dx。",
+        "x=t² ⇒ dx=2t dt，小苏写成dx=dt漏了因子2t。",
+        "所以第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "dx=tdt",
+          "why": "漏求导系数2；(t²)′=2t。"
+        },
+        {
+          "wrong": "不用换dx",
+          "why": "积分变量从x变t，微分必须同步换。"
+        }
+      ],
+      "pet": "换元两步：换函数表达式 + 换微分dx=φ′(t)dt；x=t²时dx=2t dt。",
+      "check": "独立验证：x=t²，dx/dt=2t ⇒dx=2t dt；若写成dt则d(x)≠dt，代入错误，第一项吻合。",
+      "source": {
+        "type": "original",
+        "ref": "《高等数学》第八版上册 §4.2 第二类换元法微分代换（PDF p.206–220 / 书页189–203）；原创题",
+        "solutionRef": "依据教材第二类换元法独立辨析",
+        "solutionMode": "原创：漏换dx诊断并微分关系复核",
+        "verified": true
+      }
+    },
+    {
+      "id": "N16",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "substitution-lnx-over-x",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "已知 ∫(ln x)/x dx=a(ln x)²+C（x>0），求 a。",
+      "options": [],
+      "answer": "1/2",
+      "hints": [
+        "令 u=ln x，则 du=(1/x)dx。",
+        "原积分=∫u du=u²/2+C。"
+      ],
+      "solution": [
+        "令u=lnx，du=dx/x。",
+        "∫(lnx)/x dx=∫u du=u²/2+C=1/2(lnx)²+C。",
+        "所以 a=1/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1",
+          "why": "漏了∫u du=u²/2的1/2系数。"
+        },
+        {
+          "wrong": "2",
+          "why": "把除以2写成乘2；a=1/2。"
+        }
+      ],
+      "pet": "u=lnx，du=dx/x；∫u du=u²/2+C，a=1/2。",
+      "check": "独立验证：[(1/2)(lnx)²]′=(1/2)·2lnx·(1/x)=(lnx)/x，a=1/2吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §4.2 第一类换元法（PDF p.206–220 / 书页189–203）",
+        "solutionRef": "教材对数函数凑微分",
+        "solutionMode": "依据教材方法独立改写并求导验算",
+        "verified": true
+      }
+    },
+    {
+      "id": "N17",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "substitution-cos-sqrt-sin",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "已知 ∫cos x/√(1+sin x)dx=a√(1+sin x)+C，求 a。",
+      "options": [],
+      "answer": "2",
+      "hints": [
+        "令 u=1+sin x，则 du=cos x dx。",
+        "∫cosx/√(1+sinx)dx=∫u^{−1/2}du=2√u+C。"
+      ],
+      "solution": [
+        "令u=1+sinx，du=cosxdx。",
+        "∫cosx/√(1+sinx)dx=∫u^{−1/2}du=2u^{1/2}+C=2√(1+sinx)+C。",
+        "所以 a=2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/2",
+          "why": "把指数积分当除以2；∫u^{−1/2}du=2u^{1/2}，乘2。"
+        },
+        {
+          "wrong": "1",
+          "why": "漏掉指数−1/2积分产生的2。"
+        }
+      ],
+      "pet": "u=1+sinx，du=cosxdx；∫u^{−1/2}du=2√u+C，a=2。",
+      "check": "独立验证：[2√(1+sinx)]′=2·1/(2√(1+sinx))·cosx=cosx/√(1+sinx)，a=2吻合。",
+      "source": {
+        "type": "original",
+        "ref": "《高等数学》第八版上册 §4.2 第一类换元法（PDF p.206–220 / 书页189–203）；原创题",
+        "solutionRef": "依据教材凑微分法独立推导",
+        "solutionMode": "原创：三角函数根式凑微分并求导复核",
+        "verified": true
+      }
+    },
+    {
+      "id": "N18",
+      "category": "综合应用",
+      "level": "L2",
+      "skill": "substitution-derivative-numerator-log",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "已知 ∫(2x+1)/(x²+x+1)dx=A ln(x²+x+1)+C，求 A。",
+      "options": [],
+      "answer": "1",
+      "hints": [
+        "观察分母导数：(x²+x+1)′=2x+1，正好是分子。",
+        "令u=x²+x+1，则du=(2x+1)dx，∫du/u=ln|u|+C。"
+      ],
+      "solution": [
+        "令u=x²+x+1，du=(2x+1)dx。",
+        "∫(2x+1)/(x²+x+1)dx=∫du/u=ln|u|+C=ln(x²+x+1)+C（因x²+x+1>0）。",
+        "所以 A=1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "2",
+          "why": "误把前面系数2保留；分母导数正好等于分子，不需额外系数。"
+        },
+        {
+          "wrong": "1/2",
+          "why": "误把u导数当2x；实际u′=2x+1恰为分子。"
+        }
+      ],
+      "pet": "看分子是不是分母导数：u=x²+x+1，u′=2x+1=分子，A=1。",
+      "check": "独立验证：[ln(x²+x+1)]′=(2x+1)/(x²+x+1)，A=1吻合。",
+      "source": {
+        "type": "original",
+        "ref": "《高等数学》第八版上册 §4.2 第一类换元法（PDF p.206–220 / 书页189–203）；原创题",
+        "solutionRef": "依据教材凑微分法独立推导",
+        "solutionMode": "原创：分母导数为分子对数积分并求导复核",
+        "verified": true
+      }
+    },
+    {
+      "id": "N19",
+      "category": "综合应用",
+      "level": "L2",
+      "skill": "substitution-one-plus-lnx",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "已知 ∫(1+ln x)²/x dx=a(1+ln x)³+C（x>0），求 a。",
+      "options": [],
+      "answer": "1/3",
+      "hints": [
+        "令 u=1+ln x，则 du=dx/x。",
+        "原积分=∫u²du=u³/3+C。"
+      ],
+      "solution": [
+        "令u=1+lnx，du=dx/x。",
+        "∫(1+lnx)²/x dx=∫u²du=u³/3+C=(1/3)(1+lnx)³+C。",
+        "所以 a=1/3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1",
+          "why": "漏掉幂函数积分的1/3系数。"
+        },
+        {
+          "wrong": "3",
+          "why": "把除以3写成乘3；应1/3。"
+        }
+      ],
+      "pet": "u=1+lnx，du=dx/x；∫u²du=u³/3+C，a=1/3。",
+      "check": "独立验证：[(1/3)(1+lnx)³]′=(1/3)·3(1+lnx)²·(1/x)=(1+lnx)²/x，a=1/3吻合。",
+      "source": {
+        "type": "original",
+        "ref": "《高等数学》第八版上册 §4.2 第一类换元法（PDF p.206–220 / 书页189–203）；原创题",
+        "solutionRef": "依据教材凑微分法独立推导",
+        "solutionMode": "原创：对数复合幂积分并求导复核",
+        "verified": true
+      }
+    },
+    {
+      "id": "N20",
+      "category": "易错辨析",
+      "level": "L2",
+      "skill": "trig-sub-back-substitution-missing",
+      "requires": [
+        "N01",
+        "N14"
+      ],
+      "type": "choice",
+      "stem": "求 ∫√(1−x²)dx，小苏令 x=sin t 后积得 (1/2)t+(1/4)sin2t+C 就直接作为最终答案。她漏了哪一步？",
+      "options": [
+        {
+          "text": "要回代 t=arcsin x，并把 sin2t 化为 2sin t cos t=2x√(1−x²)，结果应为 (1/2)arcsin x+(1/2)x√(1−x²)+C",
+          "why": "对：第二个换元得到的是t的表达式，必须回代原变量x；利用sin2t=2sintcost及cost=√(1−x²)完成回代。"
+        },
+        {
+          "text": "不用回代，含t的答案也可以",
+          "why": "错：不定积分原变量是x，最终必须用x表示。"
+        },
+        {
+          "text": "只需把t换成x，得到 (1/2)x+(1/4)sin2x+C",
+          "why": "错：t=arcsinx不是x，且sin2t不能直接换成sin2x。"
+        },
+        {
+          "text": "只需把t换成arcsinx，sin2t保留不动",
+          "why": "错：sin2t仍是t的函数，需一并化为x的表达式。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "第二类换元最后必须回代，把t换回x。",
+        "t=arcsinx；sin2t=2sintcost=2x√(1−x²)，因为x=sint,cost=√(1−x²)。"
+      ],
+      "solution": [
+        "令x=sint后积分结果为(1/2)t+(1/4)sin2t+C，这还是t的表达式。",
+        "回代：t=arcsinx，sin2t=2sintcost=2x√(1−x²)，所以(1/4)sin2t=(1/2)x√(1−x²)。",
+        "最终应为(1/2)arcsinx+(1/2)x√(1−x²)+C；小苏漏了回代，第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "t直接换x",
+          "why": "t=arcsinx，不是x；这是回代常见错误。"
+        },
+        {
+          "wrong": "不回代",
+          "why": "最终答案必须用原变量x表示。"
+        }
+      ],
+      "pet": "三角代换三步：换元→积分→回代；t=arcsinx且sin2t=2x√(1−x²)，不能留t。",
+      "check": "独立验证：对结果求导：(1/2)/√(1−x²)+(1/2)[√(1−x²)−x²/√(1−x²)]=(1/(2√(1−x²)))(1+1−2x²)=√(1−x²)，正确，第一项吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §4.2 第二类换元法的回代（PDF p.206–220 / 书页189–203）",
+        "solutionRef": "教材三角代换回代与三角关系",
+        "solutionMode": "依据教材回代步骤独立辨析并求导验证",
+        "verified": true
+      }
+    }
+  ]
+}

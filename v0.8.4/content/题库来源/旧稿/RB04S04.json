@@ -1,0 +1,49 @@
+{
+  "sectionId": "4.4",
+  "questions": [
+    {
+      "id": "mx-c04-s04-01",
+      "type": "number",
+      "stem": "在 x>0 上，∫1/[x(x+9)] dx=A ln x+B ln(x+9)+C，求 A。",
+      "options": [],
+      "answer": "1/9",
+      "origin": "练习场同 ID，采用在用版本",
+      "details": {
+        "id": "mx-c04-s04-01",
+        "sectionId": "4.4",
+        "skillId": "rational-split",
+        "role": "基础题",
+        "level": 1,
+        "kind": "numeric",
+        "prompt": "在 x>0 上，∫1/[x(x+9)] dx=A ln x+B ln(x+9)+C，求 A。",
+        "answer": {
+          "type": "number",
+          "value": "1/9"
+        },
+        "hints": [
+          "先对等式求导。",
+          "通分后比较常数项。"
+        ],
+        "solution": [
+          "由 1=A(x+9)+Bx，比一次项得 A+B=0。",
+          "常数项满足 9A=1，故 A=1/9。",
+          "自查：合并两个分式时，A 乘的是 x+9，只有这一项能提供常数。"
+        ],
+        "commonErrors": [
+          {
+            "wrong": "把两个系数对调",
+            "why": "合并两个分式时，A 乘的是 x+9，只有这一项能提供常数。"
+          }
+        ],
+        "source": {
+          "type": "original",
+          "ref": "咪爱高数 · 离线规则 v1 · B04 · rational-split · k=9",
+          "url": "",
+          "verified": false
+        },
+        "work": "\\frac{1}{x(x+9)}=\\frac{1}{9}\\left(\\frac1x-\\frac1{x+9}\\right)\\Rightarrow A=\\frac{1}{9}=\\frac{1}{9}",
+        "key": "4.4:arena-mx-c04-s04-01"
+      }
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "sectionId": "4.5",
+  "questions": [
+    {
+      "id": "mx-c04-s05-01",
+      "type": "number",
+      "stem": "在 0<x<1/6 上，∫dx/√(1−36x²)=A arcsin(6x)+C，求 A。",
+      "options": [],
+      "answer": "1/6",
+      "origin": "练习场同 ID，采用在用版本",
+      "details": {
+        "id": "mx-c04-s05-01",
+        "sectionId": "4.5",
+        "skillId": "table-asin",
+        "role": "基础题",
+        "level": 1,
+        "kind": "numeric",
+        "prompt": "在 0<x<1/6 上，∫dx/√(1−36x²)=A arcsin(6x)+C，求 A。",
+        "answer": {
+          "type": "number",
+          "value": "1/6"
+        },
+        "hints": [
+          "先把根号写成 √(1−u²)。",
+          "对照 arcsin u 的导数，注意 dx 与 du 的关系。"
+        ],
+        "solution": [
+          "令 u=6x，则 dx=du/6。积分表给出 ∫du/√(1−u²)=arcsin u+C。",
+          "换回 x 后需要乘 1/6，所以 A=1/6。",
+          "自查：对 arcsin(6x) 求导会带出 6，需要在外面抵消。"
+        ],
+        "commonErrors": [
+          {
+            "wrong": "直接照抄表中系数",
+            "why": "对 arcsin(6x) 求导会带出 6，需要在外面抵消。"
+          }
+        ],
+        "source": {
+          "type": "original",
+          "ref": "咪爱高数 · 离线规则 v1 · B04 · table-asin · k=6",
+          "url": "",
+          "verified": false
+        },
+        "work": "u=6x,\\ dx=\\frac{du}{6};\\quad \\int\\frac{dx}{\\sqrt{1-36x^2}}=\\frac{1}{6}\\int\\frac{du}{\\sqrt{1-u^2}}=\\frac{1}{6}\\arcsin(6x)+C;\\quad A=\\frac{1}{6}",
+        "key": "4.5:arena-mx-c04-s05-01"
+      }
+    },
+    {
+      "id": "mx-c04-s05-02",
+      "type": "number",
+      "stem": "查表求 ∫dx/[(x+1)²−9]。当 x>3 时，若原函数写成 A ln((x+1−3)/(x+1+3))+C，求 A。",
+      "options": [],
+      "answer": "1/6",
+      "origin": "练习场同 ID，采用在用版本",
+      "details": {
+        "id": "mx-c04-s05-02",
+        "sectionId": "4.5",
+        "skillId": "table-shift",
+        "role": "变式题",
+        "level": 2,
+        "kind": "numeric",
+        "prompt": "查表求 ∫dx/[(x+1)²−9]。当 x>3 时，若原函数写成 A ln((x+1−3)/(x+1+3))+C，求 A。",
+        "answer": {
+          "type": "number",
+          "value": "1/6"
+        },
+        "hints": [
+          "先平移变量。",
+          "将平方差拆成两个一次因子，核对对数中分式的顺序。"
+        ],
+        "solution": [
+          "记 u=x+1。对 ln((u−3)/(u+3)) 求导得 1/(u−3)−1/(u+3)。",
+          "通分得 6/(u²−9)，故 A=1/6。",
+          "自查：区间内被积函数为正，对数导数也为正，所以 A 必须为正。"
+        ],
+        "commonErrors": [
+          {
+            "wrong": "颠倒对数里的分子与分母",
+            "why": "区间内被积函数为正，对数导数也为正，所以 A 必须为正。"
+          }
+        ],
+        "source": {
+          "type": "original",
+          "ref": "咪爱高数 · 离线规则 v1 · B04 · table-shift · k=3",
+          "url": "",
+          "verified": false
+        },
+        "work": "u=x+1,\\quad \\frac{1}{u^2-9}=\\frac{1}{6}\\left(\\frac{1}{u-3}-\\frac{1}{u+3}\\right);\\quad \\int=\\frac{1}{6}\\ln\\frac{u-3}{u+3}+C;\\quad A=\\frac{1}{6}",
+        "key": "4.5:arena-mx-c04-s05-02"
+      }
+    }
+  ]
+}

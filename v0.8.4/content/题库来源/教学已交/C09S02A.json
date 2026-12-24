@@ -1,0 +1,494 @@
+{
+  "sectionId": "9.2",
+  "questions": [
+    {
+      "id": "N01",
+      "category": "概念辨析",
+      "level": "L1",
+      "skill": "partial-definition",
+      "requires": [],
+      "type": "choice",
+      "stem": "函数z=f(x,y)在点(x₀,y₀)处关于x的偏导数f_x(x₀,y₀)的定义是什么？",
+      "options": [
+        {
+          "text": "把y固定为y₀后，一元函数g(x)=f(x,y₀)在x₀处的导数",
+          "why": "对：对x求偏导就是把y看成常数，只让x变化再求导。"
+        },
+        {
+          "text": "同时让x和y变化，求函数值的总变化率",
+          "why": "错：同时变化是方向导数或全微分的内容，不是偏导数定义。"
+        },
+        {
+          "text": "把x固定为x₀，只让y变化后求导",
+          "why": "错：那是关于y的偏导数。"
+        },
+        {
+          "text": "先对x求导，再对y求导",
+          "why": "错：那是二阶混合偏导的运算，不是一阶偏导定义。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "偏导是只让一个变量变化。",
+        "对x求偏导时，把y暂时看作常数。"
+      ],
+      "solution": [
+        "f_x(x₀,y₀)=lim_{Δx→0}[f(x₀+Δx,y₀)−f(x₀,y₀)]/Δx。",
+        "这正是固定y=y₀后，对x的一元导数。",
+        "第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "同时让x，y变化",
+          "why": "那是全微分或方向导数。"
+        },
+        {
+          "wrong": "与f_y混淆",
+          "why": "f_x固定y，f_y固定x。"
+        }
+      ],
+      "pet": "对x求偏导=把y当常数，只对x求导。",
+      "check": "独立验证：定义式恰为固定y₀的一元导数，第一项吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §9.2 偏导数的定义（PDF p.70–75 / 书页63–68）",
+        "solutionRef": "教材偏导数定义",
+        "solutionMode": "依据教材定义独立辨析并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N02",
+      "category": "基础题",
+      "level": "L1",
+      "skill": "partial-polynomial-point",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "设f(x,y)=3x²−2xy+y²，求f_x(1,−1)。",
+      "options": [],
+      "answer": "8",
+      "hints": [
+        "把y看作常数，对x求导。",
+        "f_x=6x−2y，再代(1,−1)。"
+      ],
+      "solution": [
+        "对x求偏导：f_x=6x−2y。",
+        "代入x=1，y=−1：f_x(1,−1)=6+2=8。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "4",
+          "why": "把−2y的符号弄错；−2×(−1)=+2，结果8。"
+        },
+        {
+          "wrong": "6",
+          "why": "漏掉−2y项；需加上2。"
+        }
+      ],
+      "pet": "y当常数：f_x=6x−2y，代(1,−1)得8。",
+      "check": "独立验证：f_x=6x−2y，x=1,y=−1代入得8，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §9.2 偏导数计算（PDF p.70–75 / 书页63–68）",
+        "solutionRef": "教材偏导数计算方法",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N03",
+      "category": "基础题",
+      "level": "L1",
+      "skill": "partial-y-polynomial-point",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "设f(x,y)=x²y³+2x，求f_y(2,1)。",
+      "options": [],
+      "answer": "12",
+      "hints": [
+        "对y求偏导时x看作常数，2x导数为0。",
+        "f_y=3x²y²。"
+      ],
+      "solution": [
+        "f_y=3x²y²（2x关于y是常数）。",
+        "代入x=2，y=1：f_y=3×4×1=12。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "14",
+          "why": "把2x也对y求导误得2；该项导数为0。"
+        },
+        {
+          "wrong": "6",
+          "why": "漏乘x²=4，3×4=12。"
+        }
+      ],
+      "pet": "2x对y是常数，导完剩3x²y²，代(2,1)得12。",
+      "check": "独立验证：f_y=3x²y²，代入(2,1)=12，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §9.2 对y求偏导（PDF p.70–75 / 书页63–68）",
+        "solutionRef": "教材偏导数计算方法",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N04",
+      "category": "概念辨析",
+      "level": "L1",
+      "skill": "partial-chain-simple",
+      "requires": [
+        "N01"
+      ],
+      "type": "choice",
+      "stem": "设f(x,y)=(x+y)²，则f_x(x,y)等于哪一项？",
+      "options": [
+        {
+          "text": "2(x+y)",
+          "why": "对：把y当常数，对(x+y)²用链式法则得2(x+y)。"
+        },
+        {
+          "text": "2(x+y)+1",
+          "why": "错：y是常数，对(x+y)²求导不需额外加1。"
+        },
+        {
+          "text": "2y",
+          "why": "错：漏掉x的部分；对x求导时应为2(x+y)。"
+        },
+        {
+          "text": "x+y",
+          "why": "错：漏乘幂法则的2。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "把(x+y)看成u，y是常数。",
+        "d(u²)/dx=2u·du/dx，du/dx=1。"
+      ],
+      "solution": [
+        "u=x+y，∂u/∂x=1。",
+        "f_x=2u·∂u/∂x=2(x+y)。",
+        "第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "2y",
+          "why": "漏掉对x求导的部分。"
+        },
+        {
+          "wrong": "2x",
+          "why": "漏掉y项，x+y整体为u。"
+        }
+      ],
+      "pet": "令u=x+y，u_x=1，f_x=2u=2(x+y)。",
+      "check": "独立验证：展开x²+2xy+y²，对x求偏导2x+2y=2(x+y)，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §9.2 复合函数偏导（PDF p.70–75 / 书页63–68）",
+        "solutionRef": "教材偏导运算法则",
+        "solutionMode": "依据教材方法独立辨析并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N05",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "partial-exp-trig-point",
+      "requires": [
+        "N02"
+      ],
+      "type": "number",
+      "stem": "设f(x,y)=e^{2x}sin y，求f_x(0,π/6)。",
+      "options": [],
+      "answer": "1",
+      "hints": [
+        "对x求偏导，sin y当常数。",
+        "f_x=2e^{2x}sin y，sin(π/6)=1/2。"
+      ],
+      "solution": [
+        "f_x=2e^{2x}sin y。",
+        "代入x=0，y=π/6：=2×1×1/2=1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/2",
+          "why": "漏掉链式因子2；结果为1。"
+        },
+        {
+          "wrong": "0",
+          "why": "把sin(π/6)误当0；它等于1/2。"
+        }
+      ],
+      "pet": "f_x=2e^{2x}sin y，代(0,π/6)得2×1/2=1。",
+      "check": "独立验证：f_x=2e^{2x}sin y，代入得1，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §9.2 指数与三角函数偏导（PDF p.70–75 / 书页63–68）",
+        "solutionRef": "教材偏导数计算方法",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N06",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "partial-mixed-trig",
+      "requires": [
+        "N05"
+      ],
+      "type": "number",
+      "stem": "设f(x,y)=sin x·cos y，求f_xy(0,π/6)（先对x求偏导，再对y求偏导）。",
+      "options": [],
+      "answer": "-1/2",
+      "hints": [
+        "先f_x=cos x·cos y。",
+        "再对y求导：f_xy=−cos x·sin y。"
+      ],
+      "solution": [
+        "f_x=cos x·cos y。",
+        "f_xy=−cos x·sin y。",
+        "代入x=0，y=π/6：−1×1/2=−1/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/2",
+          "why": "漏掉对y求导产生的负号；结果−1/2。"
+        },
+        {
+          "wrong": "0",
+          "why": "cos0=1，不是0；结果为−1/2。"
+        }
+      ],
+      "pet": "先x后y：f_xy=−cos x sin y，代点得−1/2。",
+      "check": "独立验证：f_y=−sin x sin y，f_yx=−cos x sin y，在点得−1/2，且相等，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §9.2 高阶偏导数（PDF p.70–75 / 书页63–68）",
+        "solutionRef": "教材混合偏导计算",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N07",
+      "category": "概念辨析",
+      "level": "L1",
+      "skill": "partial-power-y-derivative",
+      "requires": [
+        "N03"
+      ],
+      "type": "choice",
+      "stem": "设f(x,y)=x^y（x>0），则对y的偏导数f_y等于哪一项？",
+      "options": [
+        {
+          "text": "x^y ln x",
+          "why": "对：把x看作正的常数，a^y的导数是a^y ln a。"
+        },
+        {
+          "text": "y x^{y−1}",
+          "why": "错：那是把y当常数对x求偏导的结果。"
+        },
+        {
+          "text": "x^y",
+          "why": "错：漏掉ln x因子。"
+        },
+        {
+          "text": "y x^{y−1} ln x",
+          "why": "错：幂函数公式与指数函数公式混用。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "对y求导时x是常数。",
+        "回忆指数函数a^y的导数a^y ln a。"
+      ],
+      "solution": [
+        "固定x>0，f(x,y)=x^y是指数函数。",
+        "f_y=x^y ln x。",
+        "第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "y x^{y−1}",
+          "why": "这是对x求偏导。"
+        },
+        {
+          "wrong": "x^y",
+          "why": "漏ln x。"
+        }
+      ],
+      "pet": "x是常数，指数函数求导得x^y ln x。",
+      "check": "独立验证：固定x=2，2^y导数为2^y ln2，符合第一项。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §9.2 幂指型对y偏导（PDF p.70–75 / 书页63–68）",
+        "solutionRef": "教材偏导数计算方法",
+        "solutionMode": "依据教材方法独立辨析并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N08",
+      "category": "概念辨析",
+      "level": "L1",
+      "skill": "mixed-partial-equality-condition",
+      "requires": [
+        "N06"
+      ],
+      "type": "choice",
+      "stem": "关于二阶混合偏导数f_xy与f_yx，下列哪项条件能保证它们相等？",
+      "options": [
+        {
+          "text": "f_xy与f_yx在区域内连续",
+          "why": "对：混合偏导连续时求导次序可交换，二者相等。"
+        },
+        {
+          "text": "只要f在该区域有定义",
+          "why": "错：仅有定义远不足以保证混合偏导存在或相等。"
+        },
+        {
+          "text": "只要f_x与f_y在该点存在",
+          "why": "错：一阶偏导存在不保证二阶混合偏导相等。"
+        },
+        {
+          "text": "f_xy与f_yx相等是永远自动成立的",
+          "why": "错：缺少连续性等条件时可能不相等。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "教材中的混合偏导相等定理。",
+        "条件落在二阶混合偏导的连续性上。"
+      ],
+      "solution": [
+        "若f_xy和f_yx在某区域内连续，则f_xy=f_yx。",
+        "没有条件时不能随意交换求导次序。",
+        "第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "无条件交换",
+          "why": "可能不相等。"
+        },
+        {
+          "wrong": "一阶存在即可",
+          "why": "不足。"
+        }
+      ],
+      "pet": "混合偏导连续⇒f_xy=f_yx，次序可换。",
+      "check": "独立验证：标准定理条件即二阶混合偏导连续，第一项吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §9.2 混合偏导相等条件（PDF p.70–75 / 书页63–68）",
+        "solutionRef": "教材混合偏导定理",
+        "solutionMode": "依据教材定理独立辨析并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N09",
+      "category": "概念辨析",
+      "level": "L2",
+      "skill": "partial-nonexist-origin-norm",
+      "requires": [
+        "N01"
+      ],
+      "type": "choice",
+      "stem": "函数f(x,y)=√(x²+y²)在(0,0)处的偏导数情况是哪一项？",
+      "options": [
+        {
+          "text": "f_x(0,0)与f_y(0,0)都不存在",
+          "why": "对：差商为|h|/h，左右极限分别为−1与1，不存在。"
+        },
+        {
+          "text": "两个偏导数都存在且为0",
+          "why": "错：差商|h|/h没有极限。"
+        },
+        {
+          "text": "f_x(0,0)=1，f_y(0,0)=1",
+          "why": "错：左右方向趋近符号不同，偏导不存在。"
+        },
+        {
+          "text": "两个偏导数都存在但为1和−1",
+          "why": "错：单侧不同，不能合成一个偏导值。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "按定义求f_x(0,0)=lim[h→0](f(h,0)−f(0,0))/h。",
+        "f(h,0)=|h|，|h|/h左右极限不同。"
+      ],
+      "solution": [
+        "f(h,0)=√(h²)=|h|。",
+        "[f(h,0)−f(0,0)]/h=|h|/h，h→0+为1，h→0−为−1。",
+        "所以f_x(0,0)不存在，同理f_y(0,0)不存在，第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "利用公式x/√(x²+y²)代入0得0",
+          "why": "公式在原点无定义，必须用定义审查。"
+        },
+        {
+          "wrong": "因为连续就认为偏导存在",
+          "why": "连续不保证偏导存在。"
+        }
+      ],
+      "pet": "在原点用定义：|h|/h左右极限±1，偏导不存在。",
+      "check": "独立验证：右差商1，左差商−1，不相等，偏导不存在，第一项吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §9.2 用定义讨论原点偏导（PDF p.70–75 / 书页63–68）",
+        "solutionRef": "教材偏导数定义",
+        "solutionMode": "依据教材定义独立辨析并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N10",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "partial-log-quotient",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "设f(x,y)=ln(x²+y²)，求f_x(1,2)。",
+      "options": [],
+      "answer": "2/5",
+      "hints": [
+        "把y看作常数，链式法则：导数为(2x)/(x²+y²)。",
+        "代入x=1,y=2。"
+      ],
+      "solution": [
+        "f_x=2x/(x²+y²)。",
+        "代入得2/(1+4)=2/5。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/5",
+          "why": "漏掉分子2x中的2；应为2/5。"
+        },
+        {
+          "wrong": "2",
+          "why": "忘记除以x²+y²；值为2/5。"
+        }
+      ],
+      "pet": "ln(u)求导u'/u=2x/(x²+y²)，代(1,2)得2/5。",
+      "check": "独立验证：f_x=2x/(x²+y²)，在(1,2)为2/5，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §9.2 复合函数偏导（PDF p.70–75 / 书页63–68）",
+        "solutionRef": "教材偏导数计算方法",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    }
+  ]
+}

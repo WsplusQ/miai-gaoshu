@@ -1,0 +1,1321 @@
+{
+  "sectionId": "2.4",
+  "methods": [
+    {
+      "id": "M01",
+      "skill": "implicit-derivative-quadratic-point",
+      "source": "由二次隐函数方程在给定点独立求导。",
+      "boundary": "方程对 y 的偏导在给定点不为零，保证局部隐函数可导。"
+    },
+    {
+      "id": "M02",
+      "skill": "implicit-derivative-sine-linear",
+      "source": "由含正弦的隐函数方程独立求导。",
+      "boundary": "1+a≠0，保证方程对 y 可局部解出。"
+    },
+    {
+      "id": "M03",
+      "skill": "parametric-first-derivative-quadratics",
+      "source": "由两个二次参数函数的导数比独立构造。",
+      "boundary": "dx/dt 在指定参数点不为零。"
+    },
+    {
+      "id": "M04",
+      "skill": "parametric-second-derivative-monomials",
+      "source": "由参数方程二阶导数公式独立构造。",
+      "boundary": "a≠0、t≠0，保证 dx/dt≠0。"
+    },
+    {
+      "id": "M05",
+      "skill": "related-rate-ladder-implicit",
+      "source": "由勾股定理与相关变化率独立构造。",
+      "boundary": "梯子长度固定，x、y 均为正，x²+y²=L²。"
+    },
+    {
+      "id": "M06",
+      "skill": "related-rate-angle-rational-trig",
+      "source": "由正切定义与链式法则构造相关变化率。",
+      "boundary": "角度用弧度，水平距离 x>0，气球上升速度 v>0。"
+    }
+  ],
+  "variants": [
+    {
+      "id": "2.4:M01:V01",
+      "parentId": "M01",
+      "slot": 1,
+      "params": {
+        "a": 2,
+        "b": 3,
+        "h": 1,
+        "k": 2,
+        "c": "17"
+      },
+      "skill": "implicit-derivative-quadratic-point",
+      "type": "number",
+      "stem": "设方程 x²+(2)xy+(3)y²=(17) 确定隐函数 y=y(x)，求该曲线在点 (1,2) 处的斜率 dy/dx。",
+      "options": [],
+      "answer": "-3/7",
+      "hints": [
+        "两边对 x 求导，把 y 看成 x 的函数。",
+        "把给定点的坐标代入 F_x+F_y y′=0，注意乘积项使用乘积法则。"
+      ],
+      "solution": [
+        "F_x=2x+(2)y，F_y=(2)x+2(3)y。",
+        "在 (1,2) 处，y′=−F_x/F_y=-3/7。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-3/5",
+          "why": "分母误把 x 的偏导与 y 的偏导混写。"
+        },
+        {
+          "wrong": "4/7",
+          "why": "隐函数求导移项时符号错误。"
+        }
+      ],
+      "pet": "隐函数求导先分清对 x 的偏导和真正要解的 y′。",
+      "check": "独立验算：点 (1,2) 满足原方程，代入 F_x+F_y y′=0 得斜率 -3/7。"
+    },
+    {
+      "id": "2.4:M01:V02",
+      "parentId": "M01",
+      "slot": 2,
+      "params": {
+        "a": -1,
+        "b": 2,
+        "h": -1,
+        "k": 1,
+        "c": "4"
+      },
+      "skill": "implicit-derivative-quadratic-point",
+      "type": "number",
+      "stem": "设方程 x²+(-1)xy+(2)y²=(4) 确定隐函数 y=y(x)，求该曲线在点 (-1,1) 处的斜率 dy/dx。",
+      "options": [],
+      "answer": "3/5",
+      "hints": [
+        "两边对 x 求导，把 y 看成 x 的函数。",
+        "把给定点的坐标代入 F_x+F_y y′=0，注意乘积项使用乘积法则。"
+      ],
+      "solution": [
+        "F_x=2x+(-1)y，F_y=(-1)x+2(2)y。",
+        "在 (-1,1) 处，y′=−F_x/F_y=3/5。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1",
+          "why": "分母误把 x 的偏导与 y 的偏导混写。"
+        },
+        {
+          "wrong": "8/5",
+          "why": "隐函数求导移项时符号错误。"
+        }
+      ],
+      "pet": "隐函数求导先分清对 x 的偏导和真正要解的 y′。",
+      "check": "独立验算：点 (-1,1) 满足原方程，代入 F_x+F_y y′=0 得斜率 3/5。"
+    },
+    {
+      "id": "2.4:M01:V03",
+      "parentId": "M01",
+      "slot": 3,
+      "params": {
+        "a": 3,
+        "b": -2,
+        "h": 2,
+        "k": 1,
+        "c": "8"
+      },
+      "skill": "implicit-derivative-quadratic-point",
+      "type": "number",
+      "stem": "设方程 x²+(3)xy+(-2)y²=(8) 确定隐函数 y=y(x)，求该曲线在点 (2,1) 处的斜率 dy/dx。",
+      "options": [],
+      "answer": "-7/2",
+      "hints": [
+        "两边对 x 求导，把 y 看成 x 的函数。",
+        "把给定点的坐标代入 F_x+F_y y′=0，注意乘积项使用乘积法则。"
+      ],
+      "solution": [
+        "F_x=2x+(3)y，F_y=(3)x+2(-2)y。",
+        "在 (2,1) 处，y′=−F_x/F_y=-7/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "7",
+          "why": "分母误把 x 的偏导与 y 的偏导混写。"
+        },
+        {
+          "wrong": "-5/2",
+          "why": "隐函数求导移项时符号错误。"
+        }
+      ],
+      "pet": "隐函数求导先分清对 x 的偏导和真正要解的 y′。",
+      "check": "独立验算：点 (2,1) 满足原方程，代入 F_x+F_y y′=0 得斜率 -7/2。"
+    },
+    {
+      "id": "2.4:M01:V04",
+      "parentId": "M01",
+      "slot": 4,
+      "params": {
+        "a": -2,
+        "b": 4,
+        "h": 1,
+        "k": -1,
+        "c": "7"
+      },
+      "skill": "implicit-derivative-quadratic-point",
+      "type": "number",
+      "stem": "设方程 x²+(-2)xy+(4)y²=(7) 确定隐函数 y=y(x)，求该曲线在点 (1,-1) 处的斜率 dy/dx。",
+      "options": [],
+      "answer": "2/5",
+      "hints": [
+        "两边对 x 求导，把 y 看成 x 的函数。",
+        "把给定点的坐标代入 F_x+F_y y′=0，注意乘积项使用乘积法则。"
+      ],
+      "solution": [
+        "F_x=2x+(-2)y，F_y=(-2)x+2(4)y。",
+        "在 (1,-1) 处，y′=−F_x/F_y=2/5。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-2/5",
+          "why": "分母误把 x 的偏导与 y 的偏导混写。"
+        },
+        {
+          "wrong": "7/5",
+          "why": "隐函数求导移项时符号错误。"
+        }
+      ],
+      "pet": "隐函数求导先分清对 x 的偏导和真正要解的 y′。",
+      "check": "独立验算：点 (1,-1) 满足原方程，代入 F_x+F_y y′=0 得斜率 2/5。"
+    },
+    {
+      "id": "2.4:M01:V05",
+      "parentId": "M01",
+      "slot": 5,
+      "params": {
+        "a": "1/2",
+        "b": 2,
+        "h": 2,
+        "k": -1,
+        "c": "5"
+      },
+      "skill": "implicit-derivative-quadratic-point",
+      "type": "number",
+      "stem": "设方程 x²+(1/2)xy+(2)y²=(5) 确定隐函数 y=y(x)，求该曲线在点 (2,-1) 处的斜率 dy/dx。",
+      "options": [],
+      "answer": "7/6",
+      "hints": [
+        "两边对 x 求导，把 y 看成 x 的函数。",
+        "把给定点的坐标代入 F_x+F_y y′=0，注意乘积项使用乘积法则。"
+      ],
+      "solution": [
+        "F_x=2x+(1/2)y，F_y=(1/2)x+2(2)y。",
+        "在 (2,-1) 处，y′=−F_x/F_y=7/6。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-1",
+          "why": "分母误把 x 的偏导与 y 的偏导混写。"
+        },
+        {
+          "wrong": "13/6",
+          "why": "隐函数求导移项时符号错误。"
+        }
+      ],
+      "pet": "隐函数求导先分清对 x 的偏导和真正要解的 y′。",
+      "check": "独立验算：点 (2,-1) 满足原方程，代入 F_x+F_y y′=0 得斜率 7/6。"
+    },
+    {
+      "id": "2.4:M01:V06",
+      "parentId": "M01",
+      "slot": 6,
+      "params": {
+        "a": -3,
+        "b": 1,
+        "h": -1,
+        "k": 2,
+        "c": "11"
+      },
+      "skill": "implicit-derivative-quadratic-point",
+      "type": "number",
+      "stem": "设方程 x²+(-3)xy+(1)y²=(11) 确定隐函数 y=y(x)，求该曲线在点 (-1,2) 处的斜率 dy/dx。",
+      "options": [],
+      "answer": "8/7",
+      "hints": [
+        "两边对 x 求导，把 y 看成 x 的函数。",
+        "把给定点的坐标代入 F_x+F_y y′=0，注意乘积项使用乘积法则。"
+      ],
+      "solution": [
+        "F_x=2x+(-3)y，F_y=(-3)x+2(1)y。",
+        "在 (-1,2) 处，y′=−F_x/F_y=8/7。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-2",
+          "why": "分母误把 x 的偏导与 y 的偏导混写。"
+        },
+        {
+          "wrong": "15/7",
+          "why": "隐函数求导移项时符号错误。"
+        }
+      ],
+      "pet": "隐函数求导先分清对 x 的偏导和真正要解的 y′。",
+      "check": "独立验算：点 (-1,2) 满足原方程，代入 F_x+F_y y′=0 得斜率 8/7。"
+    },
+    {
+      "id": "2.4:M02:V01",
+      "parentId": "M02",
+      "slot": 1,
+      "params": {
+        "a": 1
+      },
+      "skill": "implicit-derivative-sine-linear",
+      "type": "number",
+      "stem": "设 y+(1)sin y=x 确定隐函数 y=y(x)，求 y′(0)。",
+      "options": [],
+      "answer": "1/2",
+      "hints": [
+        "两边对 x 求导，sin y 的导数要乘 y′。",
+        "在 x=0 时 y=0，代入所得方程。"
+      ],
+      "solution": [
+        "(1+(1)cos y)y′=1。",
+        "代入 x=0、y=0，得 y′(0)=1/(1+(1))=1/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "2",
+          "why": "把 1/(1+a) 误写成 1+a。"
+        },
+        {
+          "wrong": "-1",
+          "why": "移项时误把 sin y 的系数变号。"
+        }
+      ],
+      "pet": "复合三角函数里藏着 y′，求导后要把它解出来。",
+      "check": "独立验算：在 (0,0) 处 cos y=1，方程化为 (1+a)y′=1，所以 y′=1/2。"
+    },
+    {
+      "id": "2.4:M02:V02",
+      "parentId": "M02",
+      "slot": 2,
+      "params": {
+        "a": 2
+      },
+      "skill": "implicit-derivative-sine-linear",
+      "type": "number",
+      "stem": "设 y+(2)sin y=x 确定隐函数 y=y(x)，求 y′(0)。",
+      "options": [],
+      "answer": "1/3",
+      "hints": [
+        "两边对 x 求导，sin y 的导数要乘 y′。",
+        "在 x=0 时 y=0，代入所得方程。"
+      ],
+      "solution": [
+        "(1+(2)cos y)y′=1。",
+        "代入 x=0、y=0，得 y′(0)=1/(1+(2))=1/3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "3",
+          "why": "把 1/(1+a) 误写成 1+a。"
+        },
+        {
+          "wrong": "-2",
+          "why": "移项时误把 sin y 的系数变号。"
+        }
+      ],
+      "pet": "复合三角函数里藏着 y′，求导后要把它解出来。",
+      "check": "独立验算：在 (0,0) 处 cos y=1，方程化为 (1+a)y′=1，所以 y′=1/3。"
+    },
+    {
+      "id": "2.4:M02:V03",
+      "parentId": "M02",
+      "slot": 3,
+      "params": {
+        "a": -2
+      },
+      "skill": "implicit-derivative-sine-linear",
+      "type": "number",
+      "stem": "设 y+(-2)sin y=x 确定隐函数 y=y(x)，求 y′(0)。",
+      "options": [],
+      "answer": "-1",
+      "hints": [
+        "两边对 x 求导，sin y 的导数要乘 y′。",
+        "在 x=0 时 y=0，代入所得方程。"
+      ],
+      "solution": [
+        "(1+(-2)cos y)y′=1。",
+        "代入 x=0、y=0，得 y′(0)=1/(1+(-2))=-1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "0",
+          "why": "把 1/(1+a) 误写成 1+a。"
+        },
+        {
+          "wrong": "2",
+          "why": "移项时误把 sin y 的系数变号。"
+        }
+      ],
+      "pet": "复合三角函数里藏着 y′，求导后要把它解出来。",
+      "check": "独立验算：在 (0,0) 处 cos y=1，方程化为 (1+a)y′=1，所以 y′=-1。"
+    },
+    {
+      "id": "2.4:M02:V04",
+      "parentId": "M02",
+      "slot": 4,
+      "params": {
+        "a": 3
+      },
+      "skill": "implicit-derivative-sine-linear",
+      "type": "number",
+      "stem": "设 y+(3)sin y=x 确定隐函数 y=y(x)，求 y′(0)。",
+      "options": [],
+      "answer": "1/4",
+      "hints": [
+        "两边对 x 求导，sin y 的导数要乘 y′。",
+        "在 x=0 时 y=0，代入所得方程。"
+      ],
+      "solution": [
+        "(1+(3)cos y)y′=1。",
+        "代入 x=0、y=0，得 y′(0)=1/(1+(3))=1/4。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "4",
+          "why": "把 1/(1+a) 误写成 1+a。"
+        },
+        {
+          "wrong": "-3",
+          "why": "移项时误把 sin y 的系数变号。"
+        }
+      ],
+      "pet": "复合三角函数里藏着 y′，求导后要把它解出来。",
+      "check": "独立验算：在 (0,0) 处 cos y=1，方程化为 (1+a)y′=1，所以 y′=1/4。"
+    },
+    {
+      "id": "2.4:M02:V05",
+      "parentId": "M02",
+      "slot": 5,
+      "params": {
+        "a": -3
+      },
+      "skill": "implicit-derivative-sine-linear",
+      "type": "number",
+      "stem": "设 y+(-3)sin y=x 确定隐函数 y=y(x)，求 y′(0)。",
+      "options": [],
+      "answer": "-1/2",
+      "hints": [
+        "两边对 x 求导，sin y 的导数要乘 y′。",
+        "在 x=0 时 y=0，代入所得方程。"
+      ],
+      "solution": [
+        "(1+(-3)cos y)y′=1。",
+        "代入 x=0、y=0，得 y′(0)=1/(1+(-3))=-1/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-2",
+          "why": "把 1/(1+a) 误写成 1+a。"
+        },
+        {
+          "wrong": "3",
+          "why": "移项时误把 sin y 的系数变号。"
+        }
+      ],
+      "pet": "复合三角函数里藏着 y′，求导后要把它解出来。",
+      "check": "独立验算：在 (0,0) 处 cos y=1，方程化为 (1+a)y′=1，所以 y′=-1/2。"
+    },
+    {
+      "id": "2.4:M02:V06",
+      "parentId": "M02",
+      "slot": 6,
+      "params": {
+        "a": "1/2"
+      },
+      "skill": "implicit-derivative-sine-linear",
+      "type": "number",
+      "stem": "设 y+(1/2)sin y=x 确定隐函数 y=y(x)，求 y′(0)。",
+      "options": [],
+      "answer": "2/3",
+      "hints": [
+        "两边对 x 求导，sin y 的导数要乘 y′。",
+        "在 x=0 时 y=0，代入所得方程。"
+      ],
+      "solution": [
+        "(1+(1/2)cos y)y′=1。",
+        "代入 x=0、y=0，得 y′(0)=1/(1+(1/2))=2/3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "3/2",
+          "why": "把 1/(1+a) 误写成 1+a。"
+        },
+        {
+          "wrong": "-1/2",
+          "why": "移项时误把 sin y 的系数变号。"
+        }
+      ],
+      "pet": "复合三角函数里藏着 y′，求导后要把它解出来。",
+      "check": "独立验算：在 (0,0) 处 cos y=1，方程化为 (1+a)y′=1，所以 y′=2/3。"
+    },
+    {
+      "id": "2.4:M03:V01",
+      "parentId": "M03",
+      "slot": 1,
+      "params": {
+        "t": 1,
+        "a": 2,
+        "b": -1,
+        "c": 3,
+        "d": 2
+      },
+      "skill": "parametric-first-derivative-quadratics",
+      "type": "number",
+      "stem": "参数方程为 x=(2)t²+(-1)t，y=(3)t²+(2)t。求 t=1 时的 dy/dx。",
+      "options": [],
+      "answer": "8/3",
+      "hints": [
+        "参数方程求一阶导使用 dy/dx=(dy/dt)/(dx/dt)。",
+        "先分别对 t 求导，再代入指定参数值。"
+      ],
+      "solution": [
+        "dx/dt=2(2)t+(-1)，dy/dt=2(3)t+(2)。",
+        "代入 t=1，得 dy/dx=8/3=8/3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "3/8",
+          "why": "把参数方程一阶导数的分子分母颠倒。"
+        },
+        {
+          "wrong": "11",
+          "why": "误把两个参数导数相加。"
+        }
+      ],
+      "pet": "参数方程的一阶导数，是两条参数速度的比。",
+      "check": "独立验算：在 t=1 处，dy/dt=8，dx/dt=3，两者之比为 8/3。"
+    },
+    {
+      "id": "2.4:M03:V02",
+      "parentId": "M03",
+      "slot": 2,
+      "params": {
+        "t": -1,
+        "a": -1,
+        "b": 2,
+        "c": 2,
+        "d": -3
+      },
+      "skill": "parametric-first-derivative-quadratics",
+      "type": "number",
+      "stem": "参数方程为 x=(-1)t²+(2)t，y=(2)t²+(-3)t。求 t=-1 时的 dy/dx。",
+      "options": [],
+      "answer": "-7/4",
+      "hints": [
+        "参数方程求一阶导使用 dy/dx=(dy/dt)/(dx/dt)。",
+        "先分别对 t 求导，再代入指定参数值。"
+      ],
+      "solution": [
+        "dx/dt=2(-1)t+(2)，dy/dt=2(2)t+(-3)。",
+        "代入 t=-1，得 dy/dx=-7/4=-7/4。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-4/7",
+          "why": "把参数方程一阶导数的分子分母颠倒。"
+        },
+        {
+          "wrong": "-3",
+          "why": "误把两个参数导数相加。"
+        }
+      ],
+      "pet": "参数方程的一阶导数，是两条参数速度的比。",
+      "check": "独立验算：在 t=-1 处，dy/dt=-7，dx/dt=4，两者之比为 -7/4。"
+    },
+    {
+      "id": "2.4:M03:V03",
+      "parentId": "M03",
+      "slot": 3,
+      "params": {
+        "t": 2,
+        "a": 3,
+        "b": 1,
+        "c": -2,
+        "d": 4
+      },
+      "skill": "parametric-first-derivative-quadratics",
+      "type": "number",
+      "stem": "参数方程为 x=(3)t²+(1)t，y=(-2)t²+(4)t。求 t=2 时的 dy/dx。",
+      "options": [],
+      "answer": "-4/13",
+      "hints": [
+        "参数方程求一阶导使用 dy/dx=(dy/dt)/(dx/dt)。",
+        "先分别对 t 求导，再代入指定参数值。"
+      ],
+      "solution": [
+        "dx/dt=2(3)t+(1)，dy/dt=2(-2)t+(4)。",
+        "代入 t=2，得 dy/dx=-4/13=-4/13。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-13/4",
+          "why": "把参数方程一阶导数的分子分母颠倒。"
+        },
+        {
+          "wrong": "9",
+          "why": "误把两个参数导数相加。"
+        }
+      ],
+      "pet": "参数方程的一阶导数，是两条参数速度的比。",
+      "check": "独立验算：在 t=2 处，dy/dt=-4，dx/dt=13，两者之比为 -4/13。"
+    },
+    {
+      "id": "2.4:M03:V04",
+      "parentId": "M03",
+      "slot": 4,
+      "params": {
+        "t": -2,
+        "a": 1,
+        "b": -3,
+        "c": 2,
+        "d": 1
+      },
+      "skill": "parametric-first-derivative-quadratics",
+      "type": "number",
+      "stem": "参数方程为 x=(1)t²+(-3)t，y=(2)t²+(1)t。求 t=-2 时的 dy/dx。",
+      "options": [],
+      "answer": "1",
+      "hints": [
+        "参数方程求一阶导使用 dy/dx=(dy/dt)/(dx/dt)。",
+        "先分别对 t 求导，再代入指定参数值。"
+      ],
+      "solution": [
+        "dx/dt=2(1)t+(-3)，dy/dt=2(2)t+(1)。",
+        "代入 t=-2，得 dy/dx=-7/-7=1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "2",
+          "why": "把参数方程一阶导数的分子分母颠倒。"
+        },
+        {
+          "wrong": "-14",
+          "why": "误把两个参数导数相加。"
+        }
+      ],
+      "pet": "参数方程的一阶导数，是两条参数速度的比。",
+      "check": "独立验算：在 t=-2 处，dy/dt=-7，dx/dt=-7，两者之比为 1。"
+    },
+    {
+      "id": "2.4:M03:V05",
+      "parentId": "M03",
+      "slot": 5,
+      "params": {
+        "t": "1/2",
+        "a": -2,
+        "b": 4,
+        "c": 3,
+        "d": -1
+      },
+      "skill": "parametric-first-derivative-quadratics",
+      "type": "number",
+      "stem": "参数方程为 x=(-2)t²+(4)t，y=(3)t²+(-1)t。求 t=1/2 时的 dy/dx。",
+      "options": [],
+      "answer": "1",
+      "hints": [
+        "参数方程求一阶导使用 dy/dx=(dy/dt)/(dx/dt)。",
+        "先分别对 t 求导，再代入指定参数值。"
+      ],
+      "solution": [
+        "dx/dt=2(-2)t+(4)，dy/dt=2(3)t+(-1)。",
+        "代入 t=1/2，得 dy/dx=2/2=1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "2",
+          "why": "把参数方程一阶导数的分子分母颠倒。"
+        },
+        {
+          "wrong": "4",
+          "why": "误把两个参数导数相加。"
+        }
+      ],
+      "pet": "参数方程的一阶导数，是两条参数速度的比。",
+      "check": "独立验算：在 t=1/2 处，dy/dt=2，dx/dt=2，两者之比为 1。"
+    },
+    {
+      "id": "2.4:M03:V06",
+      "parentId": "M03",
+      "slot": 6,
+      "params": {
+        "t": "-1/2",
+        "a": 2,
+        "b": 1,
+        "c": -3,
+        "d": 2
+      },
+      "skill": "parametric-first-derivative-quadratics",
+      "type": "number",
+      "stem": "参数方程为 x=(2)t²+(1)t，y=(-3)t²+(2)t。求 t=-1/2 时的 dy/dx。",
+      "options": [],
+      "answer": "-5",
+      "hints": [
+        "参数方程求一阶导使用 dy/dx=(dy/dt)/(dx/dt)。",
+        "先分别对 t 求导，再代入指定参数值。"
+      ],
+      "solution": [
+        "dx/dt=2(2)t+(1)，dy/dt=2(-3)t+(2)。",
+        "代入 t=-1/2，得 dy/dx=5/-1=-5。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-1/5",
+          "why": "把参数方程一阶导数的分子分母颠倒。"
+        },
+        {
+          "wrong": "4",
+          "why": "误把两个参数导数相加。"
+        }
+      ],
+      "pet": "参数方程的一阶导数，是两条参数速度的比。",
+      "check": "独立验算：在 t=-1/2 处，dy/dt=5，dx/dt=-1，两者之比为 -5。"
+    },
+    {
+      "id": "2.4:M04:V01",
+      "parentId": "M04",
+      "slot": 1,
+      "params": {
+        "t": 1,
+        "a": 2,
+        "b": 3
+      },
+      "skill": "parametric-second-derivative-monomials",
+      "type": "number",
+      "stem": "参数方程为 x=(2)t²，y=(3)t³。求 t=1 处的 d²y/dx²。",
+      "options": [],
+      "answer": "9/16",
+      "hints": [
+        "先用参数导数比求 dy/dx，再对 t 求导并除以 dx/dt。",
+        "使用 d²y/dx²=[d/dt(dy/dx)]/(dx/dt)。"
+      ],
+      "solution": [
+        "dy/dx=(3(3)t²)/(2(2)t)=3(3)t/(2(2))。",
+        "再对 t 求导并除以 2(2)t，得 d²y/dx²=3(3)/(4(2)²t)=9/16。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "9/4",
+          "why": "二阶参数导数漏除了 dx/dt。"
+        },
+        {
+          "wrong": "9/8",
+          "why": "对一阶参数导数求导时漏掉 t 因子。"
+        }
+      ],
+      "pet": "二阶导数还要再走一步：对 t 求导后除以 x 的速度。",
+      "check": "独立验算：由参数二阶导数公式化简得 3b/(4a²t)，代入 t=1 为 9/16。"
+    },
+    {
+      "id": "2.4:M04:V02",
+      "parentId": "M04",
+      "slot": 2,
+      "params": {
+        "t": -1,
+        "a": -1,
+        "b": 2
+      },
+      "skill": "parametric-second-derivative-monomials",
+      "type": "number",
+      "stem": "参数方程为 x=(-1)t²，y=(2)t³。求 t=-1 处的 d²y/dx²。",
+      "options": [],
+      "answer": "-3/2",
+      "hints": [
+        "先用参数导数比求 dy/dx，再对 t 求导并除以 dx/dt。",
+        "使用 d²y/dx²=[d/dt(dy/dx)]/(dx/dt)。"
+      ],
+      "solution": [
+        "dy/dx=(3(2)t²)/(2(-1)t)=3(2)t/(2(-1))。",
+        "再对 t 求导并除以 2(-1)t，得 d²y/dx²=3(2)/(4(-1)²t)=-3/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-3",
+          "why": "二阶参数导数漏除了 dx/dt。"
+        },
+        {
+          "wrong": "3",
+          "why": "对一阶参数导数求导时漏掉 t 因子。"
+        }
+      ],
+      "pet": "二阶导数还要再走一步：对 t 求导后除以 x 的速度。",
+      "check": "独立验算：由参数二阶导数公式化简得 3b/(4a²t)，代入 t=-1 为 -3/2。"
+    },
+    {
+      "id": "2.4:M04:V03",
+      "parentId": "M04",
+      "slot": 3,
+      "params": {
+        "t": 2,
+        "a": 3,
+        "b": -2
+      },
+      "skill": "parametric-second-derivative-monomials",
+      "type": "number",
+      "stem": "参数方程为 x=(3)t²，y=(-2)t³。求 t=2 处的 d²y/dx²。",
+      "options": [],
+      "answer": "-1/12",
+      "hints": [
+        "先用参数导数比求 dy/dx，再对 t 求导并除以 dx/dt。",
+        "使用 d²y/dx²=[d/dt(dy/dx)]/(dx/dt)。"
+      ],
+      "solution": [
+        "dy/dx=(3(-2)t²)/(2(3)t)=3(-2)t/(2(3))。",
+        "再对 t 求导并除以 2(3)t，得 d²y/dx²=3(-2)/(4(3)²t)=-1/12。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-1",
+          "why": "二阶参数导数漏除了 dx/dt。"
+        },
+        {
+          "wrong": "-1/3",
+          "why": "对一阶参数导数求导时漏掉 t 因子。"
+        }
+      ],
+      "pet": "二阶导数还要再走一步：对 t 求导后除以 x 的速度。",
+      "check": "独立验算：由参数二阶导数公式化简得 3b/(4a²t)，代入 t=2 为 -1/12。"
+    },
+    {
+      "id": "2.4:M04:V04",
+      "parentId": "M04",
+      "slot": 4,
+      "params": {
+        "t": -2,
+        "a": 1,
+        "b": 4
+      },
+      "skill": "parametric-second-derivative-monomials",
+      "type": "number",
+      "stem": "参数方程为 x=(1)t²，y=(4)t³。求 t=-2 处的 d²y/dx²。",
+      "options": [],
+      "answer": "-3/2",
+      "hints": [
+        "先用参数导数比求 dy/dx，再对 t 求导并除以 dx/dt。",
+        "使用 d²y/dx²=[d/dt(dy/dx)]/(dx/dt)。"
+      ],
+      "solution": [
+        "dy/dx=(3(4)t²)/(2(1)t)=3(4)t/(2(1))。",
+        "再对 t 求导并除以 2(1)t，得 d²y/dx²=3(4)/(4(1)²t)=-3/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "6",
+          "why": "二阶参数导数漏除了 dx/dt。"
+        },
+        {
+          "wrong": "6",
+          "why": "对一阶参数导数求导时漏掉 t 因子。"
+        }
+      ],
+      "pet": "二阶导数还要再走一步：对 t 求导后除以 x 的速度。",
+      "check": "独立验算：由参数二阶导数公式化简得 3b/(4a²t)，代入 t=-2 为 -3/2。"
+    },
+    {
+      "id": "2.4:M04:V05",
+      "parentId": "M04",
+      "slot": 5,
+      "params": {
+        "t": "1/2",
+        "a": -2,
+        "b": 3
+      },
+      "skill": "parametric-second-derivative-monomials",
+      "type": "number",
+      "stem": "参数方程为 x=(-2)t²，y=(3)t³。求 t=1/2 处的 d²y/dx²。",
+      "options": [],
+      "answer": "9/8",
+      "hints": [
+        "先用参数导数比求 dy/dx，再对 t 求导并除以 dx/dt。",
+        "使用 d²y/dx²=[d/dt(dy/dx)]/(dx/dt)。"
+      ],
+      "solution": [
+        "dy/dx=(3(3)t²)/(2(-2)t)=3(3)t/(2(-2))。",
+        "再对 t 求导并除以 2(-2)t，得 d²y/dx²=3(3)/(4(-2)²t)=9/8。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-9/4",
+          "why": "二阶参数导数漏除了 dx/dt。"
+        },
+        {
+          "wrong": "17/8",
+          "why": "对一阶参数导数求导时漏掉 t 因子。"
+        }
+      ],
+      "pet": "二阶导数还要再走一步：对 t 求导后除以 x 的速度。",
+      "check": "独立验算：由参数二阶导数公式化简得 3b/(4a²t)，代入 t=1/2 为 9/8。"
+    },
+    {
+      "id": "2.4:M04:V06",
+      "parentId": "M04",
+      "slot": 6,
+      "params": {
+        "t": "-1/2",
+        "a": 2,
+        "b": -1
+      },
+      "skill": "parametric-second-derivative-monomials",
+      "type": "number",
+      "stem": "参数方程为 x=(2)t²，y=(-1)t³。求 t=-1/2 处的 d²y/dx²。",
+      "options": [],
+      "answer": "3/8",
+      "hints": [
+        "先用参数导数比求 dy/dx，再对 t 求导并除以 dx/dt。",
+        "使用 d²y/dx²=[d/dt(dy/dx)]/(dx/dt)。"
+      ],
+      "solution": [
+        "dy/dx=(3(-1)t²)/(2(2)t)=3(-1)t/(2(2))。",
+        "再对 t 求导并除以 2(2)t，得 d²y/dx²=3(-1)/(4(2)²t)=3/8。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-3/4",
+          "why": "二阶参数导数漏除了 dx/dt。"
+        },
+        {
+          "wrong": "-3/8",
+          "why": "对一阶参数导数求导时漏掉 t 因子。"
+        }
+      ],
+      "pet": "二阶导数还要再走一步：对 t 求导后除以 x 的速度。",
+      "check": "独立验算：由参数二阶导数公式化简得 3b/(4a²t)，代入 t=-1/2 为 3/8。"
+    },
+    {
+      "id": "2.4:M05:V01",
+      "parentId": "M05",
+      "slot": 1,
+      "params": {
+        "L": 5,
+        "x": 3,
+        "y": 4,
+        "v": 1
+      },
+      "skill": "related-rate-ladder-implicit",
+      "type": "number",
+      "stem": "一架梯子长 5，顶端靠竖直墙面。某时刻梯脚离墙 3、顶端离地 4，梯脚以速度 1 离墙。若 v>0 表示远离墙面，求此时顶端下降的速率。",
+      "options": [],
+      "answer": "3/4",
+      "hints": [
+        "由勾股定理建立 x²+y²=L²，梯长不变。",
+        "对时间求导得 2x dx/dt+2y dy/dt=0，下降速率为 −dy/dt。"
+      ],
+      "solution": [
+        "x²+y²=5²，且 3²+4²=25。",
+        "2x·(1)+2y·dy/dt=0，所以下降速率 −dy/dt=x·(1)/y=3/4。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "4",
+          "why": "把水平速度与竖直速度的关系用错，漏除了 x/y。"
+        },
+        {
+          "wrong": "-3/4",
+          "why": "把下降速率与带符号的 dy/dt 混淆。"
+        }
+      ],
+      "pet": "梯长没变，水平与竖直速度就要按位置此消彼长。",
+      "check": "独立验算：勾股数关系成立，由 −dy/dt=xv/y 得 3/4。"
+    },
+    {
+      "id": "2.4:M05:V02",
+      "parentId": "M05",
+      "slot": 2,
+      "params": {
+        "L": 13,
+        "x": 5,
+        "y": 12,
+        "v": 2
+      },
+      "skill": "related-rate-ladder-implicit",
+      "type": "number",
+      "stem": "一架梯子长 13，顶端靠竖直墙面。某时刻梯脚离墙 5、顶端离地 12，梯脚以速度 2 离墙。若 v>0 表示远离墙面，求此时顶端下降的速率。",
+      "options": [],
+      "answer": "5/6",
+      "hints": [
+        "由勾股定理建立 x²+y²=L²，梯长不变。",
+        "对时间求导得 2x dx/dt+2y dy/dt=0，下降速率为 −dy/dt。"
+      ],
+      "solution": [
+        "x²+y²=13²，且 5²+12²=169。",
+        "2x·(2)+2y·dy/dt=0，所以下降速率 −dy/dt=x·(2)/y=5/6。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "24",
+          "why": "把水平速度与竖直速度的关系用错，漏除了 x/y。"
+        },
+        {
+          "wrong": "-5/6",
+          "why": "把下降速率与带符号的 dy/dt 混淆。"
+        }
+      ],
+      "pet": "梯长没变，水平与竖直速度就要按位置此消彼长。",
+      "check": "独立验算：勾股数关系成立，由 −dy/dt=xv/y 得 5/6。"
+    },
+    {
+      "id": "2.4:M05:V03",
+      "parentId": "M05",
+      "slot": 3,
+      "params": {
+        "L": 17,
+        "x": 8,
+        "y": 15,
+        "v": "1/2"
+      },
+      "skill": "related-rate-ladder-implicit",
+      "type": "number",
+      "stem": "一架梯子长 17，顶端靠竖直墙面。某时刻梯脚离墙 8、顶端离地 15，梯脚以速度 1/2 离墙。若 v>0 表示远离墙面，求此时顶端下降的速率。",
+      "options": [],
+      "answer": "4/15",
+      "hints": [
+        "由勾股定理建立 x²+y²=L²，梯长不变。",
+        "对时间求导得 2x dx/dt+2y dy/dt=0，下降速率为 −dy/dt。"
+      ],
+      "solution": [
+        "x²+y²=17²，且 8²+15²=289。",
+        "2x·(1/2)+2y·dy/dt=0，所以下降速率 −dy/dt=x·(1/2)/y=4/15。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "15/2",
+          "why": "把水平速度与竖直速度的关系用错，漏除了 x/y。"
+        },
+        {
+          "wrong": "-4/15",
+          "why": "把下降速率与带符号的 dy/dt 混淆。"
+        }
+      ],
+      "pet": "梯长没变，水平与竖直速度就要按位置此消彼长。",
+      "check": "独立验算：勾股数关系成立，由 −dy/dt=xv/y 得 4/15。"
+    },
+    {
+      "id": "2.4:M05:V04",
+      "parentId": "M05",
+      "slot": 4,
+      "params": {
+        "L": 25,
+        "x": 7,
+        "y": 24,
+        "v": 1
+      },
+      "skill": "related-rate-ladder-implicit",
+      "type": "number",
+      "stem": "一架梯子长 25，顶端靠竖直墙面。某时刻梯脚离墙 7、顶端离地 24，梯脚以速度 1 离墙。若 v>0 表示远离墙面，求此时顶端下降的速率。",
+      "options": [],
+      "answer": "7/24",
+      "hints": [
+        "由勾股定理建立 x²+y²=L²，梯长不变。",
+        "对时间求导得 2x dx/dt+2y dy/dt=0，下降速率为 −dy/dt。"
+      ],
+      "solution": [
+        "x²+y²=25²，且 7²+24²=625。",
+        "2x·(1)+2y·dy/dt=0，所以下降速率 −dy/dt=x·(1)/y=7/24。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "24",
+          "why": "把水平速度与竖直速度的关系用错，漏除了 x/y。"
+        },
+        {
+          "wrong": "-7/24",
+          "why": "把下降速率与带符号的 dy/dt 混淆。"
+        }
+      ],
+      "pet": "梯长没变，水平与竖直速度就要按位置此消彼长。",
+      "check": "独立验算：勾股数关系成立，由 −dy/dt=xv/y 得 7/24。"
+    },
+    {
+      "id": "2.4:M05:V05",
+      "parentId": "M05",
+      "slot": 5,
+      "params": {
+        "L": 10,
+        "x": 6,
+        "y": 8,
+        "v": 3
+      },
+      "skill": "related-rate-ladder-implicit",
+      "type": "number",
+      "stem": "一架梯子长 10，顶端靠竖直墙面。某时刻梯脚离墙 6、顶端离地 8，梯脚以速度 3 离墙。若 v>0 表示远离墙面，求此时顶端下降的速率。",
+      "options": [],
+      "answer": "9/4",
+      "hints": [
+        "由勾股定理建立 x²+y²=L²，梯长不变。",
+        "对时间求导得 2x dx/dt+2y dy/dt=0，下降速率为 −dy/dt。"
+      ],
+      "solution": [
+        "x²+y²=10²，且 6²+8²=100。",
+        "2x·(3)+2y·dy/dt=0，所以下降速率 −dy/dt=x·(3)/y=9/4。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "24",
+          "why": "把水平速度与竖直速度的关系用错，漏除了 x/y。"
+        },
+        {
+          "wrong": "-9/4",
+          "why": "把下降速率与带符号的 dy/dt 混淆。"
+        }
+      ],
+      "pet": "梯长没变，水平与竖直速度就要按位置此消彼长。",
+      "check": "独立验算：勾股数关系成立，由 −dy/dt=xv/y 得 9/4。"
+    },
+    {
+      "id": "2.4:M05:V06",
+      "parentId": "M05",
+      "slot": 6,
+      "params": {
+        "L": 26,
+        "x": 10,
+        "y": 24,
+        "v": "1/2"
+      },
+      "skill": "related-rate-ladder-implicit",
+      "type": "number",
+      "stem": "一架梯子长 26，顶端靠竖直墙面。某时刻梯脚离墙 10、顶端离地 24，梯脚以速度 1/2 离墙。若 v>0 表示远离墙面，求此时顶端下降的速率。",
+      "options": [],
+      "answer": "5/24",
+      "hints": [
+        "由勾股定理建立 x²+y²=L²，梯长不变。",
+        "对时间求导得 2x dx/dt+2y dy/dt=0，下降速率为 −dy/dt。"
+      ],
+      "solution": [
+        "x²+y²=26²，且 10²+24²=676。",
+        "2x·(1/2)+2y·dy/dt=0，所以下降速率 −dy/dt=x·(1/2)/y=5/24。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "12",
+          "why": "把水平速度与竖直速度的关系用错，漏除了 x/y。"
+        },
+        {
+          "wrong": "-5/24",
+          "why": "把下降速率与带符号的 dy/dt 混淆。"
+        }
+      ],
+      "pet": "梯长没变，水平与竖直速度就要按位置此消彼长。",
+      "check": "独立验算：勾股数关系成立，由 −dy/dt=xv/y 得 5/24。"
+    },
+    {
+      "id": "2.4:M06:V01",
+      "parentId": "M06",
+      "slot": 1,
+      "params": {
+        "x": 3,
+        "h": 4,
+        "v": 1
+      },
+      "skill": "related-rate-angle-rational-trig",
+      "type": "number",
+      "stem": "气球在水平距离 3 处竖直上升，高度为 4，上升速度为 1。设仰角为 θ（弧度），求此时仰角的变化率 dθ/dt。",
+      "options": [],
+      "answer": "3/25",
+      "hints": [
+        "由 tan θ=h/x 建立角度与高度的关系。",
+        "对时间求导，利用 sec²θ·dθ/dt=(x dh/dt−h dx/dt)/x²，且 dx/dt=0。"
+      ],
+      "solution": [
+        "tan θ=h/x，故 sec²θ·dθ/dt=v/x。",
+        "sec²θ=1+(h/x)²=(x²+h²)/x²，因此 dθ/dt=xv/(x²+h²)=3/25。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/3",
+          "why": "忽略 sec²θ 的分母，误把角度变化率当成 v/x。"
+        },
+        {
+          "wrong": "4",
+          "why": "把高度变化误当成角度变化，漏除了几何位置因子。"
+        }
+      ],
+      "pet": "角度变化率要把线速度换成角速度，sec²θ 就是换算尺。",
+      "check": "独立验算：由 tan θ=h/x 求导并代入 sec²θ=1+(h/x)²，得 dθ/dt=3/25。"
+    },
+    {
+      "id": "2.4:M06:V02",
+      "parentId": "M06",
+      "slot": 2,
+      "params": {
+        "x": 5,
+        "h": 12,
+        "v": 2
+      },
+      "skill": "related-rate-angle-rational-trig",
+      "type": "number",
+      "stem": "气球在水平距离 5 处竖直上升，高度为 12，上升速度为 2。设仰角为 θ（弧度），求此时仰角的变化率 dθ/dt。",
+      "options": [],
+      "answer": "10/169",
+      "hints": [
+        "由 tan θ=h/x 建立角度与高度的关系。",
+        "对时间求导，利用 sec²θ·dθ/dt=(x dh/dt−h dx/dt)/x²，且 dx/dt=0。"
+      ],
+      "solution": [
+        "tan θ=h/x，故 sec²θ·dθ/dt=v/x。",
+        "sec²θ=1+(h/x)²=(x²+h²)/x²，因此 dθ/dt=xv/(x²+h²)=10/169。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "2/5",
+          "why": "忽略 sec²θ 的分母，误把角度变化率当成 v/x。"
+        },
+        {
+          "wrong": "24",
+          "why": "把高度变化误当成角度变化，漏除了几何位置因子。"
+        }
+      ],
+      "pet": "角度变化率要把线速度换成角速度，sec²θ 就是换算尺。",
+      "check": "独立验算：由 tan θ=h/x 求导并代入 sec²θ=1+(h/x)²，得 dθ/dt=10/169。"
+    },
+    {
+      "id": "2.4:M06:V03",
+      "parentId": "M06",
+      "slot": 3,
+      "params": {
+        "x": 8,
+        "h": 15,
+        "v": "1/2"
+      },
+      "skill": "related-rate-angle-rational-trig",
+      "type": "number",
+      "stem": "气球在水平距离 8 处竖直上升，高度为 15，上升速度为 1/2。设仰角为 θ（弧度），求此时仰角的变化率 dθ/dt。",
+      "options": [],
+      "answer": "4/289",
+      "hints": [
+        "由 tan θ=h/x 建立角度与高度的关系。",
+        "对时间求导，利用 sec²θ·dθ/dt=(x dh/dt−h dx/dt)/x²，且 dx/dt=0。"
+      ],
+      "solution": [
+        "tan θ=h/x，故 sec²θ·dθ/dt=v/x。",
+        "sec²θ=1+(h/x)²=(x²+h²)/x²，因此 dθ/dt=xv/(x²+h²)=4/289。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/16",
+          "why": "忽略 sec²θ 的分母，误把角度变化率当成 v/x。"
+        },
+        {
+          "wrong": "15/2",
+          "why": "把高度变化误当成角度变化，漏除了几何位置因子。"
+        }
+      ],
+      "pet": "角度变化率要把线速度换成角速度，sec²θ 就是换算尺。",
+      "check": "独立验算：由 tan θ=h/x 求导并代入 sec²θ=1+(h/x)²，得 dθ/dt=4/289。"
+    },
+    {
+      "id": "2.4:M06:V04",
+      "parentId": "M06",
+      "slot": 4,
+      "params": {
+        "x": 7,
+        "h": 24,
+        "v": 1
+      },
+      "skill": "related-rate-angle-rational-trig",
+      "type": "number",
+      "stem": "气球在水平距离 7 处竖直上升，高度为 24，上升速度为 1。设仰角为 θ（弧度），求此时仰角的变化率 dθ/dt。",
+      "options": [],
+      "answer": "7/625",
+      "hints": [
+        "由 tan θ=h/x 建立角度与高度的关系。",
+        "对时间求导，利用 sec²θ·dθ/dt=(x dh/dt−h dx/dt)/x²，且 dx/dt=0。"
+      ],
+      "solution": [
+        "tan θ=h/x，故 sec²θ·dθ/dt=v/x。",
+        "sec²θ=1+(h/x)²=(x²+h²)/x²，因此 dθ/dt=xv/(x²+h²)=7/625。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/7",
+          "why": "忽略 sec²θ 的分母，误把角度变化率当成 v/x。"
+        },
+        {
+          "wrong": "24",
+          "why": "把高度变化误当成角度变化，漏除了几何位置因子。"
+        }
+      ],
+      "pet": "角度变化率要把线速度换成角速度，sec²θ 就是换算尺。",
+      "check": "独立验算：由 tan θ=h/x 求导并代入 sec²θ=1+(h/x)²，得 dθ/dt=7/625。"
+    },
+    {
+      "id": "2.4:M06:V05",
+      "parentId": "M06",
+      "slot": 5,
+      "params": {
+        "x": 6,
+        "h": 8,
+        "v": 3
+      },
+      "skill": "related-rate-angle-rational-trig",
+      "type": "number",
+      "stem": "气球在水平距离 6 处竖直上升，高度为 8，上升速度为 3。设仰角为 θ（弧度），求此时仰角的变化率 dθ/dt。",
+      "options": [],
+      "answer": "9/50",
+      "hints": [
+        "由 tan θ=h/x 建立角度与高度的关系。",
+        "对时间求导，利用 sec²θ·dθ/dt=(x dh/dt−h dx/dt)/x²，且 dx/dt=0。"
+      ],
+      "solution": [
+        "tan θ=h/x，故 sec²θ·dθ/dt=v/x。",
+        "sec²θ=1+(h/x)²=(x²+h²)/x²，因此 dθ/dt=xv/(x²+h²)=9/50。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/2",
+          "why": "忽略 sec²θ 的分母，误把角度变化率当成 v/x。"
+        },
+        {
+          "wrong": "24",
+          "why": "把高度变化误当成角度变化，漏除了几何位置因子。"
+        }
+      ],
+      "pet": "角度变化率要把线速度换成角速度，sec²θ 就是换算尺。",
+      "check": "独立验算：由 tan θ=h/x 求导并代入 sec²θ=1+(h/x)²，得 dθ/dt=9/50。"
+    },
+    {
+      "id": "2.4:M06:V06",
+      "parentId": "M06",
+      "slot": 6,
+      "params": {
+        "x": 10,
+        "h": 24,
+        "v": "1/2"
+      },
+      "skill": "related-rate-angle-rational-trig",
+      "type": "number",
+      "stem": "气球在水平距离 10 处竖直上升，高度为 24，上升速度为 1/2。设仰角为 θ（弧度），求此时仰角的变化率 dθ/dt。",
+      "options": [],
+      "answer": "5/676",
+      "hints": [
+        "由 tan θ=h/x 建立角度与高度的关系。",
+        "对时间求导，利用 sec²θ·dθ/dt=(x dh/dt−h dx/dt)/x²，且 dx/dt=0。"
+      ],
+      "solution": [
+        "tan θ=h/x，故 sec²θ·dθ/dt=v/x。",
+        "sec²θ=1+(h/x)²=(x²+h²)/x²，因此 dθ/dt=xv/(x²+h²)=5/676。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/20",
+          "why": "忽略 sec²θ 的分母，误把角度变化率当成 v/x。"
+        },
+        {
+          "wrong": "12",
+          "why": "把高度变化误当成角度变化，漏除了几何位置因子。"
+        }
+      ],
+      "pet": "角度变化率要把线速度换成角速度，sec²θ 就是换算尺。",
+      "check": "独立验算：由 tan θ=h/x 求导并代入 sec²θ=1+(h/x)²，得 dθ/dt=5/676。"
+    }
+  ]
+}

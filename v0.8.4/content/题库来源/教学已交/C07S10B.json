@@ -1,0 +1,308 @@
+{
+  "sectionId": "7.10",
+  "questions": [
+    {
+      "id": "N08",
+      "category": "易错辨析",
+      "level": "L2",
+      "skill": "ode-system-elimination-incomplete-diagnosis",
+      "requires": [
+        "N01"
+      ],
+      "type": "choice",
+      "stem": "解方程组 x′=y，y′=x+y 时，小苏求导得x″=y′，再把y′=x+y代入写成x″=x+y就停住，说右边还有y消不掉。问题在哪里？",
+      "options": [
+        {
+          "text": "还要用x′=y把y换成x′，得到x″=x+x′，才是只含x的二阶方程",
+          "why": "对：消元必须把另一未知函数也消掉，y=x′代入得x″=x+x′。"
+        },
+        {
+          "text": "应该先对x′=y两边积分得x=y²/2+C，再代入",
+          "why": "错：y是t的函数，不能把y当自变量积分成y²/2。"
+        },
+        {
+          "text": "x″=x+y已经是二阶方程，可以直接解出x",
+          "why": "错：里面还含未知函数y，不是只含x的方程，无法直接解。"
+        },
+        {
+          "text": "应改为对y′=x+y求导来解",
+          "why": "错：只求导不消元同样会留下x和y的混合，仍需把一式关系代入。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "消元的目标是让方程只含一个未知函数。",
+        "已经知道x′=y，可以把y替换成x′。"
+      ],
+      "solution": [
+        "x′=y两边求导：x″=y′。",
+        "原方程y′=x+y；再用y=x′代入，得x″=x+x′。",
+        "整理x″−x′−x=0，第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "把y当常数积分",
+          "why": "y是t的函数，不能对y积分。"
+        },
+        {
+          "wrong": "停在x″=x+y",
+          "why": "还含两个未知函数，未完成消元。"
+        }
+      ],
+      "pet": "消元要彻底：x″=y′之后再用y=x′把y换掉，得x″=x+x′。",
+      "check": "独立验证：x″−x′−x=0解出x后回代y=x′，代回y′=x+y成立，说明第一步代入y=x′是必要且正确的，第一项吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §7.10 消元法的完整步骤（PDF p.365–368 / 书页348–351）",
+        "solutionRef": "教材消元法",
+        "solutionMode": "依据教材方法独立辨析并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N09",
+      "category": "易错辨析",
+      "level": "L1",
+      "skill": "ode-system-integrate-wrong-variable-diagnosis",
+      "requires": [
+        "N01"
+      ],
+      "type": "choice",
+      "stem": "方程组 x′=y，y′=−x 中，小苏由x′=y直接写成x=y²/2+C，说已经求出x。问题在哪里？",
+      "options": [
+        {
+          "text": "y是t的函数，不是自变量，不能这样积分；应由x′=y得x″=y′=−x，化为x″+x=0再解",
+          "why": "对：x′=y对t求导，右边y也是t的函数，不能对y积分，必须先消元。"
+        },
+        {
+          "text": "C写错了，应该不写C",
+          "why": "错：问题不是常数C，而是把y当作积分自变量。"
+        },
+        {
+          "text": "应该改成x=y+C",
+          "why": "错：x′=y中y随时间变化，积分不是x=y+C，仍要先消元。"
+        },
+        {
+          "text": "x=y²/2+C没问题，只需要再求y",
+          "why": "错：把y当自变量积分对t的导数方程不成立，代回会失败。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "x′和y′都是对t求导。",
+        "积分x′=y时，右边是关于t的函数y(t)，不能按y积分。"
+      ],
+      "solution": [
+        "方程组中导数均对t，x′=dx/dt=y(t)。",
+        "不能把右边当作常数或直接对y积分得y²/2。",
+        "正确做法：x″=y′=−x，得x″+x=0，第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "对y积分",
+          "why": "y是t的函数，不是自变量。"
+        },
+        {
+          "wrong": "改x=y+C",
+          "why": "同样错误地把y当常数。"
+        }
+      ],
+      "pet": "x′=y是对t求导，不能把y当积分变量；应消元成x″+x=0。",
+      "check": "独立验证：正确解x=C1cos t+C2sin t与x=y²/2+C形式不同，后者代回x′=y不成立，第一项吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §7.10 对方程组求导与积分的变量（PDF p.365–368 / 书页348–351）",
+        "solutionRef": "教材消元法",
+        "solutionMode": "依据教材方法独立辨析并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N10",
+      "category": "易错辨析",
+      "level": "L2",
+      "skill": "ode-system-extra-constants-diagnosis",
+      "requires": [
+        "N01",
+        "N06"
+      ],
+      "type": "choice",
+      "stem": "解 x′=y，y′=x 时，小苏写x=C₁e^t+C₂e^{−t}，y=C₃e^t+C₄e^{−t}，说通解有四个任意常数。问题在哪里？",
+      "options": [
+        {
+          "text": "必须回代y=x′，得y=C₁e^t−C₂e^{−t}，即C₃=C₁、C₄=−C₂，只有两个独立常数",
+          "why": "对：两个一阶方程的方程组通解恰含两个独立常数，y=x′把四个系数约束成同一组C₁,C₂。"
+        },
+        {
+          "text": "四个常数都能任意取",
+          "why": "错：若C₃≠C₁或C₄≠−C₂，则x′=y不成立。"
+        },
+        {
+          "text": "常数应该并成一个C",
+          "why": "错：二阶方程需要两个独立常数C₁,C₂，不是只有一个。"
+        },
+        {
+          "text": "y的表达式要再加一个常数C₅",
+          "why": "错：y=x′直接确定，不能多添常数。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "回代关系y=x′还没用。",
+        "对x=C₁e^t+C₂e^{−t}求导得y。"
+      ],
+      "solution": [
+        "由x′=y求导：y=C₁e^t−C₂e^{−t}。",
+        "与y=C₃e^t+C₄e^{−t}比较得C₃=C₁，C₄=−C₂。",
+        "所以只剩两个独立常数，第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "认为四常数独立",
+          "why": "回代会消去两个自由度。"
+        },
+        {
+          "wrong": "并成一个常数",
+          "why": "应保留两个独立常数。"
+        }
+      ],
+      "pet": "x=C1e^t+C2e^{−t}回代y=x′得C3=C1,C4=−C2，只留两个独立常数。",
+      "check": "独立验证：x=C1e^t+C2e^{−t}，y=C1e^t−C2e^{−t}满足x′=y与y′=x；任取其他C3,C4会破坏x′=y，第一项吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §7.10 回代与独立常数个数（PDF p.365–368 / 书页348–351）",
+        "solutionRef": "教材消元法",
+        "solutionMode": "依据教材方法独立辨析并代回验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N11",
+      "category": "综合应用",
+      "level": "L3",
+      "skill": "ode-system-elimination-ivp-coeff",
+      "requires": [
+        "N01",
+        "N05"
+      ],
+      "type": "number",
+      "stem": "方程组 x′=x+y，y′=4x−2y 满足 x(0)=1，y(0)=0，通解x=C₁e^{2t}+C₂e^{−3t}，求C₂。",
+      "options": [],
+      "answer": "1/5",
+      "hints": [
+        "由x′=x+y得y=x′−x；代入y′得x″+x′−6x=0，根2,−3。",
+        "y=x′−x=C₁e^{2t}−4C₂e^{−3t}；x(0)=1,y(0)=0给C₁+C₂=1，C₁−4C₂=0。"
+      ],
+      "solution": [
+        "y=x′−x；y′=x″−x′，又y′=4x−2y=6x−2x′。",
+        "所以x″+x′−6x=0，根2,−3；x=C₁e^{2t}+C₂e^{−3t}。",
+        "y=x′−x=C₁e^{2t}−4C₂e^{−3t}。",
+        "初值：C₁+C₂=1，C₁−4C₂=0⇒C₁=4C₂，5C₂=1⇒C₂=1/5。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "4/5",
+          "why": "那是C₁；题目求C₂=1/5。"
+        },
+        {
+          "wrong": "−1/5",
+          "why": "符号错；5C₂=1，C₂=1/5。"
+        }
+      ],
+      "pet": "消元得x″+x′−6x=0，y=C1e^{2t}−4C2e^{−3t}；初值C1=4C2且5C2=1，C2=1/5。",
+      "check": "独立验证：C1=4/5,C2=1/5，x=4/5e^{2t}+1/5e^{−3t}，y=4/5e^{2t}−4/5e^{−3t}；x0=1,y0=0；x′=8/5e^{2t}−3/5e^{−3t}，x+y=8/5e^{2t}−3/5e^{−3t}；y′与4x−2y也吻合，C2=1/5。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §7.10 消元法与初值问题（PDF p.365–368 / 书页348–351）",
+        "solutionRef": "教材消元法与初值定常数",
+        "solutionMode": "依据教材方法独立求解并代回验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N12",
+      "category": "综合应用",
+      "level": "L3",
+      "skill": "ode-system-sum-difference-transfer",
+      "requires": [
+        "N01",
+        "N07"
+      ],
+      "type": "number",
+      "stem": "方程组 x′=x+y，y′=x+y 满足 x(0)=1，y(0)=0，求 y(ln 2)。",
+      "options": [],
+      "answer": "3/2",
+      "hints": [
+        "两式相加：s=x+y满足s′=2s，s(0)=1；两式相减：d=x−y满足d′=0，d(0)=1。",
+        "s=e^{2t}，d=1；y=(s−d)/2，代t=ln2。"
+      ],
+      "solution": [
+        "令s=x+y：s′=x′+y′=2(x+y)=2s，s(0)=1⇒s=e^{2t}。",
+        "令d=x−y：d′=x′−y′=0，d(0)=1⇒d=1。",
+        "y=(s−d)/2=(e^{2t}−1)/2，y(ln2)=(4−1)/2=3/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/2",
+          "why": "漏了e^{2t}在ln2处为4；结果3/2。"
+        },
+        {
+          "wrong": "4",
+          "why": "那是s或e^{2t}；y=(4−1)/2=3/2。"
+        }
+      ],
+      "pet": "设s=x+y、d=x−y；s=e^{2t},d=1，y=(e^{2t}−1)/2，y(ln2)=3/2。",
+      "check": "独立验证：y=(e^{2t}−1)/2，x=(e^{2t}+1)/2；x′=e^{2t}=x+y，y′=e^{2t}=x+y；x(0)=1,y(0)=0；y(ln2)=3/2，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §7.10 方程组和差代换（PDF p.365–368 / 书页348–351）",
+        "solutionRef": "教材方程相加相减化简",
+        "solutionMode": "依据教材方法独立求解并代回验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N13",
+      "category": "综合应用",
+      "level": "L3",
+      "skill": "ode-system-nonhom-ivp",
+      "requires": [
+        "N01",
+        "N04"
+      ],
+      "type": "number",
+      "stem": "方程组 x′=y，y′=x+1 满足 x(0)=0，y(0)=0，求 x(ln 2)。",
+      "options": [],
+      "answer": "1/4",
+      "hints": [
+        "消去y得x″=x+1，特解−1，通解x=C₁e^t+C₂e^{−t}−1。",
+        "y=x′=C₁e^t−C₂e^{−t}；初值给C₁=C₂=1/2。"
+      ],
+      "solution": [
+        "由y=x′得x″=y′=x+1，即x″−x=1，特解−1。",
+        "x=C₁e^t+C₂e^{−t}−1，y=x′=C₁e^t−C₂e^{−t}。",
+        "x(0)=C₁+C₂−1=0；y(0)=C₁−C₂=0⇒C₁=C₂=1/2。",
+        "x(ln2)=1/2×2+1/2×1/2−1=1+1/4−1=1/4。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1",
+          "why": "漏掉特解−1；x(ln2)=1/4。"
+        },
+        {
+          "wrong": "3/4",
+          "why": "那是y(ln2)；x(ln2)=1/4。"
+        }
+      ],
+      "pet": "x″−x=1→x=C1e^t+C2e^{−t}−1；初值C1=C2=1/2，x(ln2)=1/4。",
+      "check": "独立验证：x=1/2e^t+1/2e^{−t}−1，y=1/2e^t−1/2e^{−t}；x′=y，y′=1/2e^t+1/2e^{−t}=x+1；初值0；x(ln2)=1/2×2+1/2×1/2−1=1/4，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §7.10 非齐次方程组消元与初值（PDF p.365–368 / 书页348–351）",
+        "solutionRef": "教材消元法与初值定常数",
+        "solutionMode": "依据教材方法独立求解并代回验证",
+        "verified": true
+      }
+    }
+  ]
+}

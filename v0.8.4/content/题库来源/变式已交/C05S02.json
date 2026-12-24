@@ -1,0 +1,1399 @@
+{
+  "sectionId": "5.2",
+  "methods": [
+    {
+      "id": "M01",
+      "skill": "newton-leibniz-quadratic-polynomial",
+      "source": "由牛顿—莱布尼茨公式计算二次多项式定积分。",
+      "boundary": "L<R，多项式在闭区间上连续。"
+    },
+    {
+      "id": "M02",
+      "skill": "newton-leibniz-power-antiderivative",
+      "source": "由幂函数原函数计算非负幂或负幂的定积分。",
+      "boundary": "n≠−1；n<0 时积分区间不含 0。"
+    },
+    {
+      "id": "M03",
+      "skill": "variable-upper-chain-rule",
+      "source": "由变上限积分求导与链式法则计算导数值。",
+      "boundary": "f 连续，u 可导。"
+    },
+    {
+      "id": "M04",
+      "skill": "variable-both-limits-derivative",
+      "source": "由变上下限积分完整求导公式计算导数值。",
+      "boundary": "f 连续，L、R 可导，且在考察点附近 L<R。"
+    },
+    {
+      "id": "M05",
+      "skill": "newton-leibniz-initial-value",
+      "source": "由导数、初值与牛顿—莱布尼茨公式还原函数值。",
+      "boundary": "h 为实数，右侧多项式可积。"
+    },
+    {
+      "id": "M06",
+      "skill": "parameter-dependent-integrand-upper-derivative",
+      "source": "对被积函数和积分上限均依赖 x 的积分求导。",
+      "boundary": "被积函数连续，u 可导。"
+    }
+  ],
+  "variants": [
+    {
+      "id": "5.2:M01:V01",
+      "parentId": "M01",
+      "slot": 1,
+      "params": {
+        "a": 2,
+        "b": -1,
+        "c": 3,
+        "L": 0,
+        "R": 2
+      },
+      "skill": "newton-leibniz-quadratic-polynomial",
+      "type": "number",
+      "stem": "利用牛顿—莱布尼茨公式，计算 ∫_[0,2] ((2)x²+(-1)x+(3)) dx。",
+      "options": [],
+      "answer": "28/3",
+      "hints": [
+        "先求括号内多项式的一个原函数。",
+        "牛顿—莱布尼茨公式：∫_[L,R]f=F(R)−F(L)。"
+      ],
+      "solution": [
+        "取原函数 F(x)=a x³/3+b x²/2+c x。",
+        "∫_[L,R]f=F(R)−F(L)=28/3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "20",
+          "why": "二次项原函数漏掉分母 3。"
+        },
+        {
+          "wrong": "22/3",
+          "why": "一次项原函数漏掉分母 2。"
+        }
+      ],
+      "pet": "基本公式先用原函数，再严格做终点减起点。",
+      "check": "独立验算：逐项计算 a(R³−L³)/3+b(R²−L²)/2+c(R−L)=28/3。"
+    },
+    {
+      "id": "5.2:M01:V02",
+      "parentId": "M01",
+      "slot": 2,
+      "params": {
+        "a": -1,
+        "b": 2,
+        "c": -2,
+        "L": -1,
+        "R": 1
+      },
+      "skill": "newton-leibniz-quadratic-polynomial",
+      "type": "number",
+      "stem": "利用牛顿—莱布尼茨公式，计算 ∫_[-1,1] ((-1)x²+(2)x+(-2)) dx。",
+      "options": [],
+      "answer": "-14/3",
+      "hints": [
+        "先求括号内多项式的一个原函数。",
+        "牛顿—莱布尼茨公式：∫_[L,R]f=F(R)−F(L)。"
+      ],
+      "solution": [
+        "取原函数 F(x)=a x³/3+b x²/2+c x。",
+        "∫_[L,R]f=F(R)−F(L)=-14/3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-6",
+          "why": "二次项原函数漏掉分母 3。"
+        },
+        {
+          "wrong": "-11/3",
+          "why": "一次项原函数漏掉分母 2。"
+        }
+      ],
+      "pet": "基本公式先用原函数，再严格做终点减起点。",
+      "check": "独立验算：逐项计算 a(R³−L³)/3+b(R²−L²)/2+c(R−L)=-14/3。"
+    },
+    {
+      "id": "5.2:M01:V03",
+      "parentId": "M01",
+      "slot": 3,
+      "params": {
+        "a": "1/2",
+        "b": 3,
+        "c": -1,
+        "L": 1,
+        "R": 3
+      },
+      "skill": "newton-leibniz-quadratic-polynomial",
+      "type": "number",
+      "stem": "利用牛顿—莱布尼茨公式，计算 ∫_[1,3] ((1/2)x²+(3)x+(-1)) dx。",
+      "options": [],
+      "answer": "43/3",
+      "hints": [
+        "先求括号内多项式的一个原函数。",
+        "牛顿—莱布尼茨公式：∫_[L,R]f=F(R)−F(L)。"
+      ],
+      "solution": [
+        "取原函数 F(x)=a x³/3+b x²/2+c x。",
+        "∫_[L,R]f=F(R)−F(L)=43/3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "23",
+          "why": "二次项原函数漏掉分母 3。"
+        },
+        {
+          "wrong": "79/3",
+          "why": "一次项原函数漏掉分母 2。"
+        }
+      ],
+      "pet": "基本公式先用原函数，再严格做终点减起点。",
+      "check": "独立验算：逐项计算 a(R³−L³)/3+b(R²−L²)/2+c(R−L)=43/3。"
+    },
+    {
+      "id": "5.2:M01:V04",
+      "parentId": "M01",
+      "slot": 4,
+      "params": {
+        "a": 3,
+        "b": "-1/2",
+        "c": 2,
+        "L": -2,
+        "R": 0
+      },
+      "skill": "newton-leibniz-quadratic-polynomial",
+      "type": "number",
+      "stem": "利用牛顿—莱布尼茨公式，计算 ∫_[-2,0] ((3)x²+(-1/2)x+(2)) dx。",
+      "options": [],
+      "answer": "13",
+      "hints": [
+        "先求括号内多项式的一个原函数。",
+        "牛顿—莱布尼茨公式：∫_[L,R]f=F(R)−F(L)。"
+      ],
+      "solution": [
+        "取原函数 F(x)=a x³/3+b x²/2+c x。",
+        "∫_[L,R]f=F(R)−F(L)=13。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "29",
+          "why": "二次项原函数漏掉分母 3。"
+        },
+        {
+          "wrong": "14",
+          "why": "一次项原函数漏掉分母 2。"
+        }
+      ],
+      "pet": "基本公式先用原函数，再严格做终点减起点。",
+      "check": "独立验算：逐项计算 a(R³−L³)/3+b(R²−L²)/2+c(R−L)=13。"
+    },
+    {
+      "id": "5.2:M01:V05",
+      "parentId": "M01",
+      "slot": 5,
+      "params": {
+        "a": -2,
+        "b": -3,
+        "c": 4,
+        "L": 0,
+        "R": 1
+      },
+      "skill": "newton-leibniz-quadratic-polynomial",
+      "type": "number",
+      "stem": "利用牛顿—莱布尼茨公式，计算 ∫_[0,1] ((-2)x²+(-3)x+(4)) dx。",
+      "options": [],
+      "answer": "11/6",
+      "hints": [
+        "先求括号内多项式的一个原函数。",
+        "牛顿—莱布尼茨公式：∫_[L,R]f=F(R)−F(L)。"
+      ],
+      "solution": [
+        "取原函数 F(x)=a x³/3+b x²/2+c x。",
+        "∫_[L,R]f=F(R)−F(L)=11/6。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/2",
+          "why": "二次项原函数漏掉分母 3。"
+        },
+        {
+          "wrong": "1/3",
+          "why": "一次项原函数漏掉分母 2。"
+        }
+      ],
+      "pet": "基本公式先用原函数，再严格做终点减起点。",
+      "check": "独立验算：逐项计算 a(R³−L³)/3+b(R²−L²)/2+c(R−L)=11/6。"
+    },
+    {
+      "id": "5.2:M01:V06",
+      "parentId": "M01",
+      "slot": 6,
+      "params": {
+        "a": "3/2",
+        "b": 2,
+        "c": "-1/2",
+        "L": -1,
+        "R": 2
+      },
+      "skill": "newton-leibniz-quadratic-polynomial",
+      "type": "number",
+      "stem": "利用牛顿—莱布尼茨公式，计算 ∫_[-1,2] ((3/2)x²+(2)x+(-1/2)) dx。",
+      "options": [],
+      "answer": "6",
+      "hints": [
+        "先求括号内多项式的一个原函数。",
+        "牛顿—莱布尼茨公式：∫_[L,R]f=F(R)−F(L)。"
+      ],
+      "solution": [
+        "取原函数 F(x)=a x³/3+b x²/2+c x。",
+        "∫_[L,R]f=F(R)−F(L)=6。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "15",
+          "why": "二次项原函数漏掉分母 3。"
+        },
+        {
+          "wrong": "9",
+          "why": "一次项原函数漏掉分母 2。"
+        }
+      ],
+      "pet": "基本公式先用原函数，再严格做终点减起点。",
+      "check": "独立验算：逐项计算 a(R³−L³)/3+b(R²−L²)/2+c(R−L)=6。"
+    },
+    {
+      "id": "5.2:M02:V01",
+      "parentId": "M02",
+      "slot": 1,
+      "params": {
+        "a": 2,
+        "n": 1,
+        "L": 0,
+        "R": 3
+      },
+      "skill": "newton-leibniz-power-antiderivative",
+      "type": "number",
+      "stem": "利用幂函数原函数，计算 ∫_[0,3] (2)x^(1) dx。",
+      "options": [],
+      "answer": "9",
+      "hints": [
+        "幂函数原函数含系数 1/(n+1)，本题 n=1。",
+        "注意终点值减起点值，不能把两项相加。"
+      ],
+      "solution": [
+        "取原函数 F(x)=a x^(2)/(2)。",
+        "由牛顿—莱布尼茨公式，积分=9。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "18",
+          "why": "求原函数时漏掉 1/(n+1)。"
+        },
+        {
+          "wrong": "10",
+          "why": "把终点减起点误写成终点加起点。"
+        }
+      ],
+      "pet": "幂函数积分先看指数，再检查 n≠−1。",
+      "check": "独立验算：a/(n+1)·[R^(n+1)−L^(n+1)]=9。"
+    },
+    {
+      "id": "5.2:M02:V02",
+      "parentId": "M02",
+      "slot": 2,
+      "params": {
+        "a": -1,
+        "n": 2,
+        "L": -1,
+        "R": 2
+      },
+      "skill": "newton-leibniz-power-antiderivative",
+      "type": "number",
+      "stem": "利用幂函数原函数，计算 ∫_[-1,2] (-1)x^(2) dx。",
+      "options": [],
+      "answer": "-3",
+      "hints": [
+        "幂函数原函数含系数 1/(n+1)，本题 n=2。",
+        "注意终点值减起点值，不能把两项相加。"
+      ],
+      "solution": [
+        "取原函数 F(x)=a x^(3)/(3)。",
+        "由牛顿—莱布尼茨公式，积分=-3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-9",
+          "why": "求原函数时漏掉 1/(n+1)。"
+        },
+        {
+          "wrong": "-7/3",
+          "why": "把终点减起点误写成终点加起点。"
+        }
+      ],
+      "pet": "幂函数积分先看指数，再检查 n≠−1。",
+      "check": "独立验算：a/(n+1)·[R^(n+1)−L^(n+1)]=-3。"
+    },
+    {
+      "id": "5.2:M02:V03",
+      "parentId": "M02",
+      "slot": 3,
+      "params": {
+        "a": "1/2",
+        "n": 3,
+        "L": 1,
+        "R": 2
+      },
+      "skill": "newton-leibniz-power-antiderivative",
+      "type": "number",
+      "stem": "利用幂函数原函数，计算 ∫_[1,2] (1/2)x^(3) dx。",
+      "options": [],
+      "answer": "15/8",
+      "hints": [
+        "幂函数原函数含系数 1/(n+1)，本题 n=3。",
+        "注意终点值减起点值，不能把两项相加。"
+      ],
+      "solution": [
+        "取原函数 F(x)=a x^(4)/(4)。",
+        "由牛顿—莱布尼茨公式，积分=15/8。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "15/2",
+          "why": "求原函数时漏掉 1/(n+1)。"
+        },
+        {
+          "wrong": "17/8",
+          "why": "把终点减起点误写成终点加起点。"
+        }
+      ],
+      "pet": "幂函数积分先看指数，再检查 n≠−1。",
+      "check": "独立验算：a/(n+1)·[R^(n+1)−L^(n+1)]=15/8。"
+    },
+    {
+      "id": "5.2:M02:V04",
+      "parentId": "M02",
+      "slot": 4,
+      "params": {
+        "a": 3,
+        "n": -2,
+        "L": 1,
+        "R": 3
+      },
+      "skill": "newton-leibniz-power-antiderivative",
+      "type": "number",
+      "stem": "利用幂函数原函数，计算 ∫_[1,3] (3)x^(-2) dx。",
+      "options": [],
+      "answer": "2",
+      "hints": [
+        "幂函数原函数含系数 1/(n+1)，本题 n=-2。",
+        "注意终点值减起点值，不能把两项相加。"
+      ],
+      "solution": [
+        "取原函数 F(x)=a x^(-1)/(-1)。",
+        "由牛顿—莱布尼茨公式，积分=2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-2",
+          "why": "求原函数时漏掉 1/(n+1)。"
+        },
+        {
+          "wrong": "-4",
+          "why": "把终点减起点误写成终点加起点。"
+        }
+      ],
+      "pet": "幂函数积分先看指数，再检查 n≠−1。",
+      "check": "独立验算：a/(n+1)·[R^(n+1)−L^(n+1)]=2。"
+    },
+    {
+      "id": "5.2:M02:V05",
+      "parentId": "M02",
+      "slot": 5,
+      "params": {
+        "a": "-1/2",
+        "n": -3,
+        "L": 2,
+        "R": 4
+      },
+      "skill": "newton-leibniz-power-antiderivative",
+      "type": "number",
+      "stem": "利用幂函数原函数，计算 ∫_[2,4] (-1/2)x^(-3) dx。",
+      "options": [],
+      "answer": "-3/64",
+      "hints": [
+        "幂函数原函数含系数 1/(n+1)，本题 n=-3。",
+        "注意终点值减起点值，不能把两项相加。"
+      ],
+      "solution": [
+        "取原函数 F(x)=a x^(-2)/(-2)。",
+        "由牛顿—莱布尼茨公式，积分=-3/64。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "3/32",
+          "why": "求原函数时漏掉 1/(n+1)。"
+        },
+        {
+          "wrong": "5/64",
+          "why": "把终点减起点误写成终点加起点。"
+        }
+      ],
+      "pet": "幂函数积分先看指数，再检查 n≠−1。",
+      "check": "独立验算：a/(n+1)·[R^(n+1)−L^(n+1)]=-3/64。"
+    },
+    {
+      "id": "5.2:M02:V06",
+      "parentId": "M02",
+      "slot": 6,
+      "params": {
+        "a": "3/2",
+        "n": 4,
+        "L": -1,
+        "R": 1
+      },
+      "skill": "newton-leibniz-power-antiderivative",
+      "type": "number",
+      "stem": "利用幂函数原函数，计算 ∫_[-1,1] (3/2)x^(4) dx。",
+      "options": [],
+      "answer": "3/5",
+      "hints": [
+        "幂函数原函数含系数 1/(n+1)，本题 n=4。",
+        "注意终点值减起点值，不能把两项相加。"
+      ],
+      "solution": [
+        "取原函数 F(x)=a x^(5)/(5)。",
+        "由牛顿—莱布尼茨公式，积分=3/5。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "3",
+          "why": "求原函数时漏掉 1/(n+1)。"
+        },
+        {
+          "wrong": "0",
+          "why": "把终点减起点误写成终点加起点。"
+        }
+      ],
+      "pet": "幂函数积分先看指数，再检查 n≠−1。",
+      "check": "独立验算：a/(n+1)·[R^(n+1)−L^(n+1)]=3/5。"
+    },
+    {
+      "id": "5.2:M03:V01",
+      "parentId": "M03",
+      "slot": 1,
+      "params": {
+        "a": 2,
+        "b": -1,
+        "c": 3,
+        "d": 1,
+        "e": 2,
+        "r": 1
+      },
+      "skill": "variable-upper-chain-rule",
+      "type": "number",
+      "stem": "设 F(x)=∫_0^(1x³+(2)x) ((2)t²+(-1)t+(3)) dt，求 F′(1)。",
+      "options": [],
+      "answer": "90",
+      "hints": [
+        "变上限积分导数等于被积函数在上限处的值乘以上限导数。",
+        "上限 u(x)=dx³+ex 的导数为 3dx²+e。"
+      ],
+      "solution": [
+        "上限在 x=1 处为 u=3，u′=5。",
+        "F′(r)=f(u)u′=90。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "18",
+          "why": "漏掉上限导数，未使用链式法则。"
+        },
+        {
+          "wrong": "54",
+          "why": "把上限导数误写成上限本身。"
+        }
+      ],
+      "pet": "变上限求导，外面那层上限导数千万别漏。",
+      "check": "独立验算：f(u(r))·u′(r)=90。"
+    },
+    {
+      "id": "5.2:M03:V02",
+      "parentId": "M03",
+      "slot": 2,
+      "params": {
+        "a": -1,
+        "b": 2,
+        "c": -2,
+        "d": 2,
+        "e": -1,
+        "r": -1
+      },
+      "skill": "variable-upper-chain-rule",
+      "type": "number",
+      "stem": "设 F(x)=∫_0^(2x³+(-1)x) ((-1)t²+(2)t+(-2)) dt，求 F′(-1)。",
+      "options": [],
+      "answer": "-25",
+      "hints": [
+        "变上限积分导数等于被积函数在上限处的值乘以上限导数。",
+        "上限 u(x)=dx³+ex 的导数为 3dx²+e。"
+      ],
+      "solution": [
+        "上限在 x=-1 处为 u=-1，u′=5。",
+        "F′(r)=f(u)u′=-25。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-5",
+          "why": "漏掉上限导数，未使用链式法则。"
+        },
+        {
+          "wrong": "5",
+          "why": "把上限导数误写成上限本身。"
+        }
+      ],
+      "pet": "变上限求导，外面那层上限导数千万别漏。",
+      "check": "独立验算：f(u(r))·u′(r)=-25。"
+    },
+    {
+      "id": "5.2:M03:V03",
+      "parentId": "M03",
+      "slot": 3,
+      "params": {
+        "a": "1/2",
+        "b": 3,
+        "c": 1,
+        "d": -1,
+        "e": 1,
+        "r": 2
+      },
+      "skill": "variable-upper-chain-rule",
+      "type": "number",
+      "stem": "设 F(x)=∫_0^(-1x³+(1)x) ((1/2)t²+(3)t+(1)) dt，求 F′(2)。",
+      "options": [],
+      "answer": "-11",
+      "hints": [
+        "变上限积分导数等于被积函数在上限处的值乘以上限导数。",
+        "上限 u(x)=dx³+ex 的导数为 3dx²+e。"
+      ],
+      "solution": [
+        "上限在 x=2 处为 u=-6，u′=-11。",
+        "F′(r)=f(u)u′=-11。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1",
+          "why": "漏掉上限导数，未使用链式法则。"
+        },
+        {
+          "wrong": "-6",
+          "why": "把上限导数误写成上限本身。"
+        }
+      ],
+      "pet": "变上限求导，外面那层上限导数千万别漏。",
+      "check": "独立验算：f(u(r))·u′(r)=-11。"
+    },
+    {
+      "id": "5.2:M03:V04",
+      "parentId": "M03",
+      "slot": 4,
+      "params": {
+        "a": 3,
+        "b": "-1/2",
+        "c": -3,
+        "d": "1/2",
+        "e": 2,
+        "r": 1
+      },
+      "skill": "variable-upper-chain-rule",
+      "type": "number",
+      "stem": "设 F(x)=∫_0^(1/2x³+(2)x) ((3)t²+(-1/2)t+(-3)) dt，求 F′(1)。",
+      "options": [],
+      "answer": "203/4",
+      "hints": [
+        "变上限积分导数等于被积函数在上限处的值乘以上限导数。",
+        "上限 u(x)=dx³+ex 的导数为 3dx²+e。"
+      ],
+      "solution": [
+        "上限在 x=1 处为 u=5/2，u′=7/2。",
+        "F′(r)=f(u)u′=203/4。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "29/2",
+          "why": "漏掉上限导数，未使用链式法则。"
+        },
+        {
+          "wrong": "145/4",
+          "why": "把上限导数误写成上限本身。"
+        }
+      ],
+      "pet": "变上限求导，外面那层上限导数千万别漏。",
+      "check": "独立验算：f(u(r))·u′(r)=203/4。"
+    },
+    {
+      "id": "5.2:M03:V05",
+      "parentId": "M03",
+      "slot": 5,
+      "params": {
+        "a": -2,
+        "b": 1,
+        "c": 4,
+        "d": 1,
+        "e": "-1/2",
+        "r": -2
+      },
+      "skill": "variable-upper-chain-rule",
+      "type": "number",
+      "stem": "设 F(x)=∫_0^(1x³+(-1/2)x) ((-2)t²+(1)t+(4)) dt，求 F′(-2)。",
+      "options": [],
+      "answer": "-2323/2",
+      "hints": [
+        "变上限积分导数等于被积函数在上限处的值乘以上限导数。",
+        "上限 u(x)=dx³+ex 的导数为 3dx²+e。"
+      ],
+      "solution": [
+        "上限在 x=-2 处为 u=-7，u′=23/2。",
+        "F′(r)=f(u)u′=-2323/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-101",
+          "why": "漏掉上限导数，未使用链式法则。"
+        },
+        {
+          "wrong": "707",
+          "why": "把上限导数误写成上限本身。"
+        }
+      ],
+      "pet": "变上限求导，外面那层上限导数千万别漏。",
+      "check": "独立验算：f(u(r))·u′(r)=-2323/2。"
+    },
+    {
+      "id": "5.2:M03:V06",
+      "parentId": "M03",
+      "slot": 6,
+      "params": {
+        "a": "3/2",
+        "b": -2,
+        "c": "1/2",
+        "d": -2,
+        "e": 2,
+        "r": 1
+      },
+      "skill": "variable-upper-chain-rule",
+      "type": "number",
+      "stem": "设 F(x)=∫_0^(-2x³+(2)x) ((3/2)t²+(-2)t+(1/2)) dt，求 F′(1)。",
+      "options": [],
+      "answer": "-2",
+      "hints": [
+        "变上限积分导数等于被积函数在上限处的值乘以上限导数。",
+        "上限 u(x)=dx³+ex 的导数为 3dx²+e。"
+      ],
+      "solution": [
+        "上限在 x=1 处为 u=0，u′=-4。",
+        "F′(r)=f(u)u′=-2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/2",
+          "why": "漏掉上限导数，未使用链式法则。"
+        },
+        {
+          "wrong": "0",
+          "why": "把上限导数误写成上限本身。"
+        }
+      ],
+      "pet": "变上限求导，外面那层上限导数千万别漏。",
+      "check": "独立验算：f(u(r))·u′(r)=-2。"
+    },
+    {
+      "id": "5.2:M04:V01",
+      "parentId": "M04",
+      "slot": 1,
+      "params": {
+        "a": 1,
+        "b": 2,
+        "c": -1,
+        "d": 1,
+        "e": 0,
+        "g": 2,
+        "h": 1,
+        "r": 1
+      },
+      "skill": "variable-both-limits-derivative",
+      "type": "number",
+      "stem": "设 F(x)=∫_(1x+(0))^(2x+(1)) ((1)t²+(2)t+(-1)) dt，求 F′(1)。",
+      "options": [],
+      "answer": "26",
+      "hints": [
+        "变上下限积分求导为 f(R(x))R′(x)−f(L(x))L′(x)。",
+        "上限项取正，下限项取负。"
+      ],
+      "solution": [
+        "在 x=1 处，下限 L=1，上限 R=3。",
+        "F′(r)=f(R)·2−f(L)·1=26。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "30",
+          "why": "下限项符号错误，误做加法。"
+        },
+        {
+          "wrong": "10",
+          "why": "把上、下限的导数位置互换。"
+        }
+      ],
+      "pet": "上下限都在动时，记住“上限正、下限负”。",
+      "check": "独立验算：f(R(r))g−f(L(r))d=26。"
+    },
+    {
+      "id": "5.2:M04:V02",
+      "parentId": "M04",
+      "slot": 2,
+      "params": {
+        "a": -1,
+        "b": 1,
+        "c": 3,
+        "d": -1,
+        "e": -1,
+        "g": 1,
+        "h": 0,
+        "r": 0
+      },
+      "skill": "variable-both-limits-derivative",
+      "type": "number",
+      "stem": "设 F(x)=∫_(-1x+(-1))^(1x+(0)) ((-1)t²+(1)t+(3)) dt，求 F′(0)。",
+      "options": [],
+      "answer": "4",
+      "hints": [
+        "变上下限积分求导为 f(R(x))R′(x)−f(L(x))L′(x)。",
+        "上限项取正，下限项取负。"
+      ],
+      "solution": [
+        "在 x=0 处，下限 L=-1，上限 R=0。",
+        "F′(r)=f(R)·1−f(L)·-1=4。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "2",
+          "why": "下限项符号错误，误做加法。"
+        },
+        {
+          "wrong": "-4",
+          "why": "把上、下限的导数位置互换。"
+        }
+      ],
+      "pet": "上下限都在动时，记住“上限正、下限负”。",
+      "check": "独立验算：f(R(r))g−f(L(r))d=4。"
+    },
+    {
+      "id": "5.2:M04:V03",
+      "parentId": "M04",
+      "slot": 3,
+      "params": {
+        "a": "1/2",
+        "b": -2,
+        "c": 1,
+        "d": 2,
+        "e": -1,
+        "g": 1,
+        "h": 2,
+        "r": -1
+      },
+      "skill": "variable-both-limits-derivative",
+      "type": "number",
+      "stem": "设 F(x)=∫_(2x+(-1))^(1x+(2)) ((1/2)t²+(-2)t+(1)) dt，求 F′(-1)。",
+      "options": [],
+      "answer": "-47/2",
+      "hints": [
+        "变上下限积分求导为 f(R(x))R′(x)−f(L(x))L′(x)。",
+        "上限项取正，下限项取负。"
+      ],
+      "solution": [
+        "在 x=-1 处，下限 L=-3，上限 R=1。",
+        "F′(r)=f(R)·1−f(L)·2=-47/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "45/2",
+          "why": "下限项符号错误，误做加法。"
+        },
+        {
+          "wrong": "-25/2",
+          "why": "把上、下限的导数位置互换。"
+        }
+      ],
+      "pet": "上下限都在动时，记住“上限正、下限负”。",
+      "check": "独立验算：f(R(r))g−f(L(r))d=-47/2。"
+    },
+    {
+      "id": "5.2:M04:V04",
+      "parentId": "M04",
+      "slot": 4,
+      "params": {
+        "a": 2,
+        "b": "1/2",
+        "c": -3,
+        "d": "1/2",
+        "e": 1,
+        "g": -1,
+        "h": 5,
+        "r": 2
+      },
+      "skill": "variable-both-limits-derivative",
+      "type": "number",
+      "stem": "设 F(x)=∫_(1/2x+(1))^(-1x+(5)) ((2)t²+(1/2)t+(-3)) dt，求 F′(2)。",
+      "options": [],
+      "answer": "-39/2",
+      "hints": [
+        "变上下限积分求导为 f(R(x))R′(x)−f(L(x))L′(x)。",
+        "上限项取正，下限项取负。"
+      ],
+      "solution": [
+        "在 x=2 处，下限 L=2，上限 R=3。",
+        "F′(r)=f(R)·-1−f(L)·1/2=-39/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-27/2",
+          "why": "下限项符号错误，误做加法。"
+        },
+        {
+          "wrong": "57/4",
+          "why": "把上、下限的导数位置互换。"
+        }
+      ],
+      "pet": "上下限都在动时，记住“上限正、下限负”。",
+      "check": "独立验算：f(R(r))g−f(L(r))d=-39/2。"
+    },
+    {
+      "id": "5.2:M04:V05",
+      "parentId": "M04",
+      "slot": 5,
+      "params": {
+        "a": -2,
+        "b": -1,
+        "c": 2,
+        "d": 1,
+        "e": -2,
+        "g": 3,
+        "h": 0,
+        "r": 1
+      },
+      "skill": "variable-both-limits-derivative",
+      "type": "number",
+      "stem": "设 F(x)=∫_(1x+(-2))^(3x+(0)) ((-2)t²+(-1)t+(2)) dt，求 F′(1)。",
+      "options": [],
+      "answer": "-58",
+      "hints": [
+        "变上下限积分求导为 f(R(x))R′(x)−f(L(x))L′(x)。",
+        "上限项取正，下限项取负。"
+      ],
+      "solution": [
+        "在 x=1 处，下限 L=-1，上限 R=3。",
+        "F′(r)=f(R)·3−f(L)·1=-58。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-56",
+          "why": "下限项符号错误，误做加法。"
+        },
+        {
+          "wrong": "-22",
+          "why": "把上、下限的导数位置互换。"
+        }
+      ],
+      "pet": "上下限都在动时，记住“上限正、下限负”。",
+      "check": "独立验算：f(R(r))g−f(L(r))d=-58。"
+    },
+    {
+      "id": "5.2:M04:V06",
+      "parentId": "M04",
+      "slot": 6,
+      "params": {
+        "a": "3/2",
+        "b": 2,
+        "c": "-1/2",
+        "d": -2,
+        "e": 1,
+        "g": "1/2",
+        "h": 4,
+        "r": -1
+      },
+      "skill": "variable-both-limits-derivative",
+      "type": "number",
+      "stem": "设 F(x)=∫_(-2x+(1))^(1/2x+(4)) ((3/2)t²+(2)t+(-1/2)) dt，求 F′(-1)。",
+      "options": [],
+      "answer": "807/16",
+      "hints": [
+        "变上下限积分求导为 f(R(x))R′(x)−f(L(x))L′(x)。",
+        "上限项取正，下限项取负。"
+      ],
+      "solution": [
+        "在 x=-1 处，下限 L=3，上限 R=7/2。",
+        "F′(r)=f(R)·1/2−f(L)·-2=807/16。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-409/16",
+          "why": "下限项符号错误，误做加法。"
+        },
+        {
+          "wrong": "-237/4",
+          "why": "把上、下限的导数位置互换。"
+        }
+      ],
+      "pet": "上下限都在动时，记住“上限正、下限负”。",
+      "check": "独立验算：f(R(r))g−f(L(r))d=807/16。"
+    },
+    {
+      "id": "5.2:M05:V01",
+      "parentId": "M05",
+      "slot": 1,
+      "params": {
+        "a": 2,
+        "b": -1,
+        "c": 3,
+        "d": 4,
+        "h": 2
+      },
+      "skill": "newton-leibniz-initial-value",
+      "type": "number",
+      "stem": "设 F′(x)=(2)x²+(-1)x+(3)，且 F(0)=4。求 F(2)。",
+      "options": [],
+      "answer": "40/3",
+      "hints": [
+        "先对 F′ 积分得到含任意常数 C 的原函数。",
+        "用 F(0)=d 定出 C，再代入 x=h。"
+      ],
+      "solution": [
+        "F(x)=a x³/3+b x²/2+c x+C。",
+        "由 F(0)=d 得 C=d，所以 F(h)=40/3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "24",
+          "why": "二次项积分漏掉分母 3。"
+        },
+        {
+          "wrong": "34/3",
+          "why": "一次项积分漏掉分母 2。"
+        }
+      ],
+      "pet": "含初值的还原题，先积分再定常数，顺序别反。",
+      "check": "独立验算：F(h)−F(0)=∫_0^h F′(x)dx=a h³/3+b h²/2+c h，故 F(h)=40/3。"
+    },
+    {
+      "id": "5.2:M05:V02",
+      "parentId": "M05",
+      "slot": 2,
+      "params": {
+        "a": -1,
+        "b": 2,
+        "c": -2,
+        "d": 1,
+        "h": -1
+      },
+      "skill": "newton-leibniz-initial-value",
+      "type": "number",
+      "stem": "设 F′(x)=(-1)x²+(2)x+(-2)，且 F(0)=1。求 F(-1)。",
+      "options": [],
+      "answer": "13/3",
+      "hints": [
+        "先对 F′ 积分得到含任意常数 C 的原函数。",
+        "用 F(0)=d 定出 C，再代入 x=h。"
+      ],
+      "solution": [
+        "F(x)=a x³/3+b x²/2+c x+C。",
+        "由 F(0)=d 得 C=d，所以 F(h)=13/3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "5",
+          "why": "二次项积分漏掉分母 3。"
+        },
+        {
+          "wrong": "16/3",
+          "why": "一次项积分漏掉分母 2。"
+        }
+      ],
+      "pet": "含初值的还原题，先积分再定常数，顺序别反。",
+      "check": "独立验算：F(h)−F(0)=∫_0^h F′(x)dx=a h³/3+b h²/2+c h，故 F(h)=13/3。"
+    },
+    {
+      "id": "5.2:M05:V03",
+      "parentId": "M05",
+      "slot": 3,
+      "params": {
+        "a": "1/2",
+        "b": 3,
+        "c": 1,
+        "d": -2,
+        "h": 3
+      },
+      "skill": "newton-leibniz-initial-value",
+      "type": "number",
+      "stem": "设 F′(x)=(1/2)x²+(3)x+(1)，且 F(0)=-2。求 F(3)。",
+      "options": [],
+      "answer": "19",
+      "hints": [
+        "先对 F′ 积分得到含任意常数 C 的原函数。",
+        "用 F(0)=d 定出 C，再代入 x=h。"
+      ],
+      "solution": [
+        "F(x)=a x³/3+b x²/2+c x+C。",
+        "由 F(0)=d 得 C=d，所以 F(h)=19。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "28",
+          "why": "二次项积分漏掉分母 3。"
+        },
+        {
+          "wrong": "65/2",
+          "why": "一次项积分漏掉分母 2。"
+        }
+      ],
+      "pet": "含初值的还原题，先积分再定常数，顺序别反。",
+      "check": "独立验算：F(h)−F(0)=∫_0^h F′(x)dx=a h³/3+b h²/2+c h，故 F(h)=19。"
+    },
+    {
+      "id": "5.2:M05:V04",
+      "parentId": "M05",
+      "slot": 4,
+      "params": {
+        "a": 3,
+        "b": "-1/2",
+        "c": 2,
+        "d": "1/2",
+        "h": -2
+      },
+      "skill": "newton-leibniz-initial-value",
+      "type": "number",
+      "stem": "设 F′(x)=(3)x²+(-1/2)x+(2)，且 F(0)=1/2。求 F(-2)。",
+      "options": [],
+      "answer": "-25/2",
+      "hints": [
+        "先对 F′ 积分得到含任意常数 C 的原函数。",
+        "用 F(0)=d 定出 C，再代入 x=h。"
+      ],
+      "solution": [
+        "F(x)=a x³/3+b x²/2+c x+C。",
+        "由 F(0)=d 得 C=d，所以 F(h)=-25/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-57/2",
+          "why": "二次项积分漏掉分母 3。"
+        },
+        {
+          "wrong": "-27/2",
+          "why": "一次项积分漏掉分母 2。"
+        }
+      ],
+      "pet": "含初值的还原题，先积分再定常数，顺序别反。",
+      "check": "独立验算：F(h)−F(0)=∫_0^h F′(x)dx=a h³/3+b h²/2+c h，故 F(h)=-25/2。"
+    },
+    {
+      "id": "5.2:M05:V05",
+      "parentId": "M05",
+      "slot": 5,
+      "params": {
+        "a": -2,
+        "b": -3,
+        "c": 4,
+        "d": -1,
+        "h": 1
+      },
+      "skill": "newton-leibniz-initial-value",
+      "type": "number",
+      "stem": "设 F′(x)=(-2)x²+(-3)x+(4)，且 F(0)=-1。求 F(1)。",
+      "options": [],
+      "answer": "5/6",
+      "hints": [
+        "先对 F′ 积分得到含任意常数 C 的原函数。",
+        "用 F(0)=d 定出 C，再代入 x=h。"
+      ],
+      "solution": [
+        "F(x)=a x³/3+b x²/2+c x+C。",
+        "由 F(0)=d 得 C=d，所以 F(h)=5/6。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-1/2",
+          "why": "二次项积分漏掉分母 3。"
+        },
+        {
+          "wrong": "-2/3",
+          "why": "一次项积分漏掉分母 2。"
+        }
+      ],
+      "pet": "含初值的还原题，先积分再定常数，顺序别反。",
+      "check": "独立验算：F(h)−F(0)=∫_0^h F′(x)dx=a h³/3+b h²/2+c h，故 F(h)=5/6。"
+    },
+    {
+      "id": "5.2:M05:V06",
+      "parentId": "M05",
+      "slot": 6,
+      "params": {
+        "a": "3/2",
+        "b": 2,
+        "c": "-1/2",
+        "d": 3,
+        "h": 2
+      },
+      "skill": "newton-leibniz-initial-value",
+      "type": "number",
+      "stem": "设 F′(x)=(3/2)x²+(2)x+(-1/2)，且 F(0)=3。求 F(2)。",
+      "options": [],
+      "answer": "10",
+      "hints": [
+        "先对 F′ 积分得到含任意常数 C 的原函数。",
+        "用 F(0)=d 定出 C，再代入 x=h。"
+      ],
+      "solution": [
+        "F(x)=a x³/3+b x²/2+c x+C。",
+        "由 F(0)=d 得 C=d，所以 F(h)=10。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "18",
+          "why": "二次项积分漏掉分母 3。"
+        },
+        {
+          "wrong": "14",
+          "why": "一次项积分漏掉分母 2。"
+        }
+      ],
+      "pet": "含初值的还原题，先积分再定常数，顺序别反。",
+      "check": "独立验算：F(h)−F(0)=∫_0^h F′(x)dx=a h³/3+b h²/2+c h，故 F(h)=10。"
+    },
+    {
+      "id": "5.2:M06:V01",
+      "parentId": "M06",
+      "slot": 1,
+      "params": {
+        "a": 2,
+        "b": -1,
+        "c": 3,
+        "d": 1,
+        "e": 2,
+        "r": 1
+      },
+      "skill": "parameter-dependent-integrand-upper-derivative",
+      "type": "number",
+      "stem": "设 F(x)=∫_0^(1x³+(2)x) ((2)xt+(-1)t²+(3)) dt，求 F′(1)。",
+      "options": [],
+      "answer": "78",
+      "hints": [
+        "先关于 t 积分，注意 x 在积分过程中视为常数。",
+        "积分后再对 x 求导，显含 x 的项也要求导。"
+      ],
+      "solution": [
+        "F(x)=a x u³/3+b u³/3+c u，其中 u=dx³+ex。",
+        "F′(x)=a u³/3+(a x+b)u²u′+c u′，代入 x=1 得 78。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "60",
+          "why": "只对上限求导，漏掉被积函数中显含 x 的项。"
+        },
+        {
+          "wrong": "99",
+          "why": "显含 x 项的分母 3 丢失，且漏掉常数项的上限导数。"
+        }
+      ],
+      "pet": "被积函数也含 x 时，先积分再求导最稳妥。",
+      "check": "独立验算：对 F(x)=a x u³/3+b u³/3+c u 使用乘积与链式法则，得到 78。"
+    },
+    {
+      "id": "5.2:M06:V02",
+      "parentId": "M06",
+      "slot": 2,
+      "params": {
+        "a": -1,
+        "b": 2,
+        "c": -2,
+        "d": 2,
+        "e": -1,
+        "r": -1
+      },
+      "skill": "parameter-dependent-integrand-upper-derivative",
+      "type": "number",
+      "stem": "设 F(x)=∫_0^(2x³+(-1)x) ((-1)xt+(2)t²+(-2)) dt，求 F′(-1)。",
+      "options": [],
+      "answer": "16/3",
+      "hints": [
+        "先关于 t 积分，注意 x 在积分过程中视为常数。",
+        "积分后再对 x 求导，显含 x 的项也要求导。"
+      ],
+      "solution": [
+        "F(x)=a x u³/3+b u³/3+c u，其中 u=dx³+ex。",
+        "F′(x)=a u³/3+(a x+b)u²u′+c u′，代入 x=-1 得 16/3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "5",
+          "why": "只对上限求导，漏掉被积函数中显含 x 的项。"
+        },
+        {
+          "wrong": "16",
+          "why": "显含 x 项的分母 3 丢失，且漏掉常数项的上限导数。"
+        }
+      ],
+      "pet": "被积函数也含 x 时，先积分再求导最稳妥。",
+      "check": "独立验算：对 F(x)=a x u³/3+b u³/3+c u 使用乘积与链式法则，得到 16/3。"
+    },
+    {
+      "id": "5.2:M06:V03",
+      "parentId": "M06",
+      "slot": 3,
+      "params": {
+        "a": "1/2",
+        "b": 3,
+        "c": 1,
+        "d": -1,
+        "e": 1,
+        "r": 2
+      },
+      "skill": "parameter-dependent-integrand-upper-derivative",
+      "type": "number",
+      "stem": "设 F(x)=∫_0^(-1x³+(1)x) ((1/2)xt+(3)t²+(1)) dt，求 F′(2)。",
+      "options": [],
+      "answer": "-1631",
+      "hints": [
+        "先关于 t 积分，注意 x 在积分过程中视为常数。",
+        "积分后再对 x 求导，显含 x 的项也要求导。"
+      ],
+      "solution": [
+        "F(x)=a x u³/3+b u³/3+c u，其中 u=dx³+ex。",
+        "F′(x)=a u³/3+(a x+b)u²u′+c u′，代入 x=2 得 -1631。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-1595",
+          "why": "只对上限求导，漏掉被积函数中显含 x 的项。"
+        },
+        {
+          "wrong": "-1692",
+          "why": "显含 x 项的分母 3 丢失，且漏掉常数项的上限导数。"
+        }
+      ],
+      "pet": "被积函数也含 x 时，先积分再求导最稳妥。",
+      "check": "独立验算：对 F(x)=a x u³/3+b u³/3+c u 使用乘积与链式法则，得到 -1631。"
+    },
+    {
+      "id": "5.2:M06:V04",
+      "parentId": "M06",
+      "slot": 4,
+      "params": {
+        "a": 3,
+        "b": "-1/2",
+        "c": -3,
+        "d": "1/2",
+        "e": 2,
+        "r": 1
+      },
+      "skill": "parameter-dependent-integrand-upper-derivative",
+      "type": "number",
+      "stem": "设 F(x)=∫_0^(1/2x³+(2)x) ((3)xt+(-1/2)t²+(-3)) dt，求 F′(1)。",
+      "options": [],
+      "answer": "957/16",
+      "hints": [
+        "先关于 t 积分，注意 x 在积分过程中视为常数。",
+        "积分后再对 x 求导，显含 x 的项也要求导。"
+      ],
+      "solution": [
+        "F(x)=a x u³/3+b u³/3+c u，其中 u=dx³+ex。",
+        "F′(x)=a u³/3+(a x+b)u²u′+c u′，代入 x=1 得 957/16。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "707/16",
+          "why": "只对上限求导，漏掉被积函数中显含 x 的项。"
+        },
+        {
+          "wrong": "1625/16",
+          "why": "显含 x 项的分母 3 丢失，且漏掉常数项的上限导数。"
+        }
+      ],
+      "pet": "被积函数也含 x 时，先积分再求导最稳妥。",
+      "check": "独立验算：对 F(x)=a x u³/3+b u³/3+c u 使用乘积与链式法则，得到 957/16。"
+    },
+    {
+      "id": "5.2:M06:V05",
+      "parentId": "M06",
+      "slot": 5,
+      "params": {
+        "a": -2,
+        "b": 1,
+        "c": 4,
+        "d": 1,
+        "e": "-1/2",
+        "r": -2
+      },
+      "skill": "parameter-dependent-integrand-upper-derivative",
+      "type": "number",
+      "stem": "设 F(x)=∫_0^(1x³+(-1/2)x) ((-2)xt+(1)t²+(4)) dt，求 F′(-2)。",
+      "options": [],
+      "answer": "18553/6",
+      "hints": [
+        "先关于 t 积分，注意 x 在积分过程中视为常数。",
+        "积分后再对 x 求导，显含 x 的项也要求导。"
+      ],
+      "solution": [
+        "F(x)=a x u³/3+b u³/3+c u，其中 u=dx³+ex。",
+        "F′(x)=a u³/3+(a x+b)u²u′+c u′，代入 x=-2 得 18553/6。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "5727/2",
+          "why": "只对上限求导，漏掉被积函数中显含 x 的项。"
+        },
+        {
+          "wrong": "7007/2",
+          "why": "显含 x 项的分母 3 丢失，且漏掉常数项的上限导数。"
+        }
+      ],
+      "pet": "被积函数也含 x 时，先积分再求导最稳妥。",
+      "check": "独立验算：对 F(x)=a x u³/3+b u³/3+c u 使用乘积与链式法则，得到 18553/6。"
+    },
+    {
+      "id": "5.2:M06:V06",
+      "parentId": "M06",
+      "slot": 6,
+      "params": {
+        "a": "3/2",
+        "b": -2,
+        "c": "1/2",
+        "d": -2,
+        "e": 3,
+        "r": 1
+      },
+      "skill": "parameter-dependent-integrand-upper-derivative",
+      "type": "number",
+      "stem": "设 F(x)=∫_0^(-2x³+(3)x) ((3/2)xt+(-2)t²+(1/2)) dt，求 F′(1)。",
+      "options": [],
+      "answer": "1/2",
+      "hints": [
+        "先关于 t 积分，注意 x 在积分过程中视为常数。",
+        "积分后再对 x 求导，显含 x 的项也要求导。"
+      ],
+      "solution": [
+        "F(x)=a x u³/3+b u³/3+c u，其中 u=dx³+ex。",
+        "F′(x)=a u³/3+(a x+b)u²u′+c u′，代入 x=1 得 1/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "0",
+          "why": "只对上限求导，漏掉被积函数中显含 x 的项。"
+        },
+        {
+          "wrong": "3",
+          "why": "显含 x 项的分母 3 丢失，且漏掉常数项的上限导数。"
+        }
+      ],
+      "pet": "被积函数也含 x 时，先积分再求导最稳妥。",
+      "check": "独立验算：对 F(x)=a x u³/3+b u³/3+c u 使用乘积与链式法则，得到 1/2。"
+    }
+  ]
+}

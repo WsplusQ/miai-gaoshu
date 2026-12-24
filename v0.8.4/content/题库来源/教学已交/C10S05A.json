@@ -1,0 +1,358 @@
+{
+  "sectionId": "10.5",
+  "questions": [
+    {
+      "id": "N01",
+      "category": "概念辨析",
+      "level": "L1",
+      "skill": "parametric-integral-diff-under-sign",
+      "requires": [],
+      "type": "choice",
+      "stem": "设f(x,t)与f_t(x,t)在矩形[a,b]×[c,d]上连续，则F(t)=∫_a^b f(x,t)dx的导数是什么？",
+      "options": [
+        {
+          "text": "F′(t)=∫_a^b f_t(x,t)dx",
+          "why": "对：积分限固定且被积函数对t偏导连续时，可在积分号下求导。"
+        },
+        {
+          "text": "F′(t)=f(b,t)−f(a,t)",
+          "why": "错：这是没有参数t时变上限积分的情形，此处x的限是固定常数。"
+        },
+        {
+          "text": "F′(t)=∫_a^b f(x,t)dx",
+          "why": "错：没有求导。"
+        },
+        {
+          "text": "F′(t)=f_t(b,t)−f_t(a,t)",
+          "why": "错：对固定上下限不能这样代端点。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "积分限固定，只有被积函数含参数t。",
+        "条件满足时可把对t的导数移进积分号。"
+      ],
+      "solution": [
+        "由含参变量积分求导定理，固定积分限时F′(t)=∫_a^b f_t(x,t)dx。",
+        "第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "代端点",
+          "why": "那是上下限随t变化时的边界项。"
+        },
+        {
+          "wrong": "原积分",
+          "why": "漏求导。"
+        }
+      ],
+      "pet": "固定上下限：对t求导直接进积分号，∫f_t dx。",
+      "check": "独立验证：取f=x²+t x，a=0,b=2，F′(t)=∫0²x dx=2，第一项吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §10.5 积分号下求导（PDF p.178–183 / 书页171–176）",
+        "solutionRef": "教材积分号下求导定理",
+        "solutionMode": "依据教材定理独立辨析并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N02",
+      "category": "基础题",
+      "level": "L1",
+      "skill": "parametric-integral-power",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "设F(t)=∫₀¹ t x² dx，求F′(t)。",
+      "options": [],
+      "answer": "1/3",
+      "hints": [
+        "F(t)=t∫0¹x²dx。",
+        "∫0¹x²dx=1/3。"
+      ],
+      "solution": [
+        "F(t)=t×1/3。",
+        "所以F′(t)=1/3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "t/3",
+          "why": "求导后不应再带t；常数1/3。"
+        },
+        {
+          "wrong": "1/2",
+          "why": "把∫x dx与∫x²dx混淆；结果1/3。"
+        }
+      ],
+      "pet": "F(t)=t/3，F′(t)=1/3。",
+      "check": "独立验证：F(t)=t/3，导数为1/3，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §10.5 含参变量积分求导（PDF p.178–183 / 书页171–176）",
+        "solutionRef": "教材积分号下求导",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N03",
+      "category": "基础题",
+      "level": "L1",
+      "skill": "parametric-integral-linear-derivative",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "设F(t)=∫₀² (x²+t x)dx，求F′(1)。",
+      "options": [],
+      "answer": "2",
+      "hints": [
+        "F′(t)=∫0²x dx。",
+        "∫0²x dx=2。"
+      ],
+      "solution": [
+        "对t求偏导被积函数得x。",
+        "F′(t)=∫0²x dx=2，所以F′(1)=2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "4",
+          "why": "把F(1)当F′(1)；导数结果2。"
+        },
+        {
+          "wrong": "1",
+          "why": "积分限或系数错；∫0²x=2。"
+        }
+      ],
+      "pet": "F′(t)=∫0²x dx=2，与t无关，F′(1)=2。",
+      "check": "独立验证：F(t)=8/3+2t，F′=2，F′(1)=2，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §10.5 积分号下求导（PDF p.178–183 / 书页171–176）",
+        "solutionRef": "教材积分号下求导",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N04",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "parametric-integral-square-derivative",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "设F(t)=∫₀² (x+t)²dx，求F′(0)。",
+      "options": [],
+      "answer": "4",
+      "hints": [
+        "f_t=2(x+t)。",
+        "F′(0)=∫0²2x dx。"
+      ],
+      "solution": [
+        "F′(t)=∫0²2(x+t)dx。",
+        "t=0时∫0²2x dx=[x²]_0²=4。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "8",
+          "why": "漏乘或端点错；∫2x=4。"
+        },
+        {
+          "wrong": "2",
+          "why": "把∫2x算成2；结果4。"
+        }
+      ],
+      "pet": "F′(0)=∫0²2x dx=4。",
+      "check": "独立验证：F(t)=∫0²(x²+2tx+t²)dx=8/3+4t+2t²，F′(0)=4，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §10.5 积分号下求导（PDF p.178–183 / 书页171–176）",
+        "solutionRef": "教材积分号下求导",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N05",
+      "category": "基础题",
+      "level": "L1",
+      "skill": "parametric-integral-variable-upper",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "设F(t)=∫₀^t x²dx，求F′(2)。",
+      "options": [],
+      "answer": "4",
+      "hints": [
+        "F(t)=t³/3。",
+        "F′(t)=t²。"
+      ],
+      "solution": [
+        "F(t)=t³/3。",
+        "F′(t)=t²，所以F′(2)=4。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "8/3",
+          "why": "这是F(2)，不是导数；F′(2)=4。"
+        },
+        {
+          "wrong": "2",
+          "why": "求导指数错；t²在2处为4。"
+        }
+      ],
+      "pet": "F(t)=t³/3，F′=t²，F′(2)=4。",
+      "check": "独立验证：F′(t)=t²，t=2时4，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §10.5 变上限含参积分（PDF p.178–183 / 书页171–176）",
+        "solutionRef": "教材变上限求导",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N06",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "parametric-integral-both-limits",
+      "requires": [
+        "N05"
+      ],
+      "type": "number",
+      "stem": "设F(t)=∫_t^{2t} x dx，求F′(1)。",
+      "options": [],
+      "answer": "3",
+      "hints": [
+        "F(t)=1/2(4t²−t²)=3t²/2。",
+        "F′(t)=3t。"
+      ],
+      "solution": [
+        "F(t)=[x²/2]_t^{2t}=3t²/2。",
+        "F′(t)=3t，所以F′(1)=3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "3/2",
+          "why": "这是F(1)，不是F′(1)；导数为3。"
+        },
+        {
+          "wrong": "1",
+          "why": "漏下限或上限求导项；结果3。"
+        }
+      ],
+      "pet": "F(t)=3t²/2，F′=3t，F′(1)=3。",
+      "check": "独立验证：变限公式2t×2−t×1=3，与求导结果一致，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §10.5 变限积分求导（PDF p.178–183 / 书页171–176）",
+        "solutionRef": "教材变限求导公式",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N07",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "parametric-integral-square-upper",
+      "requires": [
+        "N05"
+      ],
+      "type": "number",
+      "stem": "设F(t)=∫₀^{t²} x dx，求F′(1)。",
+      "options": [],
+      "answer": "2",
+      "hints": [
+        "先积出F(t)=t⁴/2。",
+        "F′(t)=2t³。"
+      ],
+      "solution": [
+        "F(t)=[x²/2]_0^{t²}=t⁴/2。",
+        "F′(t)=2t³，所以F′(1)=2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/2",
+          "why": "这是F(1)；F′(1)=2。"
+        },
+        {
+          "wrong": "1",
+          "why": "漏上限导数2t；结果2。"
+        }
+      ],
+      "pet": "F=t⁴/2，F′=2t³，t=1得2。",
+      "check": "独立验证：上限t²代入x再乘导数2t：t²·2t=2t³，t=1得2，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §10.5 变上限积分求导（PDF p.178–183 / 书页171–176）",
+        "solutionRef": "教材变上限求导",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N08",
+      "category": "概念辨析",
+      "level": "L2",
+      "skill": "leibniz-integral-rule-both-variable",
+      "requires": [
+        "N01",
+        "N06"
+      ],
+      "type": "choice",
+      "stem": "设F(t)=∫_{a(t)}^{b(t)} f(x,t)dx，其中f与f_t连续，a、b可导，则F′(t)的正确公式是哪项？",
+      "options": [
+        {
+          "text": "f(b(t),t)b′(t)−f(a(t),t)a′(t)+∫_{a(t)}^{b(t)}f_t(x,t)dx",
+          "why": "对：莱布尼茨公式包含上限项、下限项以及积分号下求导项。"
+        },
+        {
+          "text": "f(b(t),t)b′(t)−f(a(t),t)a′(t)",
+          "why": "错：漏掉被积函数对t偏导的积分项。"
+        },
+        {
+          "text": "∫_{a(t)}^{b(t)}f_t(x,t)dx",
+          "why": "错：漏掉上下限随t变化产生的边界项。"
+        },
+        {
+          "text": "f(b(t),t)−f(a(t),t)+∫_{a(t)}^{b(t)}f_t(x,t)dx",
+          "why": "错：边界项漏乘b′(t)、a′(t)。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "拆成上限变化项、下限变化项、内部变化项三部分。",
+        "端点要乘上下限导数。"
+      ],
+      "solution": [
+        "莱布尼茨公式：上限项f(b,t)b′，减去下限项f(a,t)a′，再加∫f_t dx。",
+        "第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "漏∫f_t",
+          "why": "忽略了被积函数含t。"
+        },
+        {
+          "wrong": "漏乘b′",
+          "why": "链式法则需乘限的导数。"
+        }
+      ],
+      "pet": "变限求导=上端项−下端项+∫f_t dx。",
+      "check": "独立验证：N06中F=∫_t^{2t}xdx，f_t=0，上端2t×2−下端t×1=3t，与直接求导3t一致，第一项吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §10.5 莱布尼茨公式（PDF p.178–183 / 书页171–176）",
+        "solutionRef": "教材莱布尼茨公式",
+        "solutionMode": "依据教材公式独立辨析并验证",
+        "verified": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,712 @@
+{
+  "contract": "miai.lab.more.1.A",
+  "scenes": [
+    {
+      "id": "S01",
+      "section": "1.6",
+      "title": "振荡会被夹住吗",
+      "controls": "x 观察点",
+      "params": {
+        "x": {
+          "oneOf": [
+            -1,
+            -0.5,
+            -0.1,
+            -0.01,
+            0,
+            0.01,
+            0.1,
+            0.5,
+            1
+          ]
+        }
+      },
+      "start": {
+        "x": 1
+      },
+      "first": {
+        "x": 0.1
+      },
+      "second": {
+        "x": -0.01
+      },
+      "transfer": {
+        "x": 0.5
+      },
+      "read": [
+        "band",
+        "band"
+      ],
+      "math": "band=2x²（上下界间距） value=f(x) lower=−x² upper=x²",
+      "domain": {
+        "x": {
+          "real": [
+            -1,
+            1
+          ]
+        }
+      },
+      "plot": "value=f(x)=x²sin(1/x)，x=0补0 lower=−x² upper=x²",
+      "caution": "f(x)=x²sin(1/x)，f(0)=0。两侧都验证。有限个采样无法证明极限，要用夹逼；角度为弧度。",
+      "readings": [
+        "band",
+        "value",
+        "lower",
+        "upper"
+      ],
+      "channels": [
+        "value",
+        "lower",
+        "upper"
+      ],
+      "lessonTitle": "极限存在准则 两个重要极限"
+    },
+    {
+      "id": "S02",
+      "section": "2.5",
+      "title": "用切线估算，差多少",
+      "controls": "h 有符号增量",
+      "params": {
+        "h": {
+          "real": [
+            -1,
+            1
+          ]
+        }
+      },
+      "start": {
+        "h": 1
+      },
+      "first": {
+        "h": 0.5
+      },
+      "second": {
+        "h": -0.25
+      },
+      "transfer": {
+        "h": 0.1
+      },
+      "read": [
+        "delta",
+        "error"
+      ],
+      "math": "delta=(1+h)²−1 dy=2h error=delta−dy",
+      "domain": {
+        "x": {
+          "real": [
+            0,
+            2
+          ]
+        }
+      },
+      "plot": "curve=x² tangent=2x−1",
+      "caution": "f(x)=x²，基点1。h负时增量可负，误差仍为h²。h=0合法。",
+      "readings": [
+        "delta",
+        "dy",
+        "error"
+      ],
+      "channels": [
+        "curve",
+        "tangent"
+      ],
+      "lessonTitle": "函数的微分"
+    },
+    {
+      "id": "S03",
+      "section": "3.3",
+      "title": "多项式能冒充正弦吗",
+      "controls": "n 最高奇次，x 观察位置",
+      "params": {
+        "n": {
+          "oneOf": [
+            1,
+            3,
+            5,
+            7,
+            9,
+            11
+          ]
+        },
+        "x": {
+          "real": [
+            -4,
+            4
+          ]
+        }
+      },
+      "start": {
+        "n": 1,
+        "x": 1
+      },
+      "first": {
+        "n": 3,
+        "x": 1
+      },
+      "second": {
+        "n": 3,
+        "x": 3
+      },
+      "transfer": {
+        "n": 7,
+        "x": 3
+      },
+      "read": [
+        "approx",
+        "error"
+      ],
+      "math": "approx=Pₙ(x) exact=sin(x) error=|approx−exact|",
+      "domain": {
+        "x": {
+          "real": [
+            -4,
+            4
+          ]
+        }
+      },
+      "plot": "exact=sin(x) approx=Pₙ(x)为sin在0展开至n次的泰勒多项式",
+      "caution": "弧度制。改变阶数与离开中心分开观察，避免声称每加一阶处处都更准。",
+      "readings": [
+        "approx",
+        "exact",
+        "error"
+      ],
+      "channels": [
+        "exact",
+        "approx"
+      ],
+      "lessonTitle": "泰勒公式"
+    },
+    {
+      "id": "S04",
+      "section": "3.8",
+      "title": "牛顿迭代怎么又回来了",
+      "controls": "seed 初值，k 已走步数",
+      "params": {
+        "seed": {
+          "oneOf": [
+            0,
+            1,
+            -2,
+            "flat"
+          ]
+        },
+        "k": {
+          "int": [
+            0,
+            8
+          ]
+        }
+      },
+      "start": {
+        "seed": 0,
+        "k": 0
+      },
+      "first": {
+        "seed": 0,
+        "k": 1
+      },
+      "second": {
+        "seed": 0,
+        "k": 2
+      },
+      "transfer": {
+        "seed": -2,
+        "k": 1
+      },
+      "read": [
+        "current",
+        "current"
+      ],
+      "math": "current=xₖ residual=|f(xₖ)| slope=3xₖ²−2 next=xₖ−f(xₖ)/slope",
+      "domain": {
+        "x": {
+          "real": [
+            -3,
+            2
+          ]
+        }
+      },
+      "plot": "curve=f(x)=x³−2x+2",
+      "caution": "x₀=seed，flat代表√(2/3)。flat且k=0时slope为0、next为null；flat且k>0四个读数全为null。其他初值不设提前终止。区分两点循环与收敛。",
+      "readings": [
+        "current",
+        "residual",
+        "slope",
+        "next"
+      ],
+      "channels": [
+        "curve"
+      ],
+      "lessonTitle": "方程的近似解"
+    },
+    {
+      "id": "S05",
+      "section": "3.4",
+      "title": "上升和向上弯是一回事吗",
+      "controls": "x 观察点",
+      "params": {
+        "x": {
+          "real": [
+            -2,
+            2
+          ]
+        }
+      },
+      "start": {
+        "x": -1.5
+      },
+      "first": {
+        "x": -0.5
+      },
+      "second": {
+        "x": 0.5
+      },
+      "transfer": {
+        "x": 1.5
+      },
+      "read": [
+        "slope",
+        "bend"
+      ],
+      "math": "value=x³−3x slope=3x²−3 bend=6x",
+      "domain": {
+        "x": {
+          "real": [
+            -2,
+            2
+          ]
+        }
+      },
+      "plot": "curve=x³−3x first=3x²−3 second=6x",
+      "caution": "比较同样递减时二阶导数的符号。二阶导数为0本身不保证拐点。",
+      "readings": [
+        "value",
+        "slope",
+        "bend"
+      ],
+      "channels": [
+        "curve",
+        "first",
+        "second"
+      ],
+      "lessonTitle": "函数的单调性与曲线的凹凸性"
+    },
+    {
+      "id": "S06",
+      "section": "4.1",
+      "title": "原函数一家人",
+      "controls": "c 积分常数，x 观察点",
+      "params": {
+        "c": {
+          "real": [
+            -3,
+            3
+          ]
+        },
+        "x": {
+          "real": [
+            -2,
+            2
+          ]
+        }
+      },
+      "start": {
+        "c": 0,
+        "x": 1
+      },
+      "first": {
+        "c": 2,
+        "x": 1
+      },
+      "second": {
+        "c": -1,
+        "x": 1
+      },
+      "transfer": {
+        "c": -1,
+        "x": -1
+      },
+      "read": [
+        "value",
+        "slope"
+      ],
+      "math": "value=x²+c slope=2x shift=c",
+      "domain": {
+        "x": {
+          "real": [
+            -2,
+            2
+          ]
+        }
+      },
+      "plot": "primitive=x²+c integrand=2x baseline=x²",
+      "caution": "强调同一区间上原函数相差常数，斜率不随c变化。",
+      "readings": [
+        "value",
+        "slope",
+        "shift"
+      ],
+      "channels": [
+        "primitive",
+        "integrand",
+        "baseline"
+      ],
+      "lessonTitle": "不定积分的概念与性质"
+    },
+    {
+      "id": "S07",
+      "section": "4.2",
+      "title": "换元后谁补上伸缩",
+      "controls": "a 内层倍率，x 观察点",
+      "params": {
+        "a": {
+          "int": [
+            1,
+            5
+          ]
+        },
+        "x": {
+          "real": [
+            -1,
+            1
+          ]
+        }
+      },
+      "start": {
+        "a": 1,
+        "x": 0.5
+      },
+      "first": {
+        "a": 2,
+        "x": 0.5
+      },
+      "second": {
+        "a": 3,
+        "x": 0.5
+      },
+      "transfer": {
+        "a": 4,
+        "x": -0.5
+      },
+      "read": [
+        "u",
+        "factor"
+      ],
+      "math": "u=ax factor=1/a value=(ax)³/(3a) slope=(ax)²",
+      "domain": {
+        "x": {
+          "real": [
+            -1,
+            1
+          ]
+        }
+      },
+      "plot": "primitive=(ax)³/(3a) integrand=(ax)² wrong=(ax)³/3",
+      "caution": "求∫(ax)²dx，用u=ax。比较反向求导，漏掉1/a会多乘a，原函数展示取常数0。",
+      "readings": [
+        "u",
+        "factor",
+        "value",
+        "slope"
+      ],
+      "channels": [
+        "primitive",
+        "integrand",
+        "wrong"
+      ],
+      "lessonTitle": "换元积分法"
+    },
+    {
+      "id": "S08",
+      "section": "4.3",
+      "title": "两条色带与一个角块",
+      "controls": "x 当前边长参数，h 正增量",
+      "params": {
+        "x": {
+          "real": [
+            0,
+            2
+          ]
+        },
+        "h": {
+          "real": [
+            0,
+            1
+          ]
+        }
+      },
+      "start": {
+        "x": 1,
+        "h": 1
+      },
+      "first": {
+        "x": 1,
+        "h": 0.5
+      },
+      "second": {
+        "x": 1,
+        "h": 0.1
+      },
+      "transfer": {
+        "x": 2,
+        "h": 0.5
+      },
+      "read": [
+        "corner",
+        "total"
+      ],
+      "math": "du=h dv=(x+h)²−x² stripU=x²·du stripV=x·dv corner=du·dv total=(x+h)³−x³",
+      "domain": {
+        "x": {
+          "real": [
+            0,
+            3
+          ]
+        }
+      },
+      "plot": "u=x v=x² product=x³",
+      "caution": "矩形边长u=x,v=x²。有限增量有角块，不能直接丢。h→0时角块/h→0，由乘积求导引出∫u dv=uv−∫v du。h=0只看退化图，不作除法。",
+      "readings": [
+        "du",
+        "dv",
+        "stripU",
+        "stripV",
+        "corner",
+        "total"
+      ],
+      "channels": [
+        "u",
+        "v",
+        "product"
+      ],
+      "lessonTitle": "分部积分法"
+    },
+    {
+      "id": "S09",
+      "section": "5.2",
+      "title": "面积累积的速度",
+      "controls": "b 积分上限",
+      "params": {
+        "b": {
+          "real": [
+            0,
+            3
+          ]
+        }
+      },
+      "start": {
+        "b": 0
+      },
+      "first": {
+        "b": 0.5
+      },
+      "second": {
+        "b": 2
+      },
+      "transfer": {
+        "b": 1
+      },
+      "read": [
+        "rate",
+        "sum"
+      ],
+      "math": "sum=b²/2−b rate=b−1",
+      "domain": {
+        "x": {
+          "real": [
+            0,
+            3
+          ]
+        }
+      },
+      "plot": "integrand=x−1 accumulation=x²/2−x",
+      "caution": "从0到b的带符号积分。速率是当前高度，并非几何面积增长率。",
+      "readings": [
+        "sum",
+        "rate"
+      ],
+      "channels": [
+        "integrand",
+        "accumulation"
+      ],
+      "lessonTitle": "微积分基本公式"
+    },
+    {
+      "id": "S10",
+      "section": "6.2",
+      "title": "用折线量四分之一圆",
+      "controls": "n 等分数",
+      "params": {
+        "n": {
+          "int": [
+            1,
+            128
+          ]
+        }
+      },
+      "start": {
+        "n": 1
+      },
+      "first": {
+        "n": 2
+      },
+      "second": {
+        "n": 8
+      },
+      "transfer": {
+        "n": 4
+      },
+      "read": [
+        "length",
+        "error"
+      ],
+      "math": "length=2n·sin(π/(4n)) arc=π/2 error=arc−length",
+      "domain": {
+        "t": {
+          "real": [
+            0,
+            1
+          ]
+        }
+      },
+      "plot": "x=cos(πt/2) y=sin(πt/2)",
+      "caution": "单位圆第一象限，按圆心角等分，节点t=j/n。弦长和与弧长有别。",
+      "readings": [
+        "length",
+        "arc",
+        "error"
+      ],
+      "channels": [
+        "x",
+        "y"
+      ],
+      "lessonTitle": "定积分在几何学上的应用"
+    },
+    {
+      "id": "S11",
+      "section": "7.2",
+      "title": "鱼塘会无限增长吗",
+      "controls": "p 初始数量，t 时间",
+      "params": {
+        "p": {
+          "int": [
+            10,
+            150
+          ]
+        },
+        "t": {
+          "real": [
+            0,
+            6
+          ]
+        }
+      },
+      "start": {
+        "p": 50,
+        "t": 0
+      },
+      "first": {
+        "p": 50,
+        "t": 1
+      },
+      "second": {
+        "p": 120,
+        "t": 1
+      },
+      "transfer": {
+        "p": 100,
+        "t": 1
+      },
+      "read": [
+        "size",
+        "speed"
+      ],
+      "math": "size=P(t)=100/(1+(100/p−1)e^(−t)) speed=P(t)(1−P(t)/100) capacity=100",
+      "domain": {
+        "t": {
+          "real": [
+            0,
+            6
+          ]
+        }
+      },
+      "plot": "size=P(t) speed=P(t)(1−P(t)/100)",
+      "caution": "连续模型，勿把数量取整。初值高于容量时增长率为负，常数解100不可在分离时漏掉。",
+      "readings": [
+        "size",
+        "speed",
+        "capacity"
+      ],
+      "channels": [
+        "size",
+        "speed"
+      ],
+      "lessonTitle": "可分离变量的微分方程"
+    },
+    {
+      "id": "S12",
+      "section": "12.1",
+      "title": "部分和停在哪里",
+      "controls": "r 公比，n 项数",
+      "params": {
+        "r": {
+          "oneOf": [
+            -1,
+            -0.5,
+            0.5,
+            1,
+            1.25
+          ]
+        },
+        "n": {
+          "int": [
+            1,
+            32
+          ]
+        }
+      },
+      "start": {
+        "r": 0.5,
+        "n": 2
+      },
+      "first": {
+        "r": 0.5,
+        "n": 4
+      },
+      "second": {
+        "r": -1,
+        "n": 4
+      },
+      "transfer": {
+        "r": -1,
+        "n": 5
+      },
+      "read": [
+        "sum",
+        "sum"
+      ],
+      "math": "sum=Sₙ=从j=0到n−1求和r^j term=r^(n−1) limit=|r|<1时1/(1−r)，否则null",
+      "domain": {
+        "k": {
+          "int": [
+            1,
+            32
+          ]
+        }
+      },
+      "plot": "sum=Sₖ term=r^(k−1)",
+      "caution": "首项1。r=1单独处理，r=−1考察奇偶。有限项接近不等于收敛。",
+      "readings": [
+        "sum",
+        "term",
+        "limit"
+      ],
+      "channels": [
+        "sum",
+        "term"
+      ],
+      "lessonTitle": "常数项级数的概念和性质"
+    }
+  ]
+}

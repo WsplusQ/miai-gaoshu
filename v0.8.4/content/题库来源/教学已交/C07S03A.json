@@ -1,0 +1,451 @@
+{
+  "sectionId": "7.3",
+  "questions": [
+    {
+      "id": "N01",
+      "category": "概念辨析",
+      "level": "L1",
+      "skill": "ode-homogeneous-definition-substitution",
+      "requires": [],
+      "type": "choice",
+      "stem": "关于齐次微分方程 dy/dx=φ(y/x) 及其解法，下列说法正确的是哪一项？",
+      "options": [
+        {
+          "text": "令 u=y/x，即 y=ux，则 y′=u+xu′，代入可化为关于u和x的可分离变量方程",
+          "why": "对：齐次方程右边是y/x的函数，换元u=y/x可把方程变成xu′=φ(u)−u，再分离变量。"
+        },
+        {
+          "text": "令 u=y/x 后 y′=u′，不用对x求导乘积",
+          "why": "错：y=ux是乘积，对x求导得y′=u+xu′，漏了xu′。"
+        },
+        {
+          "text": "齐次方程就是形如 y′+P(x)y=0 的线性齐次方程",
+          "why": "错：这里齐次指右端是y/x的函数（M,N同次），与线性方程右端为0的齐次含义不同。"
+        },
+        {
+          "text": "只要令 u=x/y，任何方程都能变成可分离变量",
+          "why": "错：只有齐次方程适合这类代换，非齐次方程如y′=x+y不能靠u=y/x分离。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "y=ux是乘积，求导用乘积法则。",
+        "换元目的是把右边的y/x全换成u。"
+      ],
+      "solution": [
+        "齐次方程可写y′=φ(y/x)。",
+        "令u=y/x，则y=ux，y′=u+xu′。",
+        "代入得u+xu′=φ(u)，即xu′=φ(u)−u，可分离变量；第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "y′=u′",
+          "why": "漏了乘积求导的u项和x因子。"
+        },
+        {
+          "wrong": "与线性齐次混淆",
+          "why": "两种齐次含义不同。"
+        }
+      ],
+      "pet": "齐次方程令u=y/x，y=ux，y′=u+xu′；代入得xu′=φ(u)−u再分离变量。",
+      "check": "独立验证：y′=y/x+1令u=y/x得u+xu′=u+1，所以xu′=1，与原方程一致，第一项吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §7.3 齐次方程（PDF p.318–323 / 书页301–306）",
+        "solutionRef": "教材齐次方程换元法",
+        "solutionMode": "依据教材定义独立改写并实例验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N02",
+      "category": "基础题",
+      "level": "L1",
+      "skill": "ode-homogeneous-power-ivp",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "齐次方程 y′=2y/x 满足 y(1)=3，求 y(2)。",
+      "options": [],
+      "answer": "12",
+      "hints": [
+        "令u=y/x得xu′=u，即u=Cx，所以y=Cx²。",
+        "代y(1)=3求C，再代x=2。"
+      ],
+      "solution": [
+        "令u=y/x，则u+xu′=2u，得u′=u/x，解得u=Cx。",
+        "所以y=ux=Cx²；y(1)=3⇒C=3。",
+        "y(2)=3×2²=12。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "6",
+          "why": "按线性y=3x算；指数是x²，y(2)=12。"
+        },
+        {
+          "wrong": "3",
+          "why": "把C当最终值；y(2)=12。"
+        }
+      ],
+      "pet": "换元得y=Cx²；y(1)=3给C=3，y(2)=3×4=12。",
+      "check": "独立验证：y=3x²，y′=6x=2y/x，y(1)=3，y(2)=12，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §7.3 齐次方程换元（PDF p.318–323 / 书页301–306）",
+        "solutionRef": "教材齐次方程换元法",
+        "solutionMode": "依据教材方法独立求解并代回验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N03",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "ode-homogeneous-square-ratio",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "齐次方程 y′=(y/x)² 满足 y(1)=1/2，求 y(2)。",
+      "options": [],
+      "answer": "2/3",
+      "hints": [
+        "令u=y/x，即u=y/x，得u+xu′=u²。",
+        "分离du/[u(u−1)]=dx/x，积分得(u−1)/u=Cx，即y=x/(1−Cx)。"
+      ],
+      "solution": [
+        "u+xu′=u²⇒xu′=u(u−1)，分离并积分得1−1/u=Cx，即u=1/(1−Cx)。",
+        "所以y=x/(1−Cx)；y(1)=1/2⇒1/2=1/(1−C)⇒C=−1。",
+        "y=x/(1+x)，y(2)=2/3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1",
+          "why": "把C算成0得y=x；由y(1)=1/2应C=−1，y(2)=2/3。"
+        },
+        {
+          "wrong": "2",
+          "why": "漏了分母1+x；y(2)=2/3。"
+        }
+      ],
+      "pet": "u+xu′=u²得y=x/(1−Cx)；y(1)=1/2给C=−1，y=x/(1+x)，y(2)=2/3。",
+      "check": "独立验证：y=x/(1+x)，y′=1/(1+x)²，而(y/x)²=1/(1+x)²，y(1)=1/2，y(2)=2/3，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §7.3 齐次方程（PDF p.318–323 / 书页301–306）",
+        "solutionRef": "教材齐次方程换元法",
+        "solutionMode": "依据教材方法独立求解并求导代回验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N04",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "ode-homogeneous-one-minus-ratio",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "齐次方程 y′=1−y/x 满足 y(1)=0，求 y(2)。",
+      "options": [],
+      "answer": "3/4",
+      "hints": [
+        "令u=y/x得u+xu′=1−u，即xu′=1−2u。",
+        "分离du/(1−2u)=dx/x，积分得1−2u=C/x²，y=x/2−C/(2x)。"
+      ],
+      "solution": [
+        "u+xu′=1−u⇒xu′=1−2u，分离积分得−1/2ln|1−2u|=ln|x|+C。",
+        "化简1−2u=C/x²，u=(1−C/x²)/2，y=x/2−C/(2x)。",
+        "y(1)=0⇒1/2−C/2=0⇒C=1。",
+        "y(2)=1−1/4=3/4。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/2",
+          "why": "漏了−C/(2x)项或C定错；y(2)=3/4。"
+        },
+        {
+          "wrong": "1",
+          "why": "只算x/2项；正确3/4。"
+        }
+      ],
+      "pet": "换元得y=x/2−C/(2x)；y(1)=0给C=1，y(2)=1−1/4=3/4。",
+      "check": "独立验证：y=x/2−1/(2x)，y′=1/2+1/(2x²)，1−y/x=1−1/2+1/(2x²)=1/2+1/(2x²)，y(1)=0，y(2)=3/4，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §7.3 齐次方程（PDF p.318–323 / 书页301–306）",
+        "solutionRef": "教材齐次方程换元法",
+        "solutionMode": "依据教材方法独立求解并求导代回验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N05",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "ode-homogeneous-exp-ratio",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "齐次方程 y′=y/x+e^{y/x} 满足 y(1)=0。求 e^{−y/x} 在 x=√e 处的值。",
+      "options": [],
+      "answer": "1/2",
+      "hints": [
+        "令u=y/x，得u+xu′=u+e^u，所以xu′=e^u。",
+        "分离e^{−u}du=dx/x，积分−e^{−u}=ln|x|+C；x=1,u=0定C=−1。"
+      ],
+      "solution": [
+        "u+xu′=u+e^u⇒xu′=e^u，积分−e^{−u}=ln|x|+C。",
+        "x=1,u=0⇒−1=0+C⇒C=−1。",
+        "在x=√e处ln x=1/2：−e^{−u}=1/2−1=−1/2，所以e^{−u}=1/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1",
+          "why": "漏了C=−1；右边ln√e−1=−1/2，得e^{−u}=1/2。"
+        },
+        {
+          "wrong": "−1/2",
+          "why": "符号未整理；e^{−u}是正值，应为1/2。"
+        }
+      ],
+      "pet": "xu′=e^u→−e^{−u}=lnx+C，C=−1；x=√e时−e^{−u}=1/2−1=−1/2，所以e^{−u}=1/2。",
+      "check": "独立验证：u=ln2时e^{−u}=1/2，代入−e^{−u}=lnx−1得−1/2=1/2−1成立；对−e^{−u}=lnx−1两边求导得e^{−u}u′=1/x，即xu′=e^u，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §7.3 齐次方程（PDF p.318–323 / 书页301–306）",
+        "solutionRef": "教材齐次方程换元法",
+        "solutionMode": "依据教材方法独立求解并代值验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N06",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "ode-homogeneous-ratio-plus-square",
+      "requires": [
+        "N01",
+        "N03"
+      ],
+      "type": "number",
+      "stem": "齐次方程 y′=y/x+(y/x)² 满足 y(1)=1，求 y/x 在 x=√e 处的值。",
+      "options": [],
+      "answer": "2",
+      "hints": [
+        "令u=y/x，则u+xu′=u+u²，得xu′=u²。",
+        "分离du/u²=dx/x，积分−1/u=ln|x|+C，代x=1,u=1定C=−1。"
+      ],
+      "solution": [
+        "xu′=u²⇒−1/u=ln|x|+C。",
+        "x=1,u=1⇒−1=0+C⇒C=−1。",
+        "x=√e时−1/u=1/2−1=−1/2，所以u=2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/2",
+          "why": "符号错把u取倒数；u=2。"
+        },
+        {
+          "wrong": "1",
+          "why": "漏定常数或积分错；u=2。"
+        }
+      ],
+      "pet": "u+xu′=u+u²→−1/u=lnx−1；x=√e给−1/u=−1/2，u=2。",
+      "check": "独立验证：由−1/u=lnx−1求导得u′/u²=1/x，即xu′=u²；在x=√e处u=2，xu′=4=u²，且u(1)=1，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §7.3 齐次方程（PDF p.318–323 / 书页301–306）",
+        "solutionRef": "教材齐次方程换元法",
+        "solutionMode": "依据教材方法独立求解并代回验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N07",
+      "category": "概念辨析",
+      "level": "L2",
+      "skill": "ode-homogeneous-vs-linear-homogeneous",
+      "requires": [
+        "N01"
+      ],
+      "type": "choice",
+      "stem": "下列微分方程中，属于本节的“齐次方程”（可写成dy/dx=φ(y/x)）的是哪一项？",
+      "options": [
+        {
+          "text": "y′=(x+y)/(x−y)",
+          "why": "对：分子分母同除以x得φ(y/x)=(1+y/x)/(1−y/x)，右端只依赖y/x，是齐次方程。"
+        },
+        {
+          "text": "y′+y=0",
+          "why": "错：这是线性齐次方程，右端不含x、y的比值形式；本节齐次方程是右端为y/x的函数。"
+        },
+        {
+          "text": "y′=x+y",
+          "why": "错：x+y不能写成只含y/x的函数，不是齐次方程。"
+        },
+        {
+          "text": "y′=y²/x",
+          "why": "错：y²/x=y·(y/x)含y因子，不能写成只含y/x的函数，不是齐次方程。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "判断标准：右端能否只通过y/x表达。",
+        "把分子分母同除以x试试。"
+      ],
+      "solution": [
+        "(x+y)/(x−y)分子分母同除以x得(1+y/x)/(1−y/x)。",
+        "右端只是y/x的函数，所以是齐次方程。",
+        "第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "y′+y=0",
+          "why": "这是线性齐次，不是本节y/x型齐次。"
+        },
+        {
+          "wrong": "y′=x+y",
+          "why": "不能化为φ(y/x)。"
+        }
+      ],
+      "pet": "本节齐次看右端能否写成φ(y/x)；(x+y)/(x−y)同除x后可以。",
+      "check": "独立验证：y′=(x+y)/(x−y)令u=y/x得u+xu′=(1+u)/(1−u)，可解；y′=y²/x=xu²，含x因子，不能仅靠u分离，第一项吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §7.3 齐次方程定义与辨析（PDF p.318–323 / 书页301–306）",
+        "solutionRef": "教材齐次方程定义",
+        "solutionMode": "依据教材定义独立辨析并换元验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N08",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "ode-homogeneous-symmetric-ratio",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "齐次方程 y′=(x²+y²)/(xy) 满足 y(1)=1。令 u=y/x 后方程化为 u²=2ln|x|+2C，求 C。",
+      "options": [],
+      "answer": "1/2",
+      "hints": [
+        "右端=x/y+y/x=1/u+u。",
+        "u+xu′=u+1/u⇒xu′=1/u；积分u²/2=ln|x|+C，即u²=2ln|x|+2C。"
+      ],
+      "solution": [
+        "y′=(x²+y²)/(xy)=x/y+y/x=1/u+u。",
+        "u+xu′=u+1/u⇒xu′=1/u，积分得u²/2=ln|x|+C。",
+        "化简u²=2ln|x|+2C。x=1,u=1⇒1=0+2C⇒C=1/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1",
+          "why": "把u²/2形式里的C当最终2C；1=2C得C=1/2。"
+        },
+        {
+          "wrong": "0",
+          "why": "漏了u(1)=1的条件；C=1/2。"
+        }
+      ],
+      "pet": "xu′=1/u→u²=2lnx+2C；x=1,u=1给1=2C，C=1/2。",
+      "check": "独立验证：u²=2lnx+1，求导2uu′=2/x⇒xu′=1/u；u(1)=1；C=1/2吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §7.3 齐次方程（PDF p.318–323 / 书页301–306）",
+        "solutionRef": "教材齐次方程换元法",
+        "solutionMode": "依据教材方法独立求解并求导代回验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N09",
+      "category": "概念辨析",
+      "level": "L1",
+      "skill": "ode-homogeneous-function-degree",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "函数 f(x,y)=(x³+2xy²)/(x²y+y³) 是几次齐次函数（即满足 f(tx,ty)=t^k f(x,y) 的 k 是多少）？",
+      "options": [],
+      "answer": "0",
+      "hints": [
+        "分子每项次数：x³与xy²都是3次。",
+        "分母每项x²y与y³也都是3次；同次相除。"
+      ],
+      "solution": [
+        "把x、y同时换成tx、ty，分子变为t³(x³+2xy²)。",
+        "分母也变为t³(x²y+y³)。",
+        "t³约去，f(tx,ty)=t⁰f(x,y)，所以k=0。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "3",
+          "why": "只看分子分母各自三次就答3；同次相除后t³约掉，k=0。"
+        },
+        {
+          "wrong": "1",
+          "why": "误把比值当一次齐次；实际缩放不变，k=0。"
+        }
+      ],
+      "pet": "分子分母同是3次，同除t³后不变，f(tx,ty)=t⁰f，所以k=0。",
+      "check": "独立验证：取x=1,y=1，f=3/2；tx=2,ty=2，f=(8+16)/(8+8)=24/16=3/2，不变，k=0吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §7.3 齐次函数与齐次方程（PDF p.318–323 / 书页301–306）",
+        "solutionRef": "教材齐次函数定义",
+        "solutionMode": "依据教材定义独立计算并数值验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N10",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "ode-homogeneous-two-minus-ratio",
+      "requires": [
+        "N01",
+        "N04"
+      ],
+      "type": "number",
+      "stem": "齐次方程 y′=2−y/x 满足 y(1)=2，求 y(2)。",
+      "options": [],
+      "answer": "5/2",
+      "hints": [
+        "令u=y/x，u+xu′=2−u，得xu′=2(1−u)。",
+        "分离du/(1−u)=2dx/x，得1−u=C/x²，y=x−C/x；代y(1)=2定C=−1。"
+      ],
+      "solution": [
+        "u+xu′=2−u⇒xu′=2(1−u)，积分−ln|1−u|=2ln|x|+C₁。",
+        "化简1−u=C/x²，u=1−C/x²，y=x−C/x。",
+        "y(1)=2⇒1−C=2⇒C=−1，所以y=x+1/x。",
+        "y(2)=2+1/2=5/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "2",
+          "why": "漏掉1/x项；y=x+1/x得5/2。"
+        },
+        {
+          "wrong": "3/2",
+          "why": "符号C算反；y(1)=2要求C=−1，y(2)=5/2。"
+        }
+      ],
+      "pet": "换元得y=x−C/x；y(1)=2给C=−1，y=x+1/x，y(2)=5/2。",
+      "check": "独立验证：y=x+1/x，y′=1−1/x²；2−y/x=2−1−1/x²=1−1/x²，y(1)=2，y(2)=5/2，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §7.3 齐次方程（PDF p.318–323 / 书页301–306）",
+        "solutionRef": "教材齐次方程换元法",
+        "solutionMode": "依据教材方法独立求解并求导代回验证",
+        "verified": true
+      }
+    }
+  ]
+}

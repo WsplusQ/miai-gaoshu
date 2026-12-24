@@ -1,0 +1,515 @@
+{
+  "sectionId": "7.7",
+  "questions": [
+    {
+      "id": "N01",
+      "category": "概念辨析",
+      "level": "L1",
+      "skill": "ode-constant-coeff-three-cases",
+      "requires": [],
+      "type": "choice",
+      "stem": "关于常系数齐次线性微分方程 y″+p y′+q y=0 的特征方程法与通解，下列说法正确的是哪一项？",
+      "options": [
+        {
+          "text": "令y=e^{rx}得特征方程r²+pr+q=0；两不等实根r₁,r₂通解C₁e^{r₁x}+C₂e^{r₂x}；重根r通解(C₁+C₂x)e^{rx}；复根α±βi通解e^{αx}(C₁cosβx+C₂sinβx)",
+          "why": "对：三种根对应三种线性无关解组，重根时分出x e^{rx}，复根用欧拉公式组合成实正弦余弦。"
+        },
+        {
+          "text": "重根r时通解仍写成C₁e^{rx}+C₂e^{rx}",
+          "why": "错：两解相同不独立；重根要补x e^{rx}，写(C₁+C₂x)e^{rx}。"
+        },
+        {
+          "text": "复根α±βi时通解直接写e^{αx}(C₁e^{βx}+C₂e^{−βx})",
+          "why": "错：这是实指数形式；虚根对应三角函数，应为e^{αx}(C₁cosβx+C₂sinβx)。"
+        },
+        {
+          "text": "特征方程是r²+p+q=0，不含一次r项",
+          "why": "错：y′对应r，特征方程为r²+pr+q=0。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "把y=e^{rx}代入，y′=re^{rx}，y″=r²e^{rx}。",
+        "三种根对应三种解的形式。"
+      ],
+      "solution": [
+        "代入y=e^{rx}并约去e^{rx}得r²+pr+q=0。",
+        "两不同实根、重根、复根分别给出三组通解形式。",
+        "所以第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "重根写两个e^{rx}",
+          "why": "需补x e^{rx}。"
+        },
+        {
+          "wrong": "漏特征方程一次项",
+          "why": "y′对应r。"
+        }
+      ],
+      "pet": "特征方程r²+pr+q=0；两实根C₁e^{r₁x}+C₂e^{r₂x}；重根(C₁+C₂x)e^{rx}；复根e^{αx}(C₁cosβx+C₂sinβx)。",
+      "check": "独立验证：y″+4y=0的r=±2i给cos2x,sin2x；y″−6y′+9y=0的r=3重根给e^{3x},xe^{3x}，均满足，第一项吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §7.7 常系数齐次线性微分方程（PDF p.347–355 / 书页330–338）",
+        "solutionRef": "教材特征方程法与三种根",
+        "solutionMode": "依据教材方法独立改写并实例验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N02",
+      "category": "基础题",
+      "level": "L1",
+      "skill": "ode-char-roots-distinct-25",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "方程 y″−7y′+10y=0 有解 y=e^{rx}。求两个实特征根中较大的一个。",
+      "options": [],
+      "answer": "5",
+      "hints": [
+        "特征方程r²−7r+10=0。",
+        "因式分解(r−2)(r−5)=0。"
+      ],
+      "solution": [
+        "代入y=e^{rx}得r²−7r+10=0。",
+        "因式分解(r−2)(r−5)=0，根为2和5。",
+        "较大根为5。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "2",
+          "why": "问较大根；5>2，应选5。"
+        },
+        {
+          "wrong": "7",
+          "why": "7是两根之和（系数−7的相反数），不是根；较大根5。"
+        }
+      ],
+      "pet": "r²−7r+10=(r−2)(r−5)=0，根2、5，较大根5。",
+      "check": "独立验证：r=5代入25−35+10=0，r=2代入4−14+10=0，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §7.7 特征方程（PDF p.347–355 / 书页330–338）",
+        "solutionRef": "教材特征方程法",
+        "solutionMode": "依据教材方法独立求解并代回验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N03",
+      "category": "基础题",
+      "level": "L1",
+      "skill": "ode-char-double-root-3",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "微分方程 y″−6y′+9y=0 的特征根是多少？",
+      "options": [],
+      "answer": "3",
+      "hints": [
+        "特征方程r²−6r+9=0。",
+        "它是完全平方(r−3)²=0。"
+      ],
+      "solution": [
+        "特征方程r²−6r+9=0。",
+        "(r−3)²=0，所以二重特征根r=3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "−3",
+          "why": "符号错；r²−6r+9中根为+3。"
+        },
+        {
+          "wrong": "6",
+          "why": "6是根的两倍（系数相反数），根为3。"
+        }
+      ],
+      "pet": "r²−6r+9=(r−3)²=0，二重根r=3，通解(C₁+C₂x)e^{3x}。",
+      "check": "独立验证：r=3代入9−18+9=0，且(r−3)²展开吻合，通解乘e^{3x}验证成立。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §7.7 重特征根（PDF p.347–355 / 书页330–338）",
+        "solutionRef": "教材重根通解",
+        "solutionMode": "依据教材方法独立求解并代回验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N04",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "ode-char-complex-trig-ivp",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "微分方程 y″+4y=0 满足 y(0)=1，y′(0)=4，求 y(π/4)。",
+      "options": [],
+      "answer": "2",
+      "hints": [
+        "特征根±2i，通解y=C₁cos2x+C₂sin2x。",
+        "y(0)=C₁=1；y′=−2C₁sin2x+2C₂cos2x，y′(0)=2C₂=4。"
+      ],
+      "solution": [
+        "r²+4=0⇒r=±2i，通解y=C₁cos2x+C₂sin2x。",
+        "y(0)=C₁=1；y′(0)=2C₂=4⇒C₂=2。",
+        "y=cos2x+2sin2x，x=π/4时cos(π/2)=0，sin(π/2)=1。",
+        "y(π/4)=0+2=2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1",
+          "why": "只算cos项或漏C₂sin项；结果2。"
+        },
+        {
+          "wrong": "2√2",
+          "why": "把sin(π/2)、cos(π/2)代错；结果2。"
+        }
+      ],
+      "pet": "r=±2i，y=C₁cos2x+C₂sin2x；初值给C₁=1,C₂=2，y(π/4)=2。",
+      "check": "独立验证：y=cos2x+2sin2x，y″+4y=0，y(0)=1，y′(0)=4，y(π/4)=2，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §7.7 共轭复根（PDF p.347–355 / 书页330–338）",
+        "solutionRef": "教材复根通解",
+        "solutionMode": "依据教材方法独立求解并代回验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N05",
+      "category": "基础题",
+      "level": "L1",
+      "skill": "ode-char-complex-imag-part",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "微分方程 y″+2y′+5y=0 的特征根为 α±βi（β>0）。求 β。",
+      "options": [],
+      "answer": "2",
+      "hints": [
+        "特征方程r²+2r+5=0。",
+        "配方(r+1)²+4=0，根r=−1±2i。"
+      ],
+      "solution": [
+        "r²+2r+5=0⇒(r+1)²=−4。",
+        "r=−1±2i，所以α=−1，β=2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1",
+          "why": "1是实部绝对值；虚部β=2。"
+        },
+        {
+          "wrong": "5",
+          "why": "5是常数项，β=√4=2。"
+        }
+      ],
+      "pet": "(r+1)²=−4→r=−1±2i，β=2，通解e^{−x}(C₁cos2x+C₂sin2x)。",
+      "check": "独立验证：r=−1+2i代入(−1+2i)²+2(−1+2i)+5=(1−4i−4)+(−2+4i)+5=0，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §7.7 共轭复根（PDF p.347–355 / 书页330–338）",
+        "solutionRef": "教材复根通解",
+        "solutionMode": "依据教材方法独立求解并代回验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N06",
+      "category": "基础题",
+      "level": "L1",
+      "skill": "ode-char-double-root-negative",
+      "requires": [
+        "N03"
+      ],
+      "type": "number",
+      "stem": "微分方程 y″+6y′+9y=0 的二重特征根是多少？",
+      "options": [],
+      "answer": "-3",
+      "hints": [
+        "特征方程r²+6r+9=0。",
+        "配方或平方得(r+3)²=0。"
+      ],
+      "solution": [
+        "r²+6r+9=0⇒(r+3)²=0。",
+        "二重特征根r=−3，通解(C₁+C₂x)e^{−3x}。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "3",
+          "why": "符号弄反；r²+6r+9的根为−3。"
+        },
+        {
+          "wrong": "−6",
+          "why": "−6是两根之和，单根是−3。"
+        }
+      ],
+      "pet": "r²+6r+9=(r+3)²=0，根−3，通解(C₁+C₂x)e^{−3x}。",
+      "check": "独立验证：r=−3代入9−18+9=0，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §7.7 重特征根（PDF p.347–355 / 书页330–338）",
+        "solutionRef": "教材重根通解",
+        "solutionMode": "依据教材方法独立求解并代回验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N07",
+      "category": "基础题",
+      "level": "L3",
+      "skill": "ode-char-third-order-distinct-ivp",
+      "requires": [
+        "N01",
+        "N02"
+      ],
+      "type": "number",
+      "stem": "微分方程 y‴−6y″+11y′−6y=0 满足 y(0)=1，y′(0)=0，y″(0)=0，求 y(ln 2)。",
+      "options": [],
+      "answer": "2",
+      "hints": [
+        "特征方程r³−6r²+11r−6=(r−1)(r−2)(r−3)=0。",
+        "通解C₁e^x+C₂e^{2x}+C₃e^{3x}；由三个初值解C₁=3,C₂=−3,C₃=1。"
+      ],
+      "solution": [
+        "r³−6r²+11r−6=(r−1)(r−2)(r−3)，根1,2,3。",
+        "y=C₁e^x+C₂e^{2x}+C₃e^{3x}；代入初值：C₁+C₂+C₃=1，C₁+2C₂+3C₃=0，C₁+4C₂+9C₃=0。",
+        "解得C₁=3,C₂=−3,C₃=1。",
+        "y(ln2)=3×2−3×4+8=6−12+8=2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1",
+          "why": "特征根或常数解错；正确C₁=3,C₂=−3,C₃=1，结果2。"
+        },
+        {
+          "wrong": "6",
+          "why": "漏项或把e^{3ln2}算错；e^{3ln2}=8，结果2。"
+        }
+      ],
+      "pet": "特征根1,2,3；初值给y=3e^x−3e^{2x}+e^{3x}，y(ln2)=6−12+8=2。",
+      "check": "独立验证：y=3e^x−3e^{2x}+e^{3x}，y(0)=1，y′(0)=3−6+3=0，y″(0)=3−12+9=0，y(ln2)=2，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §7.7 高阶常系数齐次方程（PDF p.347–355 / 书页330–338）",
+        "solutionRef": "教材特征方程法",
+        "solutionMode": "依据教材方法独立求解并代回验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N08",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "ode-char-triple-root-ivp",
+      "requires": [
+        "N03",
+        "N07"
+      ],
+      "type": "number",
+      "stem": "微分方程 y‴−3y″+3y′−y=0 满足 y(0)=1，y′(0)=0，y″(0)=0。其通解写成 y=(C₁+C₂x+C₃x²)e^x，求 C₂。",
+      "options": [],
+      "answer": "-1",
+      "hints": [
+        "特征方程r³−3r²+3r−1=(r−1)³=0，三重根1。",
+        "y=e^xP(x)，y(0)=P(0)=1；y′(0)=P(0)+P′(0)=0⇒P′(0)=−1=C₂。"
+      ],
+      "solution": [
+        "特征方程(r−1)³=0，三重根r=1，通解(C₁+C₂x+C₃x²)e^x。",
+        "令P=1+C₂x+C₃x²，y′=e^x(P+P′)，y′(0)=1+C₂=0⇒C₂=−1。",
+        "再用y″(0)=1+2C₂+2C₃=0⇒C₃=1/2。",
+        "所以C₂=−1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1",
+          "why": "符号算反；y′(0)=1+C₂=0，C₂=−1。"
+        },
+        {
+          "wrong": "0",
+          "why": "漏了P项对y′的贡献；C₂=−1。"
+        }
+      ],
+      "pet": "三重根r=1；y=e^xP，y′(0)=P(0)+P′(0)=1+C₂=0→C₂=−1。",
+      "check": "独立验证：P=1−x+x²/2，y=e^xP，y(0)=1，y′(0)=1+C₂=0，y″(0)=1+2(−1)+2(1/2)=0，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §7.7 高阶重特征根（PDF p.347–355 / 书页330–338）",
+        "solutionRef": "教材重根通解与初值",
+        "solutionMode": "依据教材方法独立求解并求导代回验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N09",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "ode-char-mixed-real-complex",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "微分方程 y‴−y″+y′−y=0 的特征根中，实根是多少？",
+      "options": [],
+      "answer": "1",
+      "hints": [
+        "特征方程r³−r²+r−1=0。",
+        "分组分解r²(r−1)+(r−1)=(r−1)(r²+1)=0。"
+      ],
+      "solution": [
+        "r³−r²+r−1=r²(r−1)+(r−1)=(r−1)(r²+1)=0。",
+        "根为r=1和r=±i。",
+        "实根是1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "−1",
+          "why": "代入r=−1得−1−1−1−1=−4≠0；实根为1。"
+        },
+        {
+          "wrong": "±1",
+          "why": "r²+1=0给±i不是±1；唯一实根1。"
+        }
+      ],
+      "pet": "分组因式分解(r−1)(r²+1)=0，实根1，另两根±i，通解C₁e^x+C₂cosx+C₃sinx。",
+      "check": "独立验证：r=1代入1−1+1−1=0，且r²+1=0无实根，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §7.7 高阶特征方程的根（PDF p.347–355 / 书页330–338）",
+        "solutionRef": "教材特征方程因式分解",
+        "solutionMode": "依据教材方法独立求解并代回验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N10",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "ode-char-complex-pure-imag-ivp",
+      "requires": [
+        "N04"
+      ],
+      "type": "number",
+      "stem": "微分方程 y″+9y=0 满足 y(0)=0，y′(0)=3，求 y(π/6)。",
+      "options": [],
+      "answer": "1",
+      "hints": [
+        "特征根±3i，通解y=C₁cos3x+C₂sin3x。",
+        "y(0)=C₁=0；y′(0)=3C₂=3⇒C₂=1，y=sin3x。"
+      ],
+      "solution": [
+        "r²+9=0⇒r=±3i，y=C₁cos3x+C₂sin3x。",
+        "y(0)=C₁=0；y′(0)=3C₂=3⇒C₂=1。",
+        "y=sin3x，x=π/6时3x=π/2，y(π/6)=1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "0",
+          "why": "把3x=π/2算成π；sin(π/2)=1。"
+        },
+        {
+          "wrong": "3",
+          "why": "把y(π/6)当y′(0)；y(π/6)=1。"
+        }
+      ],
+      "pet": "r=±3i，y=C₁cos3x+C₂sin3x；初值C₁=0,C₂=1，y=sin3x，y(π/6)=1。",
+      "check": "独立验证：y=sin3x，y″+9y=0，y(0)=0，y′(0)=3，y(π/6)=sin(π/2)=1，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §7.7 共轭复根（PDF p.347–355 / 书页330–338）",
+        "solutionRef": "教材复根通解",
+        "solutionMode": "依据教材方法独立求解并代回验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N11",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "ode-char-double-root-coeff",
+      "requires": [
+        "N03"
+      ],
+      "type": "number",
+      "stem": "若 y″+a y′+b y=0 有两个线性无关解 e^{−2x} 和 x e^{−2x}，求 b。",
+      "options": [],
+      "answer": "4",
+      "hints": [
+        "这两个解说明r=−2是二重特征根。",
+        "特征方程(r+2)²=0，即r²+4r+4=0，对比系数。"
+      ],
+      "solution": [
+        "e^{−2x}与x e^{−2x}对应二重根r=−2。",
+        "特征方程(r+2)²=r²+4r+4=0。",
+        "对比r²+ar+b得a=4,b=4，所以b=4。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "−2",
+          "why": "−2是特征根，b是常数项，等于4。"
+        },
+        {
+          "wrong": "2",
+          "why": "(r+2)²常数项为4，不是2。"
+        }
+      ],
+      "pet": "二重根−2→(r+2)²=r²+4r+4=0→a=4,b=4。",
+      "check": "独立验证：y″+4y′+4y=0的特征方程(r+2)²=0，确有解e^{−2x},xe^{−2x}，b=4吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §7.7 由解反求方程系数（PDF p.347–355 / 书页330–338）",
+        "solutionRef": "教材特征根与系数的关系",
+        "solutionMode": "依据教材方法独立反推并代回验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N12",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "ode-char-complex-image-coeff",
+      "requires": [
+        "N01",
+        "N05"
+      ],
+      "type": "number",
+      "stem": "若 y=e^{−x}cos 3x 是微分方程 y″+a y′+b y=0 的解，求常数 a。",
+      "options": [],
+      "answer": "2",
+      "hints": [
+        "e^{−x}cos3x对应特征根r=−1±3i。",
+        "两根之和=−1+3i+(−1−3i)=−2=−a。"
+      ],
+      "solution": [
+        "e^{−x}cos3x是复根−1±3i对应的解之一。",
+        "特征方程为r²+ar+b=0，两根和=−a。",
+        "−a=(−1+3i)+(−1−3i)=−2⇒a=2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "−2",
+          "why": "两根和为−2，而两根和=−a，所以a=2。"
+        },
+        {
+          "wrong": "1",
+          "why": "1是实部绝对值，a=2；b=10。"
+        }
+      ],
+      "pet": "根−1±3i，和−2=−a⇒a=2；方程r²+2r+10=0，b=10。",
+      "check": "独立验证：r=−1+3i代入r²+2r+10=(−8−6i)+(−2+6i)+10=0，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §7.7 由解反求方程系数（PDF p.347–355 / 书页330–338）",
+        "solutionRef": "教材特征根与系数的关系",
+        "solutionMode": "依据教材方法独立反推并代回验证",
+        "verified": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,1321 @@
+{
+  "sectionId": "2.5",
+  "methods": [
+    {
+      "id": "M01",
+      "skill": "differential-polynomial-linear-part",
+      "source": "由微分定义与多项式导数独立构造。",
+      "boundary": "多项式处处可微。"
+    },
+    {
+      "id": "M02",
+      "skill": "differential-quadratic-increment-error",
+      "source": "由二次函数增量的精确展开构造微分误差。",
+      "boundary": "Δx 为实数，二次项给出线性近似的精确误差。"
+    },
+    {
+      "id": "M03",
+      "skill": "differential-trigonometric-special-angle",
+      "source": "由三角函数微分与特殊角值构造。",
+      "boundary": "角度使用弧度。"
+    },
+    {
+      "id": "M04",
+      "skill": "differential-square-root-radical",
+      "source": "由根式求导与微分定义构造。",
+      "boundary": "x0>0，平方根在求导点可微。"
+    },
+    {
+      "id": "M05",
+      "skill": "differential-implicit-circle",
+      "source": "由圆方程的隐函数微分构造。",
+      "boundary": "y≠0，保证局部解出 y 并可微。"
+    },
+    {
+      "id": "M06",
+      "skill": "differential-arctangent-chain",
+      "source": "由反正切微分与链式法则构造。",
+      "boundary": "反正切在实数域处处可微。"
+    }
+  ],
+  "variants": [
+    {
+      "id": "2.5:M01:V01",
+      "parentId": "M01",
+      "slot": 1,
+      "params": {
+        "x": 1,
+        "dx": "1/10",
+        "a": 2,
+        "b": -3,
+        "c": 1,
+        "d": 4
+      },
+      "skill": "differential-polynomial-linear-part",
+      "type": "number",
+      "stem": "设 f(x)=(2)x³+(-3)x²+(1)x+(4)，在 x=1 处取 Δx=1/10，求微分 df。",
+      "options": [],
+      "answer": "1/10",
+      "hints": [
+        "微分定义为 df=f′(x)Δx。",
+        "先求多项式导数，再代入给定 x 与 Δx。"
+      ],
+      "solution": [
+        "f′(x)=3(2)x²+2(-3)x+(1)。",
+        "在 x=1 处，f′=1，故 df=1/10。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1",
+          "why": "只求了导数，漏乘自变量的增量 Δx。"
+        },
+        {
+          "wrong": "11/10",
+          "why": "只保留一次项导数，漏掉高次项。"
+        }
+      ],
+      "pet": "微分是导数乘增量，别把坡度当成走过的距离。",
+      "check": "独立验算：在 x=1 处 f′=1，乘 Δx=1/10 得 df=1/10。"
+    },
+    {
+      "id": "2.5:M01:V02",
+      "parentId": "M01",
+      "slot": 2,
+      "params": {
+        "x": -1,
+        "dx": "1/5",
+        "a": -1,
+        "b": 2,
+        "c": -4,
+        "d": 1
+      },
+      "skill": "differential-polynomial-linear-part",
+      "type": "number",
+      "stem": "设 f(x)=(-1)x³+(2)x²+(-4)x+(1)，在 x=-1 处取 Δx=1/5，求微分 df。",
+      "options": [],
+      "answer": "-11/5",
+      "hints": [
+        "微分定义为 df=f′(x)Δx。",
+        "先求多项式导数，再代入给定 x 与 Δx。"
+      ],
+      "solution": [
+        "f′(x)=3(-1)x²+2(2)x+(-4)。",
+        "在 x=-1 处，f′=-11，故 df=-11/5。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-11",
+          "why": "只求了导数，漏乘自变量的增量 Δx。"
+        },
+        {
+          "wrong": "-4/5",
+          "why": "只保留一次项导数，漏掉高次项。"
+        }
+      ],
+      "pet": "微分是导数乘增量，别把坡度当成走过的距离。",
+      "check": "独立验算：在 x=-1 处 f′=-11，乘 Δx=1/5 得 df=-11/5。"
+    },
+    {
+      "id": "2.5:M01:V03",
+      "parentId": "M01",
+      "slot": 3,
+      "params": {
+        "x": 2,
+        "dx": "1/20",
+        "a": 3,
+        "b": 1,
+        "c": -2,
+        "d": 5
+      },
+      "skill": "differential-polynomial-linear-part",
+      "type": "number",
+      "stem": "设 f(x)=(3)x³+(1)x²+(-2)x+(5)，在 x=2 处取 Δx=1/20，求微分 df。",
+      "options": [],
+      "answer": "19/10",
+      "hints": [
+        "微分定义为 df=f′(x)Δx。",
+        "先求多项式导数，再代入给定 x 与 Δx。"
+      ],
+      "solution": [
+        "f′(x)=3(3)x²+2(1)x+(-2)。",
+        "在 x=2 处，f′=38，故 df=19/10。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "38",
+          "why": "只求了导数，漏乘自变量的增量 Δx。"
+        },
+        {
+          "wrong": "-1/10",
+          "why": "只保留一次项导数，漏掉高次项。"
+        }
+      ],
+      "pet": "微分是导数乘增量，别把坡度当成走过的距离。",
+      "check": "独立验算：在 x=2 处 f′=38，乘 Δx=1/20 得 df=19/10。"
+    },
+    {
+      "id": "2.5:M01:V04",
+      "parentId": "M01",
+      "slot": 4,
+      "params": {
+        "x": -2,
+        "dx": "1/4",
+        "a": 1,
+        "b": -2,
+        "c": 3,
+        "d": -1
+      },
+      "skill": "differential-polynomial-linear-part",
+      "type": "number",
+      "stem": "设 f(x)=(1)x³+(-2)x²+(3)x+(-1)，在 x=-2 处取 Δx=1/4，求微分 df。",
+      "options": [],
+      "answer": "23/4",
+      "hints": [
+        "微分定义为 df=f′(x)Δx。",
+        "先求多项式导数，再代入给定 x 与 Δx。"
+      ],
+      "solution": [
+        "f′(x)=3(1)x²+2(-2)x+(3)。",
+        "在 x=-2 处，f′=23，故 df=23/4。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "23",
+          "why": "只求了导数，漏乘自变量的增量 Δx。"
+        },
+        {
+          "wrong": "3/4",
+          "why": "只保留一次项导数，漏掉高次项。"
+        }
+      ],
+      "pet": "微分是导数乘增量，别把坡度当成走过的距离。",
+      "check": "独立验算：在 x=-2 处 f′=23，乘 Δx=1/4 得 df=23/4。"
+    },
+    {
+      "id": "2.5:M01:V05",
+      "parentId": "M01",
+      "slot": 5,
+      "params": {
+        "x": "1/2",
+        "dx": "1/8",
+        "a": -2,
+        "b": 4,
+        "c": 1,
+        "d": 2
+      },
+      "skill": "differential-polynomial-linear-part",
+      "type": "number",
+      "stem": "设 f(x)=(-2)x³+(4)x²+(1)x+(2)，在 x=1/2 处取 Δx=1/8，求微分 df。",
+      "options": [],
+      "answer": "7/16",
+      "hints": [
+        "微分定义为 df=f′(x)Δx。",
+        "先求多项式导数，再代入给定 x 与 Δx。"
+      ],
+      "solution": [
+        "f′(x)=3(-2)x²+2(4)x+(1)。",
+        "在 x=1/2 处，f′=7/2，故 df=7/16。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "7/2",
+          "why": "只求了导数，漏乘自变量的增量 Δx。"
+        },
+        {
+          "wrong": "1/8",
+          "why": "只保留一次项导数，漏掉高次项。"
+        }
+      ],
+      "pet": "微分是导数乘增量，别把坡度当成走过的距离。",
+      "check": "独立验算：在 x=1/2 处 f′=7/2，乘 Δx=1/8 得 df=7/16。"
+    },
+    {
+      "id": "2.5:M01:V06",
+      "parentId": "M01",
+      "slot": 6,
+      "params": {
+        "x": "-1/2",
+        "dx": "1/16",
+        "a": 2,
+        "b": -1,
+        "c": -3,
+        "d": 4
+      },
+      "skill": "differential-polynomial-linear-part",
+      "type": "number",
+      "stem": "设 f(x)=(2)x³+(-1)x²+(-3)x+(4)，在 x=-1/2 处取 Δx=1/16，求微分 df。",
+      "options": [],
+      "answer": "-1/32",
+      "hints": [
+        "微分定义为 df=f′(x)Δx。",
+        "先求多项式导数，再代入给定 x 与 Δx。"
+      ],
+      "solution": [
+        "f′(x)=3(2)x²+2(-1)x+(-3)。",
+        "在 x=-1/2 处，f′=-1/2，故 df=-1/32。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-1/2",
+          "why": "只求了导数，漏乘自变量的增量 Δx。"
+        },
+        {
+          "wrong": "-3/16",
+          "why": "只保留一次项导数，漏掉高次项。"
+        }
+      ],
+      "pet": "微分是导数乘增量，别把坡度当成走过的距离。",
+      "check": "独立验算：在 x=-1/2 处 f′=-1/2，乘 Δx=1/16 得 df=-1/32。"
+    },
+    {
+      "id": "2.5:M02:V01",
+      "parentId": "M02",
+      "slot": 1,
+      "params": {
+        "a": 2,
+        "b": -3,
+        "dx": "1/10"
+      },
+      "skill": "differential-quadratic-increment-error",
+      "type": "number",
+      "stem": "设 f(x)=(2)x²+(-3)x，取自变量增量 Δx=1/10。求函数增量 Δy 与微分 dy 的差 Δy−dy。",
+      "options": [],
+      "answer": "1/50",
+      "hints": [
+        "先展开 f(x+Δx)−f(x)。",
+        "线性部分正是 dy，剩余二次项就是误差。"
+      ],
+      "solution": [
+        "Δy=(2a x+b)Δx+a(Δx)²。",
+        "dy=(2a x+b)Δx，故 Δy−dy=a(Δx)²=1/50。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "2/5",
+          "why": "把二次误差项误写成一次项。"
+        },
+        {
+          "wrong": "1/25",
+          "why": "展开平方时把 (Δx)² 误算成 2(Δx)²。"
+        }
+      ],
+      "pet": "二次函数的线性主部很准，但还会留下一个平方项。",
+      "check": "独立验算：增量展开后消去线性主部，只剩 a(Δx)²=1/50。"
+    },
+    {
+      "id": "2.5:M02:V02",
+      "parentId": "M02",
+      "slot": 2,
+      "params": {
+        "a": -1,
+        "b": 2,
+        "dx": "1/5"
+      },
+      "skill": "differential-quadratic-increment-error",
+      "type": "number",
+      "stem": "设 f(x)=(-1)x²+(2)x，取自变量增量 Δx=1/5。求函数增量 Δy 与微分 dy 的差 Δy−dy。",
+      "options": [],
+      "answer": "-1/25",
+      "hints": [
+        "先展开 f(x+Δx)−f(x)。",
+        "线性部分正是 dy，剩余二次项就是误差。"
+      ],
+      "solution": [
+        "Δy=(2a x+b)Δx+a(Δx)²。",
+        "dy=(2a x+b)Δx，故 Δy−dy=a(Δx)²=-1/25。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-2/5",
+          "why": "把二次误差项误写成一次项。"
+        },
+        {
+          "wrong": "-2/25",
+          "why": "展开平方时把 (Δx)² 误算成 2(Δx)²。"
+        }
+      ],
+      "pet": "二次函数的线性主部很准，但还会留下一个平方项。",
+      "check": "独立验算：增量展开后消去线性主部，只剩 a(Δx)²=-1/25。"
+    },
+    {
+      "id": "2.5:M02:V03",
+      "parentId": "M02",
+      "slot": 3,
+      "params": {
+        "a": 3,
+        "b": 1,
+        "dx": "1/20"
+      },
+      "skill": "differential-quadratic-increment-error",
+      "type": "number",
+      "stem": "设 f(x)=(3)x²+(1)x，取自变量增量 Δx=1/20。求函数增量 Δy 与微分 dy 的差 Δy−dy。",
+      "options": [],
+      "answer": "3/400",
+      "hints": [
+        "先展开 f(x+Δx)−f(x)。",
+        "线性部分正是 dy，剩余二次项就是误差。"
+      ],
+      "solution": [
+        "Δy=(2a x+b)Δx+a(Δx)²。",
+        "dy=(2a x+b)Δx，故 Δy−dy=a(Δx)²=3/400。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "3/10",
+          "why": "把二次误差项误写成一次项。"
+        },
+        {
+          "wrong": "3/200",
+          "why": "展开平方时把 (Δx)² 误算成 2(Δx)²。"
+        }
+      ],
+      "pet": "二次函数的线性主部很准，但还会留下一个平方项。",
+      "check": "独立验算：增量展开后消去线性主部，只剩 a(Δx)²=3/400。"
+    },
+    {
+      "id": "2.5:M02:V04",
+      "parentId": "M02",
+      "slot": 4,
+      "params": {
+        "a": 1,
+        "b": -2,
+        "dx": "1/4"
+      },
+      "skill": "differential-quadratic-increment-error",
+      "type": "number",
+      "stem": "设 f(x)=(1)x²+(-2)x，取自变量增量 Δx=1/4。求函数增量 Δy 与微分 dy 的差 Δy−dy。",
+      "options": [],
+      "answer": "1/16",
+      "hints": [
+        "先展开 f(x+Δx)−f(x)。",
+        "线性部分正是 dy，剩余二次项就是误差。"
+      ],
+      "solution": [
+        "Δy=(2a x+b)Δx+a(Δx)²。",
+        "dy=(2a x+b)Δx，故 Δy−dy=a(Δx)²=1/16。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/2",
+          "why": "把二次误差项误写成一次项。"
+        },
+        {
+          "wrong": "1/8",
+          "why": "展开平方时把 (Δx)² 误算成 2(Δx)²。"
+        }
+      ],
+      "pet": "二次函数的线性主部很准，但还会留下一个平方项。",
+      "check": "独立验算：增量展开后消去线性主部，只剩 a(Δx)²=1/16。"
+    },
+    {
+      "id": "2.5:M02:V05",
+      "parentId": "M02",
+      "slot": 5,
+      "params": {
+        "a": -2,
+        "b": 4,
+        "dx": "1/8"
+      },
+      "skill": "differential-quadratic-increment-error",
+      "type": "number",
+      "stem": "设 f(x)=(-2)x²+(4)x，取自变量增量 Δx=1/8。求函数增量 Δy 与微分 dy 的差 Δy−dy。",
+      "options": [],
+      "answer": "-1/32",
+      "hints": [
+        "先展开 f(x+Δx)−f(x)。",
+        "线性部分正是 dy，剩余二次项就是误差。"
+      ],
+      "solution": [
+        "Δy=(2a x+b)Δx+a(Δx)²。",
+        "dy=(2a x+b)Δx，故 Δy−dy=a(Δx)²=-1/32。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-1/2",
+          "why": "把二次误差项误写成一次项。"
+        },
+        {
+          "wrong": "-1/16",
+          "why": "展开平方时把 (Δx)² 误算成 2(Δx)²。"
+        }
+      ],
+      "pet": "二次函数的线性主部很准，但还会留下一个平方项。",
+      "check": "独立验算：增量展开后消去线性主部，只剩 a(Δx)²=-1/32。"
+    },
+    {
+      "id": "2.5:M02:V06",
+      "parentId": "M02",
+      "slot": 6,
+      "params": {
+        "a": 2,
+        "b": -1,
+        "dx": "1/16"
+      },
+      "skill": "differential-quadratic-increment-error",
+      "type": "number",
+      "stem": "设 f(x)=(2)x²+(-1)x，取自变量增量 Δx=1/16。求函数增量 Δy 与微分 dy 的差 Δy−dy。",
+      "options": [],
+      "answer": "1/128",
+      "hints": [
+        "先展开 f(x+Δx)−f(x)。",
+        "线性部分正是 dy，剩余二次项就是误差。"
+      ],
+      "solution": [
+        "Δy=(2a x+b)Δx+a(Δx)²。",
+        "dy=(2a x+b)Δx，故 Δy−dy=a(Δx)²=1/128。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/4",
+          "why": "把二次误差项误写成一次项。"
+        },
+        {
+          "wrong": "1/64",
+          "why": "展开平方时把 (Δx)² 误算成 2(Δx)²。"
+        }
+      ],
+      "pet": "二次函数的线性主部很准，但还会留下一个平方项。",
+      "check": "独立验算：增量展开后消去线性主部，只剩 a(Δx)²=1/128。"
+    },
+    {
+      "id": "2.5:M03:V01",
+      "parentId": "M03",
+      "slot": 1,
+      "params": {
+        "k": 0,
+        "b": 2,
+        "dx": "1/10"
+      },
+      "skill": "differential-trigonometric-special-angle",
+      "type": "number",
+      "stem": "设 y=sin x+(2)cos x，在 x=0 处取 Δx=1/10，求 dy。",
+      "options": [],
+      "answer": "1/10",
+      "hints": [
+        "先求 y′=cos x−b sin x。",
+        "代入特殊角的正余弦值，再乘 Δx。"
+      ],
+      "solution": [
+        "在 x=0 处，cos x=1，sin x=0。",
+        "y′=(1)−(2)·(0)=1，故 dy=1/10。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1",
+          "why": "余弦项求导后的负号处理错误。"
+        },
+        {
+          "wrong": "1",
+          "why": "得到导数后漏乘 Δx。"
+        }
+      ],
+      "pet": "特殊角先换成一零一，微分定义最后再补上增量。",
+      "check": "独立验算：按 y′=cos x−b sin x 代入特殊角并乘 Δx，结果为 1/10。"
+    },
+    {
+      "id": "2.5:M03:V02",
+      "parentId": "M03",
+      "slot": 2,
+      "params": {
+        "k": 1,
+        "b": -1,
+        "dx": "1/5"
+      },
+      "skill": "differential-trigonometric-special-angle",
+      "type": "number",
+      "stem": "设 y=sin x+(-1)cos x，在 x=π/2 处取 Δx=1/5，求 dy。",
+      "options": [],
+      "answer": "1/5",
+      "hints": [
+        "先求 y′=cos x−b sin x。",
+        "代入特殊角的正余弦值，再乘 Δx。"
+      ],
+      "solution": [
+        "在 x=π/2 处，cos x=0，sin x=1。",
+        "y′=(0)−(-1)·(1)=1，故 dy=1/5。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-1",
+          "why": "余弦项求导后的负号处理错误。"
+        },
+        {
+          "wrong": "1",
+          "why": "得到导数后漏乘 Δx。"
+        }
+      ],
+      "pet": "特殊角先换成一零一，微分定义最后再补上增量。",
+      "check": "独立验算：按 y′=cos x−b sin x 代入特殊角并乘 Δx，结果为 1/5。"
+    },
+    {
+      "id": "2.5:M03:V03",
+      "parentId": "M03",
+      "slot": 3,
+      "params": {
+        "k": 2,
+        "b": 3,
+        "dx": "1/20"
+      },
+      "skill": "differential-trigonometric-special-angle",
+      "type": "number",
+      "stem": "设 y=sin x+(3)cos x，在 x=π 处取 Δx=1/20，求 dy。",
+      "options": [],
+      "answer": "-1/20",
+      "hints": [
+        "先求 y′=cos x−b sin x。",
+        "代入特殊角的正余弦值，再乘 Δx。"
+      ],
+      "solution": [
+        "在 x=π 处，cos x=-1，sin x=0。",
+        "y′=(-1)−(3)·(0)=-1，故 dy=-1/20。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-1",
+          "why": "余弦项求导后的负号处理错误。"
+        },
+        {
+          "wrong": "-1",
+          "why": "得到导数后漏乘 Δx。"
+        }
+      ],
+      "pet": "特殊角先换成一零一，微分定义最后再补上增量。",
+      "check": "独立验算：按 y′=cos x−b sin x 代入特殊角并乘 Δx，结果为 -1/20。"
+    },
+    {
+      "id": "2.5:M03:V04",
+      "parentId": "M03",
+      "slot": 4,
+      "params": {
+        "k": 3,
+        "b": 2,
+        "dx": "1/4"
+      },
+      "skill": "differential-trigonometric-special-angle",
+      "type": "number",
+      "stem": "设 y=sin x+(2)cos x，在 x=3π/2 处取 Δx=1/4，求 dy。",
+      "options": [],
+      "answer": "1/2",
+      "hints": [
+        "先求 y′=cos x−b sin x。",
+        "代入特殊角的正余弦值，再乘 Δx。"
+      ],
+      "solution": [
+        "在 x=3π/2 处，cos x=0，sin x=-1。",
+        "y′=(0)−(2)·(-1)=2，故 dy=1/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-2",
+          "why": "余弦项求导后的负号处理错误。"
+        },
+        {
+          "wrong": "2",
+          "why": "得到导数后漏乘 Δx。"
+        }
+      ],
+      "pet": "特殊角先换成一零一，微分定义最后再补上增量。",
+      "check": "独立验算：按 y′=cos x−b sin x 代入特殊角并乘 Δx，结果为 1/2。"
+    },
+    {
+      "id": "2.5:M03:V05",
+      "parentId": "M03",
+      "slot": 5,
+      "params": {
+        "k": 1,
+        "b": 4,
+        "dx": "1/8"
+      },
+      "skill": "differential-trigonometric-special-angle",
+      "type": "number",
+      "stem": "设 y=sin x+(4)cos x，在 x=π/2 处取 Δx=1/8，求 dy。",
+      "options": [],
+      "answer": "-1/2",
+      "hints": [
+        "先求 y′=cos x−b sin x。",
+        "代入特殊角的正余弦值，再乘 Δx。"
+      ],
+      "solution": [
+        "在 x=π/2 处，cos x=0，sin x=1。",
+        "y′=(0)−(4)·(1)=-4，故 dy=-1/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "4",
+          "why": "余弦项求导后的负号处理错误。"
+        },
+        {
+          "wrong": "-4",
+          "why": "得到导数后漏乘 Δx。"
+        }
+      ],
+      "pet": "特殊角先换成一零一，微分定义最后再补上增量。",
+      "check": "独立验算：按 y′=cos x−b sin x 代入特殊角并乘 Δx，结果为 -1/2。"
+    },
+    {
+      "id": "2.5:M03:V06",
+      "parentId": "M03",
+      "slot": 6,
+      "params": {
+        "k": 0,
+        "b": -3,
+        "dx": "1/16"
+      },
+      "skill": "differential-trigonometric-special-angle",
+      "type": "number",
+      "stem": "设 y=sin x+(-3)cos x，在 x=0 处取 Δx=1/16，求 dy。",
+      "options": [],
+      "answer": "1/16",
+      "hints": [
+        "先求 y′=cos x−b sin x。",
+        "代入特殊角的正余弦值，再乘 Δx。"
+      ],
+      "solution": [
+        "在 x=0 处，cos x=1，sin x=0。",
+        "y′=(1)−(-3)·(0)=1，故 dy=1/16。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1",
+          "why": "余弦项求导后的负号处理错误。"
+        },
+        {
+          "wrong": "1",
+          "why": "得到导数后漏乘 Δx。"
+        }
+      ],
+      "pet": "特殊角先换成一零一，微分定义最后再补上增量。",
+      "check": "独立验算：按 y′=cos x−b sin x 代入特殊角并乘 Δx，结果为 1/16。"
+    },
+    {
+      "id": "2.5:M04:V01",
+      "parentId": "M04",
+      "slot": 1,
+      "params": {
+        "x0": 1,
+        "dx": "1/10"
+      },
+      "skill": "differential-square-root-radical",
+      "type": "number",
+      "stem": "设 y=√x，在 x=1 处取 Δx=1/10，求微分 dy。",
+      "options": [],
+      "answer": "1/20",
+      "hints": [
+        "使用 y′=1/(2√x)。",
+        "给定 x0 为完全平方数，先算出 √x0。"
+      ],
+      "solution": [
+        "√1=1，故 y′=1/(2·1)=1/2。",
+        "dy=y′Δx=1/20。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/5",
+          "why": "根式求导时把分母 2√x 误写成分子 2/√x。"
+        },
+        {
+          "wrong": "1/10",
+          "why": "漏掉根式求导公式分母中的 2。"
+        }
+      ],
+      "pet": "根式的导数藏在分母里，平方根先算清楚。",
+      "check": "独立验算：dy=Δx/(2√x0)=(1/10)/(2·1)=1/20。"
+    },
+    {
+      "id": "2.5:M04:V02",
+      "parentId": "M04",
+      "slot": 2,
+      "params": {
+        "x0": 4,
+        "dx": "1/5"
+      },
+      "skill": "differential-square-root-radical",
+      "type": "number",
+      "stem": "设 y=√x，在 x=4 处取 Δx=1/5，求微分 dy。",
+      "options": [],
+      "answer": "1/20",
+      "hints": [
+        "使用 y′=1/(2√x)。",
+        "给定 x0 为完全平方数，先算出 √x0。"
+      ],
+      "solution": [
+        "√4=2，故 y′=1/(2·2)=1/4。",
+        "dy=y′Δx=1/20。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/5",
+          "why": "根式求导时把分母 2√x 误写成分子 2/√x。"
+        },
+        {
+          "wrong": "1/10",
+          "why": "漏掉根式求导公式分母中的 2。"
+        }
+      ],
+      "pet": "根式的导数藏在分母里，平方根先算清楚。",
+      "check": "独立验算：dy=Δx/(2√x0)=(1/5)/(2·2)=1/20。"
+    },
+    {
+      "id": "2.5:M04:V03",
+      "parentId": "M04",
+      "slot": 3,
+      "params": {
+        "x0": 9,
+        "dx": "1/20"
+      },
+      "skill": "differential-square-root-radical",
+      "type": "number",
+      "stem": "设 y=√x，在 x=9 处取 Δx=1/20，求微分 dy。",
+      "options": [],
+      "answer": "1/120",
+      "hints": [
+        "使用 y′=1/(2√x)。",
+        "给定 x0 为完全平方数，先算出 √x0。"
+      ],
+      "solution": [
+        "√9=3，故 y′=1/(2·3)=1/6。",
+        "dy=y′Δx=1/120。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/30",
+          "why": "根式求导时把分母 2√x 误写成分子 2/√x。"
+        },
+        {
+          "wrong": "1/60",
+          "why": "漏掉根式求导公式分母中的 2。"
+        }
+      ],
+      "pet": "根式的导数藏在分母里，平方根先算清楚。",
+      "check": "独立验算：dy=Δx/(2√x0)=(1/20)/(2·3)=1/120。"
+    },
+    {
+      "id": "2.5:M04:V04",
+      "parentId": "M04",
+      "slot": 4,
+      "params": {
+        "x0": 16,
+        "dx": "1/4"
+      },
+      "skill": "differential-square-root-radical",
+      "type": "number",
+      "stem": "设 y=√x，在 x=16 处取 Δx=1/4，求微分 dy。",
+      "options": [],
+      "answer": "1/32",
+      "hints": [
+        "使用 y′=1/(2√x)。",
+        "给定 x0 为完全平方数，先算出 √x0。"
+      ],
+      "solution": [
+        "√16=4，故 y′=1/(2·4)=1/8。",
+        "dy=y′Δx=1/32。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/8",
+          "why": "根式求导时把分母 2√x 误写成分子 2/√x。"
+        },
+        {
+          "wrong": "1/16",
+          "why": "漏掉根式求导公式分母中的 2。"
+        }
+      ],
+      "pet": "根式的导数藏在分母里，平方根先算清楚。",
+      "check": "独立验算：dy=Δx/(2√x0)=(1/4)/(2·4)=1/32。"
+    },
+    {
+      "id": "2.5:M04:V05",
+      "parentId": "M04",
+      "slot": 5,
+      "params": {
+        "x0": 25,
+        "dx": "1/8"
+      },
+      "skill": "differential-square-root-radical",
+      "type": "number",
+      "stem": "设 y=√x，在 x=25 处取 Δx=1/8，求微分 dy。",
+      "options": [],
+      "answer": "1/80",
+      "hints": [
+        "使用 y′=1/(2√x)。",
+        "给定 x0 为完全平方数，先算出 √x0。"
+      ],
+      "solution": [
+        "√25=5，故 y′=1/(2·5)=1/10。",
+        "dy=y′Δx=1/80。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/20",
+          "why": "根式求导时把分母 2√x 误写成分子 2/√x。"
+        },
+        {
+          "wrong": "1/40",
+          "why": "漏掉根式求导公式分母中的 2。"
+        }
+      ],
+      "pet": "根式的导数藏在分母里，平方根先算清楚。",
+      "check": "独立验算：dy=Δx/(2√x0)=(1/8)/(2·5)=1/80。"
+    },
+    {
+      "id": "2.5:M04:V06",
+      "parentId": "M04",
+      "slot": 6,
+      "params": {
+        "x0": 36,
+        "dx": "1/16"
+      },
+      "skill": "differential-square-root-radical",
+      "type": "number",
+      "stem": "设 y=√x，在 x=36 处取 Δx=1/16，求微分 dy。",
+      "options": [],
+      "answer": "1/192",
+      "hints": [
+        "使用 y′=1/(2√x)。",
+        "给定 x0 为完全平方数，先算出 √x0。"
+      ],
+      "solution": [
+        "√36=6，故 y′=1/(2·6)=1/12。",
+        "dy=y′Δx=1/192。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/48",
+          "why": "根式求导时把分母 2√x 误写成分子 2/√x。"
+        },
+        {
+          "wrong": "1/96",
+          "why": "漏掉根式求导公式分母中的 2。"
+        }
+      ],
+      "pet": "根式的导数藏在分母里，平方根先算清楚。",
+      "check": "独立验算：dy=Δx/(2√x0)=(1/16)/(2·6)=1/192。"
+    },
+    {
+      "id": "2.5:M05:V01",
+      "parentId": "M05",
+      "slot": 1,
+      "params": {
+        "r": 5,
+        "x": 3,
+        "y": 4,
+        "dx": "1/10"
+      },
+      "skill": "differential-implicit-circle",
+      "type": "number",
+      "stem": "圆 x²+y²=25 的上半支经过点 (3,4)，在该点取 Δx=1/10，求隐函数 y=y(x) 的微分 dy。",
+      "options": [],
+      "answer": "-3/40",
+      "hints": [
+        "对圆方程两边求微分，得到 2x dx+2y dy=0。",
+        "代入给定点的坐标与 dx。"
+      ],
+      "solution": [
+        "dy=−(x/y)dx。",
+        "在 (3,4) 处，dy=−(3/4)·(1/10)=-3/40。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "3/40",
+          "why": "隐函数微分移项时漏掉负号。"
+        },
+        {
+          "wrong": "2/5",
+          "why": "把 x/y 的位置关系弄反。"
+        }
+      ],
+      "pet": "圆的切线向右上走还是向右下走，x/y 和负号一起决定。",
+      "check": "独立验算：给定点满足 3²+4²=25，由 2x dx+2y dy=0 得 dy=-3/40。"
+    },
+    {
+      "id": "2.5:M05:V02",
+      "parentId": "M05",
+      "slot": 2,
+      "params": {
+        "r": 13,
+        "x": 5,
+        "y": 12,
+        "dx": "1/5"
+      },
+      "skill": "differential-implicit-circle",
+      "type": "number",
+      "stem": "圆 x²+y²=169 的上半支经过点 (5,12)，在该点取 Δx=1/5，求隐函数 y=y(x) 的微分 dy。",
+      "options": [],
+      "answer": "-1/12",
+      "hints": [
+        "对圆方程两边求微分，得到 2x dx+2y dy=0。",
+        "代入给定点的坐标与 dx。"
+      ],
+      "solution": [
+        "dy=−(x/y)dx。",
+        "在 (5,12) 处，dy=−(5/12)·(1/5)=-1/12。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/12",
+          "why": "隐函数微分移项时漏掉负号。"
+        },
+        {
+          "wrong": "12/5",
+          "why": "把 x/y 的位置关系弄反。"
+        }
+      ],
+      "pet": "圆的切线向右上走还是向右下走，x/y 和负号一起决定。",
+      "check": "独立验算：给定点满足 5²+12²=169，由 2x dx+2y dy=0 得 dy=-1/12。"
+    },
+    {
+      "id": "2.5:M05:V03",
+      "parentId": "M05",
+      "slot": 3,
+      "params": {
+        "r": 17,
+        "x": 8,
+        "y": 15,
+        "dx": "1/20"
+      },
+      "skill": "differential-implicit-circle",
+      "type": "number",
+      "stem": "圆 x²+y²=289 的上半支经过点 (8,15)，在该点取 Δx=1/20，求隐函数 y=y(x) 的微分 dy。",
+      "options": [],
+      "answer": "-2/75",
+      "hints": [
+        "对圆方程两边求微分，得到 2x dx+2y dy=0。",
+        "代入给定点的坐标与 dx。"
+      ],
+      "solution": [
+        "dy=−(x/y)dx。",
+        "在 (8,15) 处，dy=−(8/15)·(1/20)=-2/75。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "2/75",
+          "why": "隐函数微分移项时漏掉负号。"
+        },
+        {
+          "wrong": "3/4",
+          "why": "把 x/y 的位置关系弄反。"
+        }
+      ],
+      "pet": "圆的切线向右上走还是向右下走，x/y 和负号一起决定。",
+      "check": "独立验算：给定点满足 8²+15²=289，由 2x dx+2y dy=0 得 dy=-2/75。"
+    },
+    {
+      "id": "2.5:M05:V04",
+      "parentId": "M05",
+      "slot": 4,
+      "params": {
+        "r": 25,
+        "x": 7,
+        "y": 24,
+        "dx": "1/4"
+      },
+      "skill": "differential-implicit-circle",
+      "type": "number",
+      "stem": "圆 x²+y²=625 的上半支经过点 (7,24)，在该点取 Δx=1/4，求隐函数 y=y(x) 的微分 dy。",
+      "options": [],
+      "answer": "-7/96",
+      "hints": [
+        "对圆方程两边求微分，得到 2x dx+2y dy=0。",
+        "代入给定点的坐标与 dx。"
+      ],
+      "solution": [
+        "dy=−(x/y)dx。",
+        "在 (7,24) 处，dy=−(7/24)·(1/4)=-7/96。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "7/96",
+          "why": "隐函数微分移项时漏掉负号。"
+        },
+        {
+          "wrong": "6",
+          "why": "把 x/y 的位置关系弄反。"
+        }
+      ],
+      "pet": "圆的切线向右上走还是向右下走，x/y 和负号一起决定。",
+      "check": "独立验算：给定点满足 7²+24²=625，由 2x dx+2y dy=0 得 dy=-7/96。"
+    },
+    {
+      "id": "2.5:M05:V05",
+      "parentId": "M05",
+      "slot": 5,
+      "params": {
+        "r": 10,
+        "x": 6,
+        "y": 8,
+        "dx": "1/8"
+      },
+      "skill": "differential-implicit-circle",
+      "type": "number",
+      "stem": "圆 x²+y²=100 的上半支经过点 (6,8)，在该点取 Δx=1/8，求隐函数 y=y(x) 的微分 dy。",
+      "options": [],
+      "answer": "-3/32",
+      "hints": [
+        "对圆方程两边求微分，得到 2x dx+2y dy=0。",
+        "代入给定点的坐标与 dx。"
+      ],
+      "solution": [
+        "dy=−(x/y)dx。",
+        "在 (6,8) 处，dy=−(6/8)·(1/8)=-3/32。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "3/32",
+          "why": "隐函数微分移项时漏掉负号。"
+        },
+        {
+          "wrong": "1",
+          "why": "把 x/y 的位置关系弄反。"
+        }
+      ],
+      "pet": "圆的切线向右上走还是向右下走，x/y 和负号一起决定。",
+      "check": "独立验算：给定点满足 6²+8²=100，由 2x dx+2y dy=0 得 dy=-3/32。"
+    },
+    {
+      "id": "2.5:M05:V06",
+      "parentId": "M05",
+      "slot": 6,
+      "params": {
+        "r": 26,
+        "x": 10,
+        "y": 24,
+        "dx": "1/16"
+      },
+      "skill": "differential-implicit-circle",
+      "type": "number",
+      "stem": "圆 x²+y²=676 的上半支经过点 (10,24)，在该点取 Δx=1/16，求隐函数 y=y(x) 的微分 dy。",
+      "options": [],
+      "answer": "-5/192",
+      "hints": [
+        "对圆方程两边求微分，得到 2x dx+2y dy=0。",
+        "代入给定点的坐标与 dx。"
+      ],
+      "solution": [
+        "dy=−(x/y)dx。",
+        "在 (10,24) 处，dy=−(10/24)·(1/16)=-5/192。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "5/192",
+          "why": "隐函数微分移项时漏掉负号。"
+        },
+        {
+          "wrong": "3/2",
+          "why": "把 x/y 的位置关系弄反。"
+        }
+      ],
+      "pet": "圆的切线向右上走还是向右下走，x/y 和负号一起决定。",
+      "check": "独立验算：给定点满足 10²+24²=676，由 2x dx+2y dy=0 得 dy=-5/192。"
+    },
+    {
+      "id": "2.5:M06:V01",
+      "parentId": "M06",
+      "slot": 1,
+      "params": {
+        "a": 2,
+        "b": 1,
+        "dx": "1/10"
+      },
+      "skill": "differential-arctangent-chain",
+      "type": "number",
+      "stem": "设 y=arctan((2)x+(1))，在 x=0 处取 Δx=1/10，求 dy。",
+      "options": [],
+      "answer": "1/10",
+      "hints": [
+        "使用 (arctan u)′=1/(1+u²)，并乘 u′。",
+        "在 x=0 处 u=b、u′=a。"
+      ],
+      "solution": [
+        "y′=a/(1+(ax+b)²)。",
+        "在 x=0 处，y′=a/(1+b²)=1，故 dy=1/10。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1",
+          "why": "只写出导数，漏乘 Δx。"
+        },
+        {
+          "wrong": "2",
+          "why": "反正切导数分母中的 1 遗漏。"
+        }
+      ],
+      "pet": "复合函数的微分，内层导数也要一起带到最后。",
+      "check": "独立验算：y′(0)=a/(1+b²)=1，再乘 Δx 得 dy=1/10。"
+    },
+    {
+      "id": "2.5:M06:V02",
+      "parentId": "M06",
+      "slot": 2,
+      "params": {
+        "a": -1,
+        "b": 2,
+        "dx": "1/5"
+      },
+      "skill": "differential-arctangent-chain",
+      "type": "number",
+      "stem": "设 y=arctan((-1)x+(2))，在 x=0 处取 Δx=1/5，求 dy。",
+      "options": [],
+      "answer": "-1/25",
+      "hints": [
+        "使用 (arctan u)′=1/(1+u²)，并乘 u′。",
+        "在 x=0 处 u=b、u′=a。"
+      ],
+      "solution": [
+        "y′=a/(1+(ax+b)²)。",
+        "在 x=0 处，y′=a/(1+b²)=-1/5，故 dy=-1/25。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-1/5",
+          "why": "只写出导数，漏乘 Δx。"
+        },
+        {
+          "wrong": "-1/4",
+          "why": "反正切导数分母中的 1 遗漏。"
+        }
+      ],
+      "pet": "复合函数的微分，内层导数也要一起带到最后。",
+      "check": "独立验算：y′(0)=a/(1+b²)=-1/5，再乘 Δx 得 dy=-1/25。"
+    },
+    {
+      "id": "2.5:M06:V03",
+      "parentId": "M06",
+      "slot": 3,
+      "params": {
+        "a": 3,
+        "b": -1,
+        "dx": "1/20"
+      },
+      "skill": "differential-arctangent-chain",
+      "type": "number",
+      "stem": "设 y=arctan((3)x+(-1))，在 x=0 处取 Δx=1/20，求 dy。",
+      "options": [],
+      "answer": "3/40",
+      "hints": [
+        "使用 (arctan u)′=1/(1+u²)，并乘 u′。",
+        "在 x=0 处 u=b、u′=a。"
+      ],
+      "solution": [
+        "y′=a/(1+(ax+b)²)。",
+        "在 x=0 处，y′=a/(1+b²)=3/2，故 dy=3/40。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "3/2",
+          "why": "只写出导数，漏乘 Δx。"
+        },
+        {
+          "wrong": "3",
+          "why": "反正切导数分母中的 1 遗漏。"
+        }
+      ],
+      "pet": "复合函数的微分，内层导数也要一起带到最后。",
+      "check": "独立验算：y′(0)=a/(1+b²)=3/2，再乘 Δx 得 dy=3/40。"
+    },
+    {
+      "id": "2.5:M06:V04",
+      "parentId": "M06",
+      "slot": 4,
+      "params": {
+        "a": -2,
+        "b": "1/2",
+        "dx": "1/4"
+      },
+      "skill": "differential-arctangent-chain",
+      "type": "number",
+      "stem": "设 y=arctan((-2)x+(1/2))，在 x=0 处取 Δx=1/4，求 dy。",
+      "options": [],
+      "answer": "-2/5",
+      "hints": [
+        "使用 (arctan u)′=1/(1+u²)，并乘 u′。",
+        "在 x=0 处 u=b、u′=a。"
+      ],
+      "solution": [
+        "y′=a/(1+(ax+b)²)。",
+        "在 x=0 处，y′=a/(1+b²)=-8/5，故 dy=-2/5。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-8/5",
+          "why": "只写出导数，漏乘 Δx。"
+        },
+        {
+          "wrong": "-8",
+          "why": "反正切导数分母中的 1 遗漏。"
+        }
+      ],
+      "pet": "复合函数的微分，内层导数也要一起带到最后。",
+      "check": "独立验算：y′(0)=a/(1+b²)=-8/5，再乘 Δx 得 dy=-2/5。"
+    },
+    {
+      "id": "2.5:M06:V05",
+      "parentId": "M06",
+      "slot": 5,
+      "params": {
+        "a": "1/2",
+        "b": -3,
+        "dx": "1/8"
+      },
+      "skill": "differential-arctangent-chain",
+      "type": "number",
+      "stem": "设 y=arctan((1/2)x+(-3))，在 x=0 处取 Δx=1/8，求 dy。",
+      "options": [],
+      "answer": "1/160",
+      "hints": [
+        "使用 (arctan u)′=1/(1+u²)，并乘 u′。",
+        "在 x=0 处 u=b、u′=a。"
+      ],
+      "solution": [
+        "y′=a/(1+(ax+b)²)。",
+        "在 x=0 处，y′=a/(1+b²)=1/20，故 dy=1/160。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/20",
+          "why": "只写出导数，漏乘 Δx。"
+        },
+        {
+          "wrong": "1/18",
+          "why": "反正切导数分母中的 1 遗漏。"
+        }
+      ],
+      "pet": "复合函数的微分，内层导数也要一起带到最后。",
+      "check": "独立验算：y′(0)=a/(1+b²)=1/20，再乘 Δx 得 dy=1/160。"
+    },
+    {
+      "id": "2.5:M06:V06",
+      "parentId": "M06",
+      "slot": 6,
+      "params": {
+        "a": -3,
+        "b": 2,
+        "dx": "1/16"
+      },
+      "skill": "differential-arctangent-chain",
+      "type": "number",
+      "stem": "设 y=arctan((-3)x+(2))，在 x=0 处取 Δx=1/16，求 dy。",
+      "options": [],
+      "answer": "-3/80",
+      "hints": [
+        "使用 (arctan u)′=1/(1+u²)，并乘 u′。",
+        "在 x=0 处 u=b、u′=a。"
+      ],
+      "solution": [
+        "y′=a/(1+(ax+b)²)。",
+        "在 x=0 处，y′=a/(1+b²)=-3/5，故 dy=-3/80。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-3/5",
+          "why": "只写出导数，漏乘 Δx。"
+        },
+        {
+          "wrong": "-3/4",
+          "why": "反正切导数分母中的 1 遗漏。"
+        }
+      ],
+      "pet": "复合函数的微分，内层导数也要一起带到最后。",
+      "check": "独立验算：y′(0)=a/(1+b²)=-3/5，再乘 Δx 得 dy=-3/80。"
+    }
+  ]
+}

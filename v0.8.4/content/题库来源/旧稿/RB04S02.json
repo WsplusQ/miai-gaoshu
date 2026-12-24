@@ -1,0 +1,49 @@
+{
+  "sectionId": "4.2",
+  "questions": [
+    {
+      "id": "mx-c04-s02-01",
+      "type": "number",
+      "stem": "对实数 x，∫ x/(7x²+1) dx=A ln(7x²+1)+C，求 A。",
+      "options": [],
+      "answer": "1/14",
+      "origin": "练习场同 ID，采用在用版本",
+      "details": {
+        "id": "mx-c04-s02-01",
+        "sectionId": "4.2",
+        "skillId": "substitution-log",
+        "role": "基础题",
+        "level": 1,
+        "kind": "numeric",
+        "prompt": "对实数 x，∫ x/(7x²+1) dx=A ln(7x²+1)+C，求 A。",
+        "answer": {
+          "type": "number",
+          "value": "1/14"
+        },
+        "hints": [
+          "分母求导后与分子有什么关系？",
+          "令 u=7x²+1，先把 x dx 换成 du 的倍数。"
+        ],
+        "solution": [
+          "du=14x dx，且 u 始终为正，所以可直接写 ln u。",
+          "∫du/(14u)=ln u/14+C，故 A=1/14。",
+          "自查：对答案求导时 ln 的导数会额外带出 14x，前面的系数正好抵消 14。"
+        ],
+        "commonErrors": [
+          {
+            "wrong": "漏掉内层系数",
+            "why": "对答案求导时 ln 的导数会额外带出 14x，前面的系数正好抵消 14。"
+          }
+        ],
+        "source": {
+          "type": "original",
+          "ref": "咪爱高数 · 离线规则 v1 · B04 · substitution-log · k=7",
+          "url": "",
+          "verified": false
+        },
+        "work": "u=7x^2+1,\\ du=2\\cdot7x\\,dx\\Rightarrow\\frac{x\\,dx}{7x^2+1}=\\frac{1}{14}\\cdot\\frac{du}{u};\\quad A=\\frac{1}{14}=\\frac{1}{14}",
+        "key": "4.2:arena-mx-c04-s02-01"
+      }
+    }
+  ]
+}

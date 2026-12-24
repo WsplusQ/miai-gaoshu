@@ -1,0 +1,502 @@
+{
+  "sectionId": "9.5",
+  "questions": [
+    {
+      "id": "N01",
+      "category": "概念辨析",
+      "level": "L1",
+      "skill": "implicit-existence-theorem",
+      "requires": [],
+      "type": "choice",
+      "stem": "设F(x,y)在点P(x₀,y₀)某邻域有连续偏导数，且F(x₀,y₀)=0。要保证方程F(x,y)=0在P附近确定一个连续可导的隐函数y=y(x)，常用的充分条件是哪项？",
+      "options": [
+        {
+          "text": "F_y(x₀,y₀)≠0",
+          "why": "对：隐函数存在定理要求F_y在该点不为0。"
+        },
+        {
+          "text": "F_x(x₀,y₀)≠0",
+          "why": "错：F_x≠0保证的是可解出x=x(y)，不是y=y(x)。"
+        },
+        {
+          "text": "F_x(x₀,y₀)=F_y(x₀,y₀)=0",
+          "why": "错：两个偏导都为0时定理条件不满足。"
+        },
+        {
+          "text": "只需F在该点连续",
+          "why": "错：连续不足以保证隐函数存在且可导。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "回忆隐函数存在定理的条件。",
+        "要让y由x决定，需要关于y的偏导F_y非零。"
+      ],
+      "solution": [
+        "隐函数存在定理：F连续可偏导，F=0，F_y≠0。",
+        "则存在y=y(x)且y′=−F_x/F_y。",
+        "第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "把F_x条件当成F_y",
+          "why": "要解出y需F_y≠0。"
+        },
+        {
+          "wrong": "认为连续即可",
+          "why": "不充分。"
+        }
+      ],
+      "pet": "要解出y，看F_y≠0；这是隐函数定理的关键。",
+      "check": "独立验证：F=x²+y²−1在(0,1)处F_y=2≠0，确可解y=√(1−x²)，第一项吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §9.5 隐函数存在定理（PDF p.90–95 / 书页83–88）",
+        "solutionRef": "教材隐函数存在定理",
+        "solutionMode": "依据教材定理独立辨析并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N02",
+      "category": "概念辨析",
+      "level": "L1",
+      "skill": "implicit-derivative-formula",
+      "requires": [
+        "N01"
+      ],
+      "type": "choice",
+      "stem": "方程F(x,y)=0确定可导隐函数y=y(x)，且F_y≠0，则dy/dx等于哪一项？",
+      "options": [
+        {
+          "text": "−F_x/F_y",
+          "why": "对：两边对x求导F_x+F_y y′=0，解得y′=−F_x/F_y。"
+        },
+        {
+          "text": "F_x/F_y",
+          "why": "错：漏掉负号。"
+        },
+        {
+          "text": "−F_y/F_x",
+          "why": "错：分子分母颠倒。"
+        },
+        {
+          "text": "F_x+F_y",
+          "why": "错：不是相加，是负比值。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "对F(x,y(x))=0两边关于x求导。",
+        "F_x+F_y·y′=0。"
+      ],
+      "solution": [
+        "F(x,y(x))=0两边对x求导：F_x+F_y y′=0。",
+        "y′=−F_x/F_y。",
+        "第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "漏负号",
+          "why": "移项产生负号。"
+        },
+        {
+          "wrong": "分子分母颠倒",
+          "why": "分母是F_y。"
+        }
+      ],
+      "pet": "记住：dy/dx=−F_x/F_y，分母是F_y。",
+      "check": "独立验证：F=x²+y²−25，F_x=2x,F_y=2y，公式y′=−x/y，符合圆斜率。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §9.5 一个方程确定的隐函数求导（PDF p.90–95 / 书页83–88）",
+        "solutionRef": "教材隐函数求导公式",
+        "solutionMode": "依据教材公式独立辨析并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N03",
+      "category": "基础题",
+      "level": "L1",
+      "skill": "implicit-circle-slope",
+      "requires": [
+        "N02"
+      ],
+      "type": "number",
+      "stem": "曲线x²+y²=25过点(3,4)，求该点处dy/dx的值。",
+      "options": [],
+      "answer": "-3/4",
+      "hints": [
+        "F=x²+y²−25，F_x=2x，F_y=2y。",
+        "dy/dx=−F_x/F_y=−x/y。"
+      ],
+      "solution": [
+        "F_x=2x，F_y=2y。",
+        "y′=−2x/(2y)=−x/y。",
+        "在(3,4)：−3/4。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "3/4",
+          "why": "漏负号；结果−3/4。"
+        },
+        {
+          "wrong": "-4/3",
+          "why": "分子分母颠倒；−x/y=−3/4。"
+        }
+      ],
+      "pet": "圆上斜率=−x/y，代(3,4)得−3/4。",
+      "check": "独立验证：y=√(25−x²)，y′=−x/√(25−x²)，在x=3为−3/4，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §9.5 隐函数求导（PDF p.90–95 / 书页83–88）",
+        "solutionRef": "教材隐函数求导公式",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N04",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "implicit-cubic-slope",
+      "requires": [
+        "N02"
+      ],
+      "type": "number",
+      "stem": "曲线x³+y³=9过点(1,2)，求该点处dy/dx的值。",
+      "options": [],
+      "answer": "-1/4",
+      "hints": [
+        "F_x=3x²，F_y=3y²。",
+        "y′=−x²/y²。"
+      ],
+      "solution": [
+        "y′=−3x²/(3y²)=−x²/y²。",
+        "在(1,2)：−1/4。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-1/2",
+          "why": "分母忘平方；y²=4，结果−1/4。"
+        },
+        {
+          "wrong": "1/4",
+          "why": "漏负号。"
+        }
+      ],
+      "pet": "y′=−x²/y²，代(1,2)得−1/4。",
+      "check": "独立验证：点满足1+8=9；y′=−(3×1)/(3×4)=−1/4，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §9.5 隐函数求导（PDF p.90–95 / 书页83–88）",
+        "solutionRef": "教材隐函数求导公式",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N05",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "implicit-quadratic-slope",
+      "requires": [
+        "N02"
+      ],
+      "type": "number",
+      "stem": "曲线x²+xy+y²=7过点(1,2)，求该点处dy/dx的值。",
+      "options": [],
+      "answer": "-4/5",
+      "hints": [
+        "F_x=2x+y，F_y=x+2y。",
+        "y′=−(2x+y)/(x+2y)。"
+      ],
+      "solution": [
+        "F_x=2x+y，F_y=x+2y。",
+        "在(1,2)：F_x=4，F_y=5。",
+        "y′=−4/5。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-1/2",
+          "why": "漏交叉项；F_x=2x+y=4，F_y=x+2y=5。"
+        },
+        {
+          "wrong": "4/5",
+          "why": "漏负号。"
+        }
+      ],
+      "pet": "Fx=4，Fy=5，y′=−4/5。",
+      "check": "独立验证：点1+2+4=7成立；F_x=4,F_y=5，公式给−4/5，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §9.5 隐函数求导（PDF p.90–95 / 书页83–88）",
+        "solutionRef": "教材隐函数求导公式",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N06",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "implicit-surface-partial-x",
+      "requires": [
+        "N02"
+      ],
+      "type": "number",
+      "stem": "方程x²+y²+z²=6确定z=z(x,y)。求在点(1,1,2)处∂z/∂x的值。",
+      "options": [],
+      "answer": "-1/2",
+      "hints": [
+        "F=x²+y²+z²−6。",
+        "z_x=−F_x/F_z=−2x/(2z)=−x/z。"
+      ],
+      "solution": [
+        "z_x=−x/z。",
+        "在(1,1,2)：−1/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/2",
+          "why": "漏负号。"
+        },
+        {
+          "wrong": "-1/4",
+          "why": "分母用2z=4但分子应是x=1；−1/2。"
+        }
+      ],
+      "pet": "z_x=−x/z，在(1,1,2)为−1/2。",
+      "check": "独立验证：点满足1+1+4=6；z=√(6−x²−y²)，z_x=−x/z=−1/2，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §9.5 方程确定二元隐函数（PDF p.90–95 / 书页83–88）",
+        "solutionRef": "教材隐函数求偏导公式",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N07",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "implicit-xyz-partial-x",
+      "requires": [
+        "N06"
+      ],
+      "type": "number",
+      "stem": "方程xyz+2z=3确定z=z(x,y)。求在点(1,1,1)处∂z/∂x的值。",
+      "options": [],
+      "answer": "-1/3",
+      "hints": [
+        "F=xyz+2z−3。",
+        "F_x=yz，F_z=xy+2。"
+      ],
+      "solution": [
+        "F_x=yz，F_z=xy+2。",
+        "在(1,1,1)：F_x=1，F_z=3。",
+        "z_x=−1/3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-1",
+          "why": "漏掉分母中的+2；F_z=3。"
+        },
+        {
+          "wrong": "1/3",
+          "why": "漏负号。"
+        }
+      ],
+      "pet": "Fx=1，Fz=xy+2=3，z_x=−1/3。",
+      "check": "独立验证：点1×1×1+2=3成立；由方程得z=3/(xy+2)，z_x=−3y/(xy+2)²，在(1,1)为−3/9=−1/3，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §9.5 方程确定二元隐函数（PDF p.90–95 / 书页83–88）",
+        "solutionRef": "教材隐函数求偏导公式",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N08",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "implicit-cubic-z-partial",
+      "requires": [
+        "N06"
+      ],
+      "type": "number",
+      "stem": "方程x²+y²+z³=6确定z=z(x,y)。求在点(1,2,1)处∂z/∂x的值。",
+      "options": [],
+      "answer": "-2/3",
+      "hints": [
+        "F_x=2x，F_z=3z²。",
+        "z_x=−2x/(3z²)。"
+      ],
+      "solution": [
+        "在(1,2,1)：F_x=2，F_z=3。",
+        "z_x=−2/3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-1/3",
+          "why": "分子漏x=1或系数2；−2/3。"
+        },
+        {
+          "wrong": "2/3",
+          "why": "漏负号。"
+        }
+      ],
+      "pet": "Fx=2，Fz=3，z_x=−2/3。",
+      "check": "独立验证：点1+4+1=6；F_x=2,F_z=3，公式给−2/3，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §9.5 方程确定二元隐函数（PDF p.90–95 / 书页83–88）",
+        "solutionRef": "教材隐函数求偏导公式",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N09",
+      "category": "概念辨析",
+      "level": "L2",
+      "skill": "implicit-singular-condition",
+      "requires": [
+        "N01"
+      ],
+      "type": "choice",
+      "stem": "若F(x₀,y₀)=0但F_y(x₀,y₀)=0，下列说法正确的是哪项？",
+      "options": [
+        {
+          "text": "不能直接套用公式y′=−F_x/F_y；隐函数是否存在需另行判断",
+          "why": "对：分母为0公式失效，定理条件不满足但不代表一定不存在。"
+        },
+        {
+          "text": "隐函数一定不存在",
+          "why": "错：F_y=0只是定理条件失效，隐函数仍可能存在。"
+        },
+        {
+          "text": "隐函数一定存在且y′=0",
+          "why": "错：不一定存在，更不能直接说导数为0。"
+        },
+        {
+          "text": "此时y′一定无穷大",
+          "why": "错：公式不能使用，无法这样断言。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "公式分母是F_y，不能为0。",
+        "定理条件是充分条件，不是必要条件。"
+      ],
+      "solution": [
+        "隐函数求导公式要求F_y≠0。",
+        "F_y=0时公式失效，但隐函数可能存在也可能不存在。",
+        "第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "认为一定不存在",
+          "why": "例如F=y³−x在原点F_y=0，但y=x^{1/3}存在。"
+        },
+        {
+          "wrong": "硬套公式",
+          "why": "分母0无意义。"
+        }
+      ],
+      "pet": "F_y=0时公式不能用，但隐函数可能仍存在，需要另外分析。",
+      "check": "独立验证：F=y³−x在原点F_y=0，但y=x^{1/3}存在，说明不能断言不存在，第一项吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §9.5 隐函数存在定理条件辨析（PDF p.90–95 / 书页83–88）",
+        "solutionRef": "教材隐函数存在定理",
+        "solutionMode": "依据教材定理独立辨析并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N10",
+      "category": "综合应用",
+      "level": "L3",
+      "skill": "implicit-circle-second-deriv",
+      "requires": [
+        "N03"
+      ],
+      "type": "number",
+      "stem": "曲线x²+y²=1在点(0,1)处确定y=y(x)，求y″(0)的值。",
+      "options": [],
+      "answer": "-1",
+      "hints": [
+        "先y′=−x/y，在(0,1)为0。",
+        "两边再对x求导：1+(y′)²+y y″=0。"
+      ],
+      "solution": [
+        "由x²+y²=1得y′=−x/y，在(0,1)y′=0。",
+        "对x²+y²=1求二阶导：2+2(y′)²+2y y″=0。",
+        "在(0,1)：1+0+1×y″=0，y″=−1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "0",
+          "why": "把y′为0误当二阶导也为0；y″=−1。"
+        },
+        {
+          "wrong": "1",
+          "why": "漏负号；y″=−1。"
+        }
+      ],
+      "pet": "圆在顶点处向下弯：y′=0，1+y y″=0，y″=−1。",
+      "check": "独立验证：y=√(1−x²)=1−x²/2+o(x²)，y″(0)=−1，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §9.5 隐函数二阶导数（PDF p.90–95 / 书页83–88）",
+        "solutionRef": "教材隐函数求导法",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N11",
+      "category": "综合应用",
+      "level": "L2",
+      "skill": "implicit-surface-total-diff",
+      "requires": [
+        "N06"
+      ],
+      "type": "number",
+      "stem": "方程x²+y²+z²=6确定z=z(x,y)。在点(1,1,2)处的全微分为dz=A dx+B dy，求A+B。",
+      "options": [],
+      "answer": "-1",
+      "hints": [
+        "A=z_x=−x/z，B=z_y=−y/z。",
+        "在(1,1,2)：A=B=−1/2。"
+      ],
+      "solution": [
+        "由隐函数求导：z_x=−x/z，z_y=−y/z。",
+        "在(1,1,2)：A=−1/2，B=−1/2。",
+        "A+B=−1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1",
+          "why": "漏负号；A+B=−1。"
+        },
+        {
+          "wrong": "-1/2",
+          "why": "只算A漏B；两者各−1/2，和−1。"
+        }
+      ],
+      "pet": "z_x=z_y=−1/2，和−1。",
+      "check": "独立验证：z_x=−x/z=−1/2，z_y=−y/z=−1/2，和−1，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §9.5 隐函数全微分（PDF p.90–95 / 书页83–88）",
+        "solutionRef": "教材隐函数求偏导与全微分",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    }
+  ]
+}

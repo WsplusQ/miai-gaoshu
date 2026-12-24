@@ -1,0 +1,49 @@
+{
+  "sectionId": "11.4",
+  "questions": [
+    {
+      "id": "mx-c11-s04-01",
+      "type": "number",
+      "stem": "平面 z=2x+2y 位于矩形 0≤x≤7、0≤y≤1 上方的部分为 S。求 ∬_S 1 dS。",
+      "options": [],
+      "answer": "21",
+      "origin": "练习场同 ID，采用在用版本",
+      "details": {
+        "id": "mx-c11-s04-01",
+        "sectionId": "11.4",
+        "skillId": "surface-area",
+        "role": "基础题",
+        "level": 1,
+        "kind": "numeric",
+        "prompt": "平面 z=2x+2y 位于矩形 0≤x≤7、0≤y≤1 上方的部分为 S。求 ∬_S 1 dS。",
+        "answer": {
+          "type": "number",
+          "value": "21"
+        },
+        "hints": [
+          "常数 1 的面积积分就是曲面面积。",
+          "计算 √(1+zₓ²+zᵧ²)。"
+        ],
+        "solution": [
+          "两个偏导均为 2，故面积倍率为 √(1+4+4)=3。",
+          "投影矩形面积为 7，曲面面积为 3×7=21。",
+          "自查：斜平面比它的水平投影大，倍率必须大于 1。"
+        ],
+        "commonErrors": [
+          {
+            "wrong": "直接使用投影面积",
+            "why": "斜平面比它的水平投影大，倍率必须大于 1。"
+          }
+        ],
+        "source": {
+          "type": "original",
+          "ref": "咪爱高数 · 离线规则 v1 · B12 · surface-area · k=7",
+          "url": "",
+          "verified": false
+        },
+        "work": "z_x=2,\\ z_y=2;\\quad dS=\\sqrt{1+2^2+2^2}\\,dxdy=3\\,dxdy;\\quad \\iint_S 1\\,dS=3\\cdot7\\cdot1=21",
+        "key": "11.4:arena-mx-c11-s04-01"
+      }
+    }
+  ]
+}

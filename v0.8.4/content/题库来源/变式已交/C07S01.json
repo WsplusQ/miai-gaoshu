@@ -1,0 +1,1285 @@
+{
+  "sectionId": "7.1",
+  "methods": [
+    {
+      "id": "M01",
+      "skill": "ode-order-highest-derivative",
+      "source": "根据微分方程中出现的最高阶导数确定方程阶数。",
+      "boundary": "n 为 1–6 的整数，a≠0。"
+    },
+    {
+      "id": "M02",
+      "skill": "ode-substitution-polynomial-coefficient",
+      "source": "将多项式解代入二阶方程并比较系数。",
+      "boundary": "a>0，b 为任意有理数。"
+    },
+    {
+      "id": "M03",
+      "skill": "ode-initial-constant-rational-family",
+      "source": "将初始条件代入有理解族并确定积分常数。",
+      "boundary": "a>0，d>b。"
+    },
+    {
+      "id": "M04",
+      "skill": "ode-particular-value-two-initial-conditions",
+      "source": "由两个初始条件确定通解中的常数并求指定点函数值。",
+      "boundary": "a 为任意非零有理数。"
+    },
+    {
+      "id": "M05",
+      "skill": "ode-substitution-trigonometric-frequency",
+      "source": "将三角解族代入二阶方程并求频率平方系数。",
+      "boundary": "ω>0。"
+    },
+    {
+      "id": "M06",
+      "skill": "ode-initial-constant-implicit-circle",
+      "source": "将已知点代入隐式解族并确定常数。",
+      "boundary": "a>0，b>0。"
+    }
+  ],
+  "variants": [
+    {
+      "id": "7.1:M01:V01",
+      "parentId": "M01",
+      "slot": 1,
+      "params": {
+        "n": 1,
+        "a": 2
+      },
+      "skill": "ode-order-highest-derivative",
+      "type": "number",
+      "stem": "微分方程 dy/dx + (2)y = 0 的阶数是多少？",
+      "options": [],
+      "answer": "1",
+      "hints": [
+        "微分方程的阶数由未知函数导数的最高阶决定。",
+        "本题最高阶导数的下标为 n。"
+      ],
+      "solution": [
+        "方程中最高阶导数为 dy/dx。",
+        "所以该微分方程的阶数为 1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "0",
+          "why": "把最高阶导数的阶数少数了 1。"
+        },
+        {
+          "wrong": "2",
+          "why": "把最高阶导数的阶数多计了 1。"
+        }
+      ],
+      "pet": "判断阶数只盯未知函数的最高阶导数，不看方程中其他项的次数。",
+      "check": "独立验算：最高阶导数为 dy/dx，阶数=1。"
+    },
+    {
+      "id": "7.1:M01:V02",
+      "parentId": "M01",
+      "slot": 2,
+      "params": {
+        "n": 2,
+        "a": 3
+      },
+      "skill": "ode-order-highest-derivative",
+      "type": "number",
+      "stem": "微分方程 d²y/dx² + (3)y = 0 的阶数是多少？",
+      "options": [],
+      "answer": "2",
+      "hints": [
+        "微分方程的阶数由未知函数导数的最高阶决定。",
+        "本题最高阶导数的下标为 n。"
+      ],
+      "solution": [
+        "方程中最高阶导数为 d²y/dx²。",
+        "所以该微分方程的阶数为 2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1",
+          "why": "把最高阶导数的阶数少数了 1。"
+        },
+        {
+          "wrong": "3",
+          "why": "把最高阶导数的阶数多计了 1。"
+        }
+      ],
+      "pet": "判断阶数只盯未知函数的最高阶导数，不看方程中其他项的次数。",
+      "check": "独立验算：最高阶导数为 d²y/dx²，阶数=2。"
+    },
+    {
+      "id": "7.1:M01:V03",
+      "parentId": "M01",
+      "slot": 3,
+      "params": {
+        "n": 3,
+        "a": 1
+      },
+      "skill": "ode-order-highest-derivative",
+      "type": "number",
+      "stem": "微分方程 d³y/dx³ + (1)y = 0 的阶数是多少？",
+      "options": [],
+      "answer": "3",
+      "hints": [
+        "微分方程的阶数由未知函数导数的最高阶决定。",
+        "本题最高阶导数的下标为 n。"
+      ],
+      "solution": [
+        "方程中最高阶导数为 d³y/dx³。",
+        "所以该微分方程的阶数为 3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "2",
+          "why": "把最高阶导数的阶数少数了 1。"
+        },
+        {
+          "wrong": "4",
+          "why": "把最高阶导数的阶数多计了 1。"
+        }
+      ],
+      "pet": "判断阶数只盯未知函数的最高阶导数，不看方程中其他项的次数。",
+      "check": "独立验算：最高阶导数为 d³y/dx³，阶数=3。"
+    },
+    {
+      "id": "7.1:M01:V04",
+      "parentId": "M01",
+      "slot": 4,
+      "params": {
+        "n": 4,
+        "a": 2
+      },
+      "skill": "ode-order-highest-derivative",
+      "type": "number",
+      "stem": "微分方程 d⁴y/dx⁴ + (2)y = 0 的阶数是多少？",
+      "options": [],
+      "answer": "4",
+      "hints": [
+        "微分方程的阶数由未知函数导数的最高阶决定。",
+        "本题最高阶导数的下标为 n。"
+      ],
+      "solution": [
+        "方程中最高阶导数为 d⁴y/dx⁴。",
+        "所以该微分方程的阶数为 4。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "3",
+          "why": "把最高阶导数的阶数少数了 1。"
+        },
+        {
+          "wrong": "5",
+          "why": "把最高阶导数的阶数多计了 1。"
+        }
+      ],
+      "pet": "判断阶数只盯未知函数的最高阶导数，不看方程中其他项的次数。",
+      "check": "独立验算：最高阶导数为 d⁴y/dx⁴，阶数=4。"
+    },
+    {
+      "id": "7.1:M01:V05",
+      "parentId": "M01",
+      "slot": 5,
+      "params": {
+        "n": 5,
+        "a": 4
+      },
+      "skill": "ode-order-highest-derivative",
+      "type": "number",
+      "stem": "微分方程 d⁵y/dx⁵ + (4)y = 0 的阶数是多少？",
+      "options": [],
+      "answer": "5",
+      "hints": [
+        "微分方程的阶数由未知函数导数的最高阶决定。",
+        "本题最高阶导数的下标为 n。"
+      ],
+      "solution": [
+        "方程中最高阶导数为 d⁵y/dx⁵。",
+        "所以该微分方程的阶数为 5。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "4",
+          "why": "把最高阶导数的阶数少数了 1。"
+        },
+        {
+          "wrong": "6",
+          "why": "把最高阶导数的阶数多计了 1。"
+        }
+      ],
+      "pet": "判断阶数只盯未知函数的最高阶导数，不看方程中其他项的次数。",
+      "check": "独立验算：最高阶导数为 d⁵y/dx⁵，阶数=5。"
+    },
+    {
+      "id": "7.1:M01:V06",
+      "parentId": "M01",
+      "slot": 6,
+      "params": {
+        "n": 6,
+        "a": 3
+      },
+      "skill": "ode-order-highest-derivative",
+      "type": "number",
+      "stem": "微分方程 d⁶y/dx⁶ + (3)y = 0 的阶数是多少？",
+      "options": [],
+      "answer": "6",
+      "hints": [
+        "微分方程的阶数由未知函数导数的最高阶决定。",
+        "本题最高阶导数的下标为 n。"
+      ],
+      "solution": [
+        "方程中最高阶导数为 d⁶y/dx⁶。",
+        "所以该微分方程的阶数为 6。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "5",
+          "why": "把最高阶导数的阶数少数了 1。"
+        },
+        {
+          "wrong": "7",
+          "why": "把最高阶导数的阶数多计了 1。"
+        }
+      ],
+      "pet": "判断阶数只盯未知函数的最高阶导数，不看方程中其他项的次数。",
+      "check": "独立验算：最高阶导数为 d⁶y/dx⁶，阶数=6。"
+    },
+    {
+      "id": "7.1:M02:V01",
+      "parentId": "M02",
+      "slot": 1,
+      "params": {
+        "a": 1,
+        "b": 2
+      },
+      "skill": "ode-substitution-polynomial-coefficient",
+      "type": "number",
+      "stem": "若函数 y=(1)x³+(2)x²+C 是微分方程 y″=kx+m 的解，求 k。",
+      "options": [],
+      "answer": "6",
+      "hints": [
+        "先求 y′=3ax²+2bx，再求 y″=6ax+2b。",
+        "将 y″ 与 kx+m 比较一次项系数。"
+      ],
+      "solution": [
+        "y″=6ax+2b。",
+        "比较 x 的系数得 k=6a=6。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "3",
+          "why": "只求了一次导数，误取一次导数中 x² 的系数。"
+        },
+        {
+          "wrong": "2",
+          "why": "把三次项求二阶导数后的系数误写成 2a。"
+        }
+      ],
+      "pet": "代入验证解时，导数阶数要和方程中的导数阶数逐一对应。",
+      "check": "独立验算：(ax³+bx²+C)″=6ax+2b，所以 k=6。"
+    },
+    {
+      "id": "7.1:M02:V02",
+      "parentId": "M02",
+      "slot": 2,
+      "params": {
+        "a": 2,
+        "b": -1
+      },
+      "skill": "ode-substitution-polynomial-coefficient",
+      "type": "number",
+      "stem": "若函数 y=(2)x³+(-1)x²+C 是微分方程 y″=kx+m 的解，求 k。",
+      "options": [],
+      "answer": "12",
+      "hints": [
+        "先求 y′=3ax²+2bx，再求 y″=6ax+2b。",
+        "将 y″ 与 kx+m 比较一次项系数。"
+      ],
+      "solution": [
+        "y″=6ax+2b。",
+        "比较 x 的系数得 k=6a=12。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "6",
+          "why": "只求了一次导数，误取一次导数中 x² 的系数。"
+        },
+        {
+          "wrong": "4",
+          "why": "把三次项求二阶导数后的系数误写成 2a。"
+        }
+      ],
+      "pet": "代入验证解时，导数阶数要和方程中的导数阶数逐一对应。",
+      "check": "独立验算：(ax³+bx²+C)″=6ax+2b，所以 k=12。"
+    },
+    {
+      "id": "7.1:M02:V03",
+      "parentId": "M02",
+      "slot": 3,
+      "params": {
+        "a": "1/2",
+        "b": 3
+      },
+      "skill": "ode-substitution-polynomial-coefficient",
+      "type": "number",
+      "stem": "若函数 y=(1/2)x³+(3)x²+C 是微分方程 y″=kx+m 的解，求 k。",
+      "options": [],
+      "answer": "3",
+      "hints": [
+        "先求 y′=3ax²+2bx，再求 y″=6ax+2b。",
+        "将 y″ 与 kx+m 比较一次项系数。"
+      ],
+      "solution": [
+        "y″=6ax+2b。",
+        "比较 x 的系数得 k=6a=3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "3/2",
+          "why": "只求了一次导数，误取一次导数中 x² 的系数。"
+        },
+        {
+          "wrong": "1",
+          "why": "把三次项求二阶导数后的系数误写成 2a。"
+        }
+      ],
+      "pet": "代入验证解时，导数阶数要和方程中的导数阶数逐一对应。",
+      "check": "独立验算：(ax³+bx²+C)″=6ax+2b，所以 k=3。"
+    },
+    {
+      "id": "7.1:M02:V04",
+      "parentId": "M02",
+      "slot": 4,
+      "params": {
+        "a": 3,
+        "b": 1
+      },
+      "skill": "ode-substitution-polynomial-coefficient",
+      "type": "number",
+      "stem": "若函数 y=(3)x³+(1)x²+C 是微分方程 y″=kx+m 的解，求 k。",
+      "options": [],
+      "answer": "18",
+      "hints": [
+        "先求 y′=3ax²+2bx，再求 y″=6ax+2b。",
+        "将 y″ 与 kx+m 比较一次项系数。"
+      ],
+      "solution": [
+        "y″=6ax+2b。",
+        "比较 x 的系数得 k=6a=18。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "9",
+          "why": "只求了一次导数，误取一次导数中 x² 的系数。"
+        },
+        {
+          "wrong": "6",
+          "why": "把三次项求二阶导数后的系数误写成 2a。"
+        }
+      ],
+      "pet": "代入验证解时，导数阶数要和方程中的导数阶数逐一对应。",
+      "check": "独立验算：(ax³+bx²+C)″=6ax+2b，所以 k=18。"
+    },
+    {
+      "id": "7.1:M02:V05",
+      "parentId": "M02",
+      "slot": 5,
+      "params": {
+        "a": "3/2",
+        "b": -2
+      },
+      "skill": "ode-substitution-polynomial-coefficient",
+      "type": "number",
+      "stem": "若函数 y=(3/2)x³+(-2)x²+C 是微分方程 y″=kx+m 的解，求 k。",
+      "options": [],
+      "answer": "9",
+      "hints": [
+        "先求 y′=3ax²+2bx，再求 y″=6ax+2b。",
+        "将 y″ 与 kx+m 比较一次项系数。"
+      ],
+      "solution": [
+        "y″=6ax+2b。",
+        "比较 x 的系数得 k=6a=9。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "9/2",
+          "why": "只求了一次导数，误取一次导数中 x² 的系数。"
+        },
+        {
+          "wrong": "3",
+          "why": "把三次项求二阶导数后的系数误写成 2a。"
+        }
+      ],
+      "pet": "代入验证解时，导数阶数要和方程中的导数阶数逐一对应。",
+      "check": "独立验算：(ax³+bx²+C)″=6ax+2b，所以 k=9。"
+    },
+    {
+      "id": "7.1:M02:V06",
+      "parentId": "M02",
+      "slot": 6,
+      "params": {
+        "a": 4,
+        "b": 1
+      },
+      "skill": "ode-substitution-polynomial-coefficient",
+      "type": "number",
+      "stem": "若函数 y=(4)x³+(1)x²+C 是微分方程 y″=kx+m 的解，求 k。",
+      "options": [],
+      "answer": "24",
+      "hints": [
+        "先求 y′=3ax²+2bx，再求 y″=6ax+2b。",
+        "将 y″ 与 kx+m 比较一次项系数。"
+      ],
+      "solution": [
+        "y″=6ax+2b。",
+        "比较 x 的系数得 k=6a=24。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "12",
+          "why": "只求了一次导数，误取一次导数中 x² 的系数。"
+        },
+        {
+          "wrong": "8",
+          "why": "把三次项求二阶导数后的系数误写成 2a。"
+        }
+      ],
+      "pet": "代入验证解时，导数阶数要和方程中的导数阶数逐一对应。",
+      "check": "独立验算：(ax³+bx²+C)″=6ax+2b，所以 k=24。"
+    },
+    {
+      "id": "7.1:M03:V01",
+      "parentId": "M03",
+      "slot": 1,
+      "params": {
+        "a": 1,
+        "b": 1,
+        "d": 3
+      },
+      "skill": "ode-initial-constant-rational-family",
+      "type": "number",
+      "stem": "已知微分方程 y′=−(y−(1))² 的一个解族为 y=(1)+1/(x+(1)+C)。若 y(0)=3，求 C。",
+      "options": [],
+      "answer": "-1/2",
+      "hints": [
+        "把 x=0、y=d 代入解族，得到 d−b=1/(a+C)。",
+        "先取倒数求出 a+C，再减去 a。"
+      ],
+      "solution": [
+        "d−b=1/(a+C)，所以 a+C=1/(d−b)。",
+        "C=1/(d−b)−a=-1/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/2",
+          "why": "取倒数后直接当作 C，忘记减去解族中的 a。"
+        },
+        {
+          "wrong": "-3/2",
+          "why": "取倒数时符号错误。"
+        }
+      ],
+      "pet": "初始条件代入解族后，注意常数可能藏在分母中，要先解出整个分母。",
+      "check": "独立验算：1/(d−b)−a=-1/2。"
+    },
+    {
+      "id": "7.1:M03:V02",
+      "parentId": "M03",
+      "slot": 2,
+      "params": {
+        "a": 2,
+        "b": 2,
+        "d": 4
+      },
+      "skill": "ode-initial-constant-rational-family",
+      "type": "number",
+      "stem": "已知微分方程 y′=−(y−(2))² 的一个解族为 y=(2)+1/(x+(2)+C)。若 y(0)=4，求 C。",
+      "options": [],
+      "answer": "-3/2",
+      "hints": [
+        "把 x=0、y=d 代入解族，得到 d−b=1/(a+C)。",
+        "先取倒数求出 a+C，再减去 a。"
+      ],
+      "solution": [
+        "d−b=1/(a+C)，所以 a+C=1/(d−b)。",
+        "C=1/(d−b)−a=-3/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/2",
+          "why": "取倒数后直接当作 C，忘记减去解族中的 a。"
+        },
+        {
+          "wrong": "-5/2",
+          "why": "取倒数时符号错误。"
+        }
+      ],
+      "pet": "初始条件代入解族后，注意常数可能藏在分母中，要先解出整个分母。",
+      "check": "独立验算：1/(d−b)−a=-3/2。"
+    },
+    {
+      "id": "7.1:M03:V03",
+      "parentId": "M03",
+      "slot": 3,
+      "params": {
+        "a": "1/2",
+        "b": 1,
+        "d": 2
+      },
+      "skill": "ode-initial-constant-rational-family",
+      "type": "number",
+      "stem": "已知微分方程 y′=−(y−(1))² 的一个解族为 y=(1)+1/(x+(1/2)+C)。若 y(0)=2，求 C。",
+      "options": [],
+      "answer": "1/2",
+      "hints": [
+        "把 x=0、y=d 代入解族，得到 d−b=1/(a+C)。",
+        "先取倒数求出 a+C，再减去 a。"
+      ],
+      "solution": [
+        "d−b=1/(a+C)，所以 a+C=1/(d−b)。",
+        "C=1/(d−b)−a=1/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1",
+          "why": "取倒数后直接当作 C，忘记减去解族中的 a。"
+        },
+        {
+          "wrong": "-3/2",
+          "why": "取倒数时符号错误。"
+        }
+      ],
+      "pet": "初始条件代入解族后，注意常数可能藏在分母中，要先解出整个分母。",
+      "check": "独立验算：1/(d−b)−a=1/2。"
+    },
+    {
+      "id": "7.1:M03:V04",
+      "parentId": "M03",
+      "slot": 4,
+      "params": {
+        "a": 3,
+        "b": 1,
+        "d": 5
+      },
+      "skill": "ode-initial-constant-rational-family",
+      "type": "number",
+      "stem": "已知微分方程 y′=−(y−(1))² 的一个解族为 y=(1)+1/(x+(3)+C)。若 y(0)=5，求 C。",
+      "options": [],
+      "answer": "-11/4",
+      "hints": [
+        "把 x=0、y=d 代入解族，得到 d−b=1/(a+C)。",
+        "先取倒数求出 a+C，再减去 a。"
+      ],
+      "solution": [
+        "d−b=1/(a+C)，所以 a+C=1/(d−b)。",
+        "C=1/(d−b)−a=-11/4。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/4",
+          "why": "取倒数后直接当作 C，忘记减去解族中的 a。"
+        },
+        {
+          "wrong": "-13/4",
+          "why": "取倒数时符号错误。"
+        }
+      ],
+      "pet": "初始条件代入解族后，注意常数可能藏在分母中，要先解出整个分母。",
+      "check": "独立验算：1/(d−b)−a=-11/4。"
+    },
+    {
+      "id": "7.1:M03:V05",
+      "parentId": "M03",
+      "slot": 5,
+      "params": {
+        "a": "3/2",
+        "b": 2,
+        "d": 3
+      },
+      "skill": "ode-initial-constant-rational-family",
+      "type": "number",
+      "stem": "已知微分方程 y′=−(y−(2))² 的一个解族为 y=(2)+1/(x+(3/2)+C)。若 y(0)=3，求 C。",
+      "options": [],
+      "answer": "-1/2",
+      "hints": [
+        "把 x=0、y=d 代入解族，得到 d−b=1/(a+C)。",
+        "先取倒数求出 a+C，再减去 a。"
+      ],
+      "solution": [
+        "d−b=1/(a+C)，所以 a+C=1/(d−b)。",
+        "C=1/(d−b)−a=-1/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1",
+          "why": "取倒数后直接当作 C，忘记减去解族中的 a。"
+        },
+        {
+          "wrong": "-5/2",
+          "why": "取倒数时符号错误。"
+        }
+      ],
+      "pet": "初始条件代入解族后，注意常数可能藏在分母中，要先解出整个分母。",
+      "check": "独立验算：1/(d−b)−a=-1/2。"
+    },
+    {
+      "id": "7.1:M03:V06",
+      "parentId": "M03",
+      "slot": 6,
+      "params": {
+        "a": 2,
+        "b": 1,
+        "d": 5
+      },
+      "skill": "ode-initial-constant-rational-family",
+      "type": "number",
+      "stem": "已知微分方程 y′=−(y−(1))² 的一个解族为 y=(1)+1/(x+(2)+C)。若 y(0)=5，求 C。",
+      "options": [],
+      "answer": "-7/4",
+      "hints": [
+        "把 x=0、y=d 代入解族，得到 d−b=1/(a+C)。",
+        "先取倒数求出 a+C，再减去 a。"
+      ],
+      "solution": [
+        "d−b=1/(a+C)，所以 a+C=1/(d−b)。",
+        "C=1/(d−b)−a=-7/4。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/4",
+          "why": "取倒数后直接当作 C，忘记减去解族中的 a。"
+        },
+        {
+          "wrong": "-9/4",
+          "why": "取倒数时符号错误。"
+        }
+      ],
+      "pet": "初始条件代入解族后，注意常数可能藏在分母中，要先解出整个分母。",
+      "check": "独立验算：1/(d−b)−a=-7/4。"
+    },
+    {
+      "id": "7.1:M04:V01",
+      "parentId": "M04",
+      "slot": 1,
+      "params": {
+        "a": 1,
+        "u": 2,
+        "v": 3
+      },
+      "skill": "ode-particular-value-two-initial-conditions",
+      "type": "number",
+      "stem": "微分方程 y″=(2) 的通解为 y=(1)x²+C₁x+C₂。若 y(0)=2，y′(0)=3，求 y(1)。",
+      "options": [],
+      "answer": "6",
+      "hints": [
+        "由 y(0)=u 得 C₂=u。",
+        "由 y′=2ax+C₁ 及 y′(0)=v 得 C₁=v，再代入 x=1。"
+      ],
+      "solution": [
+        "C₂=2，C₁=3。",
+        "y(1)=a+C₁+C₂=a+u+v=6。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "5",
+          "why": "确定常数后漏加通解中的二次项 a。"
+        },
+        {
+          "wrong": "4",
+          "why": "把 y(1) 中的 +a 误写成 −a。"
+        }
+      ],
+      "pet": "两个初始条件分别确定两个任意常数，求指定点值时不要漏掉已知函数部分。",
+      "check": "独立验算：y(1)=a+u+v=6。"
+    },
+    {
+      "id": "7.1:M04:V02",
+      "parentId": "M04",
+      "slot": 2,
+      "params": {
+        "a": 2,
+        "u": 1,
+        "v": 4
+      },
+      "skill": "ode-particular-value-two-initial-conditions",
+      "type": "number",
+      "stem": "微分方程 y″=(4) 的通解为 y=(2)x²+C₁x+C₂。若 y(0)=1，y′(0)=4，求 y(1)。",
+      "options": [],
+      "answer": "7",
+      "hints": [
+        "由 y(0)=u 得 C₂=u。",
+        "由 y′=2ax+C₁ 及 y′(0)=v 得 C₁=v，再代入 x=1。"
+      ],
+      "solution": [
+        "C₂=1，C₁=4。",
+        "y(1)=a+C₁+C₂=a+u+v=7。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "5",
+          "why": "确定常数后漏加通解中的二次项 a。"
+        },
+        {
+          "wrong": "3",
+          "why": "把 y(1) 中的 +a 误写成 −a。"
+        }
+      ],
+      "pet": "两个初始条件分别确定两个任意常数，求指定点值时不要漏掉已知函数部分。",
+      "check": "独立验算：y(1)=a+u+v=7。"
+    },
+    {
+      "id": "7.1:M04:V03",
+      "parentId": "M04",
+      "slot": 3,
+      "params": {
+        "a": "1/2",
+        "u": 3,
+        "v": 1
+      },
+      "skill": "ode-particular-value-two-initial-conditions",
+      "type": "number",
+      "stem": "微分方程 y″=(1) 的通解为 y=(1/2)x²+C₁x+C₂。若 y(0)=3，y′(0)=1，求 y(1)。",
+      "options": [],
+      "answer": "9/2",
+      "hints": [
+        "由 y(0)=u 得 C₂=u。",
+        "由 y′=2ax+C₁ 及 y′(0)=v 得 C₁=v，再代入 x=1。"
+      ],
+      "solution": [
+        "C₂=3，C₁=1。",
+        "y(1)=a+C₁+C₂=a+u+v=9/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "4",
+          "why": "确定常数后漏加通解中的二次项 a。"
+        },
+        {
+          "wrong": "7/2",
+          "why": "把 y(1) 中的 +a 误写成 −a。"
+        }
+      ],
+      "pet": "两个初始条件分别确定两个任意常数，求指定点值时不要漏掉已知函数部分。",
+      "check": "独立验算：y(1)=a+u+v=9/2。"
+    },
+    {
+      "id": "7.1:M04:V04",
+      "parentId": "M04",
+      "slot": 4,
+      "params": {
+        "a": 3,
+        "u": 1,
+        "v": 1
+      },
+      "skill": "ode-particular-value-two-initial-conditions",
+      "type": "number",
+      "stem": "微分方程 y″=(6) 的通解为 y=(3)x²+C₁x+C₂。若 y(0)=1，y′(0)=1，求 y(1)。",
+      "options": [],
+      "answer": "5",
+      "hints": [
+        "由 y(0)=u 得 C₂=u。",
+        "由 y′=2ax+C₁ 及 y′(0)=v 得 C₁=v，再代入 x=1。"
+      ],
+      "solution": [
+        "C₂=1，C₁=1。",
+        "y(1)=a+C₁+C₂=a+u+v=5。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "2",
+          "why": "确定常数后漏加通解中的二次项 a。"
+        },
+        {
+          "wrong": "-1",
+          "why": "把 y(1) 中的 +a 误写成 −a。"
+        }
+      ],
+      "pet": "两个初始条件分别确定两个任意常数，求指定点值时不要漏掉已知函数部分。",
+      "check": "独立验算：y(1)=a+u+v=5。"
+    },
+    {
+      "id": "7.1:M04:V05",
+      "parentId": "M04",
+      "slot": 5,
+      "params": {
+        "a": "3/2",
+        "u": 1,
+        "v": 3
+      },
+      "skill": "ode-particular-value-two-initial-conditions",
+      "type": "number",
+      "stem": "微分方程 y″=(3) 的通解为 y=(3/2)x²+C₁x+C₂。若 y(0)=1，y′(0)=3，求 y(1)。",
+      "options": [],
+      "answer": "11/2",
+      "hints": [
+        "由 y(0)=u 得 C₂=u。",
+        "由 y′=2ax+C₁ 及 y′(0)=v 得 C₁=v，再代入 x=1。"
+      ],
+      "solution": [
+        "C₂=1，C₁=3。",
+        "y(1)=a+C₁+C₂=a+u+v=11/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "4",
+          "why": "确定常数后漏加通解中的二次项 a。"
+        },
+        {
+          "wrong": "5/2",
+          "why": "把 y(1) 中的 +a 误写成 −a。"
+        }
+      ],
+      "pet": "两个初始条件分别确定两个任意常数，求指定点值时不要漏掉已知函数部分。",
+      "check": "独立验算：y(1)=a+u+v=11/2。"
+    },
+    {
+      "id": "7.1:M04:V06",
+      "parentId": "M04",
+      "slot": 6,
+      "params": {
+        "a": 2,
+        "u": 5,
+        "v": 1
+      },
+      "skill": "ode-particular-value-two-initial-conditions",
+      "type": "number",
+      "stem": "微分方程 y″=(4) 的通解为 y=(2)x²+C₁x+C₂。若 y(0)=5，y′(0)=1，求 y(1)。",
+      "options": [],
+      "answer": "8",
+      "hints": [
+        "由 y(0)=u 得 C₂=u。",
+        "由 y′=2ax+C₁ 及 y′(0)=v 得 C₁=v，再代入 x=1。"
+      ],
+      "solution": [
+        "C₂=5，C₁=1。",
+        "y(1)=a+C₁+C₂=a+u+v=8。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "6",
+          "why": "确定常数后漏加通解中的二次项 a。"
+        },
+        {
+          "wrong": "4",
+          "why": "把 y(1) 中的 +a 误写成 −a。"
+        }
+      ],
+      "pet": "两个初始条件分别确定两个任意常数，求指定点值时不要漏掉已知函数部分。",
+      "check": "独立验算：y(1)=a+u+v=8。"
+    },
+    {
+      "id": "7.1:M05:V01",
+      "parentId": "M05",
+      "slot": 1,
+      "params": {
+        "omega": "1/2",
+        "a": 2,
+        "b": 1
+      },
+      "skill": "ode-substitution-trigonometric-frequency",
+      "type": "number",
+      "stem": "若函数 y=(2)sin((1/2)x)+(1)cos((1/2)x) 是微分方程 y″+ky=0 的解，求 k。",
+      "options": [],
+      "answer": "1/4",
+      "hints": [
+        "对 sin(ωx)、cos(ωx) 求二阶导数时，每求一次导数都会乘上 ω。",
+        "比较 y″ 与 −ky 中 sin、cos 的系数。"
+      ],
+      "solution": [
+        "y″=−ω²[a sin(ωx)+b cos(ωx)]=−ω²y。",
+        "代入 y″+ky=0 得 k=ω²=1/4。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/2",
+          "why": "只乘了一次频率 ω，忘记二阶导数要乘 ω²。"
+        },
+        {
+          "wrong": "1",
+          "why": "误把链式法则的系数写成 2ω。"
+        }
+      ],
+      "pet": "复合三角函数求导时，内层导数和外层导数都要乘，次数不能漏。",
+      "check": "独立验算：y″=−ω²y，所以 k=ω²=1/4。"
+    },
+    {
+      "id": "7.1:M05:V02",
+      "parentId": "M05",
+      "slot": 2,
+      "params": {
+        "omega": "3/2",
+        "a": 1,
+        "b": -1
+      },
+      "skill": "ode-substitution-trigonometric-frequency",
+      "type": "number",
+      "stem": "若函数 y=(1)sin((3/2)x)+(-1)cos((3/2)x) 是微分方程 y″+ky=0 的解，求 k。",
+      "options": [],
+      "answer": "9/4",
+      "hints": [
+        "对 sin(ωx)、cos(ωx) 求二阶导数时，每求一次导数都会乘上 ω。",
+        "比较 y″ 与 −ky 中 sin、cos 的系数。"
+      ],
+      "solution": [
+        "y″=−ω²[a sin(ωx)+b cos(ωx)]=−ω²y。",
+        "代入 y″+ky=0 得 k=ω²=9/4。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "3/2",
+          "why": "只乘了一次频率 ω，忘记二阶导数要乘 ω²。"
+        },
+        {
+          "wrong": "3",
+          "why": "误把链式法则的系数写成 2ω。"
+        }
+      ],
+      "pet": "复合三角函数求导时，内层导数和外层导数都要乘，次数不能漏。",
+      "check": "独立验算：y″=−ω²y，所以 k=ω²=9/4。"
+    },
+    {
+      "id": "7.1:M05:V03",
+      "parentId": "M05",
+      "slot": 3,
+      "params": {
+        "omega": "2/3",
+        "a": 3,
+        "b": 2
+      },
+      "skill": "ode-substitution-trigonometric-frequency",
+      "type": "number",
+      "stem": "若函数 y=(3)sin((2/3)x)+(2)cos((2/3)x) 是微分方程 y″+ky=0 的解，求 k。",
+      "options": [],
+      "answer": "4/9",
+      "hints": [
+        "对 sin(ωx)、cos(ωx) 求二阶导数时，每求一次导数都会乘上 ω。",
+        "比较 y″ 与 −ky 中 sin、cos 的系数。"
+      ],
+      "solution": [
+        "y″=−ω²[a sin(ωx)+b cos(ωx)]=−ω²y。",
+        "代入 y″+ky=0 得 k=ω²=4/9。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "2/3",
+          "why": "只乘了一次频率 ω，忘记二阶导数要乘 ω²。"
+        },
+        {
+          "wrong": "4/3",
+          "why": "误把链式法则的系数写成 2ω。"
+        }
+      ],
+      "pet": "复合三角函数求导时，内层导数和外层导数都要乘，次数不能漏。",
+      "check": "独立验算：y″=−ω²y，所以 k=ω²=4/9。"
+    },
+    {
+      "id": "7.1:M05:V04",
+      "parentId": "M05",
+      "slot": 4,
+      "params": {
+        "omega": "5/2",
+        "a": 1,
+        "b": 3
+      },
+      "skill": "ode-substitution-trigonometric-frequency",
+      "type": "number",
+      "stem": "若函数 y=(1)sin((5/2)x)+(3)cos((5/2)x) 是微分方程 y″+ky=0 的解，求 k。",
+      "options": [],
+      "answer": "25/4",
+      "hints": [
+        "对 sin(ωx)、cos(ωx) 求二阶导数时，每求一次导数都会乘上 ω。",
+        "比较 y″ 与 −ky 中 sin、cos 的系数。"
+      ],
+      "solution": [
+        "y″=−ω²[a sin(ωx)+b cos(ωx)]=−ω²y。",
+        "代入 y″+ky=0 得 k=ω²=25/4。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "5/2",
+          "why": "只乘了一次频率 ω，忘记二阶导数要乘 ω²。"
+        },
+        {
+          "wrong": "5",
+          "why": "误把链式法则的系数写成 2ω。"
+        }
+      ],
+      "pet": "复合三角函数求导时，内层导数和外层导数都要乘，次数不能漏。",
+      "check": "独立验算：y″=−ω²y，所以 k=ω²=25/4。"
+    },
+    {
+      "id": "7.1:M05:V05",
+      "parentId": "M05",
+      "slot": 5,
+      "params": {
+        "omega": "3/4",
+        "a": 2,
+        "b": -2
+      },
+      "skill": "ode-substitution-trigonometric-frequency",
+      "type": "number",
+      "stem": "若函数 y=(2)sin((3/4)x)+(-2)cos((3/4)x) 是微分方程 y″+ky=0 的解，求 k。",
+      "options": [],
+      "answer": "9/16",
+      "hints": [
+        "对 sin(ωx)、cos(ωx) 求二阶导数时，每求一次导数都会乘上 ω。",
+        "比较 y″ 与 −ky 中 sin、cos 的系数。"
+      ],
+      "solution": [
+        "y″=−ω²[a sin(ωx)+b cos(ωx)]=−ω²y。",
+        "代入 y″+ky=0 得 k=ω²=9/16。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "3/4",
+          "why": "只乘了一次频率 ω，忘记二阶导数要乘 ω²。"
+        },
+        {
+          "wrong": "3/2",
+          "why": "误把链式法则的系数写成 2ω。"
+        }
+      ],
+      "pet": "复合三角函数求导时，内层导数和外层导数都要乘，次数不能漏。",
+      "check": "独立验算：y″=−ω²y，所以 k=ω²=9/16。"
+    },
+    {
+      "id": "7.1:M05:V06",
+      "parentId": "M05",
+      "slot": 6,
+      "params": {
+        "omega": "4/3",
+        "a": 1,
+        "b": 1
+      },
+      "skill": "ode-substitution-trigonometric-frequency",
+      "type": "number",
+      "stem": "若函数 y=(1)sin((4/3)x)+(1)cos((4/3)x) 是微分方程 y″+ky=0 的解，求 k。",
+      "options": [],
+      "answer": "16/9",
+      "hints": [
+        "对 sin(ωx)、cos(ωx) 求二阶导数时，每求一次导数都会乘上 ω。",
+        "比较 y″ 与 −ky 中 sin、cos 的系数。"
+      ],
+      "solution": [
+        "y″=−ω²[a sin(ωx)+b cos(ωx)]=−ω²y。",
+        "代入 y″+ky=0 得 k=ω²=16/9。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "4/3",
+          "why": "只乘了一次频率 ω，忘记二阶导数要乘 ω²。"
+        },
+        {
+          "wrong": "8/3",
+          "why": "误把链式法则的系数写成 2ω。"
+        }
+      ],
+      "pet": "复合三角函数求导时，内层导数和外层导数都要乘，次数不能漏。",
+      "check": "独立验算：y″=−ω²y，所以 k=ω²=16/9。"
+    },
+    {
+      "id": "7.1:M06:V01",
+      "parentId": "M06",
+      "slot": 1,
+      "params": {
+        "a": 1,
+        "b": 2
+      },
+      "skill": "ode-initial-constant-implicit-circle",
+      "type": "number",
+      "stem": "隐式解族 x²+y²=C 对应的微分方程为 x+yy′=0。若该解族中一条曲线经过点 (1,2)，求 C。",
+      "options": [],
+      "answer": "5",
+      "hints": [
+        "把已知点的横、纵坐标同时代入 x²+y²=C。",
+        "常数 C 等于该点到原点距离的平方。"
+      ],
+      "solution": [
+        "C=a²+b²。",
+        "C=(1)²+(2)²=5。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "3",
+          "why": "误把到原点的距离 a+b 当作距离平方。"
+        },
+        {
+          "wrong": "9",
+          "why": "展开平方时把交叉项 2ab 的符号写错。"
+        }
+      ],
+      "pet": "隐式解族含有一个任意常数时，一个点的坐标就能确定这个常数。",
+      "check": "独立验算：a²+b²=5。"
+    },
+    {
+      "id": "7.1:M06:V02",
+      "parentId": "M06",
+      "slot": 2,
+      "params": {
+        "a": 2,
+        "b": 3
+      },
+      "skill": "ode-initial-constant-implicit-circle",
+      "type": "number",
+      "stem": "隐式解族 x²+y²=C 对应的微分方程为 x+yy′=0。若该解族中一条曲线经过点 (2,3)，求 C。",
+      "options": [],
+      "answer": "13",
+      "hints": [
+        "把已知点的横、纵坐标同时代入 x²+y²=C。",
+        "常数 C 等于该点到原点距离的平方。"
+      ],
+      "solution": [
+        "C=a²+b²。",
+        "C=(2)²+(3)²=13。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "5",
+          "why": "误把到原点的距离 a+b 当作距离平方。"
+        },
+        {
+          "wrong": "25",
+          "why": "展开平方时把交叉项 2ab 的符号写错。"
+        }
+      ],
+      "pet": "隐式解族含有一个任意常数时，一个点的坐标就能确定这个常数。",
+      "check": "独立验算：a²+b²=13。"
+    },
+    {
+      "id": "7.1:M06:V03",
+      "parentId": "M06",
+      "slot": 3,
+      "params": {
+        "a": "1/2",
+        "b": 1
+      },
+      "skill": "ode-initial-constant-implicit-circle",
+      "type": "number",
+      "stem": "隐式解族 x²+y²=C 对应的微分方程为 x+yy′=0。若该解族中一条曲线经过点 (1/2,1)，求 C。",
+      "options": [],
+      "answer": "5/4",
+      "hints": [
+        "把已知点的横、纵坐标同时代入 x²+y²=C。",
+        "常数 C 等于该点到原点距离的平方。"
+      ],
+      "solution": [
+        "C=a²+b²。",
+        "C=(1/2)²+(1)²=5/4。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "3/2",
+          "why": "误把到原点的距离 a+b 当作距离平方。"
+        },
+        {
+          "wrong": "9/4",
+          "why": "展开平方时把交叉项 2ab 的符号写错。"
+        }
+      ],
+      "pet": "隐式解族含有一个任意常数时，一个点的坐标就能确定这个常数。",
+      "check": "独立验算：a²+b²=5/4。"
+    },
+    {
+      "id": "7.1:M06:V04",
+      "parentId": "M06",
+      "slot": 4,
+      "params": {
+        "a": 3,
+        "b": 1
+      },
+      "skill": "ode-initial-constant-implicit-circle",
+      "type": "number",
+      "stem": "隐式解族 x²+y²=C 对应的微分方程为 x+yy′=0。若该解族中一条曲线经过点 (3,1)，求 C。",
+      "options": [],
+      "answer": "10",
+      "hints": [
+        "把已知点的横、纵坐标同时代入 x²+y²=C。",
+        "常数 C 等于该点到原点距离的平方。"
+      ],
+      "solution": [
+        "C=a²+b²。",
+        "C=(3)²+(1)²=10。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "4",
+          "why": "误把到原点的距离 a+b 当作距离平方。"
+        },
+        {
+          "wrong": "16",
+          "why": "展开平方时把交叉项 2ab 的符号写错。"
+        }
+      ],
+      "pet": "隐式解族含有一个任意常数时，一个点的坐标就能确定这个常数。",
+      "check": "独立验算：a²+b²=10。"
+    },
+    {
+      "id": "7.1:M06:V05",
+      "parentId": "M06",
+      "slot": 5,
+      "params": {
+        "a": "3/2",
+        "b": 2
+      },
+      "skill": "ode-initial-constant-implicit-circle",
+      "type": "number",
+      "stem": "隐式解族 x²+y²=C 对应的微分方程为 x+yy′=0。若该解族中一条曲线经过点 (3/2,2)，求 C。",
+      "options": [],
+      "answer": "25/4",
+      "hints": [
+        "把已知点的横、纵坐标同时代入 x²+y²=C。",
+        "常数 C 等于该点到原点距离的平方。"
+      ],
+      "solution": [
+        "C=a²+b²。",
+        "C=(3/2)²+(2)²=25/4。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "7/2",
+          "why": "误把到原点的距离 a+b 当作距离平方。"
+        },
+        {
+          "wrong": "49/4",
+          "why": "展开平方时把交叉项 2ab 的符号写错。"
+        }
+      ],
+      "pet": "隐式解族含有一个任意常数时，一个点的坐标就能确定这个常数。",
+      "check": "独立验算：a²+b²=25/4。"
+    },
+    {
+      "id": "7.1:M06:V06",
+      "parentId": "M06",
+      "slot": 6,
+      "params": {
+        "a": 2,
+        "b": 4
+      },
+      "skill": "ode-initial-constant-implicit-circle",
+      "type": "number",
+      "stem": "隐式解族 x²+y²=C 对应的微分方程为 x+yy′=0。若该解族中一条曲线经过点 (2,4)，求 C。",
+      "options": [],
+      "answer": "20",
+      "hints": [
+        "把已知点的横、纵坐标同时代入 x²+y²=C。",
+        "常数 C 等于该点到原点距离的平方。"
+      ],
+      "solution": [
+        "C=a²+b²。",
+        "C=(2)²+(4)²=20。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "6",
+          "why": "误把到原点的距离 a+b 当作距离平方。"
+        },
+        {
+          "wrong": "36",
+          "why": "展开平方时把交叉项 2ab 的符号写错。"
+        }
+      ],
+      "pet": "隐式解族含有一个任意常数时，一个点的坐标就能确定这个常数。",
+      "check": "独立验算：a²+b²=20。"
+    }
+  ]
+}

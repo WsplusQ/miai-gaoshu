@@ -1,0 +1,452 @@
+{
+  "sectionId": "10.2",
+  "questions": [
+    {
+      "id": "N12",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "double-integral-parabola-band",
+      "requires": [
+        "N04",
+        "N06"
+      ],
+      "type": "number",
+      "stem": "设D由y=x²/2与y=x围成，求∬_D y dσ。",
+      "options": [],
+      "answer": "8/15",
+      "hints": [
+        "交点x²/2=x得x=0,2；在[0,2]上x²/2≤x。",
+        "积分限0≤x≤2，x²/2≤y≤x。"
+      ],
+      "solution": [
+        "由x²/2=x得x=0,2。",
+        "内层∫_{x²/2}^{x}y dy=1/2(x²−x⁴/4)。",
+        "外层1/2(∫0²x²dx−1/4∫0²x⁴dx)=1/2(8/3−8/5)=8/15。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "4/15",
+          "why": "漏掉内层1/2因子；结果8/15。"
+        },
+        {
+          "wrong": "2/3",
+          "why": "只积了x²部分；还要减去x⁴/4项。"
+        }
+      ],
+      "pet": "限x²/2到x，内层(x²−x⁴/4)/2，结果8/15。",
+      "check": "独立验证：∫0²1/2(x²−x⁴/4)dx=1/2(8/3−8/5)=8/15，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §10.2 直角坐标下二重积分（PDF p.143–160 / 书页136–153）",
+        "solutionRef": "教材累次积分",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N13",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "double-integral-polar-half-disk",
+      "requires": [
+        "N07"
+      ],
+      "type": "number",
+      "stem": "设D为上半圆盘x²+y²≤1,y≥0，且∬_D (x²+y²)dσ=kπ，求k。",
+      "options": [],
+      "answer": "1/4",
+      "hints": [
+        "D对应0≤θ≤π，0≤r≤1。",
+        "x²+y²=r²，dσ=r dr dθ。"
+      ],
+      "solution": [
+        "积分=∫0^πdθ∫0¹r³dr。",
+        "=π×1/4=π/4。",
+        "所以k=1/4。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/2",
+          "why": "用了整圆的角度范围2π；上半圆只有π，k=1/4。"
+        },
+        {
+          "wrong": "1/8",
+          "why": "漏掉角度π；k=1/4。"
+        }
+      ],
+      "pet": "上半圆θ从0到π，∫r³=1/4，k=1/4。",
+      "check": "独立验证：π×1/4=π/4，k=1/4，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §10.2 极坐标积分限（PDF p.143–160 / 书页136–153）",
+        "solutionRef": "教材极坐标公式",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N14",
+      "category": "基础题",
+      "level": "L1",
+      "skill": "double-integral-polar-annulus-area",
+      "requires": [
+        "N07"
+      ],
+      "type": "number",
+      "stem": "设D为圆环1≤x²+y²≤4，且∬_D 1 dσ=kπ，求k。",
+      "options": [],
+      "answer": "3",
+      "hints": [
+        "圆环面积=大圆面积减小圆面积。",
+        "半径分别为2和1。"
+      ],
+      "solution": [
+        "D的面积=π×2²−π×1²=4π−π=3π。",
+        "所以k=3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "4",
+          "why": "只算了大圆面积；要减去内圆π。"
+        },
+        {
+          "wrong": "5",
+          "why": "把面积相加了；应为相减得3π。"
+        }
+      ],
+      "pet": "圆环面积=4π−π=3π，k=3。",
+      "check": "独立验证：面积3π，k=3，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §10.2 极坐标与圆环区域（PDF p.143–160 / 书页136–153）",
+        "solutionRef": "教材极坐标积分",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N15",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "double-integral-linear-change-x",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "作代换x=u+v，y=u−v，(u,v)∈[0,1]×[0,1]，求∬_D x dxdy。",
+      "options": [],
+      "answer": "2",
+      "hints": [
+        "雅可比行列式∂(x,y)/∂(u,v)的绝对值为2。",
+        "dxdy=2 dudv，x=u+v。"
+      ],
+      "solution": [
+        "∂(x,y)/∂(u,v)=det[[1,1],[1,−1]]=−2，绝对值为2。",
+        "原积分=∫0¹∫0¹(u+v)×2 du dv。",
+        "∫∫u=1/2，∫∫v=1/2，和1，乘2得2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1",
+          "why": "漏掉雅可比因子2；结果2。"
+        },
+        {
+          "wrong": "0",
+          "why": "被积函数x在区域上非负，积分不可能为0。"
+        }
+      ],
+      "pet": "雅可比绝对值2，∫∫(u+v)=1，结果2。",
+      "check": "独立验证：∫∫(u+v)2dudv=2×(1/2+1/2)=2，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §10.2 二重积分换元法（PDF p.143–160 / 书页136–153）",
+        "solutionRef": "教材换元公式",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N16",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "double-integral-quarter-disk-x",
+      "requires": [
+        "N07"
+      ],
+      "type": "number",
+      "stem": "设D为第一象限内的单位圆盘x²+y²≤1,x≥0,y≥0，求∬_D x dσ。",
+      "options": [],
+      "answer": "1/3",
+      "hints": [
+        "极坐标：0≤θ≤π/2，0≤r≤1，x=r cosθ。",
+        "dσ=r dr dθ，被积式r²cosθ dr dθ。"
+      ],
+      "solution": [
+        "∬_D x dσ=∫0^{π/2}cosθ dθ∫0¹r²dr。",
+        "∫0^{π/2}cosθ=1，∫0¹r²=1/3。",
+        "结果1/3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/2",
+          "why": "把r²积分当1/2；应为1/3。"
+        },
+        {
+          "wrong": "0",
+          "why": "圆只在第一象限，x≥0，积分大于0。"
+        }
+      ],
+      "pet": "极坐标分离：∫cosθ=1，∫r²=1/3，结果1/3。",
+      "check": "独立验证：1×1/3=1/3，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §10.2 极坐标计算（PDF p.143–160 / 书页136–153）",
+        "solutionRef": "教材极坐标公式",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N17",
+      "category": "综合应用",
+      "level": "L3",
+      "skill": "double-integral-polar-shifted-disk",
+      "requires": [
+        "N07",
+        "N13"
+      ],
+      "type": "number",
+      "stem": "设D为圆盘x²+y²≤2y，且∬_D x²dσ=kπ，求k。",
+      "options": [],
+      "answer": "1/4",
+      "hints": [
+        "极坐标边界r=2sinθ，0≤θ≤π。",
+        "x²=r²cos²θ，dσ=r dr dθ。"
+      ],
+      "solution": [
+        "圆盘为(x)²+(y−1)²≤1，极坐标0≤r≤2sinθ，0≤θ≤π。",
+        "∬x²dσ=∫0^πcos²θdθ∫0^{2sinθ}r³dr。",
+        "=∫0^πcos²θ×4sin⁴θ dθ=4×π/16=π/4。",
+        "所以k=1/4。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/2",
+          "why": "按单位圆心在原点圆盘算；此圆盘中心在(0,1)，k=1/4。"
+        },
+        {
+          "wrong": "1/8",
+          "why": "漏掉极角积分系数；k=1/4。"
+        }
+      ],
+      "pet": "r从0到2sinθ，积分4∫sin⁴θcos²θdθ=π/4，k=1/4。",
+      "check": "独立验证：4∫0^πsin⁴θcos²θdθ=4×π/16=π/4，k=1/4，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §10.2 偏心圆盘的极坐标积分（PDF p.143–160 / 书页136–153）",
+        "solutionRef": "教材极坐标积分限",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N18",
+      "category": "综合应用",
+      "level": "L2",
+      "skill": "double-integral-ellipse-jacobian",
+      "requires": [
+        "N15"
+      ],
+      "type": "number",
+      "stem": "设D为椭圆x²/4+y²/9≤1所围区域，且∬_D 1 dσ=kπ，求k。",
+      "options": [],
+      "answer": "6",
+      "hints": [
+        "令x=2u，y=3v，单位圆盘u²+v²≤1。",
+        "雅可比行列式绝对值为2×3=6。"
+      ],
+      "solution": [
+        "代换x=2u，y=3v把D化为单位圆盘。",
+        "dxdy=6 dudv。",
+        "面积=6×π=6π，所以k=6。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "3",
+          "why": "只乘了一个半轴；椭圆面积πab=6π。"
+        },
+        {
+          "wrong": "12",
+          "why": "多乘了2；a=2,b=3，面积6π。"
+        }
+      ],
+      "pet": "椭圆面积πab=π×2×3=6π，k=6。",
+      "check": "独立验证：雅可比6×单位圆面积π=6π，k=6，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §10.2 换元法与椭圆面积（PDF p.143–160 / 书页136–153）",
+        "solutionRef": "教材换元公式",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N19",
+      "category": "概念辨析",
+      "level": "L1",
+      "skill": "polar-area-element-jacobian",
+      "requires": [
+        "N07"
+      ],
+      "type": "choice",
+      "stem": "把直角坐标下的dσ写成极坐标形式时，dσ=r dr dθ。若漏写r会漏掉什么因子？",
+      "options": [
+        {
+          "text": "雅可比因子r",
+          "why": "对：极坐标变换的面积元素为r dr dθ。"
+        },
+        {
+          "text": "常数2",
+          "why": "错：极坐标变换没有额外常数2。"
+        },
+        {
+          "text": "因子1/r",
+          "why": "错：应乘r，不是除以r。"
+        },
+        {
+          "text": "因子r²",
+          "why": "错：面积元素只有一次r。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "小扇形面积≈(1/2)r²dθ，对应径向厚度dr时≈r dr dθ。",
+        "这就是极坐标变换的雅可比。"
+      ],
+      "solution": [
+        "极坐标变换x=r cosθ,y=r sinθ的雅可比行列式绝对值为r。",
+        "因此dσ=r dr dθ，漏写r就是漏掉雅可比因子。",
+        "第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "r²",
+          "why": "把面积元素r dr dθ记成r²；只有一次r。"
+        },
+        {
+          "wrong": "常数2",
+          "why": "无此常数。"
+        }
+      ],
+      "pet": "极坐标dσ=r dr dθ，别漏雅可比因子r。",
+      "check": "独立验证：取单位圆盘面积∬r dr dθ=π；若漏r得2π，错误，第一项吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §10.2 极坐标面积元素（PDF p.143–160 / 书页136–153）",
+        "solutionRef": "教材极坐标公式",
+        "solutionMode": "依据教材公式独立辨析并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N20",
+      "category": "综合应用",
+      "level": "L2",
+      "skill": "double-integral-polar-annulus-r2",
+      "requires": [
+        "N14",
+        "N13"
+      ],
+      "type": "number",
+      "stem": "设D为圆环1≤x²+y²≤4，且∬_D (x²+y²)dσ=kπ，求k。",
+      "options": [],
+      "answer": "15/2",
+      "hints": [
+        "极坐标1≤r≤2，0≤θ≤2π。",
+        "被积函数r²，dσ=r dr dθ，径向积r³。"
+      ],
+      "solution": [
+        "积分=∫0^{2π}dθ∫1²r³dr。",
+        "=2π×[r⁴/4]_1²=2π×(16−1)/4=15π/2。",
+        "所以k=15/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "15/4",
+          "why": "漏乘2π；k=15/2。"
+        },
+        {
+          "wrong": "15",
+          "why": "把面积4π误乘系数；k=15/2。"
+        }
+      ],
+      "pet": "径向∫1²r³dr=15/4，乘2π得15π/2，k=15/2。",
+      "check": "独立验证：2π×15/4=15π/2，k=15/2，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §10.2 极坐标在圆环上的应用（PDF p.143–160 / 书页136–153）",
+        "solutionRef": "教材极坐标公式",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N21",
+      "category": "概念辨析",
+      "level": "L2",
+      "skill": "double-integral-swap-order-split",
+      "requires": [
+        "N08"
+      ],
+      "type": "choice",
+      "stem": "累次积分∫₀¹dx∫_x^{2x}f(x,y)dy对应的区域，改写成先x后y时正确表达式是哪项？",
+      "options": [
+        {
+          "text": "∫₀¹dy∫_{y/2}^{y}f(x,y)dx+∫₁²dy∫_{y/2}^{1}f(x,y)dx",
+          "why": "对：区域需在y=1处分成两块，分别写x的上下限。"
+        },
+        {
+          "text": "∫₀²dy∫_{y/2}^{y}f(x,y)dx",
+          "why": "错：y>1时上限y超过1，不符合原区域0≤x≤1。"
+        },
+        {
+          "text": "∫₀²dy∫_{y/2}^{1}f(x,y)dx",
+          "why": "错：y<1时上限应为y，不是1。"
+        },
+        {
+          "text": "∫₀²dy∫_{y}^{2y}f(x,y)dx",
+          "why": "错：x的范围解错了。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "原区域：0≤x≤1，x≤y≤2x。",
+        "由y/2≤x≤y，结合0≤x≤1，在y=1处分开。"
+      ],
+      "solution": [
+        "由x≤y≤2x得y/2≤x≤y，且x≤1。",
+        "当0≤y≤1时x从y/2到y；当1≤y≤2时x从y/2到1。",
+        "所以积分要分两块相加，第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "不拆分",
+          "why": "y>1和y<1时x的上限不同。"
+        },
+        {
+          "wrong": "限写反",
+          "why": "x从y/2到y，不是y到2y。"
+        }
+      ],
+      "pet": "区域y∈[0,2]要在y=1分块：∫0¹∫_{y/2}^y +∫1²∫_{y/2}^1。",
+      "check": "独立验证：取f=1，原积分∫0¹x dx=1/2；第一项两块面积分别为∫0¹(y−y/2)dy=1/4与∫1²(1−y/2)dy=1/4，和1/2，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §10.2 交换积分次序与分块（PDF p.143–160 / 书页136–153）",
+        "solutionRef": "教材交换积分次序",
+        "solutionMode": "依据教材方法独立辨析并验证",
+        "verified": true
+      }
+    }
+  ]
+}

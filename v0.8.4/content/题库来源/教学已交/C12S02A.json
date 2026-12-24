@@ -1,0 +1,563 @@
+{
+  "sectionId": "12.2",
+  "questions": [
+    {
+      "id": "N01",
+      "category": "概念辨析",
+      "level": "L1",
+      "skill": "series-positive-partial-bounded",
+      "requires": [],
+      "type": "choice",
+      "stem": "正项级数∑a_n（a_n≥0）收敛的充要条件是什么？",
+      "options": [
+        {
+          "text": "部分和数列S_n有界",
+          "why": "对：正项级数部分和单调递增，单调有界必收敛。"
+        },
+        {
+          "text": "通项a_n→0",
+          "why": "错：只是必要条件，如∑1/n发散。"
+        },
+        {
+          "text": "a_n单调递减",
+          "why": "错：递减不保证收敛。"
+        },
+        {
+          "text": "lim n a_n=0",
+          "why": "错：不充分也不必要。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "正项级数部分和单调不减。",
+        "单调数列有极限⇔有上界。"
+      ],
+      "solution": [
+        "正项级数部分和单调递增，收敛当且仅当有界。",
+        "第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "通项趋0",
+          "why": "调和级数反例。"
+        },
+        {
+          "wrong": "a_n递减",
+          "why": "单调递减但部分和可能无界。"
+        }
+      ],
+      "pet": "正项级数收敛⇔部分和有界。",
+      "check": "独立验证：∑1/n²部分和有界收敛，∑1/n无界发散，第一项吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §12.2 正项级数审敛法（PDF p.255–268 / 书页248–261）",
+        "solutionRef": "教材正项级数基本定理",
+        "solutionMode": "依据教材定理独立辨析并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N02",
+      "category": "概念辨析",
+      "level": "L1",
+      "skill": "series-p-criterion",
+      "requires": [
+        "N01"
+      ],
+      "type": "choice",
+      "stem": "p级数∑_{n=1}∞ 1/n^p（p为常数）的敛散性如何？",
+      "options": [
+        {
+          "text": "p>1时收敛，p≤1时发散",
+          "why": "对：这是p级数的标准结论。"
+        },
+        {
+          "text": "p≥1时收敛，p<1时发散",
+          "why": "错：p=1调和级数发散。"
+        },
+        {
+          "text": "所有p都收敛",
+          "why": "错：p≤1发散。"
+        },
+        {
+          "text": "p<1时收敛，p≥1时发散",
+          "why": "错：完全相反。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "调和级数p=1发散。",
+        "p=2收敛，分界在1。"
+      ],
+      "solution": [
+        "p级数在p>1时收敛，p≤1时发散。",
+        "第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "含p=1",
+          "why": "调和级数发散。"
+        },
+        {
+          "wrong": "方向反",
+          "why": "p越大越容易收敛。"
+        }
+      ],
+      "pet": "p级数：p>1收，p≤1发。",
+      "check": "独立验证：p=2收敛，p=1发散，分界1，第一项吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §12.2 p级数（PDF p.255–268 / 书页248–261）",
+        "solutionRef": "教材p级数结论",
+        "solutionMode": "依据教材结论独立辨析并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N03",
+      "category": "基础题",
+      "level": "L1",
+      "skill": "series-geometric-ratio-limit",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "对级数∑_{n=1}∞ (3/5)^n，求lim_{n→∞} u_{n+1}/u_n。",
+      "options": [],
+      "answer": "3/5",
+      "hints": [
+        "u_n=(3/5)^n。",
+        "u_{n+1}/u_n=(3/5)^{n+1}/(3/5)^n。"
+      ],
+      "solution": [
+        "比值恒为3/5。",
+        "所以极限为3/5，且小于1收敛。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "5/3",
+          "why": "比值倒置；应为u_{n+1}/u_n。"
+        },
+        {
+          "wrong": "1",
+          "why": "常数项比值的极限仍是3/5。"
+        }
+      ],
+      "pet": "公比就是比值极限3/5。",
+      "check": "独立验证：3/5<1，几何级数收敛，极限3/5，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §12.2 比值审敛法（PDF p.255–268 / 书页248–261）",
+        "solutionRef": "教材比值法",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N04",
+      "category": "概念辨析",
+      "level": "L1",
+      "skill": "series-ratio-factorial",
+      "requires": [
+        "N03"
+      ],
+      "type": "choice",
+      "stem": "对级数∑_{n=1}∞ n!/3^n用比值审敛法，结论是哪项？",
+      "options": [
+        {
+          "text": "比值极限为+∞，级数发散",
+          "why": "对：u_{n+1}/u_n=(n+1)/3→∞。"
+        },
+        {
+          "text": "比值极限为0，级数收敛",
+          "why": "错：阶乘在分子增长快。"
+        },
+        {
+          "text": "比值极限为1，失效",
+          "why": "错：极限不是1。"
+        },
+        {
+          "text": "比值极限为1/3，级数收敛",
+          "why": "错：比值是(n+1)/3不是1/3。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "u_{n+1}/u_n=[(n+1)!/3^{n+1}]/[n!/3^n]。",
+        "化简得(n+1)/3。"
+      ],
+      "solution": [
+        "比值=(n+1)/3趋于正无穷。",
+        "比值极限大于1，级数发散，第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "极限0",
+          "why": "把阶乘放分母了。"
+        },
+        {
+          "wrong": "极限1/3",
+          "why": "漏因子n+1。"
+        }
+      ],
+      "pet": "比值(n+1)/3→∞，发散。",
+      "check": "独立验证：n=3后比值≥4/3>1，项递增不趋0，第一项吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §12.2 比值审敛法（PDF p.255–268 / 书页248–261）",
+        "solutionRef": "教材比值法",
+        "solutionMode": "依据教材方法独立辨析并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N05",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "series-limit-comparison-quadratic",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "设u_n=1/(n²+2n)，v_n=1/n²，求lim_{n→∞} u_n/v_n。",
+      "options": [],
+      "answer": "1",
+      "hints": [
+        "u_n/v_n=n²/(n²+2n)。",
+        "同除以n²。"
+      ],
+      "solution": [
+        "比值=1/(1+2/n)→1。",
+        "极限1，且∑1/n²收敛，故u_n收敛。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "2",
+          "why": "把分母2n当主导项；最高次仍n²。"
+        },
+        {
+          "wrong": "0",
+          "why": "两列同阶，比值趋1。"
+        }
+      ],
+      "pet": "最高次都是n²，极限比较得1。",
+      "check": "独立验证：1/(1+2/n)→1，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §12.2 比较审敛法极限形式（PDF p.255–268 / 书页248–261）",
+        "solutionRef": "教材极限比较法",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N06",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "series-limit-comparison-harmonic",
+      "requires": [
+        "N05"
+      ],
+      "type": "number",
+      "stem": "设u_n=1/(2n)，v_n=1/n，求lim_{n→∞} u_n/v_n。",
+      "options": [],
+      "answer": "1/2",
+      "hints": [
+        "u_n/v_n=[1/(2n)]/[1/n]。",
+        "约去n得1/2。"
+      ],
+      "solution": [
+        "极限为1/2，大于0。",
+        "因∑1/n发散，所以∑1/(2n)也发散。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "2",
+          "why": "比值倒置；u/v=1/2。"
+        },
+        {
+          "wrong": "0",
+          "why": "同阶无穷小比值常数1/2。"
+        }
+      ],
+      "pet": "u/v=1/2，同发散。",
+      "check": "独立验证：1/(2n)÷(1/n)=1/2，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §12.2 极限比较法（PDF p.255–268 / 书页248–261）",
+        "solutionRef": "教材极限比较法",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N07",
+      "category": "概念辨析",
+      "level": "L1",
+      "skill": "series-alternating-harmonic-type",
+      "requires": [
+        "N02"
+      ],
+      "type": "choice",
+      "stem": "级数∑_{n=1}∞ (−1)^{n+1}/n属于哪种收敛类型？",
+      "options": [
+        {
+          "text": "条件收敛",
+          "why": "对：本身由莱布尼茨判别法收敛，但绝对值级数∑1/n发散。"
+        },
+        {
+          "text": "绝对收敛",
+          "why": "错：绝对值级数调和级数发散。"
+        },
+        {
+          "text": "发散",
+          "why": "错：交错调和级数收敛。"
+        },
+        {
+          "text": "既绝对又条件收敛",
+          "why": "错：两者互斥。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "先看绝对值级数∑1/n。",
+        "再用莱布尼茨看原级数。"
+      ],
+      "solution": [
+        "∑1/n发散，不绝对收敛。",
+        "a_n=1/n递减且趋于0，原级数收敛。",
+        "故条件收敛，第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "绝对收敛",
+          "why": "绝对值是调和级数。"
+        },
+        {
+          "wrong": "发散",
+          "why": "交错项相消收敛。"
+        }
+      ],
+      "pet": "交错调和：本身收敛，绝对值发散，条件收敛。",
+      "check": "独立验证：莱布尼茨条件满足，绝对值1/n发散，第一项吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §12.2 交错级数与条件收敛（PDF p.255–268 / 书页248–261）",
+        "solutionRef": "教材莱布尼茨判别法",
+        "solutionMode": "依据教材方法独立辨析并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N08",
+      "category": "概念辨析",
+      "level": "L1",
+      "skill": "series-absolute-convergence-definition",
+      "requires": [
+        "N07"
+      ],
+      "type": "choice",
+      "stem": "称级数∑a_n绝对收敛的定义是什么？",
+      "options": [
+        {
+          "text": "∑|a_n|收敛",
+          "why": "对：绝对值级数收敛称为绝对收敛。"
+        },
+        {
+          "text": "∑a_n收敛",
+          "why": "错：这只是一般收敛。"
+        },
+        {
+          "text": "∑a_n²收敛",
+          "why": "错：平方收敛不是定义。"
+        },
+        {
+          "text": "a_n→0",
+          "why": "错：这是必要不充分条件。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "绝对收敛看各项取绝对值后的级数。",
+        "绝对收敛一定收敛。"
+      ],
+      "solution": [
+        "定义：∑|a_n|收敛，则称∑a_n绝对收敛。",
+        "第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "原级数收敛",
+          "why": "那只是条件或绝对之一。"
+        },
+        {
+          "wrong": "平方收敛",
+          "why": "不是定义。"
+        }
+      ],
+      "pet": "绝对收敛⇔∑|a_n|收敛。",
+      "check": "独立验证：∑(−1)^n/n²绝对收敛，因∑1/n²收敛，第一项吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §12.2 绝对收敛（PDF p.255–268 / 书页248–261）",
+        "solutionRef": "教材绝对收敛定义",
+        "solutionMode": "依据教材定义独立辨析并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N09",
+      "category": "概念辨析",
+      "level": "L1",
+      "skill": "series-leibniz-conditions",
+      "requires": [
+        "N07"
+      ],
+      "type": "choice",
+      "stem": "交错级数∑(−1)^{n−1}a_n（a_n>0）用莱布尼茨判别法收敛的条件是哪项？",
+      "options": [
+        {
+          "text": "a_n单调递减且lim a_n=0",
+          "why": "对：莱布尼茨定理要求单调不增且通项趋0。"
+        },
+        {
+          "text": "只要lim a_n=0",
+          "why": "错：还需单调递减。"
+        },
+        {
+          "text": "只要a_n递减",
+          "why": "错：还需极限为0。"
+        },
+        {
+          "text": "a_n递增且趋0",
+          "why": "错：正项递增不可能趋0且不满足条件。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "两条：单调减、极限0。",
+        "缺一不可。"
+      ],
+      "solution": [
+        "莱布尼茨判别法：a_n单调不增且a_n→0。",
+        "第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "只趋0",
+          "why": "单调也必需。"
+        },
+        {
+          "wrong": "不趋0也行",
+          "why": "通项不趋0必发散。"
+        }
+      ],
+      "pet": "交错级数：单调递减+趋0⇒收敛。",
+      "check": "独立验证：1/n单调减且趋0，交错级数收敛，第一项吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §12.2 莱布尼茨判别法（PDF p.255–268 / 书页248–261）",
+        "solutionRef": "教材莱布尼茨定理",
+        "solutionMode": "依据教材定理独立辨析并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N10",
+      "category": "概念辨析",
+      "level": "L2",
+      "skill": "series-ratio-limit-one-inconclusive",
+      "requires": [
+        "N03"
+      ],
+      "type": "choice",
+      "stem": "用比值审敛法时若lim u_{n+1}/u_n=1，下列判断正确的是哪项？",
+      "options": [
+        {
+          "text": "方法失效，不能判定敛散性",
+          "why": "对：极限等于1时可能收敛也可能发散。"
+        },
+        {
+          "text": "级数一定收敛",
+          "why": "错：∑1/n的比值极限1但发散。"
+        },
+        {
+          "text": "级数一定发散",
+          "why": "错：∑1/n²的比值极限1但收敛。"
+        },
+        {
+          "text": "级数一定条件收敛",
+          "why": "错：正项级数不涉及条件收敛。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "比较∑1/n与∑1/n²的比值极限。",
+        "两者极限都等于1。"
+      ],
+      "solution": [
+        "∑1/n发散，∑1/n²收敛，二者比值极限均为1。",
+        "所以极限1无法判断，第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "一定收敛",
+          "why": "有发散反例。"
+        },
+        {
+          "wrong": "一定发散",
+          "why": "有收敛反例。"
+        }
+      ],
+      "pet": "比值极限=1时审敛法失效。",
+      "check": "独立验证：两个p级数极限都1但敛散不同，第一项吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §12.2 比值审敛法结论（PDF p.255–268 / 书页248–261）",
+        "solutionRef": "教材比值法",
+        "solutionMode": "依据教材方法独立辨析并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N11",
+      "category": "基础题",
+      "level": "L1",
+      "skill": "series-root-simple",
+      "requires": [
+        "N03"
+      ],
+      "type": "number",
+      "stem": "对级数∑_{n=1}∞ (2/3)^n，求lim_{n→∞} u_n^{1/n}。",
+      "options": [],
+      "answer": "2/3",
+      "hints": [
+        "u_n=(2/3)^n。",
+        "开n次方得2/3。"
+      ],
+      "solution": [
+        "u_n^{1/n}=2/3。",
+        "极限2/3<1，级数收敛。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "3/2",
+          "why": "底数倒置；应为2/3。"
+        },
+        {
+          "wrong": "1",
+          "why": "开n次方正好消去指数；结果2/3。"
+        }
+      ],
+      "pet": "根值极限=底数2/3。",
+      "check": "独立验证：极限2/3，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §12.2 根值审敛法（PDF p.255–268 / 书页248–261）",
+        "solutionRef": "教材根值法",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    }
+  ]
+}

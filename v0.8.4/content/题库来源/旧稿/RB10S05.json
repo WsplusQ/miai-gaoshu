@@ -1,0 +1,49 @@
+{
+  "sectionId": "9.5",
+  "questions": [
+    {
+      "id": "mx-c09-s05-01",
+      "type": "number",
+      "stem": "曲线 5x+y²=1 过 (0,1)。求该点的 dy/dx。",
+      "options": [],
+      "answer": "-5/2",
+      "origin": "练习场同 ID，采用在用版本",
+      "details": {
+        "id": "mx-c09-s05-01",
+        "sectionId": "9.5",
+        "skillId": "implicit-slope",
+        "role": "基础题",
+        "level": 1,
+        "kind": "numeric",
+        "prompt": "曲线 5x+y²=1 过 (0,1)。求该点的 dy/dx。",
+        "answer": {
+          "type": "number",
+          "value": "-5/2"
+        },
+        "hints": [
+          "先看左端对 y 的偏导数是否非零。",
+          "对 x 求导时 y 也随 x 变化。"
+        ],
+        "solution": [
+          "在 (0,1) 处 2y=2 非零，可以局部解出 y。求导得 5+2y·y′=0。",
+          "代入 y=1 得 y′=-5/2。",
+          "自查：当 x 略增时 y² 要减小，在正分支上 y 也应减小。"
+        ],
+        "commonErrors": [
+          {
+            "wrong": "漏掉负号",
+            "why": "当 x 略增时 y² 要减小，在正分支上 y 也应减小。"
+          }
+        ],
+        "source": {
+          "type": "original",
+          "ref": "咪爱高数 · 离线规则 v1 · B10 · implicit-slope · k=5",
+          "url": "",
+          "verified": false
+        },
+        "work": "\\text{两边对 }x\\text{ 求导}:\\ 5+2y\\,y'=0;\\quad (0,1):\\ 5+2\\cdot1\\cdot y'=0\\Rightarrow y'=-\\frac{5}{2}",
+        "key": "9.5:arena-mx-c09-s05-01"
+      }
+    }
+  ]
+}

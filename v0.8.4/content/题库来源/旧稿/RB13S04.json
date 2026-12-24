@@ -1,0 +1,49 @@
+{
+  "sectionId": "12.4",
+  "questions": [
+    {
+      "id": "mx-c12-s04-01",
+      "type": "number",
+      "stem": "求 1/(1+5x) 在 x=0 的幂级数展开式中 x³ 的系数。",
+      "options": [],
+      "answer": "-125",
+      "origin": "练习场同 ID，采用在用版本",
+      "details": {
+        "id": "mx-c12-s04-01",
+        "sectionId": "12.4",
+        "skillId": "geometric-coefficient",
+        "role": "基础题",
+        "level": 1,
+        "kind": "numeric",
+        "prompt": "求 1/(1+5x) 在 x=0 的幂级数展开式中 x³ 的系数。",
+        "answer": {
+          "type": "number",
+          "value": "-125"
+        },
+        "hints": [
+          "把分母凑成 1−r。",
+          "几何级数的第 n 次幂项是 rⁿ。"
+        ],
+        "solution": [
+          "当 x 的绝对值小于 1/5 时，公比 r=−5x，原函数等于 1+r+r²+r³+…。",
+          "三次项为 (−5x)³，故系数是 -125。",
+          "自查：把级数乘回 1+5x 后三次项要消失，因此它的系数应抵消 5 乘二次项系数。"
+        ],
+        "commonErrors": [
+          {
+            "wrong": "忽略公比的负号",
+            "why": "把级数乘回 1+5x 后三次项要消失，因此它的系数应抵消 5 乘二次项系数。"
+          }
+        ],
+        "source": {
+          "type": "original",
+          "ref": "咪爱高数 · 离线规则 v1 · B13 · geometric-coefficient · k=5",
+          "url": "",
+          "verified": false
+        },
+        "work": "\\frac{1}{1+5x}=\\sum_{n=0}^{\\infty}(-5x)^n,\\ |x|<\\frac15;\\quad [x^3]=(-5)^3=-125",
+        "key": "12.4:arena-mx-c12-s04-01"
+      }
+    }
+  ]
+}

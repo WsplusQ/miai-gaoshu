@@ -1,0 +1,1333 @@
+{
+  "sectionId": "6.1",
+  "methods": [
+    {
+      "id": "M01",
+      "skill": "element-rod-linear-density-mass",
+      "source": "由线密度微元 dm=λ(x)dx 计算细杆总质量。",
+      "boundary": "λ(x)≥0，L>0。"
+    },
+    {
+      "id": "M02",
+      "skill": "element-flow-quadratic-volume",
+      "source": "由流量微元 dV=q(t)dt 计算注水总量。",
+      "boundary": "q(t)≥0，T>0。"
+    },
+    {
+      "id": "M03",
+      "skill": "element-slicing-quadratic-area-volume",
+      "source": "由水平截面积微元 dV=A(x)dx 计算立体体积。",
+      "boundary": "A(x)≥0，L>0。"
+    },
+    {
+      "id": "M04",
+      "skill": "element-spring-force-work",
+      "source": "由弹簧力微元 dW=F(x)dx 计算拉伸功。",
+      "boundary": "k>0，0≤a<b。"
+    },
+    {
+      "id": "M05",
+      "skill": "element-hydrostatic-rectangle-force",
+      "source": "由深度微元 dF=ρg w x dx 计算矩形平板静水压力。",
+      "boundary": "k=ρg>0，w>0，0≤h1<h2。"
+    },
+    {
+      "id": "M06",
+      "skill": "element-lamina-affine-density-mass",
+      "source": "由面密度微元 dm=σ(x,y)dxdy 计算矩形薄片质量。",
+      "boundary": "σ(x,y)≥0，L,H>0。"
+    }
+  ],
+  "variants": [
+    {
+      "id": "6.1:M01:V01",
+      "parentId": "M01",
+      "slot": 1,
+      "params": {
+        "a": 2,
+        "b": 1,
+        "L": 3
+      },
+      "skill": "element-rod-linear-density-mass",
+      "type": "number",
+      "stem": "一根细杆位于 0≤x≤3，线密度为 λ(x)=(2)x+(1) 千克/米。用元素法求总质量。",
+      "options": [],
+      "answer": "12",
+      "hints": [
+        "取微段 [x,x+dx]，其质量微元为 dm=λ(x)dx。",
+        "总质量 M=∫_0^L(ax+b)dx。"
+      ],
+      "solution": [
+        "M=∫_0^L(ax+b)dx。",
+        "M=a L²/2+b L=12 千克。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "21",
+          "why": "线性密度积分漏掉二次项分母 2。"
+        },
+        {
+          "wrong": "10",
+          "why": "常数密度项漏乘杆长 L。"
+        }
+      ],
+      "pet": "元素法先写微元，再做积分，最后带单位。",
+      "check": "独立验算：∫_0^L(ax+b)dx=a L²/2+b L=12。"
+    },
+    {
+      "id": "6.1:M01:V02",
+      "parentId": "M01",
+      "slot": 2,
+      "params": {
+        "a": 1,
+        "b": 2,
+        "L": 2
+      },
+      "skill": "element-rod-linear-density-mass",
+      "type": "number",
+      "stem": "一根细杆位于 0≤x≤2，线密度为 λ(x)=(1)x+(2) 千克/米。用元素法求总质量。",
+      "options": [],
+      "answer": "6",
+      "hints": [
+        "取微段 [x,x+dx]，其质量微元为 dm=λ(x)dx。",
+        "总质量 M=∫_0^L(ax+b)dx。"
+      ],
+      "solution": [
+        "M=∫_0^L(ax+b)dx。",
+        "M=a L²/2+b L=6 千克。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "8",
+          "why": "线性密度积分漏掉二次项分母 2。"
+        },
+        {
+          "wrong": "4",
+          "why": "常数密度项漏乘杆长 L。"
+        }
+      ],
+      "pet": "元素法先写微元，再做积分，最后带单位。",
+      "check": "独立验算：∫_0^L(ax+b)dx=a L²/2+b L=6。"
+    },
+    {
+      "id": "6.1:M01:V03",
+      "parentId": "M01",
+      "slot": 3,
+      "params": {
+        "a": "1/2",
+        "b": 3,
+        "L": 4
+      },
+      "skill": "element-rod-linear-density-mass",
+      "type": "number",
+      "stem": "一根细杆位于 0≤x≤4，线密度为 λ(x)=(1/2)x+(3) 千克/米。用元素法求总质量。",
+      "options": [],
+      "answer": "16",
+      "hints": [
+        "取微段 [x,x+dx]，其质量微元为 dm=λ(x)dx。",
+        "总质量 M=∫_0^L(ax+b)dx。"
+      ],
+      "solution": [
+        "M=∫_0^L(ax+b)dx。",
+        "M=a L²/2+b L=16 千克。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "20",
+          "why": "线性密度积分漏掉二次项分母 2。"
+        },
+        {
+          "wrong": "7",
+          "why": "常数密度项漏乘杆长 L。"
+        }
+      ],
+      "pet": "元素法先写微元，再做积分，最后带单位。",
+      "check": "独立验算：∫_0^L(ax+b)dx=a L²/2+b L=16。"
+    },
+    {
+      "id": "6.1:M01:V04",
+      "parentId": "M01",
+      "slot": 4,
+      "params": {
+        "a": 3,
+        "b": 1,
+        "L": 2
+      },
+      "skill": "element-rod-linear-density-mass",
+      "type": "number",
+      "stem": "一根细杆位于 0≤x≤2，线密度为 λ(x)=(3)x+(1) 千克/米。用元素法求总质量。",
+      "options": [],
+      "answer": "8",
+      "hints": [
+        "取微段 [x,x+dx]，其质量微元为 dm=λ(x)dx。",
+        "总质量 M=∫_0^L(ax+b)dx。"
+      ],
+      "solution": [
+        "M=∫_0^L(ax+b)dx。",
+        "M=a L²/2+b L=8 千克。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "14",
+          "why": "线性密度积分漏掉二次项分母 2。"
+        },
+        {
+          "wrong": "7",
+          "why": "常数密度项漏乘杆长 L。"
+        }
+      ],
+      "pet": "元素法先写微元，再做积分，最后带单位。",
+      "check": "独立验算：∫_0^L(ax+b)dx=a L²/2+b L=8。"
+    },
+    {
+      "id": "6.1:M01:V05",
+      "parentId": "M01",
+      "slot": 5,
+      "params": {
+        "a": "-1/2",
+        "b": 4,
+        "L": 3
+      },
+      "skill": "element-rod-linear-density-mass",
+      "type": "number",
+      "stem": "一根细杆位于 0≤x≤3，线密度为 λ(x)=(-1/2)x+(4) 千克/米。用元素法求总质量。",
+      "options": [],
+      "answer": "39/4",
+      "hints": [
+        "取微段 [x,x+dx]，其质量微元为 dm=λ(x)dx。",
+        "总质量 M=∫_0^L(ax+b)dx。"
+      ],
+      "solution": [
+        "M=∫_0^L(ax+b)dx。",
+        "M=a L²/2+b L=39/4 千克。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "15/2",
+          "why": "线性密度积分漏掉二次项分母 2。"
+        },
+        {
+          "wrong": "7/4",
+          "why": "常数密度项漏乘杆长 L。"
+        }
+      ],
+      "pet": "元素法先写微元，再做积分，最后带单位。",
+      "check": "独立验算：∫_0^L(ax+b)dx=a L²/2+b L=39/4。"
+    },
+    {
+      "id": "6.1:M01:V06",
+      "parentId": "M01",
+      "slot": 6,
+      "params": {
+        "a": "3/2",
+        "b": 2,
+        "L": 2
+      },
+      "skill": "element-rod-linear-density-mass",
+      "type": "number",
+      "stem": "一根细杆位于 0≤x≤2，线密度为 λ(x)=(3/2)x+(2) 千克/米。用元素法求总质量。",
+      "options": [],
+      "answer": "7",
+      "hints": [
+        "取微段 [x,x+dx]，其质量微元为 dm=λ(x)dx。",
+        "总质量 M=∫_0^L(ax+b)dx。"
+      ],
+      "solution": [
+        "M=∫_0^L(ax+b)dx。",
+        "M=a L²/2+b L=7 千克。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "10",
+          "why": "线性密度积分漏掉二次项分母 2。"
+        },
+        {
+          "wrong": "5",
+          "why": "常数密度项漏乘杆长 L。"
+        }
+      ],
+      "pet": "元素法先写微元，再做积分，最后带单位。",
+      "check": "独立验算：∫_0^L(ax+b)dx=a L²/2+b L=7。"
+    },
+    {
+      "id": "6.1:M02:V01",
+      "parentId": "M02",
+      "slot": 1,
+      "params": {
+        "a": 1,
+        "b": 1,
+        "c": 2,
+        "T": 2
+      },
+      "skill": "element-flow-quadratic-volume",
+      "type": "number",
+      "stem": "注水流量为 q(t)=(1)t²+(1)t+(2) 升/秒。用元素法求前 2 秒注入的总水量。",
+      "options": [],
+      "answer": "26/3",
+      "hints": [
+        "在时刻 t 取微元 dt，注入水量微元为 dV=q(t)dt。",
+        "总水量 V=∫_0^T q(t)dt。"
+      ],
+      "solution": [
+        "V=∫_0^T(a t²+b t+c)dt。",
+        "V=a T³/3+b T²/2+c T=26/3 升。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "14",
+          "why": "二次流量积分漏掉分母 3。"
+        },
+        {
+          "wrong": "32/3",
+          "why": "一次流量积分漏掉分母 2。"
+        }
+      ],
+      "pet": "流量对时间积分，幂次和分母要逐项对应。",
+      "check": "独立验算：a T³/3+b T²/2+c T=26/3。"
+    },
+    {
+      "id": "6.1:M02:V02",
+      "parentId": "M02",
+      "slot": 2,
+      "params": {
+        "a": 2,
+        "b": -1,
+        "c": 3,
+        "T": 1
+      },
+      "skill": "element-flow-quadratic-volume",
+      "type": "number",
+      "stem": "注水流量为 q(t)=(2)t²+(-1)t+(3) 升/秒。用元素法求前 1 秒注入的总水量。",
+      "options": [],
+      "answer": "19/6",
+      "hints": [
+        "在时刻 t 取微元 dt，注入水量微元为 dV=q(t)dt。",
+        "总水量 V=∫_0^T q(t)dt。"
+      ],
+      "solution": [
+        "V=∫_0^T(a t²+b t+c)dt。",
+        "V=a T³/3+b T²/2+c T=19/6 升。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "9/2",
+          "why": "二次流量积分漏掉分母 3。"
+        },
+        {
+          "wrong": "8/3",
+          "why": "一次流量积分漏掉分母 2。"
+        }
+      ],
+      "pet": "流量对时间积分，幂次和分母要逐项对应。",
+      "check": "独立验算：a T³/3+b T²/2+c T=19/6。"
+    },
+    {
+      "id": "6.1:M02:V03",
+      "parentId": "M02",
+      "slot": 3,
+      "params": {
+        "a": "1/2",
+        "b": 1,
+        "c": 1,
+        "T": 3
+      },
+      "skill": "element-flow-quadratic-volume",
+      "type": "number",
+      "stem": "注水流量为 q(t)=(1/2)t²+(1)t+(1) 升/秒。用元素法求前 3 秒注入的总水量。",
+      "options": [],
+      "answer": "12",
+      "hints": [
+        "在时刻 t 取微元 dt，注入水量微元为 dV=q(t)dt。",
+        "总水量 V=∫_0^T q(t)dt。"
+      ],
+      "solution": [
+        "V=∫_0^T(a t²+b t+c)dt。",
+        "V=a T³/3+b T²/2+c T=12 升。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "21",
+          "why": "二次流量积分漏掉分母 3。"
+        },
+        {
+          "wrong": "33/2",
+          "why": "一次流量积分漏掉分母 2。"
+        }
+      ],
+      "pet": "流量对时间积分，幂次和分母要逐项对应。",
+      "check": "独立验算：a T³/3+b T²/2+c T=12。"
+    },
+    {
+      "id": "6.1:M02:V04",
+      "parentId": "M02",
+      "slot": 4,
+      "params": {
+        "a": -1,
+        "b": 3,
+        "c": 2,
+        "T": 2
+      },
+      "skill": "element-flow-quadratic-volume",
+      "type": "number",
+      "stem": "注水流量为 q(t)=(-1)t²+(3)t+(2) 升/秒。用元素法求前 2 秒注入的总水量。",
+      "options": [],
+      "answer": "22/3",
+      "hints": [
+        "在时刻 t 取微元 dt，注入水量微元为 dV=q(t)dt。",
+        "总水量 V=∫_0^T q(t)dt。"
+      ],
+      "solution": [
+        "V=∫_0^T(a t²+b t+c)dt。",
+        "V=a T³/3+b T²/2+c T=22/3 升。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "2",
+          "why": "二次流量积分漏掉分母 3。"
+        },
+        {
+          "wrong": "40/3",
+          "why": "一次流量积分漏掉分母 2。"
+        }
+      ],
+      "pet": "流量对时间积分，幂次和分母要逐项对应。",
+      "check": "独立验算：a T³/3+b T²/2+c T=22/3。"
+    },
+    {
+      "id": "6.1:M02:V05",
+      "parentId": "M02",
+      "slot": 5,
+      "params": {
+        "a": 3,
+        "b": "1/2",
+        "c": 1,
+        "T": 1
+      },
+      "skill": "element-flow-quadratic-volume",
+      "type": "number",
+      "stem": "注水流量为 q(t)=(3)t²+(1/2)t+(1) 升/秒。用元素法求前 1 秒注入的总水量。",
+      "options": [],
+      "answer": "9/4",
+      "hints": [
+        "在时刻 t 取微元 dt，注入水量微元为 dV=q(t)dt。",
+        "总水量 V=∫_0^T q(t)dt。"
+      ],
+      "solution": [
+        "V=∫_0^T(a t²+b t+c)dt。",
+        "V=a T³/3+b T²/2+c T=9/4 升。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "17/4",
+          "why": "二次流量积分漏掉分母 3。"
+        },
+        {
+          "wrong": "5/2",
+          "why": "一次流量积分漏掉分母 2。"
+        }
+      ],
+      "pet": "流量对时间积分，幂次和分母要逐项对应。",
+      "check": "独立验算：a T³/3+b T²/2+c T=9/4。"
+    },
+    {
+      "id": "6.1:M02:V06",
+      "parentId": "M02",
+      "slot": 6,
+      "params": {
+        "a": "3/2",
+        "b": -2,
+        "c": 4,
+        "T": 2
+      },
+      "skill": "element-flow-quadratic-volume",
+      "type": "number",
+      "stem": "注水流量为 q(t)=(3/2)t²+(-2)t+(4) 升/秒。用元素法求前 2 秒注入的总水量。",
+      "options": [],
+      "answer": "8",
+      "hints": [
+        "在时刻 t 取微元 dt，注入水量微元为 dV=q(t)dt。",
+        "总水量 V=∫_0^T q(t)dt。"
+      ],
+      "solution": [
+        "V=∫_0^T(a t²+b t+c)dt。",
+        "V=a T³/3+b T²/2+c T=8 升。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "16",
+          "why": "二次流量积分漏掉分母 3。"
+        },
+        {
+          "wrong": "4",
+          "why": "一次流量积分漏掉分母 2。"
+        }
+      ],
+      "pet": "流量对时间积分，幂次和分母要逐项对应。",
+      "check": "独立验算：a T³/3+b T²/2+c T=8。"
+    },
+    {
+      "id": "6.1:M03:V01",
+      "parentId": "M03",
+      "slot": 1,
+      "params": {
+        "a": 1,
+        "b": 1,
+        "c": 1,
+        "L": 2
+      },
+      "skill": "element-slicing-quadratic-area-volume",
+      "type": "number",
+      "stem": "一个立体位于 0≤x≤2，在 x 处的水平截面积为 A(x)=(1)x²+(1)x+(1)。用切片法求体积。",
+      "options": [],
+      "answer": "20/3",
+      "hints": [
+        "取厚度为 dx 的薄片，其体积微元为 dV=A(x)dx。",
+        "体积 V=∫_0^L A(x)dx。"
+      ],
+      "solution": [
+        "V=∫_0^L(a x²+b x+c)dx。",
+        "V=a L³/3+b L²/2+c L=20/3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "12",
+          "why": "截面积二次项积分漏掉分母 3。"
+        },
+        {
+          "wrong": "26/3",
+          "why": "截面积一次项积分漏掉分母 2。"
+        }
+      ],
+      "pet": "切片法关键是截面积，不是切片边长。",
+      "check": "独立验算：∫_0^L A(x)dx=20/3。"
+    },
+    {
+      "id": "6.1:M03:V02",
+      "parentId": "M03",
+      "slot": 2,
+      "params": {
+        "a": 2,
+        "b": -1,
+        "c": 2,
+        "L": 1
+      },
+      "skill": "element-slicing-quadratic-area-volume",
+      "type": "number",
+      "stem": "一个立体位于 0≤x≤1，在 x 处的水平截面积为 A(x)=(2)x²+(-1)x+(2)。用切片法求体积。",
+      "options": [],
+      "answer": "13/6",
+      "hints": [
+        "取厚度为 dx 的薄片，其体积微元为 dV=A(x)dx。",
+        "体积 V=∫_0^L A(x)dx。"
+      ],
+      "solution": [
+        "V=∫_0^L(a x²+b x+c)dx。",
+        "V=a L³/3+b L²/2+c L=13/6。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "7/2",
+          "why": "截面积二次项积分漏掉分母 3。"
+        },
+        {
+          "wrong": "5/3",
+          "why": "截面积一次项积分漏掉分母 2。"
+        }
+      ],
+      "pet": "切片法关键是截面积，不是切片边长。",
+      "check": "独立验算：∫_0^L A(x)dx=13/6。"
+    },
+    {
+      "id": "6.1:M03:V03",
+      "parentId": "M03",
+      "slot": 3,
+      "params": {
+        "a": "1/2",
+        "b": 1,
+        "c": 1,
+        "L": 3
+      },
+      "skill": "element-slicing-quadratic-area-volume",
+      "type": "number",
+      "stem": "一个立体位于 0≤x≤3，在 x 处的水平截面积为 A(x)=(1/2)x²+(1)x+(1)。用切片法求体积。",
+      "options": [],
+      "answer": "12",
+      "hints": [
+        "取厚度为 dx 的薄片，其体积微元为 dV=A(x)dx。",
+        "体积 V=∫_0^L A(x)dx。"
+      ],
+      "solution": [
+        "V=∫_0^L(a x²+b x+c)dx。",
+        "V=a L³/3+b L²/2+c L=12。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "21",
+          "why": "截面积二次项积分漏掉分母 3。"
+        },
+        {
+          "wrong": "33/2",
+          "why": "截面积一次项积分漏掉分母 2。"
+        }
+      ],
+      "pet": "切片法关键是截面积，不是切片边长。",
+      "check": "独立验算：∫_0^L A(x)dx=12。"
+    },
+    {
+      "id": "6.1:M03:V04",
+      "parentId": "M03",
+      "slot": 4,
+      "params": {
+        "a": -1,
+        "b": 3,
+        "c": 2,
+        "L": 2
+      },
+      "skill": "element-slicing-quadratic-area-volume",
+      "type": "number",
+      "stem": "一个立体位于 0≤x≤2，在 x 处的水平截面积为 A(x)=(-1)x²+(3)x+(2)。用切片法求体积。",
+      "options": [],
+      "answer": "22/3",
+      "hints": [
+        "取厚度为 dx 的薄片，其体积微元为 dV=A(x)dx。",
+        "体积 V=∫_0^L A(x)dx。"
+      ],
+      "solution": [
+        "V=∫_0^L(a x²+b x+c)dx。",
+        "V=a L³/3+b L²/2+c L=22/3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "2",
+          "why": "截面积二次项积分漏掉分母 3。"
+        },
+        {
+          "wrong": "40/3",
+          "why": "截面积一次项积分漏掉分母 2。"
+        }
+      ],
+      "pet": "切片法关键是截面积，不是切片边长。",
+      "check": "独立验算：∫_0^L A(x)dx=22/3。"
+    },
+    {
+      "id": "6.1:M03:V05",
+      "parentId": "M03",
+      "slot": 5,
+      "params": {
+        "a": 3,
+        "b": "1/2",
+        "c": 1,
+        "L": 1
+      },
+      "skill": "element-slicing-quadratic-area-volume",
+      "type": "number",
+      "stem": "一个立体位于 0≤x≤1，在 x 处的水平截面积为 A(x)=(3)x²+(1/2)x+(1)。用切片法求体积。",
+      "options": [],
+      "answer": "9/4",
+      "hints": [
+        "取厚度为 dx 的薄片，其体积微元为 dV=A(x)dx。",
+        "体积 V=∫_0^L A(x)dx。"
+      ],
+      "solution": [
+        "V=∫_0^L(a x²+b x+c)dx。",
+        "V=a L³/3+b L²/2+c L=9/4。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "17/4",
+          "why": "截面积二次项积分漏掉分母 3。"
+        },
+        {
+          "wrong": "5/2",
+          "why": "截面积一次项积分漏掉分母 2。"
+        }
+      ],
+      "pet": "切片法关键是截面积，不是切片边长。",
+      "check": "独立验算：∫_0^L A(x)dx=9/4。"
+    },
+    {
+      "id": "6.1:M03:V06",
+      "parentId": "M03",
+      "slot": 6,
+      "params": {
+        "a": "3/2",
+        "b": -2,
+        "c": 4,
+        "L": 2
+      },
+      "skill": "element-slicing-quadratic-area-volume",
+      "type": "number",
+      "stem": "一个立体位于 0≤x≤2，在 x 处的水平截面积为 A(x)=(3/2)x²+(-2)x+(4)。用切片法求体积。",
+      "options": [],
+      "answer": "8",
+      "hints": [
+        "取厚度为 dx 的薄片，其体积微元为 dV=A(x)dx。",
+        "体积 V=∫_0^L A(x)dx。"
+      ],
+      "solution": [
+        "V=∫_0^L(a x²+b x+c)dx。",
+        "V=a L³/3+b L²/2+c L=8。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "16",
+          "why": "截面积二次项积分漏掉分母 3。"
+        },
+        {
+          "wrong": "4",
+          "why": "截面积一次项积分漏掉分母 2。"
+        }
+      ],
+      "pet": "切片法关键是截面积，不是切片边长。",
+      "check": "独立验算：∫_0^L A(x)dx=8。"
+    },
+    {
+      "id": "6.1:M04:V01",
+      "parentId": "M04",
+      "slot": 1,
+      "params": {
+        "k": 2,
+        "a": 1,
+        "b": 3
+      },
+      "skill": "element-spring-force-work",
+      "type": "number",
+      "stem": "弹簧的劲度系数为 2 牛/米。用元素法求把它从伸长量 1 米拉到 3 米所需的外力功。",
+      "options": [],
+      "answer": "8",
+      "hints": [
+        "外力与弹簧拉力平衡，F(x)=kx。",
+        "功微元 dW=F(x)dx，总功 W=∫_a^b kx dx。"
+      ],
+      "solution": [
+        "W=∫_a^b kx dx。",
+        "W=k(b²−a²)/2=8 焦耳。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "10",
+          "why": "把终点平方减起点平方误写成相加。"
+        },
+        {
+          "wrong": "16",
+          "why": "积分 x 后漏掉分母 2。"
+        }
+      ],
+      "pet": "变力做功先确定力随位移的变化，再取功微元。",
+      "check": "独立验算：k/2·(b²−a²)=8。"
+    },
+    {
+      "id": "6.1:M04:V02",
+      "parentId": "M04",
+      "slot": 2,
+      "params": {
+        "k": 1,
+        "a": 1,
+        "b": 2
+      },
+      "skill": "element-spring-force-work",
+      "type": "number",
+      "stem": "弹簧的劲度系数为 1 牛/米。用元素法求把它从伸长量 1 米拉到 2 米所需的外力功。",
+      "options": [],
+      "answer": "3/2",
+      "hints": [
+        "外力与弹簧拉力平衡，F(x)=kx。",
+        "功微元 dW=F(x)dx，总功 W=∫_a^b kx dx。"
+      ],
+      "solution": [
+        "W=∫_a^b kx dx。",
+        "W=k(b²−a²)/2=3/2 焦耳。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "5/2",
+          "why": "把终点平方减起点平方误写成相加。"
+        },
+        {
+          "wrong": "3",
+          "why": "积分 x 后漏掉分母 2。"
+        }
+      ],
+      "pet": "变力做功先确定力随位移的变化，再取功微元。",
+      "check": "独立验算：k/2·(b²−a²)=3/2。"
+    },
+    {
+      "id": "6.1:M04:V03",
+      "parentId": "M04",
+      "slot": 3,
+      "params": {
+        "k": "1/2",
+        "a": 1,
+        "b": 3
+      },
+      "skill": "element-spring-force-work",
+      "type": "number",
+      "stem": "弹簧的劲度系数为 1/2 牛/米。用元素法求把它从伸长量 1 米拉到 3 米所需的外力功。",
+      "options": [],
+      "answer": "2",
+      "hints": [
+        "外力与弹簧拉力平衡，F(x)=kx。",
+        "功微元 dW=F(x)dx，总功 W=∫_a^b kx dx。"
+      ],
+      "solution": [
+        "W=∫_a^b kx dx。",
+        "W=k(b²−a²)/2=2 焦耳。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "5/2",
+          "why": "把终点平方减起点平方误写成相加。"
+        },
+        {
+          "wrong": "4",
+          "why": "积分 x 后漏掉分母 2。"
+        }
+      ],
+      "pet": "变力做功先确定力随位移的变化，再取功微元。",
+      "check": "独立验算：k/2·(b²−a²)=2。"
+    },
+    {
+      "id": "6.1:M04:V04",
+      "parentId": "M04",
+      "slot": 4,
+      "params": {
+        "k": 3,
+        "a": 2,
+        "b": 4
+      },
+      "skill": "element-spring-force-work",
+      "type": "number",
+      "stem": "弹簧的劲度系数为 3 牛/米。用元素法求把它从伸长量 2 米拉到 4 米所需的外力功。",
+      "options": [],
+      "answer": "18",
+      "hints": [
+        "外力与弹簧拉力平衡，F(x)=kx。",
+        "功微元 dW=F(x)dx，总功 W=∫_a^b kx dx。"
+      ],
+      "solution": [
+        "W=∫_a^b kx dx。",
+        "W=k(b²−a²)/2=18 焦耳。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "30",
+          "why": "把终点平方减起点平方误写成相加。"
+        },
+        {
+          "wrong": "36",
+          "why": "积分 x 后漏掉分母 2。"
+        }
+      ],
+      "pet": "变力做功先确定力随位移的变化，再取功微元。",
+      "check": "独立验算：k/2·(b²−a²)=18。"
+    },
+    {
+      "id": "6.1:M04:V05",
+      "parentId": "M04",
+      "slot": 5,
+      "params": {
+        "k": "2/3",
+        "a": 1,
+        "b": 2
+      },
+      "skill": "element-spring-force-work",
+      "type": "number",
+      "stem": "弹簧的劲度系数为 2/3 牛/米。用元素法求把它从伸长量 1 米拉到 2 米所需的外力功。",
+      "options": [],
+      "answer": "1",
+      "hints": [
+        "外力与弹簧拉力平衡，F(x)=kx。",
+        "功微元 dW=F(x)dx，总功 W=∫_a^b kx dx。"
+      ],
+      "solution": [
+        "W=∫_a^b kx dx。",
+        "W=k(b²−a²)/2=1 焦耳。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "5/3",
+          "why": "把终点平方减起点平方误写成相加。"
+        },
+        {
+          "wrong": "2",
+          "why": "积分 x 后漏掉分母 2。"
+        }
+      ],
+      "pet": "变力做功先确定力随位移的变化，再取功微元。",
+      "check": "独立验算：k/2·(b²−a²)=1。"
+    },
+    {
+      "id": "6.1:M04:V06",
+      "parentId": "M04",
+      "slot": 6,
+      "params": {
+        "k": "3/2",
+        "a": 1,
+        "b": 4
+      },
+      "skill": "element-spring-force-work",
+      "type": "number",
+      "stem": "弹簧的劲度系数为 3/2 牛/米。用元素法求把它从伸长量 1 米拉到 4 米所需的外力功。",
+      "options": [],
+      "answer": "45/4",
+      "hints": [
+        "外力与弹簧拉力平衡，F(x)=kx。",
+        "功微元 dW=F(x)dx，总功 W=∫_a^b kx dx。"
+      ],
+      "solution": [
+        "W=∫_a^b kx dx。",
+        "W=k(b²−a²)/2=45/4 焦耳。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "51/4",
+          "why": "把终点平方减起点平方误写成相加。"
+        },
+        {
+          "wrong": "45/2",
+          "why": "积分 x 后漏掉分母 2。"
+        }
+      ],
+      "pet": "变力做功先确定力随位移的变化，再取功微元。",
+      "check": "独立验算：k/2·(b²−a²)=45/4。"
+    },
+    {
+      "id": "6.1:M05:V01",
+      "parentId": "M05",
+      "slot": 1,
+      "params": {
+        "k": 1,
+        "w": 2,
+        "h1": 1,
+        "h2": 3
+      },
+      "skill": "element-hydrostatic-rectangle-force",
+      "type": "number",
+      "stem": "一块竖直矩形平板宽 2 米，水平边缘距水面的深度分别为 1 米和 3 米。取水的比重 k=1 牛/立方米，用元素法求平板受到的水压力。",
+      "options": [],
+      "answer": "8",
+      "hints": [
+        "在深度 x 处取高为 dx 的水平条，面积微元为 dA=w dx。",
+        "压强为 kx，故压力微元 dF=kx·w dx。"
+      ],
+      "solution": [
+        "F=∫_(h1)^(h2)kwx dx。",
+        "F=kw(h2²−h1²)/2=8 牛。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "10",
+          "why": "深度平方项误做加法。"
+        },
+        {
+          "wrong": "16",
+          "why": "积分后漏掉分母 2。"
+        }
+      ],
+      "pet": "静水压力先写压强，再乘水平条面积。",
+      "check": "独立验算：kw/2·(h2²−h1²)=8。"
+    },
+    {
+      "id": "6.1:M05:V02",
+      "parentId": "M05",
+      "slot": 2,
+      "params": {
+        "k": 2,
+        "w": 1,
+        "h1": 1,
+        "h2": 2
+      },
+      "skill": "element-hydrostatic-rectangle-force",
+      "type": "number",
+      "stem": "一块竖直矩形平板宽 1 米，水平边缘距水面的深度分别为 1 米和 2 米。取水的比重 k=2 牛/立方米，用元素法求平板受到的水压力。",
+      "options": [],
+      "answer": "3",
+      "hints": [
+        "在深度 x 处取高为 dx 的水平条，面积微元为 dA=w dx。",
+        "压强为 kx，故压力微元 dF=kx·w dx。"
+      ],
+      "solution": [
+        "F=∫_(h1)^(h2)kwx dx。",
+        "F=kw(h2²−h1²)/2=3 牛。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "5",
+          "why": "深度平方项误做加法。"
+        },
+        {
+          "wrong": "6",
+          "why": "积分后漏掉分母 2。"
+        }
+      ],
+      "pet": "静水压力先写压强，再乘水平条面积。",
+      "check": "独立验算：kw/2·(h2²−h1²)=3。"
+    },
+    {
+      "id": "6.1:M05:V03",
+      "parentId": "M05",
+      "slot": 3,
+      "params": {
+        "k": "1/2",
+        "w": 4,
+        "h1": 1,
+        "h2": 2
+      },
+      "skill": "element-hydrostatic-rectangle-force",
+      "type": "number",
+      "stem": "一块竖直矩形平板宽 4 米，水平边缘距水面的深度分别为 1 米和 2 米。取水的比重 k=1/2 牛/立方米，用元素法求平板受到的水压力。",
+      "options": [],
+      "answer": "3",
+      "hints": [
+        "在深度 x 处取高为 dx 的水平条，面积微元为 dA=w dx。",
+        "压强为 kx，故压力微元 dF=kx·w dx。"
+      ],
+      "solution": [
+        "F=∫_(h1)^(h2)kwx dx。",
+        "F=kw(h2²−h1²)/2=3 牛。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "5",
+          "why": "深度平方项误做加法。"
+        },
+        {
+          "wrong": "6",
+          "why": "积分后漏掉分母 2。"
+        }
+      ],
+      "pet": "静水压力先写压强，再乘水平条面积。",
+      "check": "独立验算：kw/2·(h2²−h1²)=3。"
+    },
+    {
+      "id": "6.1:M05:V04",
+      "parentId": "M05",
+      "slot": 4,
+      "params": {
+        "k": 3,
+        "w": 2,
+        "h1": 1,
+        "h2": 4
+      },
+      "skill": "element-hydrostatic-rectangle-force",
+      "type": "number",
+      "stem": "一块竖直矩形平板宽 2 米，水平边缘距水面的深度分别为 1 米和 4 米。取水的比重 k=3 牛/立方米，用元素法求平板受到的水压力。",
+      "options": [],
+      "answer": "45",
+      "hints": [
+        "在深度 x 处取高为 dx 的水平条，面积微元为 dA=w dx。",
+        "压强为 kx，故压力微元 dF=kx·w dx。"
+      ],
+      "solution": [
+        "F=∫_(h1)^(h2)kwx dx。",
+        "F=kw(h2²−h1²)/2=45 牛。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "51",
+          "why": "深度平方项误做加法。"
+        },
+        {
+          "wrong": "90",
+          "why": "积分后漏掉分母 2。"
+        }
+      ],
+      "pet": "静水压力先写压强，再乘水平条面积。",
+      "check": "独立验算：kw/2·(h2²−h1²)=45。"
+    },
+    {
+      "id": "6.1:M05:V05",
+      "parentId": "M05",
+      "slot": 5,
+      "params": {
+        "k": "2/3",
+        "w": 3,
+        "h1": 1,
+        "h2": 2
+      },
+      "skill": "element-hydrostatic-rectangle-force",
+      "type": "number",
+      "stem": "一块竖直矩形平板宽 3 米，水平边缘距水面的深度分别为 1 米和 2 米。取水的比重 k=2/3 牛/立方米，用元素法求平板受到的水压力。",
+      "options": [],
+      "answer": "3",
+      "hints": [
+        "在深度 x 处取高为 dx 的水平条，面积微元为 dA=w dx。",
+        "压强为 kx，故压力微元 dF=kx·w dx。"
+      ],
+      "solution": [
+        "F=∫_(h1)^(h2)kwx dx。",
+        "F=kw(h2²−h1²)/2=3 牛。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "5",
+          "why": "深度平方项误做加法。"
+        },
+        {
+          "wrong": "6",
+          "why": "积分后漏掉分母 2。"
+        }
+      ],
+      "pet": "静水压力先写压强，再乘水平条面积。",
+      "check": "独立验算：kw/2·(h2²−h1²)=3。"
+    },
+    {
+      "id": "6.1:M05:V06",
+      "parentId": "M05",
+      "slot": 6,
+      "params": {
+        "k": "3/2",
+        "w": 2,
+        "h1": 2,
+        "h2": 3
+      },
+      "skill": "element-hydrostatic-rectangle-force",
+      "type": "number",
+      "stem": "一块竖直矩形平板宽 2 米，水平边缘距水面的深度分别为 2 米和 3 米。取水的比重 k=3/2 牛/立方米，用元素法求平板受到的水压力。",
+      "options": [],
+      "answer": "15/2",
+      "hints": [
+        "在深度 x 处取高为 dx 的水平条，面积微元为 dA=w dx。",
+        "压强为 kx，故压力微元 dF=kx·w dx。"
+      ],
+      "solution": [
+        "F=∫_(h1)^(h2)kwx dx。",
+        "F=kw(h2²−h1²)/2=15/2 牛。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "39/2",
+          "why": "深度平方项误做加法。"
+        },
+        {
+          "wrong": "15",
+          "why": "积分后漏掉分母 2。"
+        }
+      ],
+      "pet": "静水压力先写压强，再乘水平条面积。",
+      "check": "独立验算：kw/2·(h2²−h1²)=15/2。"
+    },
+    {
+      "id": "6.1:M06:V01",
+      "parentId": "M06",
+      "slot": 1,
+      "params": {
+        "a": 1,
+        "b": 1,
+        "c": 5,
+        "L": 2,
+        "H": 3
+      },
+      "skill": "element-lamina-affine-density-mass",
+      "type": "number",
+      "stem": "矩形薄片 0≤x≤2，0≤y≤3 的面密度为 σ(x,y)=(1)x+(1)y+(5)。用元素法求薄片质量。",
+      "options": [],
+      "answer": "45",
+      "hints": [
+        "取面积微元 dA=dxdy，质量微元为 dm=σ(x,y)dxdy。",
+        "质量 M=∫_0^H∫_0^Lσ(x,y)dxdy。"
+      ],
+      "solution": [
+        "M=∫_0^H∫_0^L(ax+by+c)dxdy。",
+        "依次积分得 M=a L²H/2+b LH²/2+c LH=45。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "51",
+          "why": "对 x 积分时漏掉分母 2。"
+        },
+        {
+          "wrong": "54",
+          "why": "对 y 积分时漏掉分母 2。"
+        }
+      ],
+      "pet": "面密度薄片先写面积微元，再按两个变量依次积分。",
+      "check": "独立验算：a L²H/2+b LH²/2+c LH=45。"
+    },
+    {
+      "id": "6.1:M06:V02",
+      "parentId": "M06",
+      "slot": 2,
+      "params": {
+        "a": 2,
+        "b": -1,
+        "c": 6,
+        "L": 1,
+        "H": 2
+      },
+      "skill": "element-lamina-affine-density-mass",
+      "type": "number",
+      "stem": "矩形薄片 0≤x≤1，0≤y≤2 的面密度为 σ(x,y)=(2)x+(-1)y+(6)。用元素法求薄片质量。",
+      "options": [],
+      "answer": "12",
+      "hints": [
+        "取面积微元 dA=dxdy，质量微元为 dm=σ(x,y)dxdy。",
+        "质量 M=∫_0^H∫_0^Lσ(x,y)dxdy。"
+      ],
+      "solution": [
+        "M=∫_0^H∫_0^L(ax+by+c)dxdy。",
+        "依次积分得 M=a L²H/2+b LH²/2+c LH=12。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "14",
+          "why": "对 x 积分时漏掉分母 2。"
+        },
+        {
+          "wrong": "10",
+          "why": "对 y 积分时漏掉分母 2。"
+        }
+      ],
+      "pet": "面密度薄片先写面积微元，再按两个变量依次积分。",
+      "check": "独立验算：a L²H/2+b LH²/2+c LH=12。"
+    },
+    {
+      "id": "6.1:M06:V03",
+      "parentId": "M06",
+      "slot": 3,
+      "params": {
+        "a": "1/2",
+        "b": 2,
+        "c": 3,
+        "L": 3,
+        "H": 1
+      },
+      "skill": "element-lamina-affine-density-mass",
+      "type": "number",
+      "stem": "矩形薄片 0≤x≤3，0≤y≤1 的面密度为 σ(x,y)=(1/2)x+(2)y+(3)。用元素法求薄片质量。",
+      "options": [],
+      "answer": "57/4",
+      "hints": [
+        "取面积微元 dA=dxdy，质量微元为 dm=σ(x,y)dxdy。",
+        "质量 M=∫_0^H∫_0^Lσ(x,y)dxdy。"
+      ],
+      "solution": [
+        "M=∫_0^H∫_0^L(ax+by+c)dxdy。",
+        "依次积分得 M=a L²H/2+b LH²/2+c LH=57/4。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "33/2",
+          "why": "对 x 积分时漏掉分母 2。"
+        },
+        {
+          "wrong": "69/4",
+          "why": "对 y 积分时漏掉分母 2。"
+        }
+      ],
+      "pet": "面密度薄片先写面积微元，再按两个变量依次积分。",
+      "check": "独立验算：a L²H/2+b LH²/2+c LH=57/4。"
+    },
+    {
+      "id": "6.1:M06:V04",
+      "parentId": "M06",
+      "slot": 4,
+      "params": {
+        "a": -1,
+        "b": 3,
+        "c": 8,
+        "L": 2,
+        "H": 2
+      },
+      "skill": "element-lamina-affine-density-mass",
+      "type": "number",
+      "stem": "矩形薄片 0≤x≤2，0≤y≤2 的面密度为 σ(x,y)=(-1)x+(3)y+(8)。用元素法求薄片质量。",
+      "options": [],
+      "answer": "40",
+      "hints": [
+        "取面积微元 dA=dxdy，质量微元为 dm=σ(x,y)dxdy。",
+        "质量 M=∫_0^H∫_0^Lσ(x,y)dxdy。"
+      ],
+      "solution": [
+        "M=∫_0^H∫_0^L(ax+by+c)dxdy。",
+        "依次积分得 M=a L²H/2+b LH²/2+c LH=40。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "36",
+          "why": "对 x 积分时漏掉分母 2。"
+        },
+        {
+          "wrong": "52",
+          "why": "对 y 积分时漏掉分母 2。"
+        }
+      ],
+      "pet": "面密度薄片先写面积微元，再按两个变量依次积分。",
+      "check": "独立验算：a L²H/2+b LH²/2+c LH=40。"
+    },
+    {
+      "id": "6.1:M06:V05",
+      "parentId": "M06",
+      "slot": 5,
+      "params": {
+        "a": 3,
+        "b": "1/2",
+        "c": 4,
+        "L": 1,
+        "H": 3
+      },
+      "skill": "element-lamina-affine-density-mass",
+      "type": "number",
+      "stem": "矩形薄片 0≤x≤1，0≤y≤3 的面密度为 σ(x,y)=(3)x+(1/2)y+(4)。用元素法求薄片质量。",
+      "options": [],
+      "answer": "75/4",
+      "hints": [
+        "取面积微元 dA=dxdy，质量微元为 dm=σ(x,y)dxdy。",
+        "质量 M=∫_0^H∫_0^Lσ(x,y)dxdy。"
+      ],
+      "solution": [
+        "M=∫_0^H∫_0^L(ax+by+c)dxdy。",
+        "依次积分得 M=a L²H/2+b LH²/2+c LH=75/4。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "93/4",
+          "why": "对 x 积分时漏掉分母 2。"
+        },
+        {
+          "wrong": "21",
+          "why": "对 y 积分时漏掉分母 2。"
+        }
+      ],
+      "pet": "面密度薄片先写面积微元，再按两个变量依次积分。",
+      "check": "独立验算：a L²H/2+b LH²/2+c LH=75/4。"
+    },
+    {
+      "id": "6.1:M06:V06",
+      "parentId": "M06",
+      "slot": 6,
+      "params": {
+        "a": "3/2",
+        "b": -2,
+        "c": 7,
+        "L": 2,
+        "H": 1
+      },
+      "skill": "element-lamina-affine-density-mass",
+      "type": "number",
+      "stem": "矩形薄片 0≤x≤2，0≤y≤1 的面密度为 σ(x,y)=(3/2)x+(-2)y+(7)。用元素法求薄片质量。",
+      "options": [],
+      "answer": "15",
+      "hints": [
+        "取面积微元 dA=dxdy，质量微元为 dm=σ(x,y)dxdy。",
+        "质量 M=∫_0^H∫_0^Lσ(x,y)dxdy。"
+      ],
+      "solution": [
+        "M=∫_0^H∫_0^L(ax+by+c)dxdy。",
+        "依次积分得 M=a L²H/2+b LH²/2+c LH=15。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "18",
+          "why": "对 x 积分时漏掉分母 2。"
+        },
+        {
+          "wrong": "13",
+          "why": "对 y 积分时漏掉分母 2。"
+        }
+      ],
+      "pet": "面密度薄片先写面积微元，再按两个变量依次积分。",
+      "check": "独立验算：a L²H/2+b LH²/2+c LH=15。"
+    }
+  ]
+}

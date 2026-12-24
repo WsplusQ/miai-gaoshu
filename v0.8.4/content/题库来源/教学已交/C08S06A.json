@@ -1,0 +1,320 @@
+{
+  "sectionId": "8.6",
+  "questions": [
+    {
+      "id": "N01",
+      "category": "概念辨析",
+      "level": "L1",
+      "skill": "space-curve-general-equation",
+      "requires": [],
+      "type": "choice",
+      "stem": "空间曲线的一般方程通常如何表示？",
+      "options": [
+        {
+          "text": "用两个曲面方程联立：F(x,y,z)=0，G(x,y,z)=0，表示两曲面的交线",
+          "why": "对：空间曲线可看作两个曲面的交线，联立两方程即一般方程。"
+        },
+        {
+          "text": "用一个方程F(x,y,z)=0表示",
+          "why": "错：一个方程一般表示曲面，曲线需要两个约束。"
+        },
+        {
+          "text": "用三个独立方程表示",
+          "why": "错：三个方程一般确定有限个点，不是曲线。"
+        },
+        {
+          "text": "只能写成x²+y²+z²=1",
+          "why": "错：那是球面方程，不是曲线的一般表示法。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "曲面方程是一个等式约束，曲线需要两个约束。",
+        "两个曲面的交集通常是一条曲线。"
+      ],
+      "solution": [
+        "一个方程F(x,y,z)=0是曲面。",
+        "两个曲面F=0与G=0联立，其公共点构成交线。",
+        "所以曲线一般方程是两方程联立，第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "认为一个方程即可",
+          "why": "一个方程是曲面。"
+        },
+        {
+          "wrong": "用三个方程",
+          "why": "约束过多通常只留离散点。"
+        }
+      ],
+      "pet": "空间曲线一般方程=两个曲面联立，例如圆柱面与平面的交线。",
+      "check": "独立验证：x²+y²=1与z=0联立表示xOy面内单位圆，确为曲线，第一项吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §8.6 空间曲线的一般方程（PDF p.51–56 / 书页44–49）",
+        "solutionRef": "教材空间曲线方程",
+        "solutionMode": "依据教材定义独立辨析并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N02",
+      "category": "基础题",
+      "level": "L1",
+      "skill": "curve-parametric-evaluate",
+      "requires": [],
+      "type": "number",
+      "stem": "空间曲线的参数方程为 x=t，y=t²，z=t³。当t=2时，求x+y+z。",
+      "options": [],
+      "answer": "14",
+      "hints": [
+        "把t=2分别代入三个坐标。",
+        "x=2，y=4，z=8，求和。"
+      ],
+      "solution": [
+        "t=2⇒x=2，y=2²=4，z=2³=8。",
+        "x+y+z=2+4+8=14。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "6",
+          "why": "漏算t³或平方；和为14。"
+        },
+        {
+          "wrong": "8",
+          "why": "只算了z；总和14。"
+        }
+      ],
+      "pet": "t=2给(2,4,8)，坐标和14。",
+      "check": "独立验证：代入t=2得(2,4,8)，和14，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §8.6 空间曲线的参数方程（PDF p.51–56 / 书页44–49）",
+        "solutionRef": "教材曲线参数方程",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N03",
+      "category": "概念辨析",
+      "level": "L1",
+      "skill": "curve-projection-method",
+      "requires": [
+        "N01"
+      ],
+      "type": "choice",
+      "stem": "求空间曲线在xOy平面上的投影曲线，通常采用什么方法？",
+      "options": [
+        {
+          "text": "从曲线方程中消去z，得到只含x、y的方程H(x,y)=0，再在xOy平面（z=0）上写出该曲线",
+          "why": "对：投影到xOy面保留x、y坐标，需消去z，并注明在平面z=0内。"
+        },
+        {
+          "text": "消去x，得到只含y、z的方程",
+          "why": "错：那是投影到yOz平面的做法。"
+        },
+        {
+          "text": "消去y，得到只含x、z的方程",
+          "why": "错：那是投影到xOz平面的做法。"
+        },
+        {
+          "text": "直接把曲线方程中的z令为0并保留原式",
+          "why": "错：不能简单把z=0代进去，应先消去z求得x、y满足的投影柱面。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "投影到xOy面，投影点保留x、y坐标。",
+        "需要得到一个只含x、y的关系式，再限制z=0。"
+      ],
+      "solution": [
+        "曲线上点(x,y,z)投影到xOy面为(x,y,0)。",
+        "投影曲线由x、y应满足的方程决定，所以从原方程消去z得H(x,y)=0。",
+        "再与z=0联立，第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "消去x",
+          "why": "消x得到的是yOz面投影。"
+        },
+        {
+          "wrong": "直接令z=0代入",
+          "why": "会丢掉投影柱面信息。"
+        }
+      ],
+      "pet": "投影到哪个坐标面，就消去哪个坐标；xOy投影消z，写成H(x,y)=0且z=0。",
+      "check": "独立验证：球面x²+y²+z²=1与z=1/2交线，消z得x²+y²=3/4，投影为z=0上的圆，第一项吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §8.6 空间曲线在坐标面上的投影（PDF p.51–56 / 书页44–49）",
+        "solutionRef": "教材投影曲线求法",
+        "solutionMode": "依据教材方法独立辨析并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N04",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "curve-projection-eliminate-z-coeff",
+      "requires": [
+        "N03"
+      ],
+      "type": "number",
+      "stem": "曲线由球面 x²+y²+z²=1 与平面 z=x 交成，它在xOy平面上的投影曲线方程为 2x²+y²=1。求投影式中x²的系数。",
+      "options": [],
+      "answer": "2",
+      "hints": [
+        "投影到xOy面，消去z。",
+        "把z=x代入球面方程。"
+      ],
+      "solution": [
+        "由z=x代入x²+y²+z²=1。",
+        "得x²+y²+x²=1，即2x²+y²=1。",
+        "x²的系数为2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1",
+          "why": "漏合并两个x²；系数为2。"
+        },
+        {
+          "wrong": "4",
+          "why": "平方或合并重复；系数2。"
+        }
+      ],
+      "pet": "消z：z=x代入球面，x²+y²+x²=1，得2x²+y²=1，系数2。",
+      "check": "独立验证：x²+y²+z²=1与z=x消去z得2x²+y²=1，且z=x可回代，投影吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §8.6 空间曲线投影（PDF p.51–56 / 书页44–49）",
+        "solutionRef": "教材投影曲线求法",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N05",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "curve-projection-ellipse-semimajor",
+      "requires": [
+        "N03"
+      ],
+      "type": "number",
+      "stem": "曲线由柱面 x²+y²=4 与平面 z=2y+1 交成，它在xOz平面上的投影曲线为椭圆，求该椭圆的长半轴。",
+      "options": [],
+      "answer": "4",
+      "hints": [
+        "投影到xOz面，消去y：由z=2y+1得y=(z−1)/2。",
+        "代入x²+y²=4得x²+(z−1)²/4=4，化为标准式看半轴。"
+      ],
+      "solution": [
+        "y=(z−1)/2代入x²+y²=4：x²+(z−1)²/4=4。",
+        "两边除以4：(z−1)²/16+x²/4=1。",
+        "z方向半轴4，x方向半轴2，长半轴为4。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "2",
+          "why": "那是短半轴；长半轴4。"
+        },
+        {
+          "wrong": "16",
+          "why": "16是长半轴平方；长半轴4。"
+        }
+      ],
+      "pet": "消y得x²+(z−1)²/4=4，即x²/4+(z−1)²/16=1，长半轴4。",
+      "check": "独立验证：标准椭圆x²/2²+(z−1)²/4²=1，长半轴4，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §8.6 空间曲线在坐标面上的投影（PDF p.51–56 / 书页44–49）",
+        "solutionRef": "教材投影曲线求法",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N06",
+      "category": "基础题",
+      "level": "L1",
+      "skill": "helix-projection-circle-radius",
+      "requires": [
+        "N03"
+      ],
+      "type": "number",
+      "stem": "螺旋线 x=3cos t，y=3sin t，z=2t 在xOy平面上的投影是圆，求该圆半径。",
+      "options": [],
+      "answer": "3",
+      "hints": [
+        "投影到xOy面看x、y关系。",
+        "cos²t+sin²t=1，所以x²+y²=9。"
+      ],
+      "solution": [
+        "x²+y²=9(cos²t+sin²t)=9。",
+        "投影为x²+y²=9的圆，半径3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "2",
+          "why": "2是z增长系数，不是投影圆半径。"
+        },
+        {
+          "wrong": "9",
+          "why": "9是半径平方，半径为3。"
+        }
+      ],
+      "pet": "消去t：x²+y²=9，投影圆半径3。",
+      "check": "独立验证：任意t点投影在半径3的圆上，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §8.6 螺旋线的投影（PDF p.51–56 / 书页44–49）",
+        "solutionRef": "教材参数曲线投影",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N07",
+      "category": "综合应用",
+      "level": "L2",
+      "skill": "curve-projection-sphere-plane",
+      "requires": [
+        "N03"
+      ],
+      "type": "number",
+      "stem": "曲线由球面 x²+y²+z²=9 与平面 z=2 交成，它在xOy平面上的投影是圆，求该圆半径的平方。",
+      "options": [],
+      "answer": "5",
+      "hints": [
+        "投影到xOy面，把z=2代入球面方程消去z。",
+        "得x²+y²=9−4。"
+      ],
+      "solution": [
+        "z=2代入：x²+y²+4=9。",
+        "x²+y²=5。",
+        "投影圆半径平方为5。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "9",
+          "why": "9是球半径平方；投影圆半径平方5。"
+        },
+        {
+          "wrong": "√5",
+          "why": "题目问半径的平方，不是半径；答案是5。"
+        }
+      ],
+      "pet": "z=2代入球面，x²+y²=9−4=5，半径平方5。",
+      "check": "独立验证：球半径3，球心到平面z=2距离2，截面圆半径²=9−4=5，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §8.6 空间曲线投影（PDF p.51–56 / 书页44–49）",
+        "solutionRef": "教材投影曲线求法",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    }
+  ]
+}

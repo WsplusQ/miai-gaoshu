@@ -1,0 +1,394 @@
+{
+  "sectionId": "7.8",
+  "questions": [
+    {
+      "id": "N01",
+      "category": "概念辨析",
+      "level": "L1",
+      "skill": "ode-nonhom-trial-form-principle",
+      "requires": [],
+      "type": "choice",
+      "stem": "关于常系数非齐次线性方程待定系数法，下列说法正确的是哪一项？",
+      "options": [
+        {
+          "text": "f(x)=P_m(x)e^{λx}时设y*=x^k R_m(x)e^{λx}，其中R_m为与P_m同次的待定多项式，k是λ作为特征根的重数（不是根取0）",
+          "why": "对：λ不是特征根k=0；单根k=1；二重根k=2；R_m次数与P_m相同。"
+        },
+        {
+          "text": "不管λ是不是特征根，都直接设y*=P_m(x)e^{λx}",
+          "why": "错：λ是特征根时会产生共振，必须多乘x^k（k为特征根重数）。"
+        },
+        {
+          "text": "f(x)=e^{αx}[P cosωx+Q sinωx]时只需设e^{αx}R(x)cosωx，不用sin项",
+          "why": "错：求导会让cos产生sin项，一般两个都要设，除非恰好某系数为0。"
+        },
+        {
+          "text": "k的取值就是特征方程的次数，恒等于2",
+          "why": "错：k是λ（或α±iω）作为特征根的重数，可为0、1、2（或更高）。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "关键是判断λ（或α±iω）是不是特征根、是几重根。",
+        "三角型要同时设cos和sin两组待定多项式。"
+      ],
+      "solution": [
+        "f=P_m(x)e^{λx}：试解y*=x^k R_m(x)e^{λx}，k为λ在特征方程中的重数。",
+        "f=e^{αx}(P cosωx+Q sinωx)：试解e^{αx}x^k[R_l cosωx+S_l sinωx]。",
+        "第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "总不乘x",
+          "why": "λ为特征根时需乘x^k。"
+        },
+        {
+          "wrong": "三角只设cos",
+          "why": "求导会产生sin项。"
+        }
+      ],
+      "pet": "待定系数：e^{λx}多项式型乘x^k（x重数），三角型cos和sin都要设。",
+      "check": "独立验证：y″−y=2e^x中λ=1是单根k=1，设Axe^x得A=1；y″+y=cosx中±i是根k=1，设x(Acos+Bsin)得B=1/2，第一项吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §7.8 常系数非齐次线性微分方程（PDF p.356–362 / 书页339–345）",
+        "solutionRef": "教材待定系数法",
+        "solutionMode": "依据教材方法独立改写并实例验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N02",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "ode-nonhom-exp-nonroot",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "微分方程 y″+2y′−3y=e^{2x} 有特解 y*=Ae^{2x}，求 A。",
+      "options": [],
+      "answer": "1/5",
+      "hints": [
+        "λ=2是特征根吗：特征方程r²+2r−3=0的根为1,−3，2不是根。",
+        "代y=Ae^{2x}：y′=2Ae^{2x}，y″=4Ae^{2x}，左边系数(4+4−3)A。"
+      ],
+      "solution": [
+        "特征方程r²+2r−3=(r−1)(r+3)=0，根1,−3，所以λ=2不是特征根。",
+        "代入y*=Ae^{2x}：左边=(4A+4A−3A)e^{2x}=5Ae^{2x}。",
+        "5A=1⇒A=1/5。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1",
+          "why": "漏除左边系数5；A=1/5。"
+        },
+        {
+          "wrong": "1/3",
+          "why": "常数项符号算错；4+4−3=5，A=1/5。"
+        }
+      ],
+      "pet": "λ=2不是特征根；代Ae^{2x}得(4+4−3)A=5A=1，A=1/5。",
+      "check": "独立验证：y=(1/5)e^{2x}，y′=(2/5)e^{2x}，y″=(4/5)e^{2x}；左边=(4/5+4/5−3/5)e^{2x}=e^{2x}，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §7.8 e^{λx}多项式型（PDF p.356–362 / 书页339–345）",
+        "solutionRef": "教材待定系数法",
+        "solutionMode": "依据教材方法独立求解并代回验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N03",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "ode-nonhom-exp-resonant-1",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "微分方程 y″−y=2e^x 有特解 y*=A x e^x，求 A。",
+      "options": [],
+      "answer": "1",
+      "hints": [
+        "λ=1是y″−y=0的单特征根，所以试解要多乘x。",
+        "对Ax e^x求导：y′=A(1+x)e^x，y″=A(2+x)e^x；算y″−y。"
+      ],
+      "solution": [
+        "y*=Axe^x：y′=A(1+x)e^x，y″=A(2+x)e^x。",
+        "y″−y=Ae^x[(2+x)−x]=2Ae^x。",
+        "2A=2⇒A=1（注意这里y*本身已含A，左边得2A）。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "2",
+          "why": "漏了y*中的x因子在求导时的贡献；左边为2Ae^x，A=1。"
+        },
+        {
+          "wrong": "1/2",
+          "why": "可能漏用了x倍共振因子；正确A=1。"
+        }
+      ],
+      "pet": "λ=1单根设Axe^x；y″−y=2Ae^x=2e^x，所以A=1。",
+      "check": "独立验证：y=xe^x，y′=e^x(1+x)，y″=e^x(2+x)；y″−y=e^x(2+x−x)=2e^x，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §7.8 共振情形待定系数（PDF p.356–362 / 书页339–345）",
+        "solutionRef": "教材待定系数法",
+        "solutionMode": "依据教材方法独立求解并代回验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N04",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "ode-nonhom-exp-resonant-6",
+      "requires": [
+        "N01",
+        "N03"
+      ],
+      "type": "number",
+      "stem": "微分方程 y″−3y′+2y=6e^{2x} 有特解 y*=A x e^{2x}，求 A。",
+      "options": [],
+      "answer": "6",
+      "hints": [
+        "r²−3r+2=0根为1,2，λ=2是单根，所以设Axe^{2x}。",
+        "y′=A(1+2x)e^{2x}，y″=A(4+4x)e^{2x}，代入左边算系数。"
+      ],
+      "solution": [
+        "y*=Axe^{2x}，y′=A(1+2x)e^{2x}，y″=A(4+4x)e^{2x}。",
+        "左边=Ae^{2x}[(4+4x)−3(1+2x)+2x]=Ae^{2x}。",
+        "A=6，所以A=6。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "3",
+          "why": "算错左边系数；化简后括号为1，A=6。"
+        },
+        {
+          "wrong": "6/5",
+          "why": "可能按非共振代Ae^{2x}；共振应设xe^{2x}，A=6。"
+        }
+      ],
+      "pet": "设Axe^{2x}，左边化简为Ae^{2x}，等于6e^{2x}，A=6。",
+      "check": "独立验证：y=6xe^{2x}，y′=6e^{2x}(1+2x)，y″=6e^{2x}(4+4x)；y″−3y′+2y=6e^{2x}[(4+4x)−3(1+2x)+2x]=6e^{2x}，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §7.8 e^{λx}多项式型共振（PDF p.356–362 / 书页339–345）",
+        "solutionRef": "教材待定系数法",
+        "solutionMode": "依据教材方法独立求解并代回验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N05",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "ode-nonhom-cos-nonresonant",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "微分方程 y″+4y=cos x 有特解 y*=A cos x+B sin x，求 A。",
+      "options": [],
+      "answer": "1/3",
+      "hints": [
+        "特征根±2i，而cosx对应±i，不是特征根。",
+        "y*″=−Acosx−Bsinx；代入y″+4y=(−A+4A)cosx+(−B+4B)sinx。"
+      ],
+      "solution": [
+        "y*″+4y*=3Acosx+3Bsinx。",
+        "要等于cosx，比较系数3A=1，3B=0。",
+        "A=1/3，B=0。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/4",
+          "why": "漏掉ω²=1的y″贡献；系数为4−1=3，A=1/3。"
+        },
+        {
+          "wrong": "1/5",
+          "why": "把4与−1的系数合并算错；实际4−1=3，A=1/3。"
+        }
+      ],
+      "pet": "y*=Acosx时y″+4y=3Acosx，3A=1，A=1/3；±i不是特征根不共振。",
+      "check": "独立验证：y=(1/3)cosx，y″+4y=−(1/3)cosx+(4/3)cosx=cosx，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §7.8 三角型待定系数（PDF p.356–362 / 书页339–345）",
+        "solutionRef": "教材待定系数法",
+        "solutionMode": "依据教材方法独立求解并代回验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N06",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "ode-nonhom-cos-resonant",
+      "requires": [
+        "N01",
+        "N05"
+      ],
+      "type": "number",
+      "stem": "微分方程 y″+y=cos x 有特解 y*=A x cos x+B x sin x，求 B。",
+      "options": [],
+      "answer": "1/2",
+      "hints": [
+        "±i是特征根（r²+1=0），所以共振要乘x。",
+        "分开算(Ax cosx)″+(Ax cosx)=−2A sinx；(Bx sinx)″+(Bx sinx)=2B cosx。"
+      ],
+      "solution": [
+        "y*=Axcosx+Bxsinx。",
+        "由导数计算：L[Axcosx]=−2Asinx，L[Bxsinx]=2Bcosx。",
+        "要等于cosx：2B=1，−2A=0⇒A=0，B=1/2。",
+        "所以特解(1/2)xsinx，B=1/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1",
+          "why": "漏了导数产生的因子2；2B=1，B=1/2。"
+        },
+        {
+          "wrong": "−1/2",
+          "why": "符号算错；L[Bxsinx]=2Bcosx为正，B=1/2。"
+        }
+      ],
+      "pet": "共振设x(Acos+Bsin)；L得2Bcos−2Asin=cosx，所以B=1/2,A=0。",
+      "check": "独立验证：y=(1/2)xsinx，y′=(1/2)(sinx+xcosx)，y″=cosx−(1/2)xsinx；y″+y=cosx，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §7.8 三角型共振待定系数（PDF p.356–362 / 书页339–345）",
+        "solutionRef": "教材待定系数法",
+        "solutionMode": "依据教材方法独立求解并代回验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N07",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "ode-nonhom-double-resonance-power",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "微分方程 y″−2y′+y=e^x 的特解应设为 y*=A x^k e^x，求 k。",
+      "options": [],
+      "answer": "2",
+      "hints": [
+        "特征方程r²−2r+1=(r−1)²=0，r=1是二重根。",
+        "λ=1与二重根重合，需乘x²。"
+      ],
+      "solution": [
+        "特征方程(r−1)²=0，r=1为二重特征根。",
+        "f(x)=e^x中λ=1重数k=2。",
+        "所以试解y*=Ax²e^x，k=2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1",
+          "why": "只按单根乘x；二重根需乘x²。"
+        },
+        {
+          "wrong": "0",
+          "why": "λ=1是特征根，不能直接设Ae^x。"
+        }
+      ],
+      "pet": "r=1二重根，f=e^x的λ=1也二重，试解乘x²，k=2。",
+      "check": "独立验证：y=x²e^x代入(D−1)²y算得2e^x，说明x²e^x确实为共振形式（系数调1/2即得特解），k=2吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §7.8 共振重数与x^k的选取（PDF p.356–362 / 书页339–345）",
+        "solutionRef": "教材待定系数法",
+        "solutionMode": "依据教材方法独立判断并微分验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N08",
+      "category": "基础题",
+      "level": "L3",
+      "skill": "ode-nonhom-exp-trig-resonant",
+      "requires": [
+        "N01",
+        "N06"
+      ],
+      "type": "number",
+      "stem": "微分方程 y″−2y′+2y=e^x cos x 有特解 y*=x e^x(A cos x+B sin x)，求 B。",
+      "options": [],
+      "answer": "1/2",
+      "hints": [
+        "先令y=e^x u(x)，则方程化为e^x(u″+u)=e^x cosx，即u″+u=cosx。",
+        "u的特解由N06知(1/2)x sinx，所以y*=e^x·(1/2)x sinx；对比求B。"
+      ],
+      "solution": [
+        "令y=e^x u：y″−2y′+2y=e^x[(u″+2u′+u)−2(u′+u)+2u]=e^x(u″+u)。",
+        "方程变为u″+u=cosx，共振特解u*=(1/2)xsinx。",
+        "所以y*=e^x(1/2)xsinx=x e^x(0·cosx+1/2 sinx)。",
+        "B=1/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1",
+          "why": "漏了u″+u的共振因子1/2；B=1/2。"
+        },
+        {
+          "wrong": "1/4",
+          "why": "可能多除2；正确B=1/2。"
+        }
+      ],
+      "pet": "令y=e^x u化u″+u=cosx，u*=(1/2)xsinx，所以B=1/2，A=0。",
+      "check": "独立验证：y=(1/2)x e^x sinx；代入原方程可化为e^x(u″+u)=e^x cosx，u″+u=cosx成立，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §7.8 e^{αx}三角型共振（PDF p.356–362 / 书页339–345）",
+        "solutionRef": "教材待定系数法与指数代换",
+        "solutionMode": "依据教材方法独立求解并代回验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N09",
+      "category": "基础题",
+      "level": "L1",
+      "skill": "ode-nonhom-constant-nonresonant",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "微分方程 y″−4y=8 有特解 y*=A，求 A。",
+      "options": [],
+      "answer": "-2",
+      "hints": [
+        "λ=0不是特征根r=±2，所以设常数A。",
+        "y*=A时y″=0，代入得−4A=8。"
+      ],
+      "solution": [
+        "y*=A，y*″=0。",
+        "代入y″−4y=8：−4A=8。",
+        "A=−2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "2",
+          "why": "符号错；−4A=8得A=−2。"
+        },
+        {
+          "wrong": "−4",
+          "why": "漏除系数4；A=−2。"
+        }
+      ],
+      "pet": "常数特解A：0−4A=8，A=−2。",
+      "check": "独立验证：y=−2代入y″−4y=0−4(−2)=8，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §7.8 多项式常数型待定系数（PDF p.356–362 / 书页339–345）",
+        "solutionRef": "教材待定系数法",
+        "solutionMode": "依据教材方法独立求解并代回验证",
+        "verified": true
+      }
+    }
+  ]
+}

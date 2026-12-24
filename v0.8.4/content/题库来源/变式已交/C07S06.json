@@ -1,0 +1,1279 @@
+{
+  "sectionId": "7.6",
+  "methods": [
+    {
+      "id": "M01",
+      "skill": "linear-homogeneous-second-order-basis",
+      "source": "利用二阶齐次线性方程的两个线性无关解构造通解，并由初值确定组合系数。",
+      "boundary": "a≠b，初值参数均为有理数。"
+    },
+    {
+      "id": "M02",
+      "skill": "linear-nonhomogeneous-solution-structure",
+      "source": "利用非齐次线性方程“特解加齐次通解”的结构求初值问题的解。",
+      "boundary": "初值参数均为有理数。"
+    },
+    {
+      "id": "M03",
+      "skill": "linear-wronskian-power-functions",
+      "source": "直接按定义计算两个幂函数的朗斯基行列式。",
+      "boundary": "m、n 为正整数且 m≠n，x>0。"
+    },
+    {
+      "id": "M04",
+      "skill": "linear-reduction-of-order-known-solution",
+      "source": "已知二阶齐次线性方程的一个解，用降阶公式求第二个解。",
+      "boundary": "a 为正整数，x>0。"
+    },
+    {
+      "id": "M05",
+      "skill": "linear-abel-wronskian-identity",
+      "source": "由 Abel 恒等式 W′=−PW 求朗斯基行列式的变化规律。",
+      "boundary": "a 为正整数，k≠0，x>0。"
+    },
+    {
+      "id": "M06",
+      "skill": "linear-homogeneous-third-order-basis",
+      "source": "利用三阶齐次线性方程的三个线性无关解构造通解，并由初值确定系数。",
+      "boundary": "初值参数均为有理数。"
+    }
+  ],
+  "variants": [
+    {
+      "id": "7.6:M01:V01",
+      "parentId": "M01",
+      "slot": 1,
+      "params": {
+        "a": 1,
+        "b": 2,
+        "u": 3,
+        "v": 4
+      },
+      "skill": "linear-homogeneous-second-order-basis",
+      "type": "number",
+      "stem": "已知二阶齐次线性方程的两个线性无关解为 y₁=e^(1x)、y₂=e^(2x)，其通解为 y=C₁y₁+C₂y₂。若 y(0)=3、y′(0)=4，求 C₂。",
+      "options": [],
+      "answer": "1",
+      "hints": [
+        "由 y(0)=u 得 C₁+C₂=u。",
+        "由 y′(0)=v 得 aC₁+bC₂=v，联立求出 C₂。"
+      ],
+      "solution": [
+        "C₁+C₂=u，aC₁+bC₂=v。",
+        "C₂=(au−v)/(a−b)=1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-1",
+          "why": "把 C₂ 的分子符号写反，得到 −C₂。"
+        },
+        {
+          "wrong": "-2",
+          "why": "联立时把 a、b 的位置写反。"
+        }
+      ],
+      "pet": "齐次线性方程的通解是线性无关解族的线性组合，初值用于确定组合系数。",
+      "check": "独立验算：C₁=u−C₂，代入 aC₁+bC₂=v 得 C₂=1。"
+    },
+    {
+      "id": "7.6:M01:V02",
+      "parentId": "M01",
+      "slot": 2,
+      "params": {
+        "a": 2,
+        "b": 1,
+        "u": 1,
+        "v": 4
+      },
+      "skill": "linear-homogeneous-second-order-basis",
+      "type": "number",
+      "stem": "已知二阶齐次线性方程的两个线性无关解为 y₁=e^(2x)、y₂=e^(1x)，其通解为 y=C₁y₁+C₂y₂。若 y(0)=1、y′(0)=4，求 C₂。",
+      "options": [],
+      "answer": "-2",
+      "hints": [
+        "由 y(0)=u 得 C₁+C₂=u。",
+        "由 y′(0)=v 得 aC₁+bC₂=v，联立求出 C₂。"
+      ],
+      "solution": [
+        "C₁+C₂=u，aC₁+bC₂=v。",
+        "C₂=(au−v)/(a−b)=-2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "2",
+          "why": "把 C₂ 的分子符号写反，得到 −C₂。"
+        },
+        {
+          "wrong": "-3",
+          "why": "联立时把 a、b 的位置写反。"
+        }
+      ],
+      "pet": "齐次线性方程的通解是线性无关解族的线性组合，初值用于确定组合系数。",
+      "check": "独立验算：C₁=u−C₂，代入 aC₁+bC₂=v 得 C₂=-2。"
+    },
+    {
+      "id": "7.6:M01:V03",
+      "parentId": "M01",
+      "slot": 3,
+      "params": {
+        "a": 1,
+        "b": 3,
+        "u": 2,
+        "v": 5
+      },
+      "skill": "linear-homogeneous-second-order-basis",
+      "type": "number",
+      "stem": "已知二阶齐次线性方程的两个线性无关解为 y₁=e^(1x)、y₂=e^(3x)，其通解为 y=C₁y₁+C₂y₂。若 y(0)=2、y′(0)=5，求 C₂。",
+      "options": [],
+      "answer": "3/2",
+      "hints": [
+        "由 y(0)=u 得 C₁+C₂=u。",
+        "由 y′(0)=v 得 aC₁+bC₂=v，联立求出 C₂。"
+      ],
+      "solution": [
+        "C₁+C₂=u，aC₁+bC₂=v。",
+        "C₂=(au−v)/(a−b)=3/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-3/2",
+          "why": "把 C₂ 的分子符号写反，得到 −C₂。"
+        },
+        {
+          "wrong": "-1/2",
+          "why": "联立时把 a、b 的位置写反。"
+        }
+      ],
+      "pet": "齐次线性方程的通解是线性无关解族的线性组合，初值用于确定组合系数。",
+      "check": "独立验算：C₁=u−C₂，代入 aC₁+bC₂=v 得 C₂=3/2。"
+    },
+    {
+      "id": "7.6:M01:V04",
+      "parentId": "M01",
+      "slot": 4,
+      "params": {
+        "a": 3,
+        "b": 1,
+        "u": 2,
+        "v": 7
+      },
+      "skill": "linear-homogeneous-second-order-basis",
+      "type": "number",
+      "stem": "已知二阶齐次线性方程的两个线性无关解为 y₁=e^(3x)、y₂=e^(1x)，其通解为 y=C₁y₁+C₂y₂。若 y(0)=2、y′(0)=7，求 C₂。",
+      "options": [],
+      "answer": "-1/2",
+      "hints": [
+        "由 y(0)=u 得 C₁+C₂=u。",
+        "由 y′(0)=v 得 aC₁+bC₂=v，联立求出 C₂。"
+      ],
+      "solution": [
+        "C₁+C₂=u，aC₁+bC₂=v。",
+        "C₂=(au−v)/(a−b)=-1/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/2",
+          "why": "把 C₂ 的分子符号写反，得到 −C₂。"
+        },
+        {
+          "wrong": "-5/2",
+          "why": "联立时把 a、b 的位置写反。"
+        }
+      ],
+      "pet": "齐次线性方程的通解是线性无关解族的线性组合，初值用于确定组合系数。",
+      "check": "独立验算：C₁=u−C₂，代入 aC₁+bC₂=v 得 C₂=-1/2。"
+    },
+    {
+      "id": "7.6:M01:V05",
+      "parentId": "M01",
+      "slot": 5,
+      "params": {
+        "a": 2,
+        "b": 5,
+        "u": 3,
+        "v": 7
+      },
+      "skill": "linear-homogeneous-second-order-basis",
+      "type": "number",
+      "stem": "已知二阶齐次线性方程的两个线性无关解为 y₁=e^(2x)、y₂=e^(5x)，其通解为 y=C₁y₁+C₂y₂。若 y(0)=3、y′(0)=7，求 C₂。",
+      "options": [],
+      "answer": "1/3",
+      "hints": [
+        "由 y(0)=u 得 C₁+C₂=u。",
+        "由 y′(0)=v 得 aC₁+bC₂=v，联立求出 C₂。"
+      ],
+      "solution": [
+        "C₁+C₂=u，aC₁+bC₂=v。",
+        "C₂=(au−v)/(a−b)=1/3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-1/3",
+          "why": "把 C₂ 的分子符号写反，得到 −C₂。"
+        },
+        {
+          "wrong": "-8/3",
+          "why": "联立时把 a、b 的位置写反。"
+        }
+      ],
+      "pet": "齐次线性方程的通解是线性无关解族的线性组合，初值用于确定组合系数。",
+      "check": "独立验算：C₁=u−C₂，代入 aC₁+bC₂=v 得 C₂=1/3。"
+    },
+    {
+      "id": "7.6:M01:V06",
+      "parentId": "M01",
+      "slot": 6,
+      "params": {
+        "a": 4,
+        "b": 2,
+        "u": 1,
+        "v": 6
+      },
+      "skill": "linear-homogeneous-second-order-basis",
+      "type": "number",
+      "stem": "已知二阶齐次线性方程的两个线性无关解为 y₁=e^(4x)、y₂=e^(2x)，其通解为 y=C₁y₁+C₂y₂。若 y(0)=1、y′(0)=6，求 C₂。",
+      "options": [],
+      "answer": "-1",
+      "hints": [
+        "由 y(0)=u 得 C₁+C₂=u。",
+        "由 y′(0)=v 得 aC₁+bC₂=v，联立求出 C₂。"
+      ],
+      "solution": [
+        "C₁+C₂=u，aC₁+bC₂=v。",
+        "C₂=(au−v)/(a−b)=-1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1",
+          "why": "把 C₂ 的分子符号写反，得到 −C₂。"
+        },
+        {
+          "wrong": "-2",
+          "why": "联立时把 a、b 的位置写反。"
+        }
+      ],
+      "pet": "齐次线性方程的通解是线性无关解族的线性组合，初值用于确定组合系数。",
+      "check": "独立验算：C₁=u−C₂，代入 aC₁+bC₂=v 得 C₂=-1。"
+    },
+    {
+      "id": "7.6:M02:V01",
+      "parentId": "M02",
+      "slot": 1,
+      "params": {
+        "u": 1,
+        "v": 2
+      },
+      "skill": "linear-nonhomogeneous-solution-structure",
+      "type": "number",
+      "stem": "方程 y″=2 的一个特解为 yₚ=x²+x，对应齐次方程的两个线性无关解为 1、x。满足 y(0)=1、y′(0)=2 的解为 y(1)=?",
+      "options": [],
+      "answer": "4",
+      "hints": [
+        "非齐次通解为 y=x²+x+C₁+C₂x。",
+        "先用 y(0)=u、y′(0)=v 求 C₁、C₂，再代入 x=1。"
+      ],
+      "solution": [
+        "y(0)=C₁=u，y′(0)=1+C₂=v，所以 C₂=v−1。",
+        "y(1)=2+C₁+C₂=u+v+1=4。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "3",
+          "why": "求 y(1) 时漏掉了常数项 1。"
+        },
+        {
+          "wrong": "5",
+          "why": "由 y′(0)=1+C₂=v 求 C₂ 时，漏掉了特解导数在 x=0 处的 1。"
+        }
+      ],
+      "pet": "非齐次线性方程的通解等于一个特解加对应齐次方程的通解。",
+      "check": "独立验算：C₁=1、C₂=1，故 y(1)=2+1+1=4。"
+    },
+    {
+      "id": "7.6:M02:V02",
+      "parentId": "M02",
+      "slot": 2,
+      "params": {
+        "u": 3,
+        "v": 1
+      },
+      "skill": "linear-nonhomogeneous-solution-structure",
+      "type": "number",
+      "stem": "方程 y″=2 的一个特解为 yₚ=x²+x，对应齐次方程的两个线性无关解为 1、x。满足 y(0)=3、y′(0)=1 的解为 y(1)=?",
+      "options": [],
+      "answer": "5",
+      "hints": [
+        "非齐次通解为 y=x²+x+C₁+C₂x。",
+        "先用 y(0)=u、y′(0)=v 求 C₁、C₂，再代入 x=1。"
+      ],
+      "solution": [
+        "y(0)=C₁=u，y′(0)=1+C₂=v，所以 C₂=v−1。",
+        "y(1)=2+C₁+C₂=u+v+1=5。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "4",
+          "why": "求 y(1) 时漏掉了常数项 1。"
+        },
+        {
+          "wrong": "6",
+          "why": "由 y′(0)=1+C₂=v 求 C₂ 时，漏掉了特解导数在 x=0 处的 1。"
+        }
+      ],
+      "pet": "非齐次线性方程的通解等于一个特解加对应齐次方程的通解。",
+      "check": "独立验算：C₁=3、C₂=0，故 y(1)=2+3+0=5。"
+    },
+    {
+      "id": "7.6:M02:V03",
+      "parentId": "M02",
+      "slot": 3,
+      "params": {
+        "u": 2,
+        "v": 4
+      },
+      "skill": "linear-nonhomogeneous-solution-structure",
+      "type": "number",
+      "stem": "方程 y″=2 的一个特解为 yₚ=x²+x，对应齐次方程的两个线性无关解为 1、x。满足 y(0)=2、y′(0)=4 的解为 y(1)=?",
+      "options": [],
+      "answer": "7",
+      "hints": [
+        "非齐次通解为 y=x²+x+C₁+C₂x。",
+        "先用 y(0)=u、y′(0)=v 求 C₁、C₂，再代入 x=1。"
+      ],
+      "solution": [
+        "y(0)=C₁=u，y′(0)=1+C₂=v，所以 C₂=v−1。",
+        "y(1)=2+C₁+C₂=u+v+1=7。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "6",
+          "why": "求 y(1) 时漏掉了常数项 1。"
+        },
+        {
+          "wrong": "8",
+          "why": "由 y′(0)=1+C₂=v 求 C₂ 时，漏掉了特解导数在 x=0 处的 1。"
+        }
+      ],
+      "pet": "非齐次线性方程的通解等于一个特解加对应齐次方程的通解。",
+      "check": "独立验算：C₁=2、C₂=3，故 y(1)=2+2+3=7。"
+    },
+    {
+      "id": "7.6:M02:V04",
+      "parentId": "M02",
+      "slot": 4,
+      "params": {
+        "u": 5,
+        "v": 2
+      },
+      "skill": "linear-nonhomogeneous-solution-structure",
+      "type": "number",
+      "stem": "方程 y″=2 的一个特解为 yₚ=x²+x，对应齐次方程的两个线性无关解为 1、x。满足 y(0)=5、y′(0)=2 的解为 y(1)=?",
+      "options": [],
+      "answer": "8",
+      "hints": [
+        "非齐次通解为 y=x²+x+C₁+C₂x。",
+        "先用 y(0)=u、y′(0)=v 求 C₁、C₂，再代入 x=1。"
+      ],
+      "solution": [
+        "y(0)=C₁=u，y′(0)=1+C₂=v，所以 C₂=v−1。",
+        "y(1)=2+C₁+C₂=u+v+1=8。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "7",
+          "why": "求 y(1) 时漏掉了常数项 1。"
+        },
+        {
+          "wrong": "9",
+          "why": "由 y′(0)=1+C₂=v 求 C₂ 时，漏掉了特解导数在 x=0 处的 1。"
+        }
+      ],
+      "pet": "非齐次线性方程的通解等于一个特解加对应齐次方程的通解。",
+      "check": "独立验算：C₁=5、C₂=1，故 y(1)=2+5+1=8。"
+    },
+    {
+      "id": "7.6:M02:V05",
+      "parentId": "M02",
+      "slot": 5,
+      "params": {
+        "u": 4,
+        "v": 1
+      },
+      "skill": "linear-nonhomogeneous-solution-structure",
+      "type": "number",
+      "stem": "方程 y″=2 的一个特解为 yₚ=x²+x，对应齐次方程的两个线性无关解为 1、x。满足 y(0)=4、y′(0)=1 的解为 y(1)=?",
+      "options": [],
+      "answer": "6",
+      "hints": [
+        "非齐次通解为 y=x²+x+C₁+C₂x。",
+        "先用 y(0)=u、y′(0)=v 求 C₁、C₂，再代入 x=1。"
+      ],
+      "solution": [
+        "y(0)=C₁=u，y′(0)=1+C₂=v，所以 C₂=v−1。",
+        "y(1)=2+C₁+C₂=u+v+1=6。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "5",
+          "why": "求 y(1) 时漏掉了常数项 1。"
+        },
+        {
+          "wrong": "7",
+          "why": "由 y′(0)=1+C₂=v 求 C₂ 时，漏掉了特解导数在 x=0 处的 1。"
+        }
+      ],
+      "pet": "非齐次线性方程的通解等于一个特解加对应齐次方程的通解。",
+      "check": "独立验算：C₁=4、C₂=0，故 y(1)=2+4+0=6。"
+    },
+    {
+      "id": "7.6:M02:V06",
+      "parentId": "M02",
+      "slot": 6,
+      "params": {
+        "u": 3,
+        "v": 5
+      },
+      "skill": "linear-nonhomogeneous-solution-structure",
+      "type": "number",
+      "stem": "方程 y″=2 的一个特解为 yₚ=x²+x，对应齐次方程的两个线性无关解为 1、x。满足 y(0)=3、y′(0)=5 的解为 y(1)=?",
+      "options": [],
+      "answer": "9",
+      "hints": [
+        "非齐次通解为 y=x²+x+C₁+C₂x。",
+        "先用 y(0)=u、y′(0)=v 求 C₁、C₂，再代入 x=1。"
+      ],
+      "solution": [
+        "y(0)=C₁=u，y′(0)=1+C₂=v，所以 C₂=v−1。",
+        "y(1)=2+C₁+C₂=u+v+1=9。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "8",
+          "why": "求 y(1) 时漏掉了常数项 1。"
+        },
+        {
+          "wrong": "10",
+          "why": "由 y′(0)=1+C₂=v 求 C₂ 时，漏掉了特解导数在 x=0 处的 1。"
+        }
+      ],
+      "pet": "非齐次线性方程的通解等于一个特解加对应齐次方程的通解。",
+      "check": "独立验算：C₁=3、C₂=4，故 y(1)=2+3+4=9。"
+    },
+    {
+      "id": "7.6:M03:V01",
+      "parentId": "M03",
+      "slot": 1,
+      "params": {
+        "m": 1,
+        "n": 2
+      },
+      "skill": "linear-wronskian-power-functions",
+      "type": "number",
+      "stem": "设 u(x)=x^1、v(x)=x^2，朗斯基行列式定义为 W(u,v)(x)=uv′−u′v。求 W(u,v)(2)。",
+      "options": [],
+      "answer": "4",
+      "hints": [
+        "分别求导得 u′=mx^(m−1)、v′=nx^(n−1)。",
+        "代入定义并合并 x 的同次幂。"
+      ],
+      "solution": [
+        "W=(n−m)x^(m+n−1)。",
+        "W(2)=(2−1)·2^2=4。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-4",
+          "why": "把 uv′−u′v 的顺序写反，导致整体变号。"
+        },
+        {
+          "wrong": "8",
+          "why": "合并幂次时多算了一次 x 因子。"
+        }
+      ],
+      "pet": "朗斯基行列式不为零可判定两个函数线性无关，计算时要保留行列式的顺序。",
+      "check": "独立验算：W(2)=2^1·2·2^1−1·2^0·2^2=4。"
+    },
+    {
+      "id": "7.6:M03:V02",
+      "parentId": "M03",
+      "slot": 2,
+      "params": {
+        "m": 2,
+        "n": 1
+      },
+      "skill": "linear-wronskian-power-functions",
+      "type": "number",
+      "stem": "设 u(x)=x^2、v(x)=x^1，朗斯基行列式定义为 W(u,v)(x)=uv′−u′v。求 W(u,v)(2)。",
+      "options": [],
+      "answer": "-4",
+      "hints": [
+        "分别求导得 u′=mx^(m−1)、v′=nx^(n−1)。",
+        "代入定义并合并 x 的同次幂。"
+      ],
+      "solution": [
+        "W=(n−m)x^(m+n−1)。",
+        "W(2)=(1−2)·2^2=-4。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "4",
+          "why": "把 uv′−u′v 的顺序写反，导致整体变号。"
+        },
+        {
+          "wrong": "-8",
+          "why": "合并幂次时多算了一次 x 因子。"
+        }
+      ],
+      "pet": "朗斯基行列式不为零可判定两个函数线性无关，计算时要保留行列式的顺序。",
+      "check": "独立验算：W(2)=2^2·1·2^0−2·2^1·2^1=-4。"
+    },
+    {
+      "id": "7.6:M03:V03",
+      "parentId": "M03",
+      "slot": 3,
+      "params": {
+        "m": 1,
+        "n": 3
+      },
+      "skill": "linear-wronskian-power-functions",
+      "type": "number",
+      "stem": "设 u(x)=x^1、v(x)=x^3，朗斯基行列式定义为 W(u,v)(x)=uv′−u′v。求 W(u,v)(2)。",
+      "options": [],
+      "answer": "16",
+      "hints": [
+        "分别求导得 u′=mx^(m−1)、v′=nx^(n−1)。",
+        "代入定义并合并 x 的同次幂。"
+      ],
+      "solution": [
+        "W=(n−m)x^(m+n−1)。",
+        "W(2)=(3−1)·2^3=16。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-16",
+          "why": "把 uv′−u′v 的顺序写反，导致整体变号。"
+        },
+        {
+          "wrong": "32",
+          "why": "合并幂次时多算了一次 x 因子。"
+        }
+      ],
+      "pet": "朗斯基行列式不为零可判定两个函数线性无关，计算时要保留行列式的顺序。",
+      "check": "独立验算：W(2)=2^1·3·2^2−1·2^0·2^3=16。"
+    },
+    {
+      "id": "7.6:M03:V04",
+      "parentId": "M03",
+      "slot": 4,
+      "params": {
+        "m": 3,
+        "n": 1
+      },
+      "skill": "linear-wronskian-power-functions",
+      "type": "number",
+      "stem": "设 u(x)=x^3、v(x)=x^1，朗斯基行列式定义为 W(u,v)(x)=uv′−u′v。求 W(u,v)(2)。",
+      "options": [],
+      "answer": "-16",
+      "hints": [
+        "分别求导得 u′=mx^(m−1)、v′=nx^(n−1)。",
+        "代入定义并合并 x 的同次幂。"
+      ],
+      "solution": [
+        "W=(n−m)x^(m+n−1)。",
+        "W(2)=(1−3)·2^3=-16。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "16",
+          "why": "把 uv′−u′v 的顺序写反，导致整体变号。"
+        },
+        {
+          "wrong": "-32",
+          "why": "合并幂次时多算了一次 x 因子。"
+        }
+      ],
+      "pet": "朗斯基行列式不为零可判定两个函数线性无关，计算时要保留行列式的顺序。",
+      "check": "独立验算：W(2)=2^3·1·2^0−3·2^2·2^1=-16。"
+    },
+    {
+      "id": "7.6:M03:V05",
+      "parentId": "M03",
+      "slot": 5,
+      "params": {
+        "m": 2,
+        "n": 4
+      },
+      "skill": "linear-wronskian-power-functions",
+      "type": "number",
+      "stem": "设 u(x)=x^2、v(x)=x^4，朗斯基行列式定义为 W(u,v)(x)=uv′−u′v。求 W(u,v)(2)。",
+      "options": [],
+      "answer": "64",
+      "hints": [
+        "分别求导得 u′=mx^(m−1)、v′=nx^(n−1)。",
+        "代入定义并合并 x 的同次幂。"
+      ],
+      "solution": [
+        "W=(n−m)x^(m+n−1)。",
+        "W(2)=(4−2)·2^5=64。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-64",
+          "why": "把 uv′−u′v 的顺序写反，导致整体变号。"
+        },
+        {
+          "wrong": "128",
+          "why": "合并幂次时多算了一次 x 因子。"
+        }
+      ],
+      "pet": "朗斯基行列式不为零可判定两个函数线性无关，计算时要保留行列式的顺序。",
+      "check": "独立验算：W(2)=2^2·4·2^3−2·2^1·2^4=64。"
+    },
+    {
+      "id": "7.6:M03:V06",
+      "parentId": "M03",
+      "slot": 6,
+      "params": {
+        "m": 4,
+        "n": 2
+      },
+      "skill": "linear-wronskian-power-functions",
+      "type": "number",
+      "stem": "设 u(x)=x^4、v(x)=x^2，朗斯基行列式定义为 W(u,v)(x)=uv′−u′v。求 W(u,v)(2)。",
+      "options": [],
+      "answer": "-64",
+      "hints": [
+        "分别求导得 u′=mx^(m−1)、v′=nx^(n−1)。",
+        "代入定义并合并 x 的同次幂。"
+      ],
+      "solution": [
+        "W=(n−m)x^(m+n−1)。",
+        "W(2)=(2−4)·2^5=-64。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "64",
+          "why": "把 uv′−u′v 的顺序写反，导致整体变号。"
+        },
+        {
+          "wrong": "-128",
+          "why": "合并幂次时多算了一次 x 因子。"
+        }
+      ],
+      "pet": "朗斯基行列式不为零可判定两个函数线性无关，计算时要保留行列式的顺序。",
+      "check": "独立验算：W(2)=2^4·2·2^1−4·2^3·2^2=-64。"
+    },
+    {
+      "id": "7.6:M04:V01",
+      "parentId": "M04",
+      "slot": 1,
+      "params": {
+        "a": 1
+      },
+      "skill": "linear-reduction-of-order-known-solution",
+      "type": "number",
+      "stem": "二阶齐次线性方程 y″−(1)/x·y′=0（x>0）有一个解 y₁=1。按降阶公式取 y₂=y₁∫e^(−∫Pdx)/y₁²dx，其中 P=−a/x，求 y₂(2)。",
+      "options": [],
+      "answer": "2",
+      "hints": [
+        "先求 P 的积分：∫Pdx=−a ln x。",
+        "因此积分因子为 x^a，再积分并代入 x=2。"
+      ],
+      "solution": [
+        "y₂=∫x^a dx=x^(a+1)/(a+1)。",
+        "y₂(2)=2^(2)/2=2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "4",
+          "why": "积分后漏除了 a+1。"
+        },
+        {
+          "wrong": "4/3",
+          "why": "把积分结果的分母 a+1 误写成 a+2。"
+        }
+      ],
+      "pet": "降阶法把“求第二个解”转化为一个一阶积分公式，注意 P 前的符号。",
+      "check": "独立验算：y₂′=x^1、y₂″=1x^(0)，代回方程可得 y₂(2)=2。"
+    },
+    {
+      "id": "7.6:M04:V02",
+      "parentId": "M04",
+      "slot": 2,
+      "params": {
+        "a": 2
+      },
+      "skill": "linear-reduction-of-order-known-solution",
+      "type": "number",
+      "stem": "二阶齐次线性方程 y″−(2)/x·y′=0（x>0）有一个解 y₁=1。按降阶公式取 y₂=y₁∫e^(−∫Pdx)/y₁²dx，其中 P=−a/x，求 y₂(2)。",
+      "options": [],
+      "answer": "8/3",
+      "hints": [
+        "先求 P 的积分：∫Pdx=−a ln x。",
+        "因此积分因子为 x^a，再积分并代入 x=2。"
+      ],
+      "solution": [
+        "y₂=∫x^a dx=x^(a+1)/(a+1)。",
+        "y₂(2)=2^(3)/3=8/3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "8",
+          "why": "积分后漏除了 a+1。"
+        },
+        {
+          "wrong": "2",
+          "why": "把积分结果的分母 a+1 误写成 a+2。"
+        }
+      ],
+      "pet": "降阶法把“求第二个解”转化为一个一阶积分公式，注意 P 前的符号。",
+      "check": "独立验算：y₂′=x^2、y₂″=2x^(1)，代回方程可得 y₂(2)=8/3。"
+    },
+    {
+      "id": "7.6:M04:V03",
+      "parentId": "M04",
+      "slot": 3,
+      "params": {
+        "a": 3
+      },
+      "skill": "linear-reduction-of-order-known-solution",
+      "type": "number",
+      "stem": "二阶齐次线性方程 y″−(3)/x·y′=0（x>0）有一个解 y₁=1。按降阶公式取 y₂=y₁∫e^(−∫Pdx)/y₁²dx，其中 P=−a/x，求 y₂(2)。",
+      "options": [],
+      "answer": "4",
+      "hints": [
+        "先求 P 的积分：∫Pdx=−a ln x。",
+        "因此积分因子为 x^a，再积分并代入 x=2。"
+      ],
+      "solution": [
+        "y₂=∫x^a dx=x^(a+1)/(a+1)。",
+        "y₂(2)=2^(4)/4=4。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "16",
+          "why": "积分后漏除了 a+1。"
+        },
+        {
+          "wrong": "16/5",
+          "why": "把积分结果的分母 a+1 误写成 a+2。"
+        }
+      ],
+      "pet": "降阶法把“求第二个解”转化为一个一阶积分公式，注意 P 前的符号。",
+      "check": "独立验算：y₂′=x^3、y₂″=3x^(2)，代回方程可得 y₂(2)=4。"
+    },
+    {
+      "id": "7.6:M04:V04",
+      "parentId": "M04",
+      "slot": 4,
+      "params": {
+        "a": 4
+      },
+      "skill": "linear-reduction-of-order-known-solution",
+      "type": "number",
+      "stem": "二阶齐次线性方程 y″−(4)/x·y′=0（x>0）有一个解 y₁=1。按降阶公式取 y₂=y₁∫e^(−∫Pdx)/y₁²dx，其中 P=−a/x，求 y₂(2)。",
+      "options": [],
+      "answer": "32/5",
+      "hints": [
+        "先求 P 的积分：∫Pdx=−a ln x。",
+        "因此积分因子为 x^a，再积分并代入 x=2。"
+      ],
+      "solution": [
+        "y₂=∫x^a dx=x^(a+1)/(a+1)。",
+        "y₂(2)=2^(5)/5=32/5。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "32",
+          "why": "积分后漏除了 a+1。"
+        },
+        {
+          "wrong": "16/3",
+          "why": "把积分结果的分母 a+1 误写成 a+2。"
+        }
+      ],
+      "pet": "降阶法把“求第二个解”转化为一个一阶积分公式，注意 P 前的符号。",
+      "check": "独立验算：y₂′=x^4、y₂″=4x^(3)，代回方程可得 y₂(2)=32/5。"
+    },
+    {
+      "id": "7.6:M04:V05",
+      "parentId": "M04",
+      "slot": 5,
+      "params": {
+        "a": 5
+      },
+      "skill": "linear-reduction-of-order-known-solution",
+      "type": "number",
+      "stem": "二阶齐次线性方程 y″−(5)/x·y′=0（x>0）有一个解 y₁=1。按降阶公式取 y₂=y₁∫e^(−∫Pdx)/y₁²dx，其中 P=−a/x，求 y₂(2)。",
+      "options": [],
+      "answer": "32/3",
+      "hints": [
+        "先求 P 的积分：∫Pdx=−a ln x。",
+        "因此积分因子为 x^a，再积分并代入 x=2。"
+      ],
+      "solution": [
+        "y₂=∫x^a dx=x^(a+1)/(a+1)。",
+        "y₂(2)=2^(6)/6=32/3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "64",
+          "why": "积分后漏除了 a+1。"
+        },
+        {
+          "wrong": "64/7",
+          "why": "把积分结果的分母 a+1 误写成 a+2。"
+        }
+      ],
+      "pet": "降阶法把“求第二个解”转化为一个一阶积分公式，注意 P 前的符号。",
+      "check": "独立验算：y₂′=x^5、y₂″=5x^(4)，代回方程可得 y₂(2)=32/3。"
+    },
+    {
+      "id": "7.6:M04:V06",
+      "parentId": "M04",
+      "slot": 6,
+      "params": {
+        "a": 6
+      },
+      "skill": "linear-reduction-of-order-known-solution",
+      "type": "number",
+      "stem": "二阶齐次线性方程 y″−(6)/x·y′=0（x>0）有一个解 y₁=1。按降阶公式取 y₂=y₁∫e^(−∫Pdx)/y₁²dx，其中 P=−a/x，求 y₂(2)。",
+      "options": [],
+      "answer": "128/7",
+      "hints": [
+        "先求 P 的积分：∫Pdx=−a ln x。",
+        "因此积分因子为 x^a，再积分并代入 x=2。"
+      ],
+      "solution": [
+        "y₂=∫x^a dx=x^(a+1)/(a+1)。",
+        "y₂(2)=2^(7)/7=128/7。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "128",
+          "why": "积分后漏除了 a+1。"
+        },
+        {
+          "wrong": "16",
+          "why": "把积分结果的分母 a+1 误写成 a+2。"
+        }
+      ],
+      "pet": "降阶法把“求第二个解”转化为一个一阶积分公式，注意 P 前的符号。",
+      "check": "独立验算：y₂′=x^6、y₂″=6x^(5)，代回方程可得 y₂(2)=128/7。"
+    },
+    {
+      "id": "7.6:M05:V01",
+      "parentId": "M05",
+      "slot": 1,
+      "params": {
+        "a": 1,
+        "k": 3
+      },
+      "skill": "linear-abel-wronskian-identity",
+      "type": "number",
+      "stem": "二阶齐次线性方程 y″+(a/x)y′=0（x>0）的朗斯基行列式 W(x) 满足 Abel 恒等式 W′=−PW。若 W(1)=3，其中 a=1，求 W(2)。",
+      "options": [],
+      "answer": "3/2",
+      "hints": [
+        "由 W′=−(a/x)W 得 W 与 x^(−a) 成正比。",
+        "用 W(1)=k 确定比例常数，再代入 x=2。"
+      ],
+      "solution": [
+        "W(x)=Cx^(−a)，C=k。",
+        "W(2)=k·2^(−a)=3/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "6",
+          "why": "把 Abel 恒等式中的负号漏掉。"
+        },
+        {
+          "wrong": "3/4",
+          "why": "把 x 的指数 −a 误写成 −a−1。"
+        }
+      ],
+      "pet": "Abel 恒等式表明，二阶线性方程朗斯基行列式的零点个数不随区间改变。",
+      "check": "独立验算：W(2)/W(1)=2^(−a)，所以 W(2)=3/2。"
+    },
+    {
+      "id": "7.6:M05:V02",
+      "parentId": "M05",
+      "slot": 2,
+      "params": {
+        "a": 2,
+        "k": 4
+      },
+      "skill": "linear-abel-wronskian-identity",
+      "type": "number",
+      "stem": "二阶齐次线性方程 y″+(a/x)y′=0（x>0）的朗斯基行列式 W(x) 满足 Abel 恒等式 W′=−PW。若 W(1)=4，其中 a=2，求 W(2)。",
+      "options": [],
+      "answer": "1",
+      "hints": [
+        "由 W′=−(a/x)W 得 W 与 x^(−a) 成正比。",
+        "用 W(1)=k 确定比例常数，再代入 x=2。"
+      ],
+      "solution": [
+        "W(x)=Cx^(−a)，C=k。",
+        "W(2)=k·2^(−a)=1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "16",
+          "why": "把 Abel 恒等式中的负号漏掉。"
+        },
+        {
+          "wrong": "1/2",
+          "why": "把 x 的指数 −a 误写成 −a−1。"
+        }
+      ],
+      "pet": "Abel 恒等式表明，二阶线性方程朗斯基行列式的零点个数不随区间改变。",
+      "check": "独立验算：W(2)/W(1)=2^(−a)，所以 W(2)=1。"
+    },
+    {
+      "id": "7.6:M05:V03",
+      "parentId": "M05",
+      "slot": 3,
+      "params": {
+        "a": 3,
+        "k": 2
+      },
+      "skill": "linear-abel-wronskian-identity",
+      "type": "number",
+      "stem": "二阶齐次线性方程 y″+(a/x)y′=0（x>0）的朗斯基行列式 W(x) 满足 Abel 恒等式 W′=−PW。若 W(1)=2，其中 a=3，求 W(2)。",
+      "options": [],
+      "answer": "1/4",
+      "hints": [
+        "由 W′=−(a/x)W 得 W 与 x^(−a) 成正比。",
+        "用 W(1)=k 确定比例常数，再代入 x=2。"
+      ],
+      "solution": [
+        "W(x)=Cx^(−a)，C=k。",
+        "W(2)=k·2^(−a)=1/4。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "16",
+          "why": "把 Abel 恒等式中的负号漏掉。"
+        },
+        {
+          "wrong": "1/8",
+          "why": "把 x 的指数 −a 误写成 −a−1。"
+        }
+      ],
+      "pet": "Abel 恒等式表明，二阶线性方程朗斯基行列式的零点个数不随区间改变。",
+      "check": "独立验算：W(2)/W(1)=2^(−a)，所以 W(2)=1/4。"
+    },
+    {
+      "id": "7.6:M05:V04",
+      "parentId": "M05",
+      "slot": 4,
+      "params": {
+        "a": 4,
+        "k": 5
+      },
+      "skill": "linear-abel-wronskian-identity",
+      "type": "number",
+      "stem": "二阶齐次线性方程 y″+(a/x)y′=0（x>0）的朗斯基行列式 W(x) 满足 Abel 恒等式 W′=−PW。若 W(1)=5，其中 a=4，求 W(2)。",
+      "options": [],
+      "answer": "5/16",
+      "hints": [
+        "由 W′=−(a/x)W 得 W 与 x^(−a) 成正比。",
+        "用 W(1)=k 确定比例常数，再代入 x=2。"
+      ],
+      "solution": [
+        "W(x)=Cx^(−a)，C=k。",
+        "W(2)=k·2^(−a)=5/16。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "80",
+          "why": "把 Abel 恒等式中的负号漏掉。"
+        },
+        {
+          "wrong": "5/32",
+          "why": "把 x 的指数 −a 误写成 −a−1。"
+        }
+      ],
+      "pet": "Abel 恒等式表明，二阶线性方程朗斯基行列式的零点个数不随区间改变。",
+      "check": "独立验算：W(2)/W(1)=2^(−a)，所以 W(2)=5/16。"
+    },
+    {
+      "id": "7.6:M05:V05",
+      "parentId": "M05",
+      "slot": 5,
+      "params": {
+        "a": 1,
+        "k": 6
+      },
+      "skill": "linear-abel-wronskian-identity",
+      "type": "number",
+      "stem": "二阶齐次线性方程 y″+(a/x)y′=0（x>0）的朗斯基行列式 W(x) 满足 Abel 恒等式 W′=−PW。若 W(1)=6，其中 a=1，求 W(2)。",
+      "options": [],
+      "answer": "3",
+      "hints": [
+        "由 W′=−(a/x)W 得 W 与 x^(−a) 成正比。",
+        "用 W(1)=k 确定比例常数，再代入 x=2。"
+      ],
+      "solution": [
+        "W(x)=Cx^(−a)，C=k。",
+        "W(2)=k·2^(−a)=3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "12",
+          "why": "把 Abel 恒等式中的负号漏掉。"
+        },
+        {
+          "wrong": "3/2",
+          "why": "把 x 的指数 −a 误写成 −a−1。"
+        }
+      ],
+      "pet": "Abel 恒等式表明，二阶线性方程朗斯基行列式的零点个数不随区间改变。",
+      "check": "独立验算：W(2)/W(1)=2^(−a)，所以 W(2)=3。"
+    },
+    {
+      "id": "7.6:M05:V06",
+      "parentId": "M05",
+      "slot": 6,
+      "params": {
+        "a": 5,
+        "k": 7
+      },
+      "skill": "linear-abel-wronskian-identity",
+      "type": "number",
+      "stem": "二阶齐次线性方程 y″+(a/x)y′=0（x>0）的朗斯基行列式 W(x) 满足 Abel 恒等式 W′=−PW。若 W(1)=7，其中 a=5，求 W(2)。",
+      "options": [],
+      "answer": "7/32",
+      "hints": [
+        "由 W′=−(a/x)W 得 W 与 x^(−a) 成正比。",
+        "用 W(1)=k 确定比例常数，再代入 x=2。"
+      ],
+      "solution": [
+        "W(x)=Cx^(−a)，C=k。",
+        "W(2)=k·2^(−a)=7/32。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "224",
+          "why": "把 Abel 恒等式中的负号漏掉。"
+        },
+        {
+          "wrong": "7/64",
+          "why": "把 x 的指数 −a 误写成 −a−1。"
+        }
+      ],
+      "pet": "Abel 恒等式表明，二阶线性方程朗斯基行列式的零点个数不随区间改变。",
+      "check": "独立验算：W(2)/W(1)=2^(−a)，所以 W(2)=7/32。"
+    },
+    {
+      "id": "7.6:M06:V01",
+      "parentId": "M06",
+      "slot": 1,
+      "params": {
+        "u": 1,
+        "v": 2,
+        "w": 2
+      },
+      "skill": "linear-homogeneous-third-order-basis",
+      "type": "number",
+      "stem": "三阶齐次线性方程 y‴=0 的通解为 y=C₁+C₂x+C₃x²。若 y(0)=1、y′(0)=2、y″(0)=2，求 C₃。",
+      "options": [],
+      "answer": "1",
+      "hints": [
+        "由 y(0)=u 直接得 C₁=u。",
+        "由 y′(0)=v 得 C₂=v；由 y″(0)=w 得 2C₃=w。"
+      ],
+      "solution": [
+        "y′=C₂+2C₃x，y″=2C₃。",
+        "C₃=w/2=1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "2",
+          "why": "把 y″=2C₃ 误写成 y″=C₃。"
+        },
+        {
+          "wrong": "-1",
+          "why": "移项时把 C₃ 的符号写反。"
+        }
+      ],
+      "pet": "n 阶齐次线性方程的通含 n 个任意常数，初值条件逐个确定这些常数。",
+      "check": "独立验算：y″(0)=2C₃=w，故 C₃=1。"
+    },
+    {
+      "id": "7.6:M06:V02",
+      "parentId": "M06",
+      "slot": 2,
+      "params": {
+        "u": 3,
+        "v": 1,
+        "w": 4
+      },
+      "skill": "linear-homogeneous-third-order-basis",
+      "type": "number",
+      "stem": "三阶齐次线性方程 y‴=0 的通解为 y=C₁+C₂x+C₃x²。若 y(0)=3、y′(0)=1、y″(0)=4，求 C₃。",
+      "options": [],
+      "answer": "2",
+      "hints": [
+        "由 y(0)=u 直接得 C₁=u。",
+        "由 y′(0)=v 得 C₂=v；由 y″(0)=w 得 2C₃=w。"
+      ],
+      "solution": [
+        "y′=C₂+2C₃x，y″=2C₃。",
+        "C₃=w/2=2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "4",
+          "why": "把 y″=2C₃ 误写成 y″=C₃。"
+        },
+        {
+          "wrong": "-2",
+          "why": "移项时把 C₃ 的符号写反。"
+        }
+      ],
+      "pet": "n 阶齐次线性方程的通含 n 个任意常数，初值条件逐个确定这些常数。",
+      "check": "独立验算：y″(0)=2C₃=w，故 C₃=2。"
+    },
+    {
+      "id": "7.6:M06:V03",
+      "parentId": "M06",
+      "slot": 3,
+      "params": {
+        "u": 2,
+        "v": 3,
+        "w": 1
+      },
+      "skill": "linear-homogeneous-third-order-basis",
+      "type": "number",
+      "stem": "三阶齐次线性方程 y‴=0 的通解为 y=C₁+C₂x+C₃x²。若 y(0)=2、y′(0)=3、y″(0)=1，求 C₃。",
+      "options": [],
+      "answer": "1/2",
+      "hints": [
+        "由 y(0)=u 直接得 C₁=u。",
+        "由 y′(0)=v 得 C₂=v；由 y″(0)=w 得 2C₃=w。"
+      ],
+      "solution": [
+        "y′=C₂+2C₃x，y″=2C₃。",
+        "C₃=w/2=1/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1",
+          "why": "把 y″=2C₃ 误写成 y″=C₃。"
+        },
+        {
+          "wrong": "-1/2",
+          "why": "移项时把 C₃ 的符号写反。"
+        }
+      ],
+      "pet": "n 阶齐次线性方程的通含 n 个任意常数，初值条件逐个确定这些常数。",
+      "check": "独立验算：y″(0)=2C₃=w，故 C₃=1/2。"
+    },
+    {
+      "id": "7.6:M06:V04",
+      "parentId": "M06",
+      "slot": 4,
+      "params": {
+        "u": 1,
+        "v": 4,
+        "w": 6
+      },
+      "skill": "linear-homogeneous-third-order-basis",
+      "type": "number",
+      "stem": "三阶齐次线性方程 y‴=0 的通解为 y=C₁+C₂x+C₃x²。若 y(0)=1、y′(0)=4、y″(0)=6，求 C₃。",
+      "options": [],
+      "answer": "3",
+      "hints": [
+        "由 y(0)=u 直接得 C₁=u。",
+        "由 y′(0)=v 得 C₂=v；由 y″(0)=w 得 2C₃=w。"
+      ],
+      "solution": [
+        "y′=C₂+2C₃x，y″=2C₃。",
+        "C₃=w/2=3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "6",
+          "why": "把 y″=2C₃ 误写成 y″=C₃。"
+        },
+        {
+          "wrong": "-3",
+          "why": "移项时把 C₃ 的符号写反。"
+        }
+      ],
+      "pet": "n 阶齐次线性方程的通含 n 个任意常数，初值条件逐个确定这些常数。",
+      "check": "独立验算：y″(0)=2C₃=w，故 C₃=3。"
+    },
+    {
+      "id": "7.6:M06:V05",
+      "parentId": "M06",
+      "slot": 5,
+      "params": {
+        "u": 2,
+        "v": 1,
+        "w": 3
+      },
+      "skill": "linear-homogeneous-third-order-basis",
+      "type": "number",
+      "stem": "三阶齐次线性方程 y‴=0 的通解为 y=C₁+C₂x+C₃x²。若 y(0)=2、y′(0)=1、y″(0)=3，求 C₃。",
+      "options": [],
+      "answer": "3/2",
+      "hints": [
+        "由 y(0)=u 直接得 C₁=u。",
+        "由 y′(0)=v 得 C₂=v；由 y″(0)=w 得 2C₃=w。"
+      ],
+      "solution": [
+        "y′=C₂+2C₃x，y″=2C₃。",
+        "C₃=w/2=3/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "3",
+          "why": "把 y″=2C₃ 误写成 y″=C₃。"
+        },
+        {
+          "wrong": "-3/2",
+          "why": "移项时把 C₃ 的符号写反。"
+        }
+      ],
+      "pet": "n 阶齐次线性方程的通含 n 个任意常数，初值条件逐个确定这些常数。",
+      "check": "独立验算：y″(0)=2C₃=w，故 C₃=3/2。"
+    },
+    {
+      "id": "7.6:M06:V06",
+      "parentId": "M06",
+      "slot": 6,
+      "params": {
+        "u": 3,
+        "v": 2,
+        "w": 8
+      },
+      "skill": "linear-homogeneous-third-order-basis",
+      "type": "number",
+      "stem": "三阶齐次线性方程 y‴=0 的通解为 y=C₁+C₂x+C₃x²。若 y(0)=3、y′(0)=2、y″(0)=8，求 C₃。",
+      "options": [],
+      "answer": "4",
+      "hints": [
+        "由 y(0)=u 直接得 C₁=u。",
+        "由 y′(0)=v 得 C₂=v；由 y″(0)=w 得 2C₃=w。"
+      ],
+      "solution": [
+        "y′=C₂+2C₃x，y″=2C₃。",
+        "C₃=w/2=4。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "8",
+          "why": "把 y″=2C₃ 误写成 y″=C₃。"
+        },
+        {
+          "wrong": "-4",
+          "why": "移项时把 C₃ 的符号写反。"
+        }
+      ],
+      "pet": "n 阶齐次线性方程的通含 n 个任意常数，初值条件逐个确定这些常数。",
+      "check": "独立验算：y″(0)=2C₃=w，故 C₃=4。"
+    }
+  ]
+}

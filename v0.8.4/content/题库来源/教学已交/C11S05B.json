@@ -1,0 +1,506 @@
+{
+  "sectionId": "11.5",
+  "questions": [
+    {
+      "id": "N13",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "surface-second-kind-paraboloid-up",
+      "requires": [
+        "N02"
+      ],
+      "type": "number",
+      "stem": "设Σ为抛物面z=x²+y²在圆盘x²+y²≤1上的上侧，若∬_Σ z dxdy=kπ，求k。",
+      "options": [],
+      "answer": "1/2",
+      "hints": [
+        "上侧取正，把z换成x²+y²。",
+        "用极坐标，面积元为r drdθ。"
+      ],
+      "solution": [
+        "∬_Σ z dxdy=∬_D(x²+y²)dxdy。",
+        "=∫0^{2π}∫0¹r³ drdθ=2π×1/4=π/2。",
+        "k=1/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1",
+          "why": "漏被积r再乘面积元的r；∫r³=1/4。"
+        },
+        {
+          "wrong": "-1/2",
+          "why": "上侧为正；负号是下侧。"
+        }
+      ],
+      "pet": "上侧正，极坐标积r³得π/2，k=1/2。",
+      "check": "独立验证：2π×1/4=π/2，k=1/2，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §11.5 对坐标的曲面积分计算（PDF p.220–229 / 书页213–222）",
+        "solutionRef": "教材投影计算法",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N14",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "surface-second-kind-paraboloid-down",
+      "requires": [
+        "N13"
+      ],
+      "type": "number",
+      "stem": "设Σ为抛物面z=x²+y²在圆盘x²+y²≤1上的下侧，若∬_Σ z dxdy=kπ，求k。",
+      "options": [],
+      "answer": "-1/2",
+      "hints": [
+        "下侧取负。",
+        "积分大小与上侧相同为π/2。"
+      ],
+      "solution": [
+        "下侧积分=−∬_D(x²+y²)dxdy。",
+        "=−π/2，k=−1/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/2",
+          "why": "漏下侧负号；应为−1/2。"
+        },
+        {
+          "wrong": "-1",
+          "why": "极坐标漏r；大小π/2不是π。"
+        }
+      ],
+      "pet": "上下反号，−π/2，k=−1/2。",
+      "check": "独立验证：与上侧反号，−π/2，k=−1/2，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §11.5 第二类曲面积分方向（PDF p.220–229 / 书页213–222）",
+        "solutionRef": "教材投影计算法",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N15",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "surface-second-kind-plane-z-projection",
+      "requires": [
+        "N05"
+      ],
+      "type": "number",
+      "stem": "设Σ为平面z=2x+y在正方形0≤x≤1,0≤y≤1上的上侧，求∬_Σ z dxdy。",
+      "options": [],
+      "answer": "3/2",
+      "hints": [
+        "上侧取正，把z换成2x+y。",
+        "分别在单位方形积2x和y。"
+      ],
+      "solution": [
+        "∬_Σz dxdy=∬_D(2x+y)dxdy。",
+        "=2×1/2+1/2=3/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "2",
+          "why": "漏y项或把∫∫y算成1；y贡献1/2。"
+        },
+        {
+          "wrong": "-3/2",
+          "why": "上侧取正。"
+        }
+      ],
+      "pet": "∬(2x+y)=1+1/2=3/2。",
+      "check": "独立验证：1+1/2=3/2，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §11.5 第二类曲面积分计算（PDF p.220–229 / 书页213–222）",
+        "solutionRef": "教材投影计算法",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N16",
+      "category": "综合应用",
+      "level": "L2",
+      "skill": "surface-second-kind-plane-flux-components",
+      "requires": [
+        "N09"
+      ],
+      "type": "number",
+      "stem": "设Σ为平面z=2x+y在正方形0≤x≤1,0≤y≤1上的上侧，求通量∬_Σ [3 dydz+4 dzdx+5 dxdy]。",
+      "options": [],
+      "answer": "-5",
+      "hints": [
+        "上侧面积向量(−z_x,−z_y,1)dxdy=(−2,−1,1)dxdy。",
+        "通量=∬(3(−2)+4(−1)+5)dxdy。"
+      ],
+      "solution": [
+        "被积式化为(−6−4+5)dxdy=−5dxdy。",
+        "投影面积1，所以通量−5。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "5",
+          "why": "漏平面z=2x+y的法向分量；通量−5。"
+        },
+        {
+          "wrong": "12",
+          "why": "直接相加3+4+5，没有乘面积向量分量。"
+        }
+      ],
+      "pet": "法向面积向量(−2,−1,1)，点乘(3,4,5)=−5。",
+      "check": "独立验证：−6−4+5=−5，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §11.5 通量计算（PDF p.220–229 / 书页213–222）",
+        "solutionRef": "教材第二类曲面积分计算",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N17",
+      "category": "概念辨析",
+      "level": "L2",
+      "skill": "surface-closed-constant-flux-zero",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "设Σ为单位正方体0≤x,y,z≤1的整个外表面，求通量∯_Σ (dydz+dzdx+dxdy)。",
+      "options": [],
+      "answer": "0",
+      "hints": [
+        "分别看x、y、z三组相对面。",
+        "外法向在相对两面方向相反，面积相同。"
+      ],
+      "solution": [
+        "F=(1,1,1)为常向量。",
+        "每个方向流出与流入的通量相等相消。",
+        "总通量0。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "3",
+          "why": "只算三个正面漏三个负面；应相消为0。"
+        },
+        {
+          "wrong": "1",
+          "why": "每个方向净通量为0。"
+        }
+      ],
+      "pet": "常向量穿过闭合曲面的净通量为0。",
+      "check": "独立验证：三对相对面各相消，总0，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §11.5 通量与闭合曲面（PDF p.220–229 / 书页213–222）",
+        "solutionRef": "教材通量性质",
+        "solutionMode": "依据教材定义独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N18",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "surface-second-kind-plane-y-component",
+      "requires": [
+        "N16"
+      ],
+      "type": "number",
+      "stem": "设Σ为平面z=2x+y在正方形0≤x≤1,0≤y≤1上的上侧，求通量∬_Σ dzdx。",
+      "options": [],
+      "answer": "-1",
+      "hints": [
+        "上侧面积向量(−2,−1,1)dxdy。",
+        "dzdx对应第二分量−1。"
+      ],
+      "solution": [
+        "∬_Σ dzdx=∬_D(−z_y)dxdy。",
+        "z_y=1，面积1，结果−1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1",
+          "why": "漏上侧法向y分量为−z_y；结果−1。"
+        },
+        {
+          "wrong": "0",
+          "why": "平面不是竖直，dzdx不为0。"
+        }
+      ],
+      "pet": "上侧dzdx=−z_y dxdy=−1dxdy，得−1。",
+      "check": "独立验证：−1×1=−1，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §11.5 对dzdx的曲面积分（PDF p.220–229 / 书页213–222）",
+        "solutionRef": "教材投影计算法",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N19",
+      "category": "综合应用",
+      "level": "L2",
+      "skill": "surface-plane-first-kind-flux",
+      "requires": [
+        "N09"
+      ],
+      "type": "number",
+      "stem": "设Σ为平面z=2x+y在正方形0≤x≤1,0≤y≤1上的上侧，n为其单位法向量，求∬_Σ (n·k)dS，其中k=(0,0,1)。",
+      "options": [],
+      "answer": "1",
+      "hints": [
+        "n·k=cosγ。",
+        "上侧cosγ=1/√6，dS=√6dxdy。"
+      ],
+      "solution": [
+        "n=(−2,−1,1)/√6，n·k=1/√6。",
+        "∫∫(1/√6)(√6dxdy)=∫∫dxdy=1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "6",
+          "why": "把归一化因子用反；相乘为1。"
+        },
+        {
+          "wrong": "1/√6",
+          "why": "漏dS的√6因子；结果1。"
+        }
+      ],
+      "pet": "n·k=cosγ，乘dS正好dxdy，积1。",
+      "check": "独立验证：两类联系给∬dxdy=1，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §11.5 两类曲面积分联系（PDF p.220–229 / 书页213–222）",
+        "solutionRef": "教材联系公式",
+        "solutionMode": "依据教材公式独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N20",
+      "category": "错因诊断",
+      "level": "L2",
+      "skill": "surface-mixing-two-kinds-error",
+      "requires": [
+        "N09"
+      ],
+      "type": "choice",
+      "stem": "有同学计算∬_Σ R dxdy时既代入z=z(x,y)，又乘了√(1+z_x²+z_y²)，还按上侧取正。主要错误是什么？",
+      "options": [
+        {
+          "text": "混淆了两类曲面积分：第二类投影不需要面积伸缩因子",
+          "why": "对：∬R dxdy=±∬R(x,y,z(x,y))dxdy，只判上下侧，不乘√。"
+        },
+        {
+          "text": "不应该代入z",
+          "why": "错：第二类积分也要把z换成z(x,y)。"
+        },
+        {
+          "text": "不应该判断上侧",
+          "why": "错：第二类积分必须判断侧决定正负。"
+        },
+        {
+          "text": "应该把R平方",
+          "why": "错：没有平方规则。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "第一类dS要乘伸缩因子，第二类dxdy不乘。",
+        "回忆两类联系式。"
+      ],
+      "solution": [
+        "第二类投影法：上侧∬R dxdy=+∬R(x,y,z(x,y))dxdy。",
+        "多乘的√是把第二类误当第一类，第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "不应代入z",
+          "why": "曲面方程必须代入。"
+        },
+        {
+          "wrong": "不应判侧",
+          "why": "第二类方向性不可省。"
+        }
+      ],
+      "pet": "第二类投影不用√，只需判上侧正下侧负。",
+      "check": "独立验证：平面z=2x+y上侧∬dzdx=−面积=−1，若乘√得−√6，与直接投影矛盾，第一项吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §11.5 两类曲面积分区别（PDF p.220–229 / 书页213–222）",
+        "solutionRef": "教材两类曲面积分计算法",
+        "solutionMode": "依据教材方法独立辨析并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N21",
+      "category": "综合应用",
+      "level": "L2",
+      "skill": "surface-upper-hemisphere-z-dxdy",
+      "requires": [
+        "N02"
+      ],
+      "type": "number",
+      "stem": "设Σ为上半球面z=√(1−x²−y²)的上侧，若∬_Σ z dxdy=kπ，求k。",
+      "options": [],
+      "answer": "2/3",
+      "hints": [
+        "上侧取正，投影为单位圆盘。",
+        "把z换成√(1−r²)，极坐标积分。"
+      ],
+      "solution": [
+        "∬_Σz dxdy=∬_D√(1−x²−y²)dxdy。",
+        "=2π∫0¹√(1−r²)r dr=2π/3。",
+        "k=2/3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1",
+          "why": "漏极坐标的r或积分算错；∫0¹√(1−r²)rdr=1/3。"
+        },
+        {
+          "wrong": "4/3",
+          "why": "把上下半球都算入；上半为2π/3。"
+        }
+      ],
+      "pet": "极坐标2π×1/3=2π/3，k=2/3。",
+      "check": "独立验证：代换u=1−r²，∫r√(1−r²)dr=1/3，乘2π得2π/3，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §11.5 球面第二类曲面积分（PDF p.220–229 / 书页213–222）",
+        "solutionRef": "教材投影计算法",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N22",
+      "category": "综合应用",
+      "level": "L2",
+      "skill": "surface-cylinder-x-dydz",
+      "requires": [
+        "N07"
+      ],
+      "type": "number",
+      "stem": "设Σ为圆柱面x²+y²=1介于0≤z≤1的部分，取外侧，若∬_Σ x dydz=kπ，求k。",
+      "options": [],
+      "answer": "1",
+      "hints": [
+        "参数化x=cosθ,y=sinθ,z=z，外侧dS=dθdz。",
+        "dydz=cosθ dS。"
+      ],
+      "solution": [
+        "∬x dydz=∫0¹∫0^{2π}cosθ·cosθ dθdz。",
+        "=1×π=π，k=1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "0",
+          "why": "把x dydz误当对称奇函数；dydz带cosθ，乘积cos²θ为正。"
+        },
+        {
+          "wrong": "2",
+          "why": "∫0^{2π}cos²θ=π不是2π。"
+        }
+      ],
+      "pet": "x dydz=cos²θ dθdz，积π，k=1。",
+      "check": "独立验证：∫cos²=π，z长1，结果π，k=1，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §11.5 柱面第二类曲面积分（PDF p.220–229 / 书页213–222）",
+        "solutionRef": "教材参数化方法",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N23",
+      "category": "综合应用",
+      "level": "L2",
+      "skill": "surface-cylinder-radial-flux",
+      "requires": [
+        "N22"
+      ],
+      "type": "number",
+      "stem": "设Σ为圆柱面x²+y²=1介于0≤z≤1的部分，取外侧，若通量∬_Σ (x dydz+y dzdx)=kπ，求k。",
+      "options": [],
+      "answer": "2",
+      "hints": [
+        "外侧dydz=cosθ dS，dzdx=sinθ dS。",
+        "x=cosθ,y=sinθ。"
+      ],
+      "solution": [
+        "被积式化为(cos²θ+sin²θ)dS。",
+        "=∫0¹∫0^{2π}1 dθdz=2π，k=2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1",
+          "why": "只算x dydz一项得π；两项相加为2π。"
+        },
+        {
+          "wrong": "0",
+          "why": "两项均为非负平方和。"
+        }
+      ],
+      "pet": "径向场穿过单位柱面，cos²+sin²=1，积2π，k=2。",
+      "check": "独立验证：2π×1=2π，k=2，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §11.5 柱面通量（PDF p.220–229 / 书页213–222）",
+        "solutionRef": "教材参数化方法",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N24",
+      "category": "迁移练习",
+      "level": "L3",
+      "skill": "surface-closed-sphere-z-dxdy",
+      "requires": [
+        "N21"
+      ],
+      "type": "number",
+      "stem": "设Σ为单位球面x²+y²+z²=1的外侧，若∬_Σ z dxdy=kπ，求k。",
+      "options": [],
+      "answer": "4/3",
+      "hints": [
+        "分成上半球上侧和下半球下侧。",
+        "上半贡献2π/3，下半也为正2π/3。"
+      ],
+      "solution": [
+        "上半球上侧：∬√(1−r²)dxdy=2π/3。",
+        "下半球外侧为下侧，∬z dxdy=−∬(−√(1−r²))dxdy=2π/3。",
+        "合计4π/3，k=4/3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "0",
+          "why": "以为上下半球相消；外侧下半的z与下侧负号相乘为正。"
+        },
+        {
+          "wrong": "2/3",
+          "why": "只算上半球；整个闭球面需加下半2π/3。"
+        }
+      ],
+      "pet": "上下各2π/3，合4π/3，k=4/3。",
+      "check": "独立验证：4π/3恰为单位球体积，符号为正，k=4/3，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §11.5 闭合曲面第二类积分（PDF p.220–229 / 书页213–222）",
+        "solutionRef": "教材第二类曲面积分分片计算",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    }
+  ]
+}

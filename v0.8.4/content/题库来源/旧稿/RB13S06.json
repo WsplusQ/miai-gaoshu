@@ -1,0 +1,93 @@
+{
+  "sectionId": "12.6",
+  "questions": [
+    {
+      "id": "mx-c12-s06-01",
+      "type": "number",
+      "stem": "在 [0,1] 上令 fₙ(x)=x(1−x)/n，n 为正整数。为检验一致收敛，求 n=4 时 fₙ 与零函数的最大绝对误差。",
+      "options": [],
+      "answer": "1/16",
+      "origin": "练习场同 ID，采用在用版本",
+      "details": {
+        "id": "mx-c12-s06-01",
+        "sectionId": "12.6",
+        "skillId": "uniform-max",
+        "role": "基础题",
+        "level": 1,
+        "kind": "numeric",
+        "prompt": "在 [0,1] 上令 fₙ(x)=x(1−x)/n，n 为正整数。为检验一致收敛，求 n=4 时 fₙ 与零函数的最大绝对误差。",
+        "answer": {
+          "type": "number",
+          "value": "1/16"
+        },
+        "hints": [
+          "先写出整个区间上的误差。",
+          "用配方找最大值。"
+        ],
+        "solution": [
+          "因 x(1−x)=1/4−(x−1/2)² 且非负，最大误差在 x=1/2 处取得，为 1/(4n)。",
+          "代入 n=4 得最大误差 1/16。",
+          "自查：两端误差均为零，中点误差更大。这个统一上界随 n 趋于零。"
+        ],
+        "commonErrors": [
+          {
+            "wrong": "只检查两个端点",
+            "why": "两端误差均为零，中点误差更大。这个统一上界随 n 趋于零。"
+          }
+        ],
+        "source": {
+          "type": "original",
+          "ref": "咪爱高数 · 离线规则 v1 · B13 · uniform-max · k=4",
+          "url": "",
+          "verified": false
+        },
+        "work": "x(1-x)=\\frac14-\\left(x-\\frac12\\right)^2\\le\\frac14\\ (x\\in[0,1]);\\quad \\max\\frac{x(1-x)}{4}=\\frac{1}{4\\cdot4}=\\frac{1}{16}",
+        "key": "12.6:arena-mx-c12-s06-01"
+      }
+    },
+    {
+      "id": "mx-c12-s06-02",
+      "type": "number",
+      "stem": "在 [0,1] 上令 S(x)=Σ x/9ⁿ，n 从 1 到正无穷。求 ∫₀¹ S(x) dx。",
+      "options": [],
+      "answer": "1/16",
+      "origin": "练习场同 ID，采用在用版本",
+      "details": {
+        "id": "mx-c12-s06-02",
+        "sectionId": "12.6",
+        "skillId": "uniform-integral",
+        "role": "变式题",
+        "level": 2,
+        "kind": "numeric",
+        "prompt": "在 [0,1] 上令 S(x)=Σ x/9ⁿ，n 从 1 到正无穷。求 ∫₀¹ S(x) dx。",
+        "answer": {
+          "type": "number",
+          "value": "1/16"
+        },
+        "hints": [
+          "先找一个与 x 无关的收敛级数作控制。",
+          "每项积分后是一个等比数列的项。"
+        ],
+        "solution": [
+          "每项绝对值不超过 1/9ⁿ。控制级数收敛，故一致收敛，各项连续，可以逐项积分。",
+          "每项积分为 1/(2×9ⁿ)，求和得 1/[2×(9−1)]=1/16。",
+          "自查：先对级数求和得 S(x)=x/(9−1)，再积分应与逐项积分一致。"
+        ],
+        "commonErrors": [
+          {
+            "wrong": "从 n=0 开始求和",
+            "why": "先对级数求和得 S(x)=x/(9−1)，再积分应与逐项积分一致。"
+          }
+        ],
+        "source": {
+          "type": "original",
+          "ref": "咪爱高数 · 离线规则 v1 · B13 · uniform-integral · k=9",
+          "url": "",
+          "verified": false
+        },
+        "work": "S(x)=\\sum_{n=1}^{\\infty}\\frac{x}{9^n}=\\frac{x/9}{1-1/9}=\\frac{x}{9-1};\\quad \\int_0^1 S(x)\\,dx=\\frac{1}{9-1}\\cdot\\frac12=\\frac{1}{16}",
+        "key": "12.6:arena-mx-c12-s06-02"
+      }
+    }
+  ]
+}

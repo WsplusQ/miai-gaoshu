@@ -1,0 +1,1261 @@
+{
+  "sectionId": "9.1",
+  "methods": [
+    {
+      "id": "M01",
+      "skill": "domain-circle-radius",
+      "source": "由二元函数定义域求圆形区域的半径。",
+      "boundary": "根号内为非负且半径参数为正。"
+    },
+    {
+      "id": "M02",
+      "skill": "domain-ellipse-semi-axis",
+      "source": "由二元函数定义域求椭圆区域的半轴长。",
+      "boundary": "定义域为非退化的椭圆区域。"
+    },
+    {
+      "id": "M03",
+      "skill": "multivariable-limit-linear-path",
+      "source": "沿直线路径求二元函数极限。",
+      "boundary": "路径分母非零。"
+    },
+    {
+      "id": "M04",
+      "skill": "multivariable-path-limit-difference",
+      "source": "计算两条直线路径极限之差。",
+      "boundary": "两路径均趋于原点。"
+    },
+    {
+      "id": "M05",
+      "skill": "continuity-removable-parameter",
+      "source": "由可去间断点处的连续性求函数值参数。",
+      "boundary": "分子分母在给定点处均为零。"
+    },
+    {
+      "id": "M06",
+      "skill": "multivariable-limit-parabolic-path",
+      "source": "沿抛物线路径求二元函数极限。",
+      "boundary": "路径参数非零。"
+    }
+  ],
+  "variants": [
+    {
+      "id": "9.1:M01:V01",
+      "parentId": "M01",
+      "slot": 1,
+      "params": {
+        "R": 3
+      },
+      "skill": "domain-circle-radius",
+      "type": "number",
+      "stem": "函数 f(x,y)=√(9−x²−y²) 的定义域是一个圆形区域。求该圆的半径。",
+      "options": [],
+      "answer": "3",
+      "hints": [
+        "根号内非负得 x²+y²≤R²。",
+        "圆形区域的半径等于 R。"
+      ],
+      "solution": [
+        "定义域满足 x²+y²≤9。",
+        "因此半径为 3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "9",
+          "why": "把半径误写成了半径的平方。"
+        },
+        {
+          "wrong": "6",
+          "why": "把圆的直径误当成了半径。"
+        }
+      ],
+      "pet": "由 x²+y²≤R² 确定的定义域是半径为 R 的闭圆盘。",
+      "check": "独立验算：R²=9，故半径 R=3。"
+    },
+    {
+      "id": "9.1:M01:V02",
+      "parentId": "M01",
+      "slot": 2,
+      "params": {
+        "R": 4
+      },
+      "skill": "domain-circle-radius",
+      "type": "number",
+      "stem": "函数 f(x,y)=√(16−x²−y²) 的定义域是一个圆形区域。求该圆的半径。",
+      "options": [],
+      "answer": "4",
+      "hints": [
+        "根号内非负得 x²+y²≤R²。",
+        "圆形区域的半径等于 R。"
+      ],
+      "solution": [
+        "定义域满足 x²+y²≤16。",
+        "因此半径为 4。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "16",
+          "why": "把半径误写成了半径的平方。"
+        },
+        {
+          "wrong": "8",
+          "why": "把圆的直径误当成了半径。"
+        }
+      ],
+      "pet": "由 x²+y²≤R² 确定的定义域是半径为 R 的闭圆盘。",
+      "check": "独立验算：R²=16，故半径 R=4。"
+    },
+    {
+      "id": "9.1:M01:V03",
+      "parentId": "M01",
+      "slot": 3,
+      "params": {
+        "R": 5
+      },
+      "skill": "domain-circle-radius",
+      "type": "number",
+      "stem": "函数 f(x,y)=√(25−x²−y²) 的定义域是一个圆形区域。求该圆的半径。",
+      "options": [],
+      "answer": "5",
+      "hints": [
+        "根号内非负得 x²+y²≤R²。",
+        "圆形区域的半径等于 R。"
+      ],
+      "solution": [
+        "定义域满足 x²+y²≤25。",
+        "因此半径为 5。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "25",
+          "why": "把半径误写成了半径的平方。"
+        },
+        {
+          "wrong": "10",
+          "why": "把圆的直径误当成了半径。"
+        }
+      ],
+      "pet": "由 x²+y²≤R² 确定的定义域是半径为 R 的闭圆盘。",
+      "check": "独立验算：R²=25，故半径 R=5。"
+    },
+    {
+      "id": "9.1:M01:V04",
+      "parentId": "M01",
+      "slot": 4,
+      "params": {
+        "R": 6
+      },
+      "skill": "domain-circle-radius",
+      "type": "number",
+      "stem": "函数 f(x,y)=√(36−x²−y²) 的定义域是一个圆形区域。求该圆的半径。",
+      "options": [],
+      "answer": "6",
+      "hints": [
+        "根号内非负得 x²+y²≤R²。",
+        "圆形区域的半径等于 R。"
+      ],
+      "solution": [
+        "定义域满足 x²+y²≤36。",
+        "因此半径为 6。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "36",
+          "why": "把半径误写成了半径的平方。"
+        },
+        {
+          "wrong": "12",
+          "why": "把圆的直径误当成了半径。"
+        }
+      ],
+      "pet": "由 x²+y²≤R² 确定的定义域是半径为 R 的闭圆盘。",
+      "check": "独立验算：R²=36，故半径 R=6。"
+    },
+    {
+      "id": "9.1:M01:V05",
+      "parentId": "M01",
+      "slot": 5,
+      "params": {
+        "R": 7
+      },
+      "skill": "domain-circle-radius",
+      "type": "number",
+      "stem": "函数 f(x,y)=√(49−x²−y²) 的定义域是一个圆形区域。求该圆的半径。",
+      "options": [],
+      "answer": "7",
+      "hints": [
+        "根号内非负得 x²+y²≤R²。",
+        "圆形区域的半径等于 R。"
+      ],
+      "solution": [
+        "定义域满足 x²+y²≤49。",
+        "因此半径为 7。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "49",
+          "why": "把半径误写成了半径的平方。"
+        },
+        {
+          "wrong": "14",
+          "why": "把圆的直径误当成了半径。"
+        }
+      ],
+      "pet": "由 x²+y²≤R² 确定的定义域是半径为 R 的闭圆盘。",
+      "check": "独立验算：R²=49，故半径 R=7。"
+    },
+    {
+      "id": "9.1:M01:V06",
+      "parentId": "M01",
+      "slot": 6,
+      "params": {
+        "R": 8
+      },
+      "skill": "domain-circle-radius",
+      "type": "number",
+      "stem": "函数 f(x,y)=√(64−x²−y²) 的定义域是一个圆形区域。求该圆的半径。",
+      "options": [],
+      "answer": "8",
+      "hints": [
+        "根号内非负得 x²+y²≤R²。",
+        "圆形区域的半径等于 R。"
+      ],
+      "solution": [
+        "定义域满足 x²+y²≤64。",
+        "因此半径为 8。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "64",
+          "why": "把半径误写成了半径的平方。"
+        },
+        {
+          "wrong": "16",
+          "why": "把圆的直径误当成了半径。"
+        }
+      ],
+      "pet": "由 x²+y²≤R² 确定的定义域是半径为 R 的闭圆盘。",
+      "check": "独立验算：R²=64，故半径 R=8。"
+    },
+    {
+      "id": "9.1:M02:V01",
+      "parentId": "M02",
+      "slot": 1,
+      "params": {
+        "A": 16,
+        "B": 9,
+        "s": 3
+      },
+      "skill": "domain-ellipse-semi-axis",
+      "type": "number",
+      "stem": "函数 f(x,y)=√(16−x²−9y²) 的定义域是一个椭圆区域。求该椭圆在 y 轴上的半轴长。",
+      "options": [],
+      "answer": "3",
+      "hints": [
+        "定义域不等式为 x²/A+y²/B≤1。",
+        "y 轴半轴长为 √B。"
+      ],
+      "solution": [
+        "定义域为 x²/16+y²/9≤1。",
+        "y 轴半轴长为 √9=3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "9",
+          "why": "把半轴长的平方 B 当成了半轴长。"
+        },
+        {
+          "wrong": "6",
+          "why": "把椭圆在 y 轴上的全长误当成了半轴长。"
+        }
+      ],
+      "pet": "椭圆标准方程分母的平方根是对应坐标轴上的半轴长。",
+      "check": "独立验算：半轴长 s 满足 s²=B=9，故 s=3。"
+    },
+    {
+      "id": "9.1:M02:V02",
+      "parentId": "M02",
+      "slot": 2,
+      "params": {
+        "A": 25,
+        "B": 16,
+        "s": 4
+      },
+      "skill": "domain-ellipse-semi-axis",
+      "type": "number",
+      "stem": "函数 f(x,y)=√(25−x²−16y²) 的定义域是一个椭圆区域。求该椭圆在 y 轴上的半轴长。",
+      "options": [],
+      "answer": "4",
+      "hints": [
+        "定义域不等式为 x²/A+y²/B≤1。",
+        "y 轴半轴长为 √B。"
+      ],
+      "solution": [
+        "定义域为 x²/25+y²/16≤1。",
+        "y 轴半轴长为 √16=4。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "16",
+          "why": "把半轴长的平方 B 当成了半轴长。"
+        },
+        {
+          "wrong": "8",
+          "why": "把椭圆在 y 轴上的全长误当成了半轴长。"
+        }
+      ],
+      "pet": "椭圆标准方程分母的平方根是对应坐标轴上的半轴长。",
+      "check": "独立验算：半轴长 s 满足 s²=B=16，故 s=4。"
+    },
+    {
+      "id": "9.1:M02:V03",
+      "parentId": "M02",
+      "slot": 3,
+      "params": {
+        "A": 36,
+        "B": 25,
+        "s": 5
+      },
+      "skill": "domain-ellipse-semi-axis",
+      "type": "number",
+      "stem": "函数 f(x,y)=√(36−x²−25y²) 的定义域是一个椭圆区域。求该椭圆在 y 轴上的半轴长。",
+      "options": [],
+      "answer": "5",
+      "hints": [
+        "定义域不等式为 x²/A+y²/B≤1。",
+        "y 轴半轴长为 √B。"
+      ],
+      "solution": [
+        "定义域为 x²/36+y²/25≤1。",
+        "y 轴半轴长为 √25=5。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "25",
+          "why": "把半轴长的平方 B 当成了半轴长。"
+        },
+        {
+          "wrong": "10",
+          "why": "把椭圆在 y 轴上的全长误当成了半轴长。"
+        }
+      ],
+      "pet": "椭圆标准方程分母的平方根是对应坐标轴上的半轴长。",
+      "check": "独立验算：半轴长 s 满足 s²=B=25，故 s=5。"
+    },
+    {
+      "id": "9.1:M02:V04",
+      "parentId": "M02",
+      "slot": 4,
+      "params": {
+        "A": 49,
+        "B": 36,
+        "s": 6
+      },
+      "skill": "domain-ellipse-semi-axis",
+      "type": "number",
+      "stem": "函数 f(x,y)=√(49−x²−36y²) 的定义域是一个椭圆区域。求该椭圆在 y 轴上的半轴长。",
+      "options": [],
+      "answer": "6",
+      "hints": [
+        "定义域不等式为 x²/A+y²/B≤1。",
+        "y 轴半轴长为 √B。"
+      ],
+      "solution": [
+        "定义域为 x²/49+y²/36≤1。",
+        "y 轴半轴长为 √36=6。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "36",
+          "why": "把半轴长的平方 B 当成了半轴长。"
+        },
+        {
+          "wrong": "12",
+          "why": "把椭圆在 y 轴上的全长误当成了半轴长。"
+        }
+      ],
+      "pet": "椭圆标准方程分母的平方根是对应坐标轴上的半轴长。",
+      "check": "独立验算：半轴长 s 满足 s²=B=36，故 s=6。"
+    },
+    {
+      "id": "9.1:M02:V05",
+      "parentId": "M02",
+      "slot": 5,
+      "params": {
+        "A": 64,
+        "B": 49,
+        "s": 7
+      },
+      "skill": "domain-ellipse-semi-axis",
+      "type": "number",
+      "stem": "函数 f(x,y)=√(64−x²−49y²) 的定义域是一个椭圆区域。求该椭圆在 y 轴上的半轴长。",
+      "options": [],
+      "answer": "7",
+      "hints": [
+        "定义域不等式为 x²/A+y²/B≤1。",
+        "y 轴半轴长为 √B。"
+      ],
+      "solution": [
+        "定义域为 x²/64+y²/49≤1。",
+        "y 轴半轴长为 √49=7。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "49",
+          "why": "把半轴长的平方 B 当成了半轴长。"
+        },
+        {
+          "wrong": "14",
+          "why": "把椭圆在 y 轴上的全长误当成了半轴长。"
+        }
+      ],
+      "pet": "椭圆标准方程分母的平方根是对应坐标轴上的半轴长。",
+      "check": "独立验算：半轴长 s 满足 s²=B=49，故 s=7。"
+    },
+    {
+      "id": "9.1:M02:V06",
+      "parentId": "M02",
+      "slot": 6,
+      "params": {
+        "A": 81,
+        "B": 64,
+        "s": 8
+      },
+      "skill": "domain-ellipse-semi-axis",
+      "type": "number",
+      "stem": "函数 f(x,y)=√(81−x²−64y²) 的定义域是一个椭圆区域。求该椭圆在 y 轴上的半轴长。",
+      "options": [],
+      "answer": "8",
+      "hints": [
+        "定义域不等式为 x²/A+y²/B≤1。",
+        "y 轴半轴长为 √B。"
+      ],
+      "solution": [
+        "定义域为 x²/81+y²/64≤1。",
+        "y 轴半轴长为 √64=8。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "64",
+          "why": "把半轴长的平方 B 当成了半轴长。"
+        },
+        {
+          "wrong": "16",
+          "why": "把椭圆在 y 轴上的全长误当成了半轴长。"
+        }
+      ],
+      "pet": "椭圆标准方程分母的平方根是对应坐标轴上的半轴长。",
+      "check": "独立验算：半轴长 s 满足 s²=B=64，故 s=8。"
+    },
+    {
+      "id": "9.1:M03:V01",
+      "parentId": "M03",
+      "slot": 1,
+      "params": {
+        "a": 1,
+        "k": 2
+      },
+      "skill": "multivariable-limit-linear-path",
+      "type": "number",
+      "stem": "设 f(x,y)=(x²+xy)/(x²+y²)。求沿路径 y=2x、x→0 时 f(x,y) 的极限。",
+      "options": [],
+      "answer": "3/5",
+      "hints": [
+        "将 y=kx 代入分子分母。",
+        "约去 x² 后令 x→0。"
+      ],
+      "solution": [
+        "f(x,kx)=(1+(1)·(2))/(1+(2)²)。",
+        "所以路径极限为 3/5。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1",
+          "why": "分母中的 k² 误写成了 k。"
+        },
+        {
+          "wrong": "-1/5",
+          "why": "代入 y=kx 时把 a·k 的符号写反。"
+        }
+      ],
+      "pet": "沿直线路径求二元函数极限时，先代入再约去趋于零的公因子。",
+      "check": "独立验算：路径极限为 (1+a·k)/(1+k²)=3/5。"
+    },
+    {
+      "id": "9.1:M03:V02",
+      "parentId": "M03",
+      "slot": 2,
+      "params": {
+        "a": 2,
+        "k": 3
+      },
+      "skill": "multivariable-limit-linear-path",
+      "type": "number",
+      "stem": "设 f(x,y)=(x²+2xy)/(x²+y²)。求沿路径 y=3x、x→0 时 f(x,y) 的极限。",
+      "options": [],
+      "answer": "7/10",
+      "hints": [
+        "将 y=kx 代入分子分母。",
+        "约去 x² 后令 x→0。"
+      ],
+      "solution": [
+        "f(x,kx)=(1+(2)·(3))/(1+(3)²)。",
+        "所以路径极限为 7/10。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "7/4",
+          "why": "分母中的 k² 误写成了 k。"
+        },
+        {
+          "wrong": "-1/2",
+          "why": "代入 y=kx 时把 a·k 的符号写反。"
+        }
+      ],
+      "pet": "沿直线路径求二元函数极限时，先代入再约去趋于零的公因子。",
+      "check": "独立验算：路径极限为 (1+a·k)/(1+k²)=7/10。"
+    },
+    {
+      "id": "9.1:M03:V03",
+      "parentId": "M03",
+      "slot": 3,
+      "params": {
+        "a": -1,
+        "k": 2
+      },
+      "skill": "multivariable-limit-linear-path",
+      "type": "number",
+      "stem": "设 f(x,y)=(x²−xy)/(x²+y²)。求沿路径 y=2x、x→0 时 f(x,y) 的极限。",
+      "options": [],
+      "answer": "-1/5",
+      "hints": [
+        "将 y=kx 代入分子分母。",
+        "约去 x² 后令 x→0。"
+      ],
+      "solution": [
+        "f(x,kx)=(1+(-1)·(2))/(1+(2)²)。",
+        "所以路径极限为 -1/5。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-1/3",
+          "why": "分母中的 k² 误写成了 k。"
+        },
+        {
+          "wrong": "3/5",
+          "why": "代入 y=kx 时把 a·k 的符号写反。"
+        }
+      ],
+      "pet": "沿直线路径求二元函数极限时，先代入再约去趋于零的公因子。",
+      "check": "独立验算：路径极限为 (1+a·k)/(1+k²)=-1/5。"
+    },
+    {
+      "id": "9.1:M03:V04",
+      "parentId": "M03",
+      "slot": 4,
+      "params": {
+        "a": 3,
+        "k": -2
+      },
+      "skill": "multivariable-limit-linear-path",
+      "type": "number",
+      "stem": "设 f(x,y)=(x²+3xy)/(x²+y²)。求沿路径 y=-2x、x→0 时 f(x,y) 的极限。",
+      "options": [],
+      "answer": "-1",
+      "hints": [
+        "将 y=kx 代入分子分母。",
+        "约去 x² 后令 x→0。"
+      ],
+      "solution": [
+        "f(x,kx)=(1+(3)·(-2))/(1+(-2)²)。",
+        "所以路径极限为 -1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "5",
+          "why": "分母中的 k² 误写成了 k。"
+        },
+        {
+          "wrong": "7/5",
+          "why": "代入 y=kx 时把 a·k 的符号写反。"
+        }
+      ],
+      "pet": "沿直线路径求二元函数极限时，先代入再约去趋于零的公因子。",
+      "check": "独立验算：路径极限为 (1+a·k)/(1+k²)=-1。"
+    },
+    {
+      "id": "9.1:M03:V05",
+      "parentId": "M03",
+      "slot": 5,
+      "params": {
+        "a": -2,
+        "k": 3
+      },
+      "skill": "multivariable-limit-linear-path",
+      "type": "number",
+      "stem": "设 f(x,y)=(x²−2xy)/(x²+y²)。求沿路径 y=3x、x→0 时 f(x,y) 的极限。",
+      "options": [],
+      "answer": "-1/2",
+      "hints": [
+        "将 y=kx 代入分子分母。",
+        "约去 x² 后令 x→0。"
+      ],
+      "solution": [
+        "f(x,kx)=(1+(-2)·(3))/(1+(3)²)。",
+        "所以路径极限为 -1/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-5/4",
+          "why": "分母中的 k² 误写成了 k。"
+        },
+        {
+          "wrong": "7/10",
+          "why": "代入 y=kx 时把 a·k 的符号写反。"
+        }
+      ],
+      "pet": "沿直线路径求二元函数极限时，先代入再约去趋于零的公因子。",
+      "check": "独立验算：路径极限为 (1+a·k)/(1+k²)=-1/2。"
+    },
+    {
+      "id": "9.1:M03:V06",
+      "parentId": "M03",
+      "slot": 6,
+      "params": {
+        "a": 4,
+        "k": 2
+      },
+      "skill": "multivariable-limit-linear-path",
+      "type": "number",
+      "stem": "设 f(x,y)=(x²+4xy)/(x²+y²)。求沿路径 y=2x、x→0 时 f(x,y) 的极限。",
+      "options": [],
+      "answer": "9/5",
+      "hints": [
+        "将 y=kx 代入分子分母。",
+        "约去 x² 后令 x→0。"
+      ],
+      "solution": [
+        "f(x,kx)=(1+(4)·(2))/(1+(2)²)。",
+        "所以路径极限为 9/5。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "3",
+          "why": "分母中的 k² 误写成了 k。"
+        },
+        {
+          "wrong": "-7/5",
+          "why": "代入 y=kx 时把 a·k 的符号写反。"
+        }
+      ],
+      "pet": "沿直线路径求二元函数极限时，先代入再约去趋于零的公因子。",
+      "check": "独立验算：路径极限为 (1+a·k)/(1+k²)=9/5。"
+    },
+    {
+      "id": "9.1:M04:V01",
+      "parentId": "M04",
+      "slot": 1,
+      "params": {
+        "k": 1,
+        "l": 2
+      },
+      "skill": "multivariable-path-limit-difference",
+      "type": "number",
+      "stem": "设 f(x,y)=xy/(x²+y²)。沿 y=1x 的路径极限记为 L₁，沿 y=2x 的路径极限记为 L₂。求 L₁−L₂。",
+      "options": [],
+      "answer": "1/10",
+      "hints": [
+        "沿 y=kx 的极限为 k/(1+k²)。",
+        "分别计算 L₁、L₂，再相减。"
+      ],
+      "solution": [
+        "L₁=1/2，L₂=2/5。",
+        "L₁−L₂=1/10。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-1/6",
+          "why": "直接把分子相减、分母相加，忽略了两条路径的不同分母。"
+        },
+        {
+          "wrong": "9/10",
+          "why": "把要求的 L₁−L₂ 误写成了 L₁+L₂。"
+        }
+      ],
+      "pet": "不同路径的极限可能不同，计算路径极限之差时要分别化简。",
+      "check": "独立验算：L₁−L₂=1/2−(2/5)=1/10。"
+    },
+    {
+      "id": "9.1:M04:V02",
+      "parentId": "M04",
+      "slot": 2,
+      "params": {
+        "k": 1,
+        "l": 3
+      },
+      "skill": "multivariable-path-limit-difference",
+      "type": "number",
+      "stem": "设 f(x,y)=xy/(x²+y²)。沿 y=1x 的路径极限记为 L₁，沿 y=3x 的路径极限记为 L₂。求 L₁−L₂。",
+      "options": [],
+      "answer": "1/5",
+      "hints": [
+        "沿 y=kx 的极限为 k/(1+k²)。",
+        "分别计算 L₁、L₂，再相减。"
+      ],
+      "solution": [
+        "L₁=1/2，L₂=3/10。",
+        "L₁−L₂=1/5。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-2/11",
+          "why": "直接把分子相减、分母相加，忽略了两条路径的不同分母。"
+        },
+        {
+          "wrong": "4/5",
+          "why": "把要求的 L₁−L₂ 误写成了 L₁+L₂。"
+        }
+      ],
+      "pet": "不同路径的极限可能不同，计算路径极限之差时要分别化简。",
+      "check": "独立验算：L₁−L₂=1/2−(3/10)=1/5。"
+    },
+    {
+      "id": "9.1:M04:V03",
+      "parentId": "M04",
+      "slot": 3,
+      "params": {
+        "k": -1,
+        "l": 2
+      },
+      "skill": "multivariable-path-limit-difference",
+      "type": "number",
+      "stem": "设 f(x,y)=xy/(x²+y²)。沿 y=-1x 的路径极限记为 L₁，沿 y=2x 的路径极限记为 L₂。求 L₁−L₂。",
+      "options": [],
+      "answer": "-9/10",
+      "hints": [
+        "沿 y=kx 的极限为 k/(1+k²)。",
+        "分别计算 L₁、L₂，再相减。"
+      ],
+      "solution": [
+        "L₁=-1/2，L₂=2/5。",
+        "L₁−L₂=-9/10。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-1/2",
+          "why": "直接把分子相减、分母相加，忽略了两条路径的不同分母。"
+        },
+        {
+          "wrong": "-1/10",
+          "why": "把要求的 L₁−L₂ 误写成了 L₁+L₂。"
+        }
+      ],
+      "pet": "不同路径的极限可能不同，计算路径极限之差时要分别化简。",
+      "check": "独立验算：L₁−L₂=-1/2−(2/5)=-9/10。"
+    },
+    {
+      "id": "9.1:M04:V04",
+      "parentId": "M04",
+      "slot": 4,
+      "params": {
+        "k": 2,
+        "l": -1
+      },
+      "skill": "multivariable-path-limit-difference",
+      "type": "number",
+      "stem": "设 f(x,y)=xy/(x²+y²)。沿 y=2x 的路径极限记为 L₁，沿 y=-1x 的路径极限记为 L₂。求 L₁−L₂。",
+      "options": [],
+      "answer": "9/10",
+      "hints": [
+        "沿 y=kx 的极限为 k/(1+k²)。",
+        "分别计算 L₁、L₂，再相减。"
+      ],
+      "solution": [
+        "L₁=2/5，L₂=-1/2。",
+        "L₁−L₂=9/10。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/2",
+          "why": "直接把分子相减、分母相加，忽略了两条路径的不同分母。"
+        },
+        {
+          "wrong": "-1/10",
+          "why": "把要求的 L₁−L₂ 误写成了 L₁+L₂。"
+        }
+      ],
+      "pet": "不同路径的极限可能不同，计算路径极限之差时要分别化简。",
+      "check": "独立验算：L₁−L₂=2/5−(-1/2)=9/10。"
+    },
+    {
+      "id": "9.1:M04:V05",
+      "parentId": "M04",
+      "slot": 5,
+      "params": {
+        "k": 3,
+        "l": 4
+      },
+      "skill": "multivariable-path-limit-difference",
+      "type": "number",
+      "stem": "设 f(x,y)=xy/(x²+y²)。沿 y=3x 的路径极限记为 L₁，沿 y=4x 的路径极限记为 L₂。求 L₁−L₂。",
+      "options": [],
+      "answer": "11/170",
+      "hints": [
+        "沿 y=kx 的极限为 k/(1+k²)。",
+        "分别计算 L₁、L₂，再相减。"
+      ],
+      "solution": [
+        "L₁=3/10，L₂=4/17。",
+        "L₁−L₂=11/170。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-1/26",
+          "why": "直接把分子相减、分母相加，忽略了两条路径的不同分母。"
+        },
+        {
+          "wrong": "91/170",
+          "why": "把要求的 L₁−L₂ 误写成了 L₁+L₂。"
+        }
+      ],
+      "pet": "不同路径的极限可能不同，计算路径极限之差时要分别化简。",
+      "check": "独立验算：L₁−L₂=3/10−(4/17)=11/170。"
+    },
+    {
+      "id": "9.1:M04:V06",
+      "parentId": "M04",
+      "slot": 6,
+      "params": {
+        "k": -2,
+        "l": 3
+      },
+      "skill": "multivariable-path-limit-difference",
+      "type": "number",
+      "stem": "设 f(x,y)=xy/(x²+y²)。沿 y=-2x 的路径极限记为 L₁，沿 y=3x 的路径极限记为 L₂。求 L₁−L₂。",
+      "options": [],
+      "answer": "-7/10",
+      "hints": [
+        "沿 y=kx 的极限为 k/(1+k²)。",
+        "分别计算 L₁、L₂，再相减。"
+      ],
+      "solution": [
+        "L₁=-2/5，L₂=3/10。",
+        "L₁−L₂=-7/10。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-5/14",
+          "why": "直接把分子相减、分母相加，忽略了两条路径的不同分母。"
+        },
+        {
+          "wrong": "-1/10",
+          "why": "把要求的 L₁−L₂ 误写成了 L₁+L₂。"
+        }
+      ],
+      "pet": "不同路径的极限可能不同，计算路径极限之差时要分别化简。",
+      "check": "独立验算：L₁−L₂=-2/5−(3/10)=-7/10。"
+    },
+    {
+      "id": "9.1:M05:V01",
+      "parentId": "M05",
+      "slot": 1,
+      "params": {
+        "a": 1
+      },
+      "skill": "continuity-removable-parameter",
+      "type": "number",
+      "stem": "设 f(x,y)=(x²−y²)/(x−y)（(x,y)≠(1,1)），且 f(1,1)=k。若 f 在点 (1,1) 连续，求 k。",
+      "options": [],
+      "answer": "2",
+      "hints": [
+        "当 x≠y 时，f(x,y)=x+y。",
+        "连续要求 k 等于该点处的极限。"
+      ],
+      "solution": [
+        "在 (1,1) 附近，f(x,y)=x+y。",
+        "极限为 1+1=2，故 k=2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-2",
+          "why": "约分后把 x+y 误写成 −x−y。"
+        },
+        {
+          "wrong": "1",
+          "why": "把连续点的函数值误算成 a²。"
+        }
+      ],
+      "pet": "可去间断点处的连续函数值应补设为该点的极限值。",
+      "check": "独立验算：极限 x+y→2，故 k=2。"
+    },
+    {
+      "id": "9.1:M05:V02",
+      "parentId": "M05",
+      "slot": 2,
+      "params": {
+        "a": 3
+      },
+      "skill": "continuity-removable-parameter",
+      "type": "number",
+      "stem": "设 f(x,y)=(x²−y²)/(x−y)（(x,y)≠(3,3)），且 f(3,3)=k。若 f 在点 (3,3) 连续，求 k。",
+      "options": [],
+      "answer": "6",
+      "hints": [
+        "当 x≠y 时，f(x,y)=x+y。",
+        "连续要求 k 等于该点处的极限。"
+      ],
+      "solution": [
+        "在 (3,3) 附近，f(x,y)=x+y。",
+        "极限为 3+3=6，故 k=6。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-6",
+          "why": "约分后把 x+y 误写成 −x−y。"
+        },
+        {
+          "wrong": "9",
+          "why": "把连续点的函数值误算成 a²。"
+        }
+      ],
+      "pet": "可去间断点处的连续函数值应补设为该点的极限值。",
+      "check": "独立验算：极限 x+y→6，故 k=6。"
+    },
+    {
+      "id": "9.1:M05:V03",
+      "parentId": "M05",
+      "slot": 3,
+      "params": {
+        "a": -1
+      },
+      "skill": "continuity-removable-parameter",
+      "type": "number",
+      "stem": "设 f(x,y)=(x²−y²)/(x−y)（(x,y)≠(-1,-1)），且 f(-1,-1)=k。若 f 在点 (-1,-1) 连续，求 k。",
+      "options": [],
+      "answer": "-2",
+      "hints": [
+        "当 x≠y 时，f(x,y)=x+y。",
+        "连续要求 k 等于该点处的极限。"
+      ],
+      "solution": [
+        "在 (-1,-1) 附近，f(x,y)=x+y。",
+        "极限为 -1+-1=-2，故 k=-2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "2",
+          "why": "约分后把 x+y 误写成 −x−y。"
+        },
+        {
+          "wrong": "1",
+          "why": "把连续点的函数值误算成 a²。"
+        }
+      ],
+      "pet": "可去间断点处的连续函数值应补设为该点的极限值。",
+      "check": "独立验算：极限 x+y→-2，故 k=-2。"
+    },
+    {
+      "id": "9.1:M05:V04",
+      "parentId": "M05",
+      "slot": 4,
+      "params": {
+        "a": 4
+      },
+      "skill": "continuity-removable-parameter",
+      "type": "number",
+      "stem": "设 f(x,y)=(x²−y²)/(x−y)（(x,y)≠(4,4)），且 f(4,4)=k。若 f 在点 (4,4) 连续，求 k。",
+      "options": [],
+      "answer": "8",
+      "hints": [
+        "当 x≠y 时，f(x,y)=x+y。",
+        "连续要求 k 等于该点处的极限。"
+      ],
+      "solution": [
+        "在 (4,4) 附近，f(x,y)=x+y。",
+        "极限为 4+4=8，故 k=8。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-8",
+          "why": "约分后把 x+y 误写成 −x−y。"
+        },
+        {
+          "wrong": "16",
+          "why": "把连续点的函数值误算成 a²。"
+        }
+      ],
+      "pet": "可去间断点处的连续函数值应补设为该点的极限值。",
+      "check": "独立验算：极限 x+y→8，故 k=8。"
+    },
+    {
+      "id": "9.1:M05:V05",
+      "parentId": "M05",
+      "slot": 5,
+      "params": {
+        "a": -3
+      },
+      "skill": "continuity-removable-parameter",
+      "type": "number",
+      "stem": "设 f(x,y)=(x²−y²)/(x−y)（(x,y)≠(-3,-3)），且 f(-3,-3)=k。若 f 在点 (-3,-3) 连续，求 k。",
+      "options": [],
+      "answer": "-6",
+      "hints": [
+        "当 x≠y 时，f(x,y)=x+y。",
+        "连续要求 k 等于该点处的极限。"
+      ],
+      "solution": [
+        "在 (-3,-3) 附近，f(x,y)=x+y。",
+        "极限为 -3+-3=-6，故 k=-6。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "6",
+          "why": "约分后把 x+y 误写成 −x−y。"
+        },
+        {
+          "wrong": "9",
+          "why": "把连续点的函数值误算成 a²。"
+        }
+      ],
+      "pet": "可去间断点处的连续函数值应补设为该点的极限值。",
+      "check": "独立验算：极限 x+y→-6，故 k=-6。"
+    },
+    {
+      "id": "9.1:M05:V06",
+      "parentId": "M05",
+      "slot": 6,
+      "params": {
+        "a": 5
+      },
+      "skill": "continuity-removable-parameter",
+      "type": "number",
+      "stem": "设 f(x,y)=(x²−y²)/(x−y)（(x,y)≠(5,5)），且 f(5,5)=k。若 f 在点 (5,5) 连续，求 k。",
+      "options": [],
+      "answer": "10",
+      "hints": [
+        "当 x≠y 时，f(x,y)=x+y。",
+        "连续要求 k 等于该点处的极限。"
+      ],
+      "solution": [
+        "在 (5,5) 附近，f(x,y)=x+y。",
+        "极限为 5+5=10，故 k=10。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-10",
+          "why": "约分后把 x+y 误写成 −x−y。"
+        },
+        {
+          "wrong": "25",
+          "why": "把连续点的函数值误算成 a²。"
+        }
+      ],
+      "pet": "可去间断点处的连续函数值应补设为该点的极限值。",
+      "check": "独立验算：极限 x+y→10，故 k=10。"
+    },
+    {
+      "id": "9.1:M06:V01",
+      "parentId": "M06",
+      "slot": 1,
+      "params": {
+        "a": 1,
+        "b": 2
+      },
+      "skill": "multivariable-limit-parabolic-path",
+      "type": "number",
+      "stem": "设 f(x,y)=(x²+y)/(x²+y²)。求沿抛物线路径 y=2x²、x→0 时 f(x,y) 的极限。",
+      "options": [],
+      "answer": "3/5",
+      "hints": [
+        "将 y=bx² 代入分子分母。",
+        "约去 x² 后令 x→0。"
+      ],
+      "solution": [
+        "f(x,bx²)=(1+(2))/(1+(2)²)。",
+        "所以路径极限为 3/5。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1",
+          "why": "分母中的 b² 误写成了 b。"
+        },
+        {
+          "wrong": "-1/5",
+          "why": "合并分子时把 b 的符号写反。"
+        }
+      ],
+      "pet": "沿曲线路径求极限时，要注意代入后分子分母可能含有不同的最低阶因子。",
+      "check": "独立验算：路径极限为 (a+b)/(1+b²)=3/5。"
+    },
+    {
+      "id": "9.1:M06:V02",
+      "parentId": "M06",
+      "slot": 2,
+      "params": {
+        "a": 2,
+        "b": 3
+      },
+      "skill": "multivariable-limit-parabolic-path",
+      "type": "number",
+      "stem": "设 f(x,y)=(2x²+y)/(x²+y²)。求沿抛物线路径 y=3x²、x→0 时 f(x,y) 的极限。",
+      "options": [],
+      "answer": "1/2",
+      "hints": [
+        "将 y=bx² 代入分子分母。",
+        "约去 x² 后令 x→0。"
+      ],
+      "solution": [
+        "f(x,bx²)=(2+(3))/(1+(3)²)。",
+        "所以路径极限为 1/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "5/4",
+          "why": "分母中的 b² 误写成了 b。"
+        },
+        {
+          "wrong": "-1/10",
+          "why": "合并分子时把 b 的符号写反。"
+        }
+      ],
+      "pet": "沿曲线路径求极限时，要注意代入后分子分母可能含有不同的最低阶因子。",
+      "check": "独立验算：路径极限为 (a+b)/(1+b²)=1/2。"
+    },
+    {
+      "id": "9.1:M06:V03",
+      "parentId": "M06",
+      "slot": 3,
+      "params": {
+        "a": -1,
+        "b": 2
+      },
+      "skill": "multivariable-limit-parabolic-path",
+      "type": "number",
+      "stem": "设 f(x,y)=(−x²+y)/(x²+y²)。求沿抛物线路径 y=2x²、x→0 时 f(x,y) 的极限。",
+      "options": [],
+      "answer": "1/5",
+      "hints": [
+        "将 y=bx² 代入分子分母。",
+        "约去 x² 后令 x→0。"
+      ],
+      "solution": [
+        "f(x,bx²)=(-1+(2))/(1+(2)²)。",
+        "所以路径极限为 1/5。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/3",
+          "why": "分母中的 b² 误写成了 b。"
+        },
+        {
+          "wrong": "-3/5",
+          "why": "合并分子时把 b 的符号写反。"
+        }
+      ],
+      "pet": "沿曲线路径求极限时，要注意代入后分子分母可能含有不同的最低阶因子。",
+      "check": "独立验算：路径极限为 (a+b)/(1+b²)=1/5。"
+    },
+    {
+      "id": "9.1:M06:V04",
+      "parentId": "M06",
+      "slot": 4,
+      "params": {
+        "a": 3,
+        "b": -2
+      },
+      "skill": "multivariable-limit-parabolic-path",
+      "type": "number",
+      "stem": "设 f(x,y)=(3x²+y)/(x²+y²)。求沿抛物线路径 y=-2x²、x→0 时 f(x,y) 的极限。",
+      "options": [],
+      "answer": "1/5",
+      "hints": [
+        "将 y=bx² 代入分子分母。",
+        "约去 x² 后令 x→0。"
+      ],
+      "solution": [
+        "f(x,bx²)=(3+(-2))/(1+(-2)²)。",
+        "所以路径极限为 1/5。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-1",
+          "why": "分母中的 b² 误写成了 b。"
+        },
+        {
+          "wrong": "1",
+          "why": "合并分子时把 b 的符号写反。"
+        }
+      ],
+      "pet": "沿曲线路径求极限时，要注意代入后分子分母可能含有不同的最低阶因子。",
+      "check": "独立验算：路径极限为 (a+b)/(1+b²)=1/5。"
+    },
+    {
+      "id": "9.1:M06:V05",
+      "parentId": "M06",
+      "slot": 5,
+      "params": {
+        "a": -2,
+        "b": 3
+      },
+      "skill": "multivariable-limit-parabolic-path",
+      "type": "number",
+      "stem": "设 f(x,y)=(−2x²+y)/(x²+y²)。求沿抛物线路径 y=3x²、x→0 时 f(x,y) 的极限。",
+      "options": [],
+      "answer": "1/10",
+      "hints": [
+        "将 y=bx² 代入分子分母。",
+        "约去 x² 后令 x→0。"
+      ],
+      "solution": [
+        "f(x,bx²)=(-2+(3))/(1+(3)²)。",
+        "所以路径极限为 1/10。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/4",
+          "why": "分母中的 b² 误写成了 b。"
+        },
+        {
+          "wrong": "-1/2",
+          "why": "合并分子时把 b 的符号写反。"
+        }
+      ],
+      "pet": "沿曲线路径求极限时，要注意代入后分子分母可能含有不同的最低阶因子。",
+      "check": "独立验算：路径极限为 (a+b)/(1+b²)=1/10。"
+    },
+    {
+      "id": "9.1:M06:V06",
+      "parentId": "M06",
+      "slot": 6,
+      "params": {
+        "a": 4,
+        "b": 2
+      },
+      "skill": "multivariable-limit-parabolic-path",
+      "type": "number",
+      "stem": "设 f(x,y)=(4x²+y)/(x²+y²)。求沿抛物线路径 y=2x²、x→0 时 f(x,y) 的极限。",
+      "options": [],
+      "answer": "6/5",
+      "hints": [
+        "将 y=bx² 代入分子分母。",
+        "约去 x² 后令 x→0。"
+      ],
+      "solution": [
+        "f(x,bx²)=(4+(2))/(1+(2)²)。",
+        "所以路径极限为 6/5。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "2",
+          "why": "分母中的 b² 误写成了 b。"
+        },
+        {
+          "wrong": "2/5",
+          "why": "合并分子时把 b 的符号写反。"
+        }
+      ],
+      "pet": "沿曲线路径求极限时，要注意代入后分子分母可能含有不同的最低阶因子。",
+      "check": "独立验算：路径极限为 (a+b)/(1+b²)=6/5。"
+    }
+  ]
+}

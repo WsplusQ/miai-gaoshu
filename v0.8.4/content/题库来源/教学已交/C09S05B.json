@@ -1,0 +1,452 @@
+{
+  "sectionId": "9.5",
+  "questions": [
+    {
+      "id": "N12",
+      "category": "概念辨析",
+      "level": "L2",
+      "skill": "implicit-system-jacobian",
+      "requires": [
+        "N01"
+      ],
+      "type": "choice",
+      "stem": "方程组F(x,y,u,v)=0，G(x,y,u,v)=0在点P的某邻域内具有连续偏导。要在P附近确定隐函数u=u(x,y)，v=v(x,y)，常用的充分条件是哪个行列式不为0？",
+      "options": [
+        {
+          "text": "∂(F,G)/∂(u,v)的行列式",
+          "why": "对：关于因变量u,v的雅可比行列式非零时，可解出u,v。"
+        },
+        {
+          "text": "∂(F,G)/∂(x,y)的行列式",
+          "why": "错：对自变量x,y的行列式不用于解出u,v。"
+        },
+        {
+          "text": "∂(F,G)/∂(u,v)的行列式一定为0",
+          "why": "错：恰好要求它非零。"
+        },
+        {
+          "text": "F_x+G_y",
+          "why": "错：不是这个混合和。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "因变量是u,v，看雅可比矩阵对u,v的偏导。",
+        "行列式非零才可局部解出u,v。"
+      ],
+      "solution": [
+        "隐函数组存在定理要求雅可比行列式∂(F,G)/∂(u,v)≠0。",
+        "这样才能把u,v表示为x,y的函数。",
+        "第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "选对x,y的雅可比",
+          "why": "应针对因变量u,v。"
+        },
+        {
+          "wrong": "认为行列式须为0",
+          "why": "恰须非0。"
+        }
+      ],
+      "pet": "方程组情形看雅可比行列式∂(F,G)/∂(u,v)≠0。",
+      "check": "独立验证：标准隐函数组定理条件正是关于u,v的雅可比行列式非零，第一项吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §9.5 方程组确定的隐函数定理（PDF p.90–95 / 书页83–88）",
+        "solutionRef": "教材隐函数组存在定理",
+        "solutionMode": "依据教材定理独立辨析并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N13",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "implicit-system-du-dx",
+      "requires": [
+        "N12"
+      ],
+      "type": "number",
+      "stem": "方程组u+v=x，uv=y在点(x,y,u,v)=(3,2,1,2)附近确定u=u(x,y)，v=v(x,y)。求在该点处∂u/∂x的值。",
+      "options": [],
+      "answer": "-1",
+      "hints": [
+        "两边对x求偏导，y看作常数。",
+        "u_x+v_x=1，v u_x+u v_x=0。"
+      ],
+      "solution": [
+        "对x求偏导：u_x+v_x=1；v u_x+u v_x=0。",
+        "在u=1,v=2：u_x+v_x=1，2u_x+v_x=0。",
+        "相减得u_x=−1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1",
+          "why": "把uv=y对x求导时漏掉v,u作为函数的导数；结果是−1。"
+        },
+        {
+          "wrong": "2",
+          "why": "符号或消元错；解得u_x=−1。"
+        }
+      ],
+      "pet": "两式对x求偏导：u_x+v_x=1，2u_x+v_x=0，相减u_x=−1。",
+      "check": "独立验证：由u+v=x，uv=y消去v得u²−xu+y=0；两边对x求导得(2u−x)u_x=u，在(3,2,1,2)：−1×u_x=1，所以u_x=−1，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §9.5 方程组情形求偏导（PDF p.90–95 / 书页83–88）",
+        "solutionRef": "教材方程组求导法",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N14",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "implicit-system-v-y",
+      "requires": [
+        "N12"
+      ],
+      "type": "number",
+      "stem": "方程组u+v=xy，u−v=x−y在点(x,y)=(2,1)附近确定u=u(x,y)，v=v(x,y)。求在该点处∂v/∂y的值。",
+      "options": [],
+      "answer": "3/2",
+      "hints": [
+        "在(2,1)解出u+v=2，u−v=1，得u=3/2，v=1/2。",
+        "两边对y求偏导：u_y+v_y=x，u_y−v_y=−1。"
+      ],
+      "solution": [
+        "在(2,1)：u+v=2，u−v=1，所以u=3/2，v=1/2。",
+        "对y求偏导：u_y+v_y=x=2；u_y−v_y=−1。",
+        "相减：2v_y=3，v_y=3/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/2",
+          "why": "求成u_y；题目问v_y=3/2。"
+        },
+        {
+          "wrong": "1",
+          "why": "把u_y求成v_y；题目问v_y=3/2。"
+        }
+      ],
+      "pet": "先在点解出u,v，再对y求导：u_y+v_y=2，u_y−v_y=−1，相减v_y=3/2。",
+      "check": "独立验证：解出u=(xy+x−y)/2，v=(xy−x+y)/2；v_y=(x+1)/2，在x=2,y=1得3/2，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §9.5 方程组情形求偏导（PDF p.90–95 / 书页83–88）",
+        "solutionRef": "教材方程组求导法",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N15",
+      "category": "易错辨析",
+      "level": "L2",
+      "skill": "implicit-system-error-treat-constant",
+      "requires": [
+        "N12",
+        "N13"
+      ],
+      "type": "choice",
+      "stem": "对隐函数组F(x,y,u,v)=0，G(x,y,u,v)=0求u_x，正确的做法是哪项？",
+      "options": [
+        {
+          "text": "把y看作常数，对两式同时关于x求偏导，把u_x,v_x都看作未知量联立求解",
+          "why": "对：u,v都随x变化，两方程必须同时微分并列方程组。"
+        },
+        {
+          "text": "只对第一个方程关于x求导，u,v都看作常数",
+          "why": "错：u,v依赖x，不能看作常数。"
+        },
+        {
+          "text": "把u,v都看作常数，因为x,y是自变量",
+          "why": "错：u,v是因变量，随x,y变化。"
+        },
+        {
+          "text": "只对第一个方程求导即可得到u_x",
+          "why": "错：一个方程含u_x,v_x两个未知量，需要两式联立。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "u=u(x,y)，v=v(x,y)都依赖x。",
+        "两式分别链式求导，得到关于u_x,v_x的线性方程组。"
+      ],
+      "solution": [
+        "对x求偏导：F_x+F_u u_x+F_v v_x=0。",
+        "G_x+G_u u_x+G_v v_x=0。",
+        "联立解u_x,v_x，第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "把u,v当常数",
+          "why": "它们依赖x。"
+        },
+        {
+          "wrong": "只用一个方程",
+          "why": "两个未知量需两个方程。"
+        }
+      ],
+      "pet": "隐函数组：两式同时对x求导，u_x,v_x当未知量解二元一次方程组。",
+      "check": "独立验证：u+v=x,uv=y求u_x时确实要联立两式，与第一项做法一致，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §9.5 方程组求导步骤（PDF p.90–95 / 书页83–88）",
+        "solutionRef": "教材方程组求导法",
+        "solutionMode": "依据教材方法独立辨析并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N16",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "implicit-surface-tangent-intercept",
+      "requires": [
+        "N02",
+        "N06"
+      ],
+      "type": "number",
+      "stem": "曲面x²+y²+z²=6在点(1,1,2)处的切平面在x轴上的截距是多少？",
+      "options": [],
+      "answer": "6",
+      "hints": [
+        "令F=x²+y²+z²−6，法向量取(F_x,F_y,F_z)=(2,2,4)。",
+        "切平面：2(x−1)+2(y−1)+4(z−2)=0，化简。"
+      ],
+      "solution": [
+        "法向量(2x,2y,2z)在(1,1,2)为(2,2,4)。",
+        "切平面：2(x−1)+2(y−1)+4(z−2)=0。",
+        "化简x+y+2z=6，令y=z=0得x=6。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "3",
+          "why": "把平面系数除错；化简后为x+y+2z=6，截距6。"
+        },
+        {
+          "wrong": "2",
+          "why": "忘记常数项；x轴截距是6。"
+        }
+      ],
+      "pet": "法向量(2,2,4)，平面x+y+2z=6，x轴截距6。",
+      "check": "独立验证：点(1,1,2)满足1+1+4=6；切平面x+y+2z=6，令y=z=0得x=6，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §9.5 隐函数与曲面切平面（PDF p.90–95 / 书页83–88）",
+        "solutionRef": "教材曲面切平面方程",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N17",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "implicit-curve-tangent-intercept",
+      "requires": [
+        "N05",
+        "N02"
+      ],
+      "type": "number",
+      "stem": "曲线x²+xy+y²=7在点(1,2)处的切线在y轴上的截距是多少？",
+      "options": [],
+      "answer": "14/5",
+      "hints": [
+        "F_x=2x+y=4，F_y=x+2y=5，斜率y′=−4/5。",
+        "切线：4(x−1)+5(y−2)=0，令x=0。"
+      ],
+      "solution": [
+        "由4(x−1)+5(y−2)=0得切线4x+5y=14。",
+        "令x=0，得5y=14，y=14/5。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "14",
+          "why": "漏除以5；y截距为14/5。"
+        },
+        {
+          "wrong": "2",
+          "why": "直接用了原切点纵坐标；切线截距需代入x=0。"
+        }
+      ],
+      "pet": "切线4x+5y=14，令x=0得y=14/5。",
+      "check": "独立验证：点(1,2)满足4+10=14；直线斜率为−4/5与y′一致，令x=0得14/5，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §9.5 隐函数与曲线切线（PDF p.90–95 / 书页83–88）",
+        "solutionRef": "教材隐函数切线与法线",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N18",
+      "category": "综合应用",
+      "level": "L3",
+      "skill": "implicit-surface-second-partial",
+      "requires": [
+        "N06",
+        "N11"
+      ],
+      "type": "number",
+      "stem": "方程x²+y²+z²=6确定z=z(x,y)。求在点(1,1,2)处∂²z/∂x²的值。",
+      "options": [],
+      "answer": "-5/8",
+      "hints": [
+        "先z_x=−x/z，在点处为−1/2。",
+        "对z_x再关于x求导，商法则：z_xx=−(z−x z_x)/z²。"
+      ],
+      "solution": [
+        "F_z=2z，z_x=−2x/(2z)=−x/z，在点得−1/2。",
+        "z_xx=−(z−x z_x)/z²。",
+        "代入z=2，x=1，z_x=−1/2：−(2+1/2)/4=−(5/2)/4=−5/8。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/4",
+          "why": "只对分子x求导得−1/z就停；还需商法则并代入z_x，结果−5/8。"
+        },
+        {
+          "wrong": "-1/2",
+          "why": "漏掉z随x变化的那一部分；用商法则得−5/8。"
+        }
+      ],
+      "pet": "z_x=−x/z，再求导z_xx=−(z−x z_x)/z²，代值−(5/2)/4=−5/8。",
+      "check": "独立验证：z=√(6−x²−y²)，对x两次求导并代(1,1,2)得−5/8，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §9.5 隐函数二阶偏导（PDF p.90–95 / 书页83–88）",
+        "solutionRef": "教材隐函数求偏导公式",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N19",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "implicit-log-partial",
+      "requires": [
+        "N06"
+      ],
+      "type": "number",
+      "stem": "方程z+ln z=x+y−1确定z=z(x,y)。求在点(1,1,1)处∂z/∂x的值。",
+      "options": [],
+      "answer": "1/2",
+      "hints": [
+        "令F=z+ln z−x−y+1。",
+        "F_x=−1，F_z=1+1/z。"
+      ],
+      "solution": [
+        "在(1,1,1)：F_x=−1，F_z=1+1=2。",
+        "z_x=−F_x/F_z=1/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1",
+          "why": "漏掉ln z的导数1/z；F_z=2。"
+        },
+        {
+          "wrong": "−1/2",
+          "why": "漏负号；分子F_x=−1，公式前有负号，得1/2。"
+        }
+      ],
+      "pet": "Fx=−1，Fz=1+1/z=2，z_x=−(−1)/2=1/2。",
+      "check": "独立验证：点满足1+0=1+1−1=1；F_x=−1,F_z=2，z_x=1/2，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §9.5 隐函数求偏导（PDF p.90–95 / 书页83–88）",
+        "solutionRef": "教材隐函数求偏导公式",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N20",
+      "category": "综合应用",
+      "level": "L3",
+      "skill": "implicit-system-second-du-xx",
+      "requires": [
+        "N13"
+      ],
+      "type": "number",
+      "stem": "对方程组u+v=x，uv=y在点(x,y,u,v)=(3,2,1,2)确定的隐函数u(x,y)，求在该点处∂²u/∂x²的值。",
+      "options": [],
+      "answer": "4",
+      "hints": [
+        "先求一阶：u_x=−1，v_x=2。",
+        "两式对x求二阶：u_xx+v_xx=0；再对vu_x+uv_x=0求导。"
+      ],
+      "solution": [
+        "一阶：u_x+v_x=1，v u_x+u v_x=0，得u_x=−1，v_x=2。",
+        "二阶：u_xx+v_xx=0。",
+        "对vu_x+uv_x=0再求x：2u_xv_x+v u_xx+u v_xx=0。",
+        "代入：2(−1)(2)+2u_xx+1×(−u_xx)=0，得−4+u_xx=0，即u_xx=4。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "2",
+          "why": "漏掉2u_xv_x项或系数算错；结果4。"
+        },
+        {
+          "wrong": "−4",
+          "why": "符号错；−4+u_xx=0得u_xx=4。"
+        }
+      ],
+      "pet": "一阶u_x=−1,v_x=2；二阶联立得u_xx=4。",
+      "check": "独立验证：消去v得u²−xu+y=0，一次求导得(2u−x)u_x=u；在点u_x=−1。再对x求导得2u_x²−2u_x+(2u−x)u_xx=0，代u_x=−1，2u−x=−1：2+2−u_xx=0，u_xx=4，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §9.5 隐函数组二阶偏导（PDF p.90–95 / 书页83–88）",
+        "solutionRef": "教材隐函数组求导法",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N21",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "implicit-cubic-tangent-x-intercept",
+      "requires": [
+        "N04"
+      ],
+      "type": "number",
+      "stem": "曲线x³+y³=9在点(1,2)处的切线在x轴上的截距是多少？",
+      "options": [],
+      "answer": "9",
+      "hints": [
+        "斜率y′=−x²/y²=−1/4。",
+        "切线：y−2=−(x−1)/4，化简后令y=0。"
+      ],
+      "solution": [
+        "由题N04，切线斜率−1/4。",
+        "切线：y−2=−(x−1)/4，即x+4y=9。",
+        "令y=0，x=9。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1",
+          "why": "用了切点横坐标；切线x截距需令y=0，得9。"
+        },
+        {
+          "wrong": "9/4",
+          "why": "把x,y截距弄反；x截距为9。"
+        }
+      ],
+      "pet": "斜率−1/4，切线x+4y=9，x截距9。",
+      "check": "独立验证：点(1,2)满足1+8=9；切线斜率−1/4，令y=0得x=9，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §9.5 隐函数曲线切线（PDF p.90–95 / 书页83–88）",
+        "solutionRef": "教材隐函数切线方程",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    }
+  ]
+}

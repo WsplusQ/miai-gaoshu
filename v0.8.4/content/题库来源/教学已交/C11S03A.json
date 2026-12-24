@@ -1,0 +1,537 @@
+{
+  "sectionId": "11.3",
+  "questions": [
+    {
+      "id": "N01",
+      "category": "概念辨析",
+      "level": "L1",
+      "skill": "green-formula-statement",
+      "requires": [],
+      "type": "choice",
+      "stem": "设D是单连通闭区域，L为D的正向边界，P、Q在D上具有连续偏导数，格林公式是哪项？",
+      "options": [
+        {
+          "text": "∮_L Pdx+Qdy=∬_D (∂Q/∂x−∂P/∂y)dσ",
+          "why": "对：格林公式把正向边界曲线积分化为二重积分。"
+        },
+        {
+          "text": "∮_L Pdx+Qdy=∬_D (∂P/∂x−∂Q/∂y)dσ",
+          "why": "错：被积式两项顺序反了。"
+        },
+        {
+          "text": "∮_L Pdx+Qdy=∬_D (∂Q/∂x+∂P/∂y)dσ",
+          "why": "错：应为减号。"
+        },
+        {
+          "text": "∮_L Pdx+Qdy=∬_D (P+Q)dσ",
+          "why": "错：右端应是偏导差。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "格林公式∮Pdx+Qdy=∬(Q_x−P_y)dσ。",
+        "正向边界：沿边界走区域在左侧。"
+      ],
+      "solution": [
+        "格林公式为∮_L Pdx+Qdy=∬_D(Q_x−P_y)dσ。",
+        "第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "P_x−Q_y",
+          "why": "顺序反。"
+        },
+        {
+          "wrong": "加号",
+          "why": "格林公式是差。"
+        }
+      ],
+      "pet": "格林公式：∮Pdx+Qdy=∬(Q_x−P_y)dσ。",
+      "check": "独立验证：取P=−y,Q=x，得∮xdy−ydx=∬2dσ=2A，与圆盘面积结论一致，第一项吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §11.3 格林公式（PDF p.203–215 / 书页196–208）",
+        "solutionRef": "教材格林公式",
+        "solutionMode": "依据教材公式独立辨析并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N02",
+      "category": "基础题",
+      "level": "L1",
+      "skill": "green-circle-ydx",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "设L为圆周x²+y²=1的正向边界，若∮_L y dx=kπ，求k。",
+      "options": [],
+      "answer": "-1",
+      "hints": [
+        "P=y,Q=0。",
+        "Q_x−P_y=−1，区域面积π。"
+      ],
+      "solution": [
+        "由格林公式∮y dx=∬_D(0−1)dσ=−π。",
+        "所以k=−1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1",
+          "why": "漏负号；Q_x−P_y=−1。"
+        },
+        {
+          "wrong": "0",
+          "why": "误以为对称就为0；y dx并非全微分。"
+        }
+      ],
+      "pet": "P=y,Q=0，差−1，积−π，k=−1。",
+      "check": "独立验证：参数化∫0^{2π}sin t·(−sin t)dt=−π，k=−1，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §11.3 格林公式应用（PDF p.203–215 / 书页196–208）",
+        "solutionRef": "教材格林公式",
+        "solutionMode": "依据教材公式独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N03",
+      "category": "基础题",
+      "level": "L1",
+      "skill": "green-square-xdy",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "设L为正方形[0,1]×[0,1]的正向边界，求∮_L x dy。",
+      "options": [],
+      "answer": "1",
+      "hints": [
+        "P=0,Q=x，Q_x−P_y=1。",
+        "二重积分=区域面积。"
+      ],
+      "solution": [
+        "由格林公式∮x dy=∬_D 1 dσ。",
+        "右端等于正方形面积1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "0",
+          "why": "误判为全微分；x dy不是全微分。"
+        },
+        {
+          "wrong": "1/2",
+          "why": "把x dy误当xdy−ydx的一半；结果1。"
+        }
+      ],
+      "pet": "∮xdy=面积1。",
+      "check": "独立验证：区域面积1，∮xdy=1，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §11.3 用曲线积分表示面积（PDF p.203–215 / 书页196–208）",
+        "solutionRef": "教材格林公式",
+        "solutionMode": "依据教材公式独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N04",
+      "category": "基础题",
+      "level": "L1",
+      "skill": "green-triangle-xdy",
+      "requires": [
+        "N03"
+      ],
+      "type": "number",
+      "stem": "设L为三角形(0,0)→(1,0)→(0,1)→(0,0)的正向边界，求∮_L x dy。",
+      "options": [],
+      "answer": "1/2",
+      "hints": [
+        "由格林公式∮xdy=区域面积。",
+        "直角三角形两直角边均1。"
+      ],
+      "solution": [
+        "面积=1/2×1×1=1/2。",
+        "所以∮xdy=1/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1",
+          "why": "把三角形当单位正方形；面积1/2。"
+        },
+        {
+          "wrong": "1/4",
+          "why": "面积公式漏1/2后再多除；正确1/2。"
+        }
+      ],
+      "pet": "∮xdy=三角形面积1/2。",
+      "check": "独立验证：面积1/2，∮xdy=1/2，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §11.3 面积公式（PDF p.203–215 / 书页196–208）",
+        "solutionRef": "教材格林公式",
+        "solutionMode": "依据教材公式独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N05",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "green-rectangle-ydx",
+      "requires": [
+        "N02"
+      ],
+      "type": "number",
+      "stem": "设L为矩形[0,2]×[0,1]的正向边界，求∮_L y dx。",
+      "options": [],
+      "answer": "-2",
+      "hints": [
+        "P=y,Q=0，差为−1。",
+        "区域面积2。"
+      ],
+      "solution": [
+        "∮y dx=−∬_D1dσ=−面积。",
+        "=−2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "2",
+          "why": "漏负号；结果−2。"
+        },
+        {
+          "wrong": "-1",
+          "why": "面积算成1；矩形面积2。"
+        }
+      ],
+      "pet": "∮ydx=−面积=−2。",
+      "check": "独立验证：面积2，结果−2，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §11.3 格林公式应用（PDF p.203–215 / 书页196–208）",
+        "solutionRef": "教材格林公式",
+        "solutionMode": "依据教材公式独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N06",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "green-ellipse-xdy",
+      "requires": [
+        "N03"
+      ],
+      "type": "number",
+      "stem": "设L为椭圆x²+y²/16=1的正向边界，若∮_L x dy=kπ，求k。",
+      "options": [],
+      "answer": "4",
+      "hints": [
+        "∮xdy=椭圆面积。",
+        "半轴a=1,b=4，面积πab。"
+      ],
+      "solution": [
+        "面积=π×1×4=4π。",
+        "所以k=4。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "16",
+          "why": "把半轴b²当b；面积为4π。"
+        },
+        {
+          "wrong": "8",
+          "why": "多乘2；椭圆面积πab，k=4。"
+        }
+      ],
+      "pet": "椭圆面积πab=4π，k=4。",
+      "check": "独立验证：π×1×4=4π，k=4，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §11.3 用曲线积分求面积（PDF p.203–215 / 书页196–208）",
+        "solutionRef": "教材格林公式",
+        "solutionMode": "依据教材公式独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N07",
+      "category": "概念辨析",
+      "level": "L1",
+      "skill": "green-area-formulas",
+      "requires": [
+        "N01"
+      ],
+      "type": "choice",
+      "stem": "设L为区域D的正向边界，下列哪个公式表示D的面积A？",
+      "options": [
+        {
+          "text": "A=1/2∮_L (x dy−y dx)",
+          "why": "对：取P=−y,Q=x代入格林公式得∮=2A。"
+        },
+        {
+          "text": "A=∮_L (x dy−y dx)",
+          "why": "错：右端等于2A，差1/2。"
+        },
+        {
+          "text": "A=∮_L (P dx+Q dy)对任意P、Q",
+          "why": "错：需要满足Q_x−P_y=1。"
+        },
+        {
+          "text": "A=∬_D(x+y)dσ",
+          "why": "错：不是面积。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "格林公式取Q_x−P_y=1。",
+        "选P=−y,Q=x得差为2，要除2。"
+      ],
+      "solution": [
+        "P=−y,Q=x时Q_x−P_y=1−(−1)=2。",
+        "∮xdy−ydx=2∬1dσ=2A。",
+        "所以A=1/2∮(xdy−ydx)，第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "漏1/2",
+          "why": "差是2不是1。"
+        },
+        {
+          "wrong": "任意P,Q",
+          "why": "需要偏导差为1。"
+        }
+      ],
+      "pet": "面积A=1/2∮(xdy−ydx)=∮xdy=−∮ydx。",
+      "check": "独立验证：单位圆∮xdy−ydx=2π，一半为π，第一项吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §11.3 曲线积分表示面积（PDF p.203–215 / 书页196–208）",
+        "solutionRef": "教材格林公式",
+        "solutionMode": "依据教材公式独立辨析并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N08",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "green-triangle-area-double",
+      "requires": [
+        "N07"
+      ],
+      "type": "number",
+      "stem": "设L为三角形(0,0)→(2,0)→(0,2)→(0,0)的正向边界，求∮_L (x dy−y dx)。",
+      "options": [],
+      "answer": "4",
+      "hints": [
+        "∮(xdy−ydx)=2×区域面积。",
+        "直角边长度为2的等腰直角三角形面积2。"
+      ],
+      "solution": [
+        "三角形面积=1/2×2×2=2。",
+        "∮=2×2=4。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "2",
+          "why": "只算面积，忘乘2；结果4。"
+        },
+        {
+          "wrong": "8",
+          "why": "面积算成4；直角三角形面积2。"
+        }
+      ],
+      "pet": "面积2×2=4。",
+      "check": "独立验证：面积2，∮xdy−ydx=4，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §11.3 面积公式（PDF p.203–215 / 书页196–208）",
+        "solutionRef": "教材格林公式",
+        "solutionMode": "依据教材公式独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N09",
+      "category": "概念辨析",
+      "level": "L1",
+      "skill": "green-path-independence-condition",
+      "requires": [
+        "N01"
+      ],
+      "type": "choice",
+      "stem": "在单连通区域G内，曲线积分∫_L Pdx+Qdy与路径无关的常用充要条件是什么？",
+      "options": [
+        {
+          "text": "∂P/∂y=∂Q/∂x在G内处处成立",
+          "why": "对：单连通区域上P_y=Q_x等价于路径无关。"
+        },
+        {
+          "text": "∂P/∂x=∂Q/∂y在G内成立",
+          "why": "错：交叉偏导对象写反了。"
+        },
+        {
+          "text": "P+Q恒为1",
+          "why": "错：与条件无关。"
+        },
+        {
+          "text": "P=Q",
+          "why": "错：不是必要条件。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "路径无关⇔存在势函数u使du=Pdx+Qdy。",
+        "由此得P_y=Q_x。"
+      ],
+      "solution": [
+        "若存在u使du=Pdx+Qdy，则u_xy=u_yx给P_y=Q_x。",
+        "单连通下反之亦成立。",
+        "第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "P_x=Q_y",
+          "why": "交叉偏导写错。"
+        },
+        {
+          "wrong": "P=Q",
+          "why": "太特殊，不必要。"
+        }
+      ],
+      "pet": "单连通内路径无关⇔P_y=Q_x。",
+      "check": "独立验证：P=2x+y,Q=x+2y，P_y=1=Q_x，积分与路径无关，第一项吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §11.3 路径无关条件（PDF p.203–215 / 书页196–208）",
+        "solutionRef": "教材格林公式应用",
+        "solutionMode": "依据教材条件独立辨析并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N10",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "green-path-independent-potential",
+      "requires": [
+        "N09"
+      ],
+      "type": "number",
+      "stem": "设L为从(0,0)到(1,2)的任意分段光滑曲线，求∫_L [(2x+y)dx+(x+2y)dy]。",
+      "options": [],
+      "answer": "7",
+      "hints": [
+        "P_y=1=Q_x，被积式是d(x²+xy+y²)。",
+        "代入终点x=1,y=2。"
+      ],
+      "solution": [
+        "原式=d(x²+xy+y²)，积分与路径无关。",
+        "终点值=1+2+4=7，起点0。",
+        "结果7。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "5",
+          "why": "漏掉xy项2或算错；1+2+4=7。"
+        },
+        {
+          "wrong": "0",
+          "why": "起点值0不是结果，要看终点。"
+        }
+      ],
+      "pet": "势函数x²+xy+y²在(1,2)为7。",
+      "check": "独立验证：沿直线积分得7，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §11.3 路径无关与全微分（PDF p.203–215 / 书页196–208）",
+        "solutionRef": "教材路径无关条件",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N11",
+      "category": "综合应用",
+      "level": "L2",
+      "skill": "green-square-xy-x",
+      "requires": [
+        "N03"
+      ],
+      "type": "number",
+      "stem": "设L为正方形[0,1]×[0,1]的正向边界，求∮_L (xy dx+x dy)。",
+      "options": [],
+      "answer": "1/2",
+      "hints": [
+        "P=xy，Q=x。",
+        "Q_x−P_y=1−x。"
+      ],
+      "solution": [
+        "由格林公式原积分=∬_D(1−x)dσ。",
+        "=1−1/2=1/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1",
+          "why": "把Q_x当1、P_y当0；P_y=x需减。"
+        },
+        {
+          "wrong": "0",
+          "why": "误判全微分；P_y=x,Q_x=1不相等。"
+        }
+      ],
+      "pet": "Q_x−P_y=1−x，在单位方形积出1/2。",
+      "check": "独立验证：∬(1−x)=1−1/2=1/2，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §11.3 格林公式计算（PDF p.203–215 / 书页196–208）",
+        "solutionRef": "教材格林公式",
+        "solutionMode": "依据教材公式独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N12",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "green-circle-linear-mixed",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "设L为圆周x²+y²=1的正向边界，若∮_L [(x−y)dx+(x+y)dy]=kπ，求k。",
+      "options": [],
+      "answer": "2",
+      "hints": [
+        "P=x−y，Q=x+y。",
+        "Q_x−P_y=1−(−1)=2。"
+      ],
+      "solution": [
+        "积分=∬_D2dσ=2×π。",
+        "所以k=2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1",
+          "why": "漏掉P_y中的负号；差为2。"
+        },
+        {
+          "wrong": "4",
+          "why": "算成2×面积2π；单位圆面积π。"
+        }
+      ],
+      "pet": "差2×面积π=2π，k=2。",
+      "check": "独立验证：Q_x=1,P_y=−1，差2，积分2π，k=2，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §11.3 格林公式计算（PDF p.203–215 / 书页196–208）",
+        "solutionRef": "教材格林公式",
+        "solutionMode": "依据教材公式独立求解并验证",
+        "verified": true
+      }
+    }
+  ]
+}

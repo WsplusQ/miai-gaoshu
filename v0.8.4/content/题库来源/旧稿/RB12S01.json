@@ -1,0 +1,49 @@
+{
+  "sectionId": "11.1",
+  "questions": [
+    {
+      "id": "mx-c11-s01-01",
+      "type": "number",
+      "stem": "L 为从 (0,0) 到 (3,4) 的线段。求沿 L 的弧长积分 ∫_L 2x ds。",
+      "options": [],
+      "answer": "15",
+      "origin": "练习场同 ID，采用在用版本",
+      "details": {
+        "id": "mx-c11-s01-01",
+        "sectionId": "11.1",
+        "skillId": "arc-density",
+        "role": "基础题",
+        "level": 1,
+        "kind": "numeric",
+        "prompt": "L 为从 (0,0) 到 (3,4) 的线段。求沿 L 的弧长积分 ∫_L 2x ds。",
+        "answer": {
+          "type": "number",
+          "value": "15"
+        },
+        "hints": [
+          "用从 0 到 1 的参数描述线段。",
+          "求参数速度的长度，写成 ds。"
+        ],
+        "solution": [
+          "令 (x,y)=(3t,4t)，则 ds=5dt，且 2x=6t。",
+          "因此积分为 ∫₀¹ 30t dt=15。",
+          "自查：线密度从 0 线性增加到 6，平均密度乘以长度 5 也可核对。"
+        ],
+        "commonErrors": [
+          {
+            "wrong": "遗漏速度因子",
+            "why": "线密度从 0 线性增加到 6，平均密度乘以长度 5 也可核对。"
+          }
+        ],
+        "source": {
+          "type": "original",
+          "ref": "咪爱高数 · 离线规则 v1 · B12 · arc-density · k=2",
+          "url": "",
+          "verified": false
+        },
+        "work": "x=3s,\\ y=4s,\\ ds=\\sqrt{3^2+4^2}\\,ds=5\\,ds;\\quad \\int_L 2x\\,ds=\\int_0^1 2\\cdot3s\\cdot5\\,ds=30\\cdot\\frac12=15",
+        "key": "11.1:arena-mx-c11-s01-01"
+      }
+    }
+  ]
+}

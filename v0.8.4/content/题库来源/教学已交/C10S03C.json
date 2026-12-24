@@ -1,0 +1,391 @@
+{
+  "sectionId": "10.3",
+  "questions": [
+    {
+      "id": "N20",
+      "category": "综合应用",
+      "level": "L3",
+      "skill": "triple-integral-cone-volume",
+      "requires": [
+        "N08"
+      ],
+      "type": "number",
+      "stem": "设Ω由圆锥面z=√(x²+y²)与平面z=1围成，且体积=kπ，求k。",
+      "options": [],
+      "answer": "1/3",
+      "hints": [
+        "柱坐标：0≤θ≤2π，0≤r≤1，r≤z≤1。",
+        "体积=∫0^{2π}dθ∫0¹∫_r^1 r dz dr。"
+      ],
+      "solution": [
+        "对z积分得1−r。",
+        "体积=2π∫0¹r(1−r)dr=2π(1/2−1/3)=π/3。",
+        "所以k=1/3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1",
+          "why": "把圆柱体积π当答案；圆锥体积为π/3。"
+        },
+        {
+          "wrong": "2/3",
+          "why": "积分限或系数算错；k=1/3。"
+        }
+      ],
+      "pet": "锥体体积=π/3，k=1/3。",
+      "check": "独立验证：圆锥底面积π、高1，体积π/3，k=1/3，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §10.3 柱坐标计算体积（PDF p.161–167 / 书页154–160）",
+        "solutionRef": "教材柱坐标公式",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N21",
+      "category": "综合应用",
+      "level": "L3",
+      "skill": "triple-integral-cone-z",
+      "requires": [
+        "N20"
+      ],
+      "type": "number",
+      "stem": "设Ω由圆锥面z=√(x²+y²)与平面z=1围成，且∭_Ω z dV=kπ，求k。",
+      "options": [],
+      "answer": "1/4",
+      "hints": [
+        "柱坐标r≤z≤1。",
+        "∭z dV=2π∫0¹∫_r^1 z r dz dr。"
+      ],
+      "solution": [
+        "内层∫_r^1 z dz=(1−r²)/2。",
+        "积分=2π×1/2∫0¹r(1−r²)dr=π(1/2−1/4)=π/4。",
+        "所以k=1/4。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/3",
+          "why": "与体积混淆；被积函数z使结果π/4。"
+        },
+        {
+          "wrong": "1/2",
+          "why": "漏掉内层1/2；k=1/4。"
+        }
+      ],
+      "pet": "∫z dV=π∫0¹r(1−r²)dr=π/4，k=1/4。",
+      "check": "独立验证：π(1/2−1/4)=π/4，k=1/4，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §10.3 柱坐标计算（PDF p.161–167 / 书页154–160）",
+        "solutionRef": "教材柱坐标公式",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N22",
+      "category": "综合应用",
+      "level": "L3",
+      "skill": "triple-integral-half-ball-x2y2",
+      "requires": [
+        "N19"
+      ],
+      "type": "number",
+      "stem": "设Ω为上半单位球x²+y²+z²≤1,z≥0，且∭_Ω (x²+y²)dV=kπ，求k。",
+      "options": [],
+      "answer": "4/15",
+      "hints": [
+        "利用对称性：∭(x²+y²)=2∭x²。",
+        "上半球∭(x²+y²+z²)=2π/5。"
+      ],
+      "solution": [
+        "上半球∭(x²+y²+z²)=2π/5。",
+        "x²,y²,z²积分相等，每个2π/15。",
+        "x²+y²=4π/15，所以k=4/15。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "8/15",
+          "why": "用了整球结果；上半球要减半，k=4/15。"
+        },
+        {
+          "wrong": "2/5",
+          "why": "把三个平方和当两项；k=4/15。"
+        }
+      ],
+      "pet": "上半球每项平方2π/15，两项4π/15。",
+      "check": "独立验证：full ball x²+y²=8π/15，上半球一半4π/15，k=4/15，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §10.3 球坐标与对称性（PDF p.161–167 / 书页154–160）",
+        "solutionRef": "教材球坐标公式",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N23",
+      "category": "概念辨析",
+      "level": "L2",
+      "skill": "triple-integral-spherical-jacobian-missing",
+      "requires": [
+        "N15"
+      ],
+      "type": "choice",
+      "stem": "用球面坐标计算三重积分时，若把体积元素误写成ρ² dρ dφ dθ，主要漏掉了什么因子？",
+      "options": [
+        {
+          "text": "sinφ",
+          "why": "对：球坐标雅可比绝对值为ρ²sinφ，漏写sinφ会导致结果偏差。"
+        },
+        {
+          "text": "cosφ",
+          "why": "错：雅可比中出现的是sinφ而不是cosφ。"
+        },
+        {
+          "text": "雅可比ρ",
+          "why": "错：ρ²已经写了，漏的是sinφ。"
+        },
+        {
+          "text": "常数2",
+          "why": "错：球坐标体积元素无额外常数2。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "球坐标dV=ρ²sinφ dρ dφ dθ。",
+        "sinφ来自纬向弧长中的ρsinφ。"
+      ],
+      "solution": [
+        "球坐标变换雅可比行列式绝对值为ρ²sinφ。",
+        "写成ρ² dρ dφ dθ漏掉了sinφ。",
+        "第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "cosφ",
+          "why": "记混了三角因子。"
+        },
+        {
+          "wrong": "ρ",
+          "why": "ρ²已包含在错误写法中。"
+        }
+      ],
+      "pet": "球坐标体积元素=ρ²sinφ dρ dφ dθ，别漏sinφ。",
+      "check": "独立验证：若漏sinφ，∫0^πdφ=π，单位球体积会算成2π²/3；正确sinφ积分2，得4π/3，第一项吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §10.3 球面坐标体积元素（PDF p.161–167 / 书页154–160）",
+        "solutionRef": "教材球坐标公式",
+        "solutionMode": "依据教材公式独立辨析并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N24",
+      "category": "综合应用",
+      "level": "L2",
+      "skill": "triple-integral-ellipsoid-volume",
+      "requires": [
+        "N16"
+      ],
+      "type": "number",
+      "stem": "设Ω为椭球体x²/4+y²/9+z²/16≤1，且∭_Ω 1 dV=kπ，求k。",
+      "options": [],
+      "answer": "32",
+      "hints": [
+        "令x=2u,y=3v,z=4w，化为单位球。",
+        "椭球体积=4πabc/3。"
+      ],
+      "solution": [
+        "半轴a=2,b=3,c=4。",
+        "体积=4π×2×3×4/3=32π。",
+        "所以k=32。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "24",
+          "why": "漏乘4/3；体积32π。"
+        },
+        {
+          "wrong": "8",
+          "why": "把半轴乘积当体积；k=32。"
+        }
+      ],
+      "pet": "V=4π/3×2×3×4=32π，k=32。",
+      "check": "独立验证：4π/3×24=32π，k=32，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §10.3 椭球体体积（PDF p.161–167 / 书页154–160）",
+        "solutionRef": "教材三重积分与换元",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N25",
+      "category": "综合应用",
+      "level": "L2",
+      "skill": "triple-integral-tetra-sum",
+      "requires": [
+        "N14"
+      ],
+      "type": "number",
+      "stem": "设Ω是由平面x+y+z=1与三个坐标面围成的四面体，求∭_Ω (x+y+z)dV。",
+      "options": [],
+      "answer": "1/8",
+      "hints": [
+        "拆分∭x+∭y+∭z。",
+        "由对称性每项1/24。"
+      ],
+      "solution": [
+        "∭x=∭y=∭z=1/24。",
+        "总和=3/24=1/8。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/6",
+          "why": "这是体积；x+y+z的积分是1/8。"
+        },
+        {
+          "wrong": "1/24",
+          "why": "只算了一个坐标；三项共1/8。"
+        }
+      ],
+      "pet": "三个1/24相加得1/8。",
+      "check": "独立验证：3×1/24=1/8，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §10.3 对称性（PDF p.161–167 / 书页154–160）",
+        "solutionRef": "教材三重积分对称性",
+        "solutionMode": "依据教材性质独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N26",
+      "category": "综合应用",
+      "level": "L3",
+      "skill": "triple-integral-ball-sum-square",
+      "requires": [
+        "N19"
+      ],
+      "type": "number",
+      "stem": "设Ω为单位球x²+y²+z²≤1，且∭_Ω (x+y+z)²dV=kπ，求k。",
+      "options": [],
+      "answer": "4/5",
+      "hints": [
+        "展开：x²+y²+z²+2xy+2xz+2yz。",
+        "交叉项xy、xz、yz在对称球上积分为0。"
+      ],
+      "solution": [
+        "∭(x+y+z)²=∭(x²+y²+z²)+0。",
+        "∭r²dV=4π/5。",
+        "所以k=4/5。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "8/15",
+          "why": "只算了x²+y²两项；三项总和4π/5。"
+        },
+        {
+          "wrong": "4/15",
+          "why": "只算了一项；k=4/5。"
+        }
+      ],
+      "pet": "交叉项奇对称消掉，剩∭r²=4π/5，k=4/5。",
+      "check": "独立验证：交叉项各自关于某坐标奇对称，积分为0；∭r²=4π/5，k=4/5，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §10.3 对称性与球坐标（PDF p.161–167 / 书页154–160）",
+        "solutionRef": "教材三重积分计算",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N27",
+      "category": "综合应用",
+      "level": "L3",
+      "skill": "triple-integral-paraboloid-volume",
+      "requires": [
+        "N20"
+      ],
+      "type": "number",
+      "stem": "设Ω由旋转抛物面z=1−x²−y²与平面z=0围成，且体积=kπ，求k。",
+      "options": [],
+      "answer": "1/2",
+      "hints": [
+        "柱坐标：0≤r≤1，顶面z=1−r²。",
+        "体积=∫0^{2π}∫0¹(1−r²)r dr dθ。"
+      ],
+      "solution": [
+        "体积=2π∫0¹(r−r³)dr。",
+        "=2π(1/2−1/4)=π/2。",
+        "所以k=1/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/3",
+          "why": "与圆锥体积混淆；抛物面体积为π/2。"
+        },
+        {
+          "wrong": "1",
+          "why": "用了最大高度1×底面积；实际π/2。"
+        }
+      ],
+      "pet": "体积2π(1/2−1/4)=π/2，k=1/2。",
+      "check": "独立验证：2π×1/4=π/2，k=1/2，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §10.3 柱坐标与体积（PDF p.161–167 / 书页154–160）",
+        "solutionRef": "教材柱坐标公式",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N28",
+      "category": "综合应用",
+      "level": "L3",
+      "skill": "triple-integral-cylinder-r2z2",
+      "requires": [
+        "N09",
+        "N19"
+      ],
+      "type": "number",
+      "stem": "设Ω为圆柱体x²+y²≤1,0≤z≤1，且∭_Ω (x²+y²+z²)dV=kπ，求k。",
+      "options": [],
+      "answer": "5/6",
+      "hints": [
+        "拆成∭(x²+y²)与∭z²。",
+        "第一项圆柱径向积分，第二项z方向积分。"
+      ],
+      "solution": [
+        "∭(x²+y²)dV=π/2（高度1圆柱）。",
+        "∭z²dV=π/3。",
+        "总和=5π/6，所以k=5/6。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/2",
+          "why": "只算了x²+y²项；还要加z²项π/3。"
+        },
+        {
+          "wrong": "1",
+          "why": "漏系数；k=5/6。"
+        }
+      ],
+      "pet": "两项π/2+π/3=5π/6，k=5/6。",
+      "check": "独立验证：π/2+π/3=5π/6，k=5/6，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §10.3 柱坐标计算（PDF p.161–167 / 书页154–160）",
+        "solutionRef": "教材柱坐标公式",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    }
+  ]
+}

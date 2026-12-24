@@ -1,0 +1,1327 @@
+{
+  "sectionId": "7.7",
+  "methods": [
+    {
+      "id": "M01",
+      "skill": "constant-coefficient-distinct-real-roots-vieta",
+      "source": "由二阶常系数齐次方程的特征方程求两个实根，并用韦达定理计算平方和。",
+      "boundary": "p、q 为正整数且 p≠q。"
+    },
+    {
+      "id": "M02",
+      "skill": "constant-coefficient-double-real-root-basis",
+      "source": "识别二重实根，写出通解并由初值确定一次因子系数。",
+      "boundary": "a>0，初值为有理数。"
+    },
+    {
+      "id": "M03",
+      "skill": "constant-coefficient-imaginary-roots-basis",
+      "source": "识别纯虚根，写出三角函数通解并由初值确定正弦项系数。",
+      "boundary": "k>0，初值为有理数。"
+    },
+    {
+      "id": "M04",
+      "skill": "constant-coefficient-complex-roots-basis",
+      "source": "识别共轭复根，写出衰减振荡通解并由初值确定正弦项系数。",
+      "boundary": "a>0，b>1，初值为有理数。"
+    },
+    {
+      "id": "M05",
+      "skill": "constant-coefficient-third-order-distinct-roots",
+      "source": "将三阶常系数齐次方程分解为三个不同实根，并用初值确定第三个指数解系数。",
+      "boundary": "p、q、r 为互异正整数。"
+    },
+    {
+      "id": "M06",
+      "skill": "constant-coefficient-third-order-triple-root",
+      "source": "识别三重重根，写出带二次多项式的指数通解并确定二次项系数。",
+      "boundary": "a>0，初值为有理数。"
+    }
+  ],
+  "variants": [
+    {
+      "id": "7.7:M01:V01",
+      "parentId": "M01",
+      "slot": 1,
+      "params": {
+        "p": 1,
+        "q": 2
+      },
+      "skill": "constant-coefficient-distinct-real-roots-vieta",
+      "type": "number",
+      "stem": "方程 y″−(3)y′+(2)y=0 的两个实特征根为 r₁、r₂，求 r₁²+r₂²。",
+      "options": [],
+      "answer": "5",
+      "hints": [
+        "由韦达定理，两根之和等于 y′ 项系数的相反数，两根之积等于 y 项系数。",
+        "利用 r₁²+r₂²=(r₁+r₂)²−2r₁r₂。"
+      ],
+      "solution": [
+        "r₁²+r₂²=(1+2)²−2·1·2。",
+        "结果为 5。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "9",
+          "why": "只算了 (r₁+r₂)²，漏减 2r₁r₂。"
+        },
+        {
+          "wrong": "4",
+          "why": "把平方和误写成两根乘积的两倍。"
+        }
+      ],
+      "pet": "特征方程的根决定常系数齐次方程的通解结构，韦达定理可避免直接求根。",
+      "check": "独立验算：r₁²+r₂²=(r₁+r₂)²−2r₁r₂=5。"
+    },
+    {
+      "id": "7.7:M01:V02",
+      "parentId": "M01",
+      "slot": 2,
+      "params": {
+        "p": 2,
+        "q": 3
+      },
+      "skill": "constant-coefficient-distinct-real-roots-vieta",
+      "type": "number",
+      "stem": "方程 y″−(5)y′+(6)y=0 的两个实特征根为 r₁、r₂，求 r₁²+r₂²。",
+      "options": [],
+      "answer": "13",
+      "hints": [
+        "由韦达定理，两根之和等于 y′ 项系数的相反数，两根之积等于 y 项系数。",
+        "利用 r₁²+r₂²=(r₁+r₂)²−2r₁r₂。"
+      ],
+      "solution": [
+        "r₁²+r₂²=(2+3)²−2·2·3。",
+        "结果为 13。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "25",
+          "why": "只算了 (r₁+r₂)²，漏减 2r₁r₂。"
+        },
+        {
+          "wrong": "12",
+          "why": "把平方和误写成两根乘积的两倍。"
+        }
+      ],
+      "pet": "特征方程的根决定常系数齐次方程的通解结构，韦达定理可避免直接求根。",
+      "check": "独立验算：r₁²+r₂²=(r₁+r₂)²−2r₁r₂=13。"
+    },
+    {
+      "id": "7.7:M01:V03",
+      "parentId": "M01",
+      "slot": 3,
+      "params": {
+        "p": 1,
+        "q": 4
+      },
+      "skill": "constant-coefficient-distinct-real-roots-vieta",
+      "type": "number",
+      "stem": "方程 y″−(5)y′+(4)y=0 的两个实特征根为 r₁、r₂，求 r₁²+r₂²。",
+      "options": [],
+      "answer": "17",
+      "hints": [
+        "由韦达定理，两根之和等于 y′ 项系数的相反数，两根之积等于 y 项系数。",
+        "利用 r₁²+r₂²=(r₁+r₂)²−2r₁r₂。"
+      ],
+      "solution": [
+        "r₁²+r₂²=(1+4)²−2·1·4。",
+        "结果为 17。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "25",
+          "why": "只算了 (r₁+r₂)²，漏减 2r₁r₂。"
+        },
+        {
+          "wrong": "8",
+          "why": "把平方和误写成两根乘积的两倍。"
+        }
+      ],
+      "pet": "特征方程的根决定常系数齐次方程的通解结构，韦达定理可避免直接求根。",
+      "check": "独立验算：r₁²+r₂²=(r₁+r₂)²−2r₁r₂=17。"
+    },
+    {
+      "id": "7.7:M01:V04",
+      "parentId": "M01",
+      "slot": 4,
+      "params": {
+        "p": 3,
+        "q": 4
+      },
+      "skill": "constant-coefficient-distinct-real-roots-vieta",
+      "type": "number",
+      "stem": "方程 y″−(7)y′+(12)y=0 的两个实特征根为 r₁、r₂，求 r₁²+r₂²。",
+      "options": [],
+      "answer": "25",
+      "hints": [
+        "由韦达定理，两根之和等于 y′ 项系数的相反数，两根之积等于 y 项系数。",
+        "利用 r₁²+r₂²=(r₁+r₂)²−2r₁r₂。"
+      ],
+      "solution": [
+        "r₁²+r₂²=(3+4)²−2·3·4。",
+        "结果为 25。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "49",
+          "why": "只算了 (r₁+r₂)²，漏减 2r₁r₂。"
+        },
+        {
+          "wrong": "24",
+          "why": "把平方和误写成两根乘积的两倍。"
+        }
+      ],
+      "pet": "特征方程的根决定常系数齐次方程的通解结构，韦达定理可避免直接求根。",
+      "check": "独立验算：r₁²+r₂²=(r₁+r₂)²−2r₁r₂=25。"
+    },
+    {
+      "id": "7.7:M01:V05",
+      "parentId": "M01",
+      "slot": 5,
+      "params": {
+        "p": 2,
+        "q": 5
+      },
+      "skill": "constant-coefficient-distinct-real-roots-vieta",
+      "type": "number",
+      "stem": "方程 y″−(7)y′+(10)y=0 的两个实特征根为 r₁、r₂，求 r₁²+r₂²。",
+      "options": [],
+      "answer": "29",
+      "hints": [
+        "由韦达定理，两根之和等于 y′ 项系数的相反数，两根之积等于 y 项系数。",
+        "利用 r₁²+r₂²=(r₁+r₂)²−2r₁r₂。"
+      ],
+      "solution": [
+        "r₁²+r₂²=(2+5)²−2·2·5。",
+        "结果为 29。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "49",
+          "why": "只算了 (r₁+r₂)²，漏减 2r₁r₂。"
+        },
+        {
+          "wrong": "20",
+          "why": "把平方和误写成两根乘积的两倍。"
+        }
+      ],
+      "pet": "特征方程的根决定常系数齐次方程的通解结构，韦达定理可避免直接求根。",
+      "check": "独立验算：r₁²+r₂²=(r₁+r₂)²−2r₁r₂=29。"
+    },
+    {
+      "id": "7.7:M01:V06",
+      "parentId": "M01",
+      "slot": 6,
+      "params": {
+        "p": 4,
+        "q": 5
+      },
+      "skill": "constant-coefficient-distinct-real-roots-vieta",
+      "type": "number",
+      "stem": "方程 y″−(9)y′+(20)y=0 的两个实特征根为 r₁、r₂，求 r₁²+r₂²。",
+      "options": [],
+      "answer": "41",
+      "hints": [
+        "由韦达定理，两根之和等于 y′ 项系数的相反数，两根之积等于 y 项系数。",
+        "利用 r₁²+r₂²=(r₁+r₂)²−2r₁r₂。"
+      ],
+      "solution": [
+        "r₁²+r₂²=(4+5)²−2·4·5。",
+        "结果为 41。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "81",
+          "why": "只算了 (r₁+r₂)²，漏减 2r₁r₂。"
+        },
+        {
+          "wrong": "40",
+          "why": "把平方和误写成两根乘积的两倍。"
+        }
+      ],
+      "pet": "特征方程的根决定常系数齐次方程的通解结构，韦达定理可避免直接求根。",
+      "check": "独立验算：r₁²+r₂²=(r₁+r₂)²−2r₁r₂=41。"
+    },
+    {
+      "id": "7.7:M02:V01",
+      "parentId": "M02",
+      "slot": 1,
+      "params": {
+        "a": 1,
+        "u": 2,
+        "v": 5
+      },
+      "skill": "constant-coefficient-double-real-root-basis",
+      "type": "number",
+      "stem": "方程 y″−(2)y′+(1)y=0 的通解为 y=(C₁+C₂x)e^(1x)。若 y(0)=2、y′(0)=5，求 C₂。",
+      "options": [],
+      "answer": "3",
+      "hints": [
+        "由 y(0)=u 得 C₁=u。",
+        "求导并由 y′(0)=v 得 aC₁+C₂=v。"
+      ],
+      "solution": [
+        "C₁=u，C₂=v−au。",
+        "C₂=3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "7",
+          "why": "把 C₂=v−au 中的减号写成加号。"
+        },
+        {
+          "wrong": "5",
+          "why": "由 y′(0)=v 求 C₂ 时漏掉了 aC₁ 项。"
+        }
+      ],
+      "pet": "二重实根 r 对应通解中的 `(C₁+C₂x)e^(rx)`，比单根多出一个 x 因子。",
+      "check": "独立验算：y′(0)=aC₁+C₂=2+3=5。"
+    },
+    {
+      "id": "7.7:M02:V02",
+      "parentId": "M02",
+      "slot": 2,
+      "params": {
+        "a": 2,
+        "u": 1,
+        "v": 6
+      },
+      "skill": "constant-coefficient-double-real-root-basis",
+      "type": "number",
+      "stem": "方程 y″−(4)y′+(4)y=0 的通解为 y=(C₁+C₂x)e^(2x)。若 y(0)=1、y′(0)=6，求 C₂。",
+      "options": [],
+      "answer": "4",
+      "hints": [
+        "由 y(0)=u 得 C₁=u。",
+        "求导并由 y′(0)=v 得 aC₁+C₂=v。"
+      ],
+      "solution": [
+        "C₁=u，C₂=v−au。",
+        "C₂=4。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "8",
+          "why": "把 C₂=v−au 中的减号写成加号。"
+        },
+        {
+          "wrong": "6",
+          "why": "由 y′(0)=v 求 C₂ 时漏掉了 aC₁ 项。"
+        }
+      ],
+      "pet": "二重实根 r 对应通解中的 `(C₁+C₂x)e^(rx)`，比单根多出一个 x 因子。",
+      "check": "独立验算：y′(0)=aC₁+C₂=2+4=6。"
+    },
+    {
+      "id": "7.7:M02:V03",
+      "parentId": "M02",
+      "slot": 3,
+      "params": {
+        "a": 1,
+        "u": 3,
+        "v": 8
+      },
+      "skill": "constant-coefficient-double-real-root-basis",
+      "type": "number",
+      "stem": "方程 y″−(2)y′+(1)y=0 的通解为 y=(C₁+C₂x)e^(1x)。若 y(0)=3、y′(0)=8，求 C₂。",
+      "options": [],
+      "answer": "5",
+      "hints": [
+        "由 y(0)=u 得 C₁=u。",
+        "求导并由 y′(0)=v 得 aC₁+C₂=v。"
+      ],
+      "solution": [
+        "C₁=u，C₂=v−au。",
+        "C₂=5。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "11",
+          "why": "把 C₂=v−au 中的减号写成加号。"
+        },
+        {
+          "wrong": "8",
+          "why": "由 y′(0)=v 求 C₂ 时漏掉了 aC₁ 项。"
+        }
+      ],
+      "pet": "二重实根 r 对应通解中的 `(C₁+C₂x)e^(rx)`，比单根多出一个 x 因子。",
+      "check": "独立验算：y′(0)=aC₁+C₂=3+5=8。"
+    },
+    {
+      "id": "7.7:M02:V04",
+      "parentId": "M02",
+      "slot": 4,
+      "params": {
+        "a": 3,
+        "u": 2,
+        "v": 12
+      },
+      "skill": "constant-coefficient-double-real-root-basis",
+      "type": "number",
+      "stem": "方程 y″−(6)y′+(9)y=0 的通解为 y=(C₁+C₂x)e^(3x)。若 y(0)=2、y′(0)=12，求 C₂。",
+      "options": [],
+      "answer": "6",
+      "hints": [
+        "由 y(0)=u 得 C₁=u。",
+        "求导并由 y′(0)=v 得 aC₁+C₂=v。"
+      ],
+      "solution": [
+        "C₁=u，C₂=v−au。",
+        "C₂=6。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "18",
+          "why": "把 C₂=v−au 中的减号写成加号。"
+        },
+        {
+          "wrong": "12",
+          "why": "由 y′(0)=v 求 C₂ 时漏掉了 aC₁ 项。"
+        }
+      ],
+      "pet": "二重实根 r 对应通解中的 `(C₁+C₂x)e^(rx)`，比单根多出一个 x 因子。",
+      "check": "独立验算：y′(0)=aC₁+C₂=6+6=12。"
+    },
+    {
+      "id": "7.7:M02:V05",
+      "parentId": "M02",
+      "slot": 5,
+      "params": {
+        "a": 2,
+        "u": 3,
+        "v": 13
+      },
+      "skill": "constant-coefficient-double-real-root-basis",
+      "type": "number",
+      "stem": "方程 y″−(4)y′+(4)y=0 的通解为 y=(C₁+C₂x)e^(2x)。若 y(0)=3、y′(0)=13，求 C₂。",
+      "options": [],
+      "answer": "7",
+      "hints": [
+        "由 y(0)=u 得 C₁=u。",
+        "求导并由 y′(0)=v 得 aC₁+C₂=v。"
+      ],
+      "solution": [
+        "C₁=u，C₂=v−au。",
+        "C₂=7。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "19",
+          "why": "把 C₂=v−au 中的减号写成加号。"
+        },
+        {
+          "wrong": "13",
+          "why": "由 y′(0)=v 求 C₂ 时漏掉了 aC₁ 项。"
+        }
+      ],
+      "pet": "二重实根 r 对应通解中的 `(C₁+C₂x)e^(rx)`，比单根多出一个 x 因子。",
+      "check": "独立验算：y′(0)=aC₁+C₂=6+7=13。"
+    },
+    {
+      "id": "7.7:M02:V06",
+      "parentId": "M02",
+      "slot": 6,
+      "params": {
+        "a": 4,
+        "u": 1,
+        "v": 12
+      },
+      "skill": "constant-coefficient-double-real-root-basis",
+      "type": "number",
+      "stem": "方程 y″−(8)y′+(16)y=0 的通解为 y=(C₁+C₂x)e^(4x)。若 y(0)=1、y′(0)=12，求 C₂。",
+      "options": [],
+      "answer": "8",
+      "hints": [
+        "由 y(0)=u 得 C₁=u。",
+        "求导并由 y′(0)=v 得 aC₁+C₂=v。"
+      ],
+      "solution": [
+        "C₁=u，C₂=v−au。",
+        "C₂=8。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "16",
+          "why": "把 C₂=v−au 中的减号写成加号。"
+        },
+        {
+          "wrong": "12",
+          "why": "由 y′(0)=v 求 C₂ 时漏掉了 aC₁ 项。"
+        }
+      ],
+      "pet": "二重实根 r 对应通解中的 `(C₁+C₂x)e^(rx)`，比单根多出一个 x 因子。",
+      "check": "独立验算：y′(0)=aC₁+C₂=4+8=12。"
+    },
+    {
+      "id": "7.7:M03:V01",
+      "parentId": "M03",
+      "slot": 1,
+      "params": {
+        "k": 2,
+        "u": 2,
+        "v": 3
+      },
+      "skill": "constant-coefficient-imaginary-roots-basis",
+      "type": "number",
+      "stem": "方程 y″+(4)y=0 的通解为 y=C₁cos(2x)+C₂sin(2x)。若 y(0)=2、y′(0)=3，求 C₂。",
+      "options": [],
+      "answer": "3/2",
+      "hints": [
+        "由 y(0)=u 得 C₁=u。",
+        "求导并由 y′(0)=v 得 kC₂=v。"
+      ],
+      "solution": [
+        "y′=−kC₁sin(kx)+kC₂cos(kx)。",
+        "C₂=v/k=3/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-3/2",
+          "why": "把 C₂=v/k 的符号写反。"
+        },
+        {
+          "wrong": "6",
+          "why": "把 C₂=v/k 误写成 C₂=kv。"
+        }
+      ],
+      "pet": "纯虚特征根 ±ki 对应通解中的余弦项与正弦项，初值条件分别确定两个常数。",
+      "check": "独立验算：y′(0)=kC₂=2·3/2=3。"
+    },
+    {
+      "id": "7.7:M03:V02",
+      "parentId": "M03",
+      "slot": 2,
+      "params": {
+        "k": 2,
+        "u": 1,
+        "v": 4
+      },
+      "skill": "constant-coefficient-imaginary-roots-basis",
+      "type": "number",
+      "stem": "方程 y″+(4)y=0 的通解为 y=C₁cos(2x)+C₂sin(2x)。若 y(0)=1、y′(0)=4，求 C₂。",
+      "options": [],
+      "answer": "2",
+      "hints": [
+        "由 y(0)=u 得 C₁=u。",
+        "求导并由 y′(0)=v 得 kC₂=v。"
+      ],
+      "solution": [
+        "y′=−kC₁sin(kx)+kC₂cos(kx)。",
+        "C₂=v/k=2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-2",
+          "why": "把 C₂=v/k 的符号写反。"
+        },
+        {
+          "wrong": "8",
+          "why": "把 C₂=v/k 误写成 C₂=kv。"
+        }
+      ],
+      "pet": "纯虚特征根 ±ki 对应通解中的余弦项与正弦项，初值条件分别确定两个常数。",
+      "check": "独立验算：y′(0)=kC₂=2·2=4。"
+    },
+    {
+      "id": "7.7:M03:V03",
+      "parentId": "M03",
+      "slot": 3,
+      "params": {
+        "k": 3,
+        "u": 2,
+        "v": 8
+      },
+      "skill": "constant-coefficient-imaginary-roots-basis",
+      "type": "number",
+      "stem": "方程 y″+(9)y=0 的通解为 y=C₁cos(3x)+C₂sin(3x)。若 y(0)=2、y′(0)=8，求 C₂。",
+      "options": [],
+      "answer": "8/3",
+      "hints": [
+        "由 y(0)=u 得 C₁=u。",
+        "求导并由 y′(0)=v 得 kC₂=v。"
+      ],
+      "solution": [
+        "y′=−kC₁sin(kx)+kC₂cos(kx)。",
+        "C₂=v/k=8/3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-8/3",
+          "why": "把 C₂=v/k 的符号写反。"
+        },
+        {
+          "wrong": "24",
+          "why": "把 C₂=v/k 误写成 C₂=kv。"
+        }
+      ],
+      "pet": "纯虚特征根 ±ki 对应通解中的余弦项与正弦项，初值条件分别确定两个常数。",
+      "check": "独立验算：y′(0)=kC₂=3·8/3=8。"
+    },
+    {
+      "id": "7.7:M03:V04",
+      "parentId": "M03",
+      "slot": 4,
+      "params": {
+        "k": 4,
+        "u": 1,
+        "v": 4
+      },
+      "skill": "constant-coefficient-imaginary-roots-basis",
+      "type": "number",
+      "stem": "方程 y″+(16)y=0 的通解为 y=C₁cos(4x)+C₂sin(4x)。若 y(0)=1、y′(0)=4，求 C₂。",
+      "options": [],
+      "answer": "1",
+      "hints": [
+        "由 y(0)=u 得 C₁=u。",
+        "求导并由 y′(0)=v 得 kC₂=v。"
+      ],
+      "solution": [
+        "y′=−kC₁sin(kx)+kC₂cos(kx)。",
+        "C₂=v/k=1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-1",
+          "why": "把 C₂=v/k 的符号写反。"
+        },
+        {
+          "wrong": "16",
+          "why": "把 C₂=v/k 误写成 C₂=kv。"
+        }
+      ],
+      "pet": "纯虚特征根 ±ki 对应通解中的余弦项与正弦项，初值条件分别确定两个常数。",
+      "check": "独立验算：y′(0)=kC₂=4·1=4。"
+    },
+    {
+      "id": "7.7:M03:V05",
+      "parentId": "M03",
+      "slot": 5,
+      "params": {
+        "k": 2,
+        "u": 3,
+        "v": 5
+      },
+      "skill": "constant-coefficient-imaginary-roots-basis",
+      "type": "number",
+      "stem": "方程 y″+(4)y=0 的通解为 y=C₁cos(2x)+C₂sin(2x)。若 y(0)=3、y′(0)=5，求 C₂。",
+      "options": [],
+      "answer": "5/2",
+      "hints": [
+        "由 y(0)=u 得 C₁=u。",
+        "求导并由 y′(0)=v 得 kC₂=v。"
+      ],
+      "solution": [
+        "y′=−kC₁sin(kx)+kC₂cos(kx)。",
+        "C₂=v/k=5/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-5/2",
+          "why": "把 C₂=v/k 的符号写反。"
+        },
+        {
+          "wrong": "10",
+          "why": "把 C₂=v/k 误写成 C₂=kv。"
+        }
+      ],
+      "pet": "纯虚特征根 ±ki 对应通解中的余弦项与正弦项，初值条件分别确定两个常数。",
+      "check": "独立验算：y′(0)=kC₂=2·5/2=5。"
+    },
+    {
+      "id": "7.7:M03:V06",
+      "parentId": "M03",
+      "slot": 6,
+      "params": {
+        "k": 5,
+        "u": 2,
+        "v": 20
+      },
+      "skill": "constant-coefficient-imaginary-roots-basis",
+      "type": "number",
+      "stem": "方程 y″+(25)y=0 的通解为 y=C₁cos(5x)+C₂sin(5x)。若 y(0)=2、y′(0)=20，求 C₂。",
+      "options": [],
+      "answer": "4",
+      "hints": [
+        "由 y(0)=u 得 C₁=u。",
+        "求导并由 y′(0)=v 得 kC₂=v。"
+      ],
+      "solution": [
+        "y′=−kC₁sin(kx)+kC₂cos(kx)。",
+        "C₂=v/k=4。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-4",
+          "why": "把 C₂=v/k 的符号写反。"
+        },
+        {
+          "wrong": "100",
+          "why": "把 C₂=v/k 误写成 C₂=kv。"
+        }
+      ],
+      "pet": "纯虚特征根 ±ki 对应通解中的余弦项与正弦项，初值条件分别确定两个常数。",
+      "check": "独立验算：y′(0)=kC₂=5·4=20。"
+    },
+    {
+      "id": "7.7:M04:V01",
+      "parentId": "M04",
+      "slot": 1,
+      "params": {
+        "a": 1,
+        "b": 2,
+        "u": 3,
+        "v": 4
+      },
+      "skill": "constant-coefficient-complex-roots-basis",
+      "type": "number",
+      "stem": "方程 y″+(2)y′+(5)y=0 的通解为 y=e^(−1x)[C₁cos(2x)+C₂sin(2x)]。若 y(0)=3、y′(0)=4，求 C₂。",
+      "options": [],
+      "answer": "7/2",
+      "hints": [
+        "由 y(0)=u 得 C₁=u。",
+        "求导并在 x=0 处代入，得 −aC₁+bC₂=v。"
+      ],
+      "solution": [
+        "C₁=u，−au+bC₂=v。",
+        "C₂=(v+au)/b=7/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/2",
+          "why": "把 −au+bC₂=v 移项时把 au 的符号写反。"
+        },
+        {
+          "wrong": "14",
+          "why": "把 C₂=(v+au)/b 误写成 C₂=(v+au)b。"
+        }
+      ],
+      "pet": "共轭复根 α±iβ 对应 `e^(αx)` 乘以正弦、余弦组合，求导时不要漏掉指数因子。",
+      "check": "独立验算：−aC₁+bC₂=−3+7=4。"
+    },
+    {
+      "id": "7.7:M04:V02",
+      "parentId": "M04",
+      "slot": 2,
+      "params": {
+        "a": 2,
+        "b": 3,
+        "u": 1,
+        "v": 5
+      },
+      "skill": "constant-coefficient-complex-roots-basis",
+      "type": "number",
+      "stem": "方程 y″+(4)y′+(13)y=0 的通解为 y=e^(−2x)[C₁cos(3x)+C₂sin(3x)]。若 y(0)=1、y′(0)=5，求 C₂。",
+      "options": [],
+      "answer": "7/3",
+      "hints": [
+        "由 y(0)=u 得 C₁=u。",
+        "求导并在 x=0 处代入，得 −aC₁+bC₂=v。"
+      ],
+      "solution": [
+        "C₁=u，−au+bC₂=v。",
+        "C₂=(v+au)/b=7/3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1",
+          "why": "把 −au+bC₂=v 移项时把 au 的符号写反。"
+        },
+        {
+          "wrong": "21",
+          "why": "把 C₂=(v+au)/b 误写成 C₂=(v+au)b。"
+        }
+      ],
+      "pet": "共轭复根 α±iβ 对应 `e^(αx)` 乘以正弦、余弦组合，求导时不要漏掉指数因子。",
+      "check": "独立验算：−aC₁+bC₂=−2+7=5。"
+    },
+    {
+      "id": "7.7:M04:V03",
+      "parentId": "M04",
+      "slot": 3,
+      "params": {
+        "a": 1,
+        "b": 4,
+        "u": 2,
+        "v": 6
+      },
+      "skill": "constant-coefficient-complex-roots-basis",
+      "type": "number",
+      "stem": "方程 y″+(2)y′+(17)y=0 的通解为 y=e^(−1x)[C₁cos(4x)+C₂sin(4x)]。若 y(0)=2、y′(0)=6，求 C₂。",
+      "options": [],
+      "answer": "2",
+      "hints": [
+        "由 y(0)=u 得 C₁=u。",
+        "求导并在 x=0 处代入，得 −aC₁+bC₂=v。"
+      ],
+      "solution": [
+        "C₁=u，−au+bC₂=v。",
+        "C₂=(v+au)/b=2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1",
+          "why": "把 −au+bC₂=v 移项时把 au 的符号写反。"
+        },
+        {
+          "wrong": "32",
+          "why": "把 C₂=(v+au)/b 误写成 C₂=(v+au)b。"
+        }
+      ],
+      "pet": "共轭复根 α±iβ 对应 `e^(αx)` 乘以正弦、余弦组合，求导时不要漏掉指数因子。",
+      "check": "独立验算：−aC₁+bC₂=−2+8=6。"
+    },
+    {
+      "id": "7.7:M04:V04",
+      "parentId": "M04",
+      "slot": 4,
+      "params": {
+        "a": 3,
+        "b": 2,
+        "u": 2,
+        "v": 7
+      },
+      "skill": "constant-coefficient-complex-roots-basis",
+      "type": "number",
+      "stem": "方程 y″+(6)y′+(13)y=0 的通解为 y=e^(−3x)[C₁cos(2x)+C₂sin(2x)]。若 y(0)=2、y′(0)=7，求 C₂。",
+      "options": [],
+      "answer": "13/2",
+      "hints": [
+        "由 y(0)=u 得 C₁=u。",
+        "求导并在 x=0 处代入，得 −aC₁+bC₂=v。"
+      ],
+      "solution": [
+        "C₁=u，−au+bC₂=v。",
+        "C₂=(v+au)/b=13/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/2",
+          "why": "把 −au+bC₂=v 移项时把 au 的符号写反。"
+        },
+        {
+          "wrong": "26",
+          "why": "把 C₂=(v+au)/b 误写成 C₂=(v+au)b。"
+        }
+      ],
+      "pet": "共轭复根 α±iβ 对应 `e^(αx)` 乘以正弦、余弦组合，求导时不要漏掉指数因子。",
+      "check": "独立验算：−aC₁+bC₂=−6+13=7。"
+    },
+    {
+      "id": "7.7:M04:V05",
+      "parentId": "M04",
+      "slot": 5,
+      "params": {
+        "a": 2,
+        "b": 5,
+        "u": 3,
+        "v": 8
+      },
+      "skill": "constant-coefficient-complex-roots-basis",
+      "type": "number",
+      "stem": "方程 y″+(4)y′+(29)y=0 的通解为 y=e^(−2x)[C₁cos(5x)+C₂sin(5x)]。若 y(0)=3、y′(0)=8，求 C₂。",
+      "options": [],
+      "answer": "14/5",
+      "hints": [
+        "由 y(0)=u 得 C₁=u。",
+        "求导并在 x=0 处代入，得 −aC₁+bC₂=v。"
+      ],
+      "solution": [
+        "C₁=u，−au+bC₂=v。",
+        "C₂=(v+au)/b=14/5。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "2/5",
+          "why": "把 −au+bC₂=v 移项时把 au 的符号写反。"
+        },
+        {
+          "wrong": "70",
+          "why": "把 C₂=(v+au)/b 误写成 C₂=(v+au)b。"
+        }
+      ],
+      "pet": "共轭复根 α±iβ 对应 `e^(αx)` 乘以正弦、余弦组合，求导时不要漏掉指数因子。",
+      "check": "独立验算：−aC₁+bC₂=−6+14=8。"
+    },
+    {
+      "id": "7.7:M04:V06",
+      "parentId": "M04",
+      "slot": 6,
+      "params": {
+        "a": 4,
+        "b": 3,
+        "u": 1,
+        "v": 9
+      },
+      "skill": "constant-coefficient-complex-roots-basis",
+      "type": "number",
+      "stem": "方程 y″+(8)y′+(25)y=0 的通解为 y=e^(−4x)[C₁cos(3x)+C₂sin(3x)]。若 y(0)=1、y′(0)=9，求 C₂。",
+      "options": [],
+      "answer": "13/3",
+      "hints": [
+        "由 y(0)=u 得 C₁=u。",
+        "求导并在 x=0 处代入，得 −aC₁+bC₂=v。"
+      ],
+      "solution": [
+        "C₁=u，−au+bC₂=v。",
+        "C₂=(v+au)/b=13/3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "5/3",
+          "why": "把 −au+bC₂=v 移项时把 au 的符号写反。"
+        },
+        {
+          "wrong": "39",
+          "why": "把 C₂=(v+au)/b 误写成 C₂=(v+au)b。"
+        }
+      ],
+      "pet": "共轭复根 α±iβ 对应 `e^(αx)` 乘以正弦、余弦组合，求导时不要漏掉指数因子。",
+      "check": "独立验算：−aC₁+bC₂=−4+13=9。"
+    },
+    {
+      "id": "7.7:M05:V01",
+      "parentId": "M05",
+      "slot": 1,
+      "params": {
+        "p": 1,
+        "q": 2,
+        "r": 3,
+        "u": 2,
+        "v": 3,
+        "w": 4
+      },
+      "skill": "constant-coefficient-third-order-distinct-roots",
+      "type": "number",
+      "stem": "方程 y‴−(6)y″+(11)y′−(6)y=0 的通解为 y=C₁e^(1x)+C₂e^(2x)+C₃e^(3x)。若 y(0)=2、y′(0)=3、y″(0)=4，求 C₃。",
+      "options": [],
+      "answer": "-1/2",
+      "hints": [
+        "三个初值给出关于 C₁、C₂、C₃ 的线性方程组。",
+        "用 (r−p)(r−q)C₃=w−(p+q)v+pqu 消去 C₁、C₂。"
+      ],
+      "solution": [
+        "C₃=[w−(p+q)v+pqu]/[(r−p)(r−q)]。",
+        "代入 p=1、q=2、r=3，得 C₃=-1/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-9/2",
+          "why": "消元时把 pqu 的符号写反。"
+        },
+        {
+          "wrong": "17/2",
+          "why": "消元时把 (p+q)v 的符号写反。"
+        }
+      ],
+      "pet": "三阶常系数齐次方程有三个特征根时，通含三个指数解，初值条件用于确定三个常数。",
+      "check": "独立验算：由 (r−p)(r−q)C₃=w−(p+q)v+pqu 得 C₃=-1/2。"
+    },
+    {
+      "id": "7.7:M05:V02",
+      "parentId": "M05",
+      "slot": 2,
+      "params": {
+        "p": 1,
+        "q": 3,
+        "r": 2,
+        "u": 1,
+        "v": 4,
+        "w": 5
+      },
+      "skill": "constant-coefficient-third-order-distinct-roots",
+      "type": "number",
+      "stem": "方程 y‴−(6)y″+(11)y′−(6)y=0 的通解为 y=C₁e^(1x)+C₂e^(3x)+C₃e^(2x)。若 y(0)=1、y′(0)=4、y″(0)=5，求 C₃。",
+      "options": [],
+      "answer": "8",
+      "hints": [
+        "三个初值给出关于 C₁、C₂、C₃ 的线性方程组。",
+        "用 (r−p)(r−q)C₃=w−(p+q)v+pqu 消去 C₁、C₂。"
+      ],
+      "solution": [
+        "C₃=[w−(p+q)v+pqu]/[(r−p)(r−q)]。",
+        "代入 p=1、q=3、r=2，得 C₃=8。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "14",
+          "why": "消元时把 pqu 的符号写反。"
+        },
+        {
+          "wrong": "-24",
+          "why": "消元时把 (p+q)v 的符号写反。"
+        }
+      ],
+      "pet": "三阶常系数齐次方程有三个特征根时，通含三个指数解，初值条件用于确定三个常数。",
+      "check": "独立验算：由 (r−p)(r−q)C₃=w−(p+q)v+pqu 得 C₃=8。"
+    },
+    {
+      "id": "7.7:M05:V03",
+      "parentId": "M05",
+      "slot": 3,
+      "params": {
+        "p": 2,
+        "q": 3,
+        "r": 1,
+        "u": 2,
+        "v": 5,
+        "w": 6
+      },
+      "skill": "constant-coefficient-third-order-distinct-roots",
+      "type": "number",
+      "stem": "方程 y‴−(6)y″+(11)y′−(6)y=0 的通解为 y=C₁e^(2x)+C₂e^(3x)+C₃e^(1x)。若 y(0)=2、y′(0)=5、y″(0)=6，求 C₃。",
+      "options": [],
+      "answer": "-7/2",
+      "hints": [
+        "三个初值给出关于 C₁、C₂、C₃ 的线性方程组。",
+        "用 (r−p)(r−q)C₃=w−(p+q)v+pqu 消去 C₁、C₂。"
+      ],
+      "solution": [
+        "C₃=[w−(p+q)v+pqu]/[(r−p)(r−q)]。",
+        "代入 p=2、q=3、r=1，得 C₃=-7/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-31/2",
+          "why": "消元时把 pqu 的符号写反。"
+        },
+        {
+          "wrong": "43/2",
+          "why": "消元时把 (p+q)v 的符号写反。"
+        }
+      ],
+      "pet": "三阶常系数齐次方程有三个特征根时，通含三个指数解，初值条件用于确定三个常数。",
+      "check": "独立验算：由 (r−p)(r−q)C₃=w−(p+q)v+pqu 得 C₃=-7/2。"
+    },
+    {
+      "id": "7.7:M05:V04",
+      "parentId": "M05",
+      "slot": 4,
+      "params": {
+        "p": 1,
+        "q": 4,
+        "r": 2,
+        "u": 3,
+        "v": 5,
+        "w": 7
+      },
+      "skill": "constant-coefficient-third-order-distinct-roots",
+      "type": "number",
+      "stem": "方程 y‴−(7)y″+(14)y′−(8)y=0 的通解为 y=C₁e^(1x)+C₂e^(4x)+C₃e^(2x)。若 y(0)=3、y′(0)=5、y″(0)=7，求 C₃。",
+      "options": [],
+      "answer": "3",
+      "hints": [
+        "三个初值给出关于 C₁、C₂、C₃ 的线性方程组。",
+        "用 (r−p)(r−q)C₃=w−(p+q)v+pqu 消去 C₁、C₂。"
+      ],
+      "solution": [
+        "C₃=[w−(p+q)v+pqu]/[(r−p)(r−q)]。",
+        "代入 p=1、q=4、r=2，得 C₃=3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "15",
+          "why": "消元时把 pqu 的符号写反。"
+        },
+        {
+          "wrong": "-22",
+          "why": "消元时把 (p+q)v 的符号写反。"
+        }
+      ],
+      "pet": "三阶常系数齐次方程有三个特征根时，通含三个指数解，初值条件用于确定三个常数。",
+      "check": "独立验算：由 (r−p)(r−q)C₃=w−(p+q)v+pqu 得 C₃=3。"
+    },
+    {
+      "id": "7.7:M05:V05",
+      "parentId": "M05",
+      "slot": 5,
+      "params": {
+        "p": 2,
+        "q": 4,
+        "r": 3,
+        "u": 1,
+        "v": 6,
+        "w": 8
+      },
+      "skill": "constant-coefficient-third-order-distinct-roots",
+      "type": "number",
+      "stem": "方程 y‴−(9)y″+(26)y′−(24)y=0 的通解为 y=C₁e^(2x)+C₂e^(4x)+C₃e^(3x)。若 y(0)=1、y′(0)=6、y″(0)=8，求 C₃。",
+      "options": [],
+      "answer": "20",
+      "hints": [
+        "三个初值给出关于 C₁、C₂、C₃ 的线性方程组。",
+        "用 (r−p)(r−q)C₃=w−(p+q)v+pqu 消去 C₁、C₂。"
+      ],
+      "solution": [
+        "C₃=[w−(p+q)v+pqu]/[(r−p)(r−q)]。",
+        "代入 p=2、q=4、r=3，得 C₃=20。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "36",
+          "why": "消元时把 pqu 的符号写反。"
+        },
+        {
+          "wrong": "-52",
+          "why": "消元时把 (p+q)v 的符号写反。"
+        }
+      ],
+      "pet": "三阶常系数齐次方程有三个特征根时，通含三个指数解，初值条件用于确定三个常数。",
+      "check": "独立验算：由 (r−p)(r−q)C₃=w−(p+q)v+pqu 得 C₃=20。"
+    },
+    {
+      "id": "7.7:M05:V06",
+      "parentId": "M05",
+      "slot": 6,
+      "params": {
+        "p": 3,
+        "q": 4,
+        "r": 1,
+        "u": 2,
+        "v": 7,
+        "w": 9
+      },
+      "skill": "constant-coefficient-third-order-distinct-roots",
+      "type": "number",
+      "stem": "方程 y‴−(8)y″+(19)y′−(12)y=0 的通解为 y=C₁e^(3x)+C₂e^(4x)+C₃e^(1x)。若 y(0)=2、y′(0)=7、y″(0)=9，求 C₃。",
+      "options": [],
+      "answer": "-8/3",
+      "hints": [
+        "三个初值给出关于 C₁、C₂、C₃ 的线性方程组。",
+        "用 (r−p)(r−q)C₃=w−(p+q)v+pqu 消去 C₁、C₂。"
+      ],
+      "solution": [
+        "C₃=[w−(p+q)v+pqu]/[(r−p)(r−q)]。",
+        "代入 p=3、q=4、r=1，得 C₃=-8/3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-32/3",
+          "why": "消元时把 pqu 的符号写反。"
+        },
+        {
+          "wrong": "41/3",
+          "why": "消元时把 (p+q)v 的符号写反。"
+        }
+      ],
+      "pet": "三阶常系数齐次方程有三个特征根时，通含三个指数解，初值条件用于确定三个常数。",
+      "check": "独立验算：由 (r−p)(r−q)C₃=w−(p+q)v+pqu 得 C₃=-8/3。"
+    },
+    {
+      "id": "7.7:M06:V01",
+      "parentId": "M06",
+      "slot": 1,
+      "params": {
+        "a": 1,
+        "u": 2,
+        "v": 5,
+        "w": 9
+      },
+      "skill": "constant-coefficient-third-order-triple-root",
+      "type": "number",
+      "stem": "方程 y‴−(3)y″+(3)y′−(1)y=0 的通解为 y=(C₁+C₂x+C₃x²)e^(1x)。若 y(0)=2、y′(0)=5、y″(0)=9，求 C₃。",
+      "options": [],
+      "answer": "1/2",
+      "hints": [
+        "由 y(0)=u、y′(0)=v 得 C₁=u、C₂=v−au。",
+        "再求二阶导数并代入 y″(0)=w，得 2C₃=w+a²u−2av。"
+      ],
+      "solution": [
+        "y″(0)=a²C₁+2aC₂+2C₃=w。",
+        "C₃=(w+a²u−2av)/2=1/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-3/2",
+          "why": "整理 y″(0) 时把 a²u 的符号写反。"
+        },
+        {
+          "wrong": "1",
+          "why": "由 2C₃=w+a²u−2av 求 C₃ 时漏除了 2。"
+        }
+      ],
+      "pet": "三重重根 r 对应通解中的 `(C₁+C₂x+C₃x²)e^(rx)`，每重一次根就增加一个 x 的幂次。",
+      "check": "独立验算：a²u+2a(v−au)+2C₃=9，其中 C₃=1/2。"
+    },
+    {
+      "id": "7.7:M06:V02",
+      "parentId": "M06",
+      "slot": 2,
+      "params": {
+        "a": 2,
+        "u": 1,
+        "v": 6,
+        "w": 10
+      },
+      "skill": "constant-coefficient-third-order-triple-root",
+      "type": "number",
+      "stem": "方程 y‴−(6)y″+(12)y′−(8)y=0 的通解为 y=(C₁+C₂x+C₃x²)e^(2x)。若 y(0)=1、y′(0)=6、y″(0)=10，求 C₃。",
+      "options": [],
+      "answer": "-5",
+      "hints": [
+        "由 y(0)=u、y′(0)=v 得 C₁=u、C₂=v−au。",
+        "再求二阶导数并代入 y″(0)=w，得 2C₃=w+a²u−2av。"
+      ],
+      "solution": [
+        "y″(0)=a²C₁+2aC₂+2C₃=w。",
+        "C₃=(w+a²u−2av)/2=-5。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-9",
+          "why": "整理 y″(0) 时把 a²u 的符号写反。"
+        },
+        {
+          "wrong": "-10",
+          "why": "由 2C₃=w+a²u−2av 求 C₃ 时漏除了 2。"
+        }
+      ],
+      "pet": "三重重根 r 对应通解中的 `(C₁+C₂x+C₃x²)e^(rx)`，每重一次根就增加一个 x 的幂次。",
+      "check": "独立验算：a²u+2a(v−au)+2C₃=10，其中 C₃=-5。"
+    },
+    {
+      "id": "7.7:M06:V03",
+      "parentId": "M06",
+      "slot": 3,
+      "params": {
+        "a": 1,
+        "u": 3,
+        "v": 8,
+        "w": 12
+      },
+      "skill": "constant-coefficient-third-order-triple-root",
+      "type": "number",
+      "stem": "方程 y‴−(3)y″+(3)y′−(1)y=0 的通解为 y=(C₁+C₂x+C₃x²)e^(1x)。若 y(0)=3、y′(0)=8、y″(0)=12，求 C₃。",
+      "options": [],
+      "answer": "-1/2",
+      "hints": [
+        "由 y(0)=u、y′(0)=v 得 C₁=u、C₂=v−au。",
+        "再求二阶导数并代入 y″(0)=w，得 2C₃=w+a²u−2av。"
+      ],
+      "solution": [
+        "y″(0)=a²C₁+2aC₂+2C₃=w。",
+        "C₃=(w+a²u−2av)/2=-1/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-7/2",
+          "why": "整理 y″(0) 时把 a²u 的符号写反。"
+        },
+        {
+          "wrong": "-1",
+          "why": "由 2C₃=w+a²u−2av 求 C₃ 时漏除了 2。"
+        }
+      ],
+      "pet": "三重重根 r 对应通解中的 `(C₁+C₂x+C₃x²)e^(rx)`，每重一次根就增加一个 x 的幂次。",
+      "check": "独立验算：a²u+2a(v−au)+2C₃=12，其中 C₃=-1/2。"
+    },
+    {
+      "id": "7.7:M06:V04",
+      "parentId": "M06",
+      "slot": 4,
+      "params": {
+        "a": 3,
+        "u": 2,
+        "v": 12,
+        "w": 20
+      },
+      "skill": "constant-coefficient-third-order-triple-root",
+      "type": "number",
+      "stem": "方程 y‴−(9)y″+(27)y′−(27)y=0 的通解为 y=(C₁+C₂x+C₃x²)e^(3x)。若 y(0)=2、y′(0)=12、y″(0)=20，求 C₃。",
+      "options": [],
+      "answer": "-17",
+      "hints": [
+        "由 y(0)=u、y′(0)=v 得 C₁=u、C₂=v−au。",
+        "再求二阶导数并代入 y″(0)=w，得 2C₃=w+a²u−2av。"
+      ],
+      "solution": [
+        "y″(0)=a²C₁+2aC₂+2C₃=w。",
+        "C₃=(w+a²u−2av)/2=-17。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-35",
+          "why": "整理 y″(0) 时把 a²u 的符号写反。"
+        },
+        {
+          "wrong": "-34",
+          "why": "由 2C₃=w+a²u−2av 求 C₃ 时漏除了 2。"
+        }
+      ],
+      "pet": "三重重根 r 对应通解中的 `(C₁+C₂x+C₃x²)e^(rx)`，每重一次根就增加一个 x 的幂次。",
+      "check": "独立验算：a²u+2a(v−au)+2C₃=20，其中 C₃=-17。"
+    },
+    {
+      "id": "7.7:M06:V05",
+      "parentId": "M06",
+      "slot": 5,
+      "params": {
+        "a": 2,
+        "u": 3,
+        "v": 13,
+        "w": 25
+      },
+      "skill": "constant-coefficient-third-order-triple-root",
+      "type": "number",
+      "stem": "方程 y‴−(6)y″+(12)y′−(8)y=0 的通解为 y=(C₁+C₂x+C₃x²)e^(2x)。若 y(0)=3、y′(0)=13、y″(0)=25，求 C₃。",
+      "options": [],
+      "answer": "-15/2",
+      "hints": [
+        "由 y(0)=u、y′(0)=v 得 C₁=u、C₂=v−au。",
+        "再求二阶导数并代入 y″(0)=w，得 2C₃=w+a²u−2av。"
+      ],
+      "solution": [
+        "y″(0)=a²C₁+2aC₂+2C₃=w。",
+        "C₃=(w+a²u−2av)/2=-15/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-39/2",
+          "why": "整理 y″(0) 时把 a²u 的符号写反。"
+        },
+        {
+          "wrong": "-15",
+          "why": "由 2C₃=w+a²u−2av 求 C₃ 时漏除了 2。"
+        }
+      ],
+      "pet": "三重重根 r 对应通解中的 `(C₁+C₂x+C₃x²)e^(rx)`，每重一次根就增加一个 x 的幂次。",
+      "check": "独立验算：a²u+2a(v−au)+2C₃=25，其中 C₃=-15/2。"
+    },
+    {
+      "id": "7.7:M06:V06",
+      "parentId": "M06",
+      "slot": 6,
+      "params": {
+        "a": 4,
+        "u": 1,
+        "v": 12,
+        "w": 30
+      },
+      "skill": "constant-coefficient-third-order-triple-root",
+      "type": "number",
+      "stem": "方程 y‴−(12)y″+(48)y′−(64)y=0 的通解为 y=(C₁+C₂x+C₃x²)e^(4x)。若 y(0)=1、y′(0)=12、y″(0)=30，求 C₃。",
+      "options": [],
+      "answer": "-25",
+      "hints": [
+        "由 y(0)=u、y′(0)=v 得 C₁=u、C₂=v−au。",
+        "再求二阶导数并代入 y″(0)=w，得 2C₃=w+a²u−2av。"
+      ],
+      "solution": [
+        "y″(0)=a²C₁+2aC₂+2C₃=w。",
+        "C₃=(w+a²u−2av)/2=-25。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-41",
+          "why": "整理 y″(0) 时把 a²u 的符号写反。"
+        },
+        {
+          "wrong": "-50",
+          "why": "由 2C₃=w+a²u−2av 求 C₃ 时漏除了 2。"
+        }
+      ],
+      "pet": "三重重根 r 对应通解中的 `(C₁+C₂x+C₃x²)e^(rx)`，每重一次根就增加一个 x 的幂次。",
+      "check": "独立验算：a²u+2a(v−au)+2C₃=30，其中 C₃=-25。"
+    }
+  ]
+}

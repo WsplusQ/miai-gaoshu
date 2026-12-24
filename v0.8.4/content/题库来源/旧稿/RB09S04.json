@@ -1,0 +1,93 @@
+{
+  "sectionId": "8.4",
+  "questions": [
+    {
+      "id": "mx-c08-s04-01",
+      "type": "number",
+      "stem": "直线 (x,y,z)=(1,0,2)+t(2,1,1) 与平面 z=6 相交。求交点的 x 坐标。",
+      "options": [],
+      "answer": "9",
+      "origin": "练习场同 ID，采用在用版本",
+      "details": {
+        "id": "mx-c08-s04-01",
+        "sectionId": "8.4",
+        "skillId": "line-plane",
+        "role": "基础题",
+        "level": 1,
+        "kind": "numeric",
+        "prompt": "直线 (x,y,z)=(1,0,2)+t(2,1,1) 与平面 z=6 相交。求交点的 x 坐标。",
+        "answer": {
+          "type": "number",
+          "value": "9"
+        },
+        "hints": [
+          "先从平面给出的坐标入手。",
+          "用 z=2+t 解出参数再代回。"
+        ],
+        "solution": [
+          "沿直线 z 每次增加 1，故 2+t=6 仅有一个解 t=4。",
+          "代回得 x=1+2×4=9。",
+          "自查：起点横坐标为 1，且每增加一个单位参数横坐标增加 2。"
+        ],
+        "commonErrors": [
+          {
+            "wrong": "把参数当横坐标",
+            "why": "起点横坐标为 1，且每增加一个单位参数横坐标增加 2。"
+          }
+        ],
+        "source": {
+          "type": "original",
+          "ref": "咪爱高数 · 离线规则 v1 · B09 · line-plane · k=4",
+          "url": "",
+          "verified": false
+        },
+        "work": "x=1+2t,\\ y=t,\\ z=2+t;\\quad 2+t=6\\Rightarrow t=4;\\quad x=1+2\\cdot(4)=9",
+        "key": "8.4:arena-mx-c08-s04-01"
+      }
+    },
+    {
+      "id": "mx-c08-s04-02",
+      "type": "number",
+      "stem": "两条过原点的直线方向向量分别为 (1,9,1) 和 (a,1,9)。若两直线垂直，求 a。",
+      "options": [],
+      "answer": "-18",
+      "origin": "练习场同 ID，采用在用版本",
+      "details": {
+        "id": "mx-c08-s04-02",
+        "sectionId": "8.4",
+        "skillId": "line-perpendicular",
+        "role": "变式题",
+        "level": 2,
+        "kind": "numeric",
+        "prompt": "两条过原点的直线方向向量分别为 (1,9,1) 和 (a,1,9)。若两直线垂直，求 a。",
+        "answer": {
+          "type": "number",
+          "value": "-18"
+        },
+        "hints": [
+          "方向向量均非零。",
+          "把垂直条件写成点积等式。"
+        ],
+        "solution": [
+          "对应坐标相乘再相加，得到 a+9+9=0。",
+          "移项得 a=-18。",
+          "自查：代回检查点积恰为 0，平行则应比较坐标比例。"
+        ],
+        "commonErrors": [
+          {
+            "wrong": "把垂直当平行",
+            "why": "代回检查点积恰为 0，平行则应比较坐标比例。"
+          }
+        ],
+        "source": {
+          "type": "original",
+          "ref": "咪爱高数 · 离线规则 v1 · B09 · line-perpendicular · k=9",
+          "url": "",
+          "verified": false
+        },
+        "work": "(1,9,1)\\cdot(a,1,9)=a+9+9=0\\Rightarrow a=-18=-18",
+        "key": "8.4:arena-mx-c08-s04-02"
+      }
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+# dependencies & build output
+node_modules/
+out/
+dist/
+
+# logs & OS junk
+*.log
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# local env
+.env
+.env.local

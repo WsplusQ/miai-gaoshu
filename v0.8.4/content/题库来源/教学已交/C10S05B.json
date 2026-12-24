@@ -1,0 +1,306 @@
+{
+  "sectionId": "10.5",
+  "questions": [
+    {
+      "id": "N09",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "parametric-integral-cube-derivative",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "设F(t)=∫₀¹ (x+t)³dx，求F′(0)。",
+      "options": [],
+      "answer": "1",
+      "hints": [
+        "对t求偏导：3(x+t)²。",
+        "F′(0)=∫0¹3x²dx。"
+      ],
+      "solution": [
+        "F′(t)=∫0¹3(x+t)²dx。",
+        "F′(0)=∫0¹3x²dx=[x³]_0¹=1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "3",
+          "why": "漏乘1/3或把3x²积分算成3；结果1。"
+        },
+        {
+          "wrong": "5/4",
+          "why": "这是F(1)，不是导数；F′(0)=1。"
+        }
+      ],
+      "pet": "F′(0)=∫0¹3x²dx=1。",
+      "check": "独立验证：F(t)=((1+t)^4−t^4)/4，F′(t)=(1+t)^3−t^3，t=0得1，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §10.5 积分号下求导（PDF p.178–183 / 书页171–176）",
+        "solutionRef": "教材积分号下求导",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N10",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "parametric-integral-power-t",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "设F(t)=∫₀¹ x^t dx（t>−1），求F′(1)。",
+      "options": [],
+      "answer": "-1/4",
+      "hints": [
+        "先积出F(t)=1/(t+1)。",
+        "再求导F′(t)=−1/(t+1)²。"
+      ],
+      "solution": [
+        "F(t)=[x^{t+1}/(t+1)]_0¹=1/(t+1)。",
+        "F′(t)=−1/(t+1)²。",
+        "t=1时F′(1)=−1/4。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/4",
+          "why": "漏负号；导数为−1/(t+1)²。"
+        },
+        {
+          "wrong": "−1/2",
+          "why": "这是F′(0)；t=1时为−1/4。"
+        }
+      ],
+      "pet": "F=1/(t+1)，F′=−1/(t+1)²，t=1给−1/4。",
+      "check": "独立验证：d/dt[(t+1)^{-1}]在1=−1/4，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §10.5 含参变量积分求导（PDF p.178–183 / 书页171–176）",
+        "solutionRef": "教材含参积分求导",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N11",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "parametric-integral-moving-limit-diff",
+      "requires": [
+        "N08"
+      ],
+      "type": "number",
+      "stem": "设F(t)=∫₀^t (x−t)dx，求F′(1)。",
+      "options": [],
+      "answer": "-1",
+      "hints": [
+        "用莱布尼茨公式：上端f(t,t)加上∫f_t。",
+        "f_t=−1，f(t,t)=0。"
+      ],
+      "solution": [
+        "F′(t)=f(t,t)·1+∫0^t(−1)dx。",
+        "=0−t=−t。",
+        "所以F′(1)=−1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "0",
+          "why": "只算上限项；内部偏导项−t不可漏。"
+        },
+        {
+          "wrong": "1",
+          "why": "符号错；F′(t)=−t。"
+        }
+      ],
+      "pet": "F′(t)=0+∫0^t(−1)dx=−t，F′(1)=−1。",
+      "check": "独立验证：F(t)=−t²/2，F′=−t，t=1为−1，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §10.5 莱布尼茨公式（PDF p.178–183 / 书页171–176）",
+        "solutionRef": "教材莱布尼茨公式",
+        "solutionMode": "依据教材公式独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N12",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "parametric-integral-rational-at-zero",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "设F(t)=∫₀¹ 1/(1+tx)dx（|t|<1），求F′(0)。",
+      "options": [],
+      "answer": "-1/2",
+      "hints": [
+        "F′(t)=∫0¹ −x/(1+tx)²dx。",
+        "代入t=0得∫0¹−x dx。"
+      ],
+      "solution": [
+        "在积分号下求导：F′(t)=∫0¹−x/(1+tx)²dx。",
+        "t=0时F′(0)=−∫0¹x dx=−1/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/2",
+          "why": "漏负号；导数分子带−x。"
+        },
+        {
+          "wrong": "−1",
+          "why": "把∫0¹x算成1；结果为−1/2。"
+        }
+      ],
+      "pet": "F′(0)=−∫0¹x dx=−1/2。",
+      "check": "独立验证：F(t)=ln(1+t)/t，展开1−t/2+t²/3…，一次项系数−1/2，F′(0)=−1/2，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §10.5 积分号下求导（PDF p.178–183 / 书页171–176）",
+        "solutionRef": "教材积分号下求导",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N13",
+      "category": "概念辨析",
+      "level": "L1",
+      "skill": "parametric-integral-diff-condition",
+      "requires": [
+        "N01"
+      ],
+      "type": "choice",
+      "stem": "要使用“在积分号下对t求导”，除了f(x,t)在矩形上连续外，主要还需要补充哪项条件？",
+      "options": [
+        {
+          "text": "f_t(x,t)在矩形上连续",
+          "why": "对：f_t连续可保证积分号下求导成立。"
+        },
+        {
+          "text": "f_t(x,t)只在一点存在",
+          "why": "错：需要邻域内的连续性来保证可积与求导交换。"
+        },
+        {
+          "text": "积分限必须都是0",
+          "why": "错：固定限a、b可任意。"
+        },
+        {
+          "text": "f必须恒为正",
+          "why": "错：正负不影响求导定理。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "定理条件要求f和f_t连续。",
+        "连续性在矩形区域上成立。"
+      ],
+      "solution": [
+        "积分号下求导定理的常用条件是f与f_t连续。",
+        "第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "只在一点存在",
+          "why": "不足以在积分号下求导。"
+        },
+        {
+          "wrong": "限必须为0",
+          "why": "固定上下限任意。"
+        }
+      ],
+      "pet": "积分号下求导条件：f、f_t连续。",
+      "check": "独立验证：多项式函数满足f_t连续，积分号下求导结果与直接积分一致；第一项吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §10.5 积分号下求导的条件（PDF p.178–183 / 书页171–176）",
+        "solutionRef": "教材求导定理条件",
+        "solutionMode": "依据教材条件独立辨析并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N14",
+      "category": "综合应用",
+      "level": "L3",
+      "skill": "parametric-integral-leibniz-t2",
+      "requires": [
+        "N08"
+      ],
+      "type": "number",
+      "stem": "设F(t)=∫₀^t (x²+t²)dx，求F′(1)。",
+      "options": [],
+      "answer": "4",
+      "hints": [
+        "莱布尼茨：上端代入f(t,t)·1，加∫0^t f_t dx。",
+        "f(t,t)=2t²，f_t=2t。"
+      ],
+      "solution": [
+        "F′(t)=f(t,t)×1+∫0^t 2t dx。",
+        "=2t²+2t×t=4t²。",
+        "t=1时F′(1)=4。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "3",
+          "why": "只算上端项2t²或漏积分项；结果4。"
+        },
+        {
+          "wrong": "7/3",
+          "why": "这是F(1)；F′(1)=4。"
+        }
+      ],
+      "pet": "F′=2t²+2t²=4t²，t=1得4。",
+      "check": "独立验证：F(t)=4t³/3，F′=4t²，t=1为4，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §10.5 莱布尼茨公式（PDF p.178–183 / 书页171–176）",
+        "solutionRef": "教材莱布尼茨公式",
+        "solutionMode": "依据教材公式独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N15",
+      "category": "综合应用",
+      "level": "L3",
+      "skill": "parametric-integral-shifted-square",
+      "requires": [
+        "N08"
+      ],
+      "type": "number",
+      "stem": "设F(t)=∫₀^{2t} (x−t)²dx，求F′(1)。",
+      "options": [],
+      "answer": "2",
+      "hints": [
+        "莱布尼茨：上端代入(2t−t)²×2，加∫0^{2t}−2(x−t)dx。",
+        "内部积分恰好为0。"
+      ],
+      "solution": [
+        "F′(t)=(2t−t)²×2+∫0^{2t}−2(x−t)dx。",
+        "第一项2t²；内部积分−[(x−t)²]_0^{2t}=−(t²−t²)=0。",
+        "所以F′(t)=2t²，F′(1)=2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1",
+          "why": "只算上端项t²×2的系数漏；t=1时为2。"
+        },
+        {
+          "wrong": "2/3",
+          "why": "这是F(1)；F′(1)=2。"
+        }
+      ],
+      "pet": "F′(t)=2t²+0，t=1得2。",
+      "check": "独立验证：令u=x−t，F=∫_{−t}^{t}u²du=2t³/3，F′=2t²，t=1为2，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §10.5 莱布尼茨公式（PDF p.178–183 / 书页171–176）",
+        "solutionRef": "教材莱布尼茨公式",
+        "solutionMode": "依据教材公式独立求解并验证",
+        "verified": true
+      }
+    }
+  ]
+}

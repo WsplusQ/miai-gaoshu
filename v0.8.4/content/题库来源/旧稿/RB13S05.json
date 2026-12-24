@@ -1,0 +1,93 @@
+{
+  "sectionId": "12.5",
+  "questions": [
+    {
+      "id": "mx-c12-s05-01",
+      "type": "number",
+      "stem": "求级数 Σ n/2ⁿ 的和，n 从 1 到正无穷。",
+      "options": [],
+      "answer": "2",
+      "origin": "练习场同 ID，采用在用版本",
+      "details": {
+        "id": "mx-c12-s05-01",
+        "sectionId": "12.5",
+        "skillId": "series-sum",
+        "role": "基础题",
+        "level": 1,
+        "kind": "numeric",
+        "prompt": "求级数 Σ n/2ⁿ 的和，n 从 1 到正无穷。",
+        "answer": {
+          "type": "number",
+          "value": "2"
+        },
+        "hints": [
+          "从几何级数的和函数出发。",
+          "对 Σxⁿ 求导后再乘 x。"
+        ],
+        "solution": [
+          "当 x 的绝对值小于 1 时可以逐项求导。由 Σxⁿ=x/(1−x) 得 Σnxⁿ=x/(1−x)²，这里 n 从 1 开始。",
+          "代入 x=1/2 得 2/(2−1)²=2。",
+          "自查：导数中幂次变成 n−1，需要乘回 x 才能恢复目标幂次。"
+        ],
+        "commonErrors": [
+          {
+            "wrong": "求导后忘乘 x",
+            "why": "导数中幂次变成 n−1，需要乘回 x 才能恢复目标幂次。"
+          }
+        ],
+        "source": {
+          "type": "original",
+          "ref": "咪爱高数 · 离线规则 v1 · B13 · series-sum · k=2",
+          "url": "",
+          "verified": false
+        },
+        "work": "\\sum_{n=1}^{\\infty}nx^n=\\frac{x}{(1-x)^2},\\ |x|<1;\\quad x=\\frac12:\\ \\frac{\\frac12}{(1-\\frac12)^2}=\\frac{2}{(2-1)^2}=2",
+        "key": "12.5:arena-mx-c12-s05-01"
+      }
+    },
+    {
+      "id": "mx-c12-s05-02",
+      "type": "number",
+      "stem": "用幂级数求 x→0 时 [exp(7x)−1−7x−49x²/2]/x³ 的极限。",
+      "options": [],
+      "answer": "343/6",
+      "origin": "练习场同 ID，采用在用版本",
+      "details": {
+        "id": "mx-c12-s05-02",
+        "sectionId": "12.5",
+        "skillId": "series-limit",
+        "role": "变式题",
+        "level": 2,
+        "kind": "numeric",
+        "prompt": "用幂级数求 x→0 时 [exp(7x)−1−7x−49x²/2]/x³ 的极限。",
+        "answer": {
+          "type": "number",
+          "value": "343/6"
+        },
+        "hints": [
+          "前面被减去的项对应展开式的哪几项？",
+          "展开到三次项，并保留余项的阶。"
+        ],
+        "solution": [
+          "exp(7x) 的前三项恰被减去，剩下 (7x)³/3!+O(x⁴)。",
+          "除以 x³ 后余项趋于 0，极限为 343/6=343/6。",
+          "自查：在零点求三阶导得到 343，还要除以 3! 才是三次项系数。"
+        ],
+        "commonErrors": [
+          {
+            "wrong": "三次项漏除阶乘",
+            "why": "在零点求三阶导得到 343，还要除以 3! 才是三次项系数。"
+          }
+        ],
+        "source": {
+          "type": "original",
+          "ref": "咪爱高数 · 离线规则 v1 · B13 · series-limit · k=7",
+          "url": "",
+          "verified": false
+        },
+        "work": "e^{7x}=1+7x+\\frac{(7x)^2}{2!}+\\frac{(7x)^3}{3!}+o(x^3);\\quad \\text{原式}=\\frac{\\frac{343}{6}x^3+o(x^3)}{x^3}\\to\\frac{343}6=\\frac{343}{6}",
+        "key": "12.5:arena-mx-c12-s05-02"
+      }
+    }
+  ]
+}

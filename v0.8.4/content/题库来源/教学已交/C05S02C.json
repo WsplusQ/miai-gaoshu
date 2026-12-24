@@ -1,0 +1,348 @@
+{
+  "sectionId": "5.2",
+  "questions": [
+    {
+      "id": "N18",
+      "category": "综合应用",
+      "level": "L2",
+      "skill": "ftc-piecewise-definite",
+      "requires": [
+        "N01",
+        "N13"
+      ],
+      "type": "number",
+      "stem": "设 f(x)=x+1（x≤1），f(x)=2x（x>1）。计算 ∫₀² f(x)dx。",
+      "options": [],
+      "answer": "9/2",
+      "hints": [
+        "分段点在x=1，拆成∫₀¹和∫₁²两段。",
+        "第一段用x+1，第二段用2x。"
+      ],
+      "solution": [
+        "∫₀²f(x)dx=∫₀¹(x+1)dx+∫₁²2x dx。",
+        "∫₀¹(x+1)dx=[x²/2+x]₀¹=1/2+1=3/2；∫₁²2x dx=[x²]₁²=4−1=3。",
+        "相加得3/2+3=9/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "4",
+          "why": "忽略x>1时表达式变为2x，仍用x+1会得4；正确9/2。"
+        },
+        {
+          "wrong": "3",
+          "why": "只算了第二段∫₁²2x=3，漏第一段3/2；总9/2。"
+        }
+      ],
+      "pet": "分段点x=1拆开：第一段3/2，第二段3，总9/2；区间跨段必须换表达式。",
+      "check": "独立验证：∫0¹(x+1)=1.5，∫1²2x=4−1=3，和4.5=9/2，吻合。",
+      "source": {
+        "type": "original",
+        "ref": "《高等数学》第八版上册 §5.2 牛顿—莱布尼茨公式分段积分（PDF p.249–256 / 书页232–239）；原创题",
+        "solutionRef": "依据教材分段积分方法独立推导",
+        "solutionMode": "原创：分段函数定积分并分段复核",
+        "verified": true
+      }
+    },
+    {
+      "id": "N19",
+      "category": "综合应用",
+      "level": "L2",
+      "skill": "ftc-parameter-endpoint-equation",
+      "requires": [
+        "N05"
+      ],
+      "type": "number",
+      "stem": "已知 a>0，且 ∫₀ᵃ (2x+1)dx=6，求 a。",
+      "options": [],
+      "answer": "2",
+      "hints": [
+        "先积分：∫₀ᵃ(2x+1)dx=[x²+x]₀ᵃ=a²+a。",
+        "解方程a²+a=6并结合a>0取舍。"
+      ],
+      "solution": [
+        "∫₀ᵃ(2x+1)dx=[x²+x]₀ᵃ=a²+a。",
+        "由a²+a=6得a²+a−6=0，即(a−2)(a+3)=0。",
+        "解得a=2或a=−3；因a>0，取a=2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "3",
+          "why": "可能符号解错得a=3；代入(3)²+3=12≠6。"
+        },
+        {
+          "wrong": "−3",
+          "why": "虽满足方程，但题设a>0，应舍去。"
+        }
+      ],
+      "pet": "先积得a²+a=6，因式分解(a−2)(a+3)=0；a>0，所以a=2。",
+      "check": "独立验证：∫₀²(2x+1)dx=[x²+x]₀²=4+2=6，吻合。",
+      "source": {
+        "type": "original",
+        "ref": "《高等数学》第八版上册 §5.2 牛顿—莱布尼茨公式与参数方程（PDF p.249–256 / 书页232–239）；原创题",
+        "solutionRef": "依据教材定积分计算独立解方程",
+        "solutionMode": "原创：含参上限方程并代回验算",
+        "verified": true
+      }
+    },
+    {
+      "id": "N20",
+      "category": "易错辨析",
+      "level": "L2",
+      "skill": "ftc-differentiate-integral-equation",
+      "requires": [
+        "N01"
+      ],
+      "type": "choice",
+      "stem": "设 f 连续，且 ∫₀ˣ f(t)dt=x²sin x。下列哪一项是 f(x)？",
+      "options": [
+        {
+          "text": "2x sin x+x² cos x",
+          "why": "对：两边对x求导，左边由变上限求导得f(x)，右边用乘积法则得2x sinx+x²cosx。"
+        },
+        {
+          "text": "x² sin x",
+          "why": "错：直接把积分内的f(x)当成等式右边；应对等式两边求导。"
+        },
+        {
+          "text": "2x sin x",
+          "why": "错：乘积法则漏了x²·(sinx)′这一项x²cosx。"
+        },
+        {
+          "text": "2x cos x+x² sin x",
+          "why": "错：乘积法则顺序写错；应为(2x)sinx+x²cosx。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "等式两边同时对x求导。",
+        "左边d/dx∫₀ˣf(t)dt=f(x)，右边x²sinx用乘积法则。"
+      ],
+      "solution": [
+        "两边求导：d/dx∫₀ˣf(t)dt=d/dx(x²sinx)。",
+        "左边=f(x)；右边=2x sinx+x²cosx。",
+        "所以f(x)=2xsinx+x²cosx，第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "直接抄右边",
+          "why": "忘记积分与求导互逆，应两边求导。"
+        },
+        {
+          "wrong": "漏x²cosx",
+          "why": "乘积法则要两项。"
+        }
+      ],
+      "pet": "已知积分等于某函数，两边求导还原f：左边f(x)，右边x²sinx求导得2xsinx+x²cosx。",
+      "check": "独立验证：对2t sint+t²cost积分可试t=1数值；或求导2xsinx+x²cosx与x²sinx导数一致，第一项吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §5.2 变上限积分求导（PDF p.249–256 / 书页232–239）",
+        "solutionRef": "教材变上限积分与乘积求导法则",
+        "solutionMode": "依据教材公式独立辨析并求导复核",
+        "verified": true
+      }
+    },
+    {
+      "id": "N21",
+      "category": "基础题",
+      "level": "L1",
+      "skill": "ftc-second-derivative",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "设 F(x)=∫₀ˣ (t²+1)dt，求 F″(1)。",
+      "options": [],
+      "answer": "2",
+      "hints": [
+        "先求一阶导：F′(x)=x²+1。",
+        "再对x求导：F″(x)=2x，代x=1。"
+      ],
+      "solution": [
+        "由变上限求导，F′(x)=x²+1。",
+        "F″(x)=2x，F″(1)=2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1",
+          "why": "可能把一阶导和二阶导混淆而误写1；应先求F′=x²+1，再求导得F″=2x，在1处为2。"
+        },
+        {
+          "wrong": "0",
+          "why": "误把x²导数写成0；x²导数为2x。"
+        }
+      ],
+      "pet": "一阶F′=x²+1，二阶F″=2x，x=1得2；二阶导是求两次导。",
+      "check": "独立验证：F(x)=x³/3+x，F′=x²+1，F″=2x，在1处2，吻合。",
+      "source": {
+        "type": "original",
+        "ref": "《高等数学》第八版上册 §5.2 变上限积分求导（PDF p.249–256 / 书页232–239）；原创题",
+        "solutionRef": "依据教材变上限求导公式独立推导",
+        "solutionMode": "原创：变上限积分二阶导并展开复核",
+        "verified": true
+      }
+    },
+    {
+      "id": "N22",
+      "category": "综合应用",
+      "level": "L3",
+      "skill": "ftc-both-variable-quadratic-lower",
+      "requires": [
+        "N09"
+      ],
+      "type": "number",
+      "stem": "设 F(x)=∫_{x²}^{x} (t+1)dt，求 F′(1)。",
+      "options": [],
+      "answer": "-2",
+      "hints": [
+        "上限x代入t=x乘上限导数1；下限x²代入t=x²乘下限导数2x并相减。",
+        "F′(x)=(x+1)−(x²+1)·2x；代x=1。"
+      ],
+      "solution": [
+        "F′(x)=(x+1)·1−(x²+1)·(2x)。",
+        "F′(1)=2−2×2=2−4=−2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "2",
+          "why": "漏减下限项2×2=4；应得−2。"
+        },
+        {
+          "wrong": "6",
+          "why": "把下限项加成+4；应相减，2−4=−2。"
+        }
+      ],
+      "pet": "上下限都变：上限项(x+1)在1为2，减下限项(x²+1)·2x在1为4，结果−2。",
+      "check": "独立验证：F(x)=[t²/2+t]_{x²}^{x}=(x²/2+x)−(x⁴/2+x²)=−x⁴/2−x²/2+x；F′=−2x³−x+1，在1处−2−1+1=−2，吻合。",
+      "source": {
+        "type": "original",
+        "ref": "《高等数学》第八版上册 §5.2 变上下限积分求导完整规则（PDF p.249–256 / 书页232–239）；原创题",
+        "solutionRef": "依据教材变上下限求导公式独立推导",
+        "solutionMode": "原创：二次下限复合求导并显式积分复核",
+        "verified": true
+      }
+    },
+    {
+      "id": "N23",
+      "category": "基础题",
+      "level": "L1",
+      "skill": "ftc-definite-sin",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "计算 ∫₀^{π/2} sin x dx。",
+      "options": [],
+      "answer": "1",
+      "hints": [
+        "sinx的原函数是−cosx。",
+        "代入π/2和0：−cos(π/2)−(−cos0)。"
+      ],
+      "solution": [
+        "∫₀^{π/2}sinx dx=[−cosx]₀^{π/2}=−cos(π/2)−(−cos0)。",
+        "cos(π/2)=0，cos0=1，所以值为0−(−1)=1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "0",
+          "why": "把−cosπ/2=0当最终值，漏减下限−cos0=1。"
+        },
+        {
+          "wrong": "−1",
+          "why": "原函数写成cosx少负号；应为1。"
+        }
+      ],
+      "pet": "∫sinx dx=−cosx；上限π/2给0，下限0给−1，差0−(−1)=1。",
+      "check": "独立验证：几何上正弦从0到π/2面积为1，与公式吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §5.2 牛顿—莱布尼茨公式（PDF p.249–256 / 书页232–239）",
+        "solutionRef": "教材基本积分表",
+        "solutionMode": "依据教材公式独立改写并计算复核",
+        "verified": true
+      }
+    },
+    {
+      "id": "N24",
+      "category": "综合应用",
+      "level": "L3",
+      "skill": "ftc-limit-twice-lhopital",
+      "requires": [
+        "N17"
+      ],
+      "type": "number",
+      "stem": "求极限 lim_{x→0} [∫₀ˣ (1−cos t)dt]/x³。",
+      "options": [],
+      "answer": "1/6",
+      "hints": [
+        "0/0型；分子求导得1−cosx，分母求导3x²。",
+        "再用一次洛必达：sinx/(6x)→1/6。"
+      ],
+      "solution": [
+        "原极限为0/0型，第一次洛必达：lim (1−cosx)/(3x²)。",
+        "仍为0/0型，第二次洛必达：lim sinx/(6x)=1/6。",
+        "所以原极限=1/6。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/2",
+          "why": "只做到1−cosx~x²/2却忘了分母3x²；系数1/(2·3)=1/6。"
+        },
+        {
+          "wrong": "1/3",
+          "why": "漏1−cosx展开的1/2因子；正确1/6。"
+        }
+      ],
+      "pet": "两次洛必达：分子1−cosx~x²/2，分母3x²，极限1/6。",
+      "check": "独立验证：1−cost~t²/2，积分~x³/6，除以x³极限1/6，吻合。",
+      "source": {
+        "type": "original",
+        "ref": "《高等数学》第八版上册 §5.2 变上限积分与极限（PDF p.249–256 / 书页232–239）；原创题",
+        "solutionRef": "依据教材变上限求导与洛必达法则独立推导",
+        "solutionMode": "原创：二次洛必达并等价无穷小复核",
+        "verified": true
+      }
+    },
+    {
+      "id": "N25",
+      "category": "综合应用",
+      "level": "L3",
+      "skill": "ftc-parameter-derivative-condition",
+      "requires": [
+        "N01",
+        "N19"
+      ],
+      "type": "number",
+      "stem": "设 f(x)=∫₀ˣ (t²−a)dt。已知 f′(1)=0，求 f(1)。",
+      "options": [],
+      "answer": "-2/3",
+      "hints": [
+        "先由变上限求导得f′(x)=x²−a。",
+        "f′(1)=0给1−a=0，求出a后再积f(1)。"
+      ],
+      "solution": [
+        "f′(x)=x²−a，由f′(1)=0得1−a=0，所以a=1。",
+        "于是f(1)=∫₀¹(t²−1)dt=[t³/3−t]₀¹=1/3−1=−2/3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "2/3",
+          "why": "下限代入符号或1/3−1算成2/3；应为−2/3。"
+        },
+        {
+          "wrong": "−1/3",
+          "why": "积分只算t²项漏−t；正确−2/3。"
+        }
+      ],
+      "pet": "f′由变上限得x²−a；f′(1)=0⇒a=1；再算∫₀¹(t²−1)=1/3−1=−2/3。",
+      "check": "独立验证：a=1时f(x)=x³/3−x，f′(x)=x²−1，f′(1)=0；f(1)=1/3−1=−2/3，吻合。",
+      "source": {
+        "type": "original",
+        "ref": "《高等数学》第八版上册 §5.2 变上限积分与参数条件（PDF p.249–256 / 书页232–239）；原创题",
+        "solutionRef": "依据教材变上限求导与定积分计算独立推导",
+        "solutionMode": "原创：先由导数条件定参再求积分值并复核",
+        "verified": true
+      }
+    }
+  ]
+}

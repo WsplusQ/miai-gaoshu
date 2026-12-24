@@ -1,0 +1,397 @@
+{
+  "sectionId": "12.5",
+  "questions": [
+    {
+      "id": "N01",
+      "category": "概念辨析",
+      "level": "L1",
+      "skill": "series-approx-alternating-error",
+      "requires": [],
+      "type": "choice",
+      "stem": "对满足莱布尼茨条件的交错级数，用前n项部分和近似整个和时，误差绝对值有什么结论？",
+      "options": [
+        {
+          "text": "不超过第一个被舍弃项的绝对值",
+          "why": "对：交错级数余项符号与首舍弃项相同，绝对值不超过首舍弃项。"
+        },
+        {
+          "text": "一定等于第一个被舍弃项",
+          "why": "错：一般不超过，不一定等。"
+        },
+        {
+          "text": "无法估计",
+          "why": "错：莱布尼茨条件给明确误差界。"
+        },
+        {
+          "text": "等于所有剩余项之和的绝对值",
+          "why": "错：这是定义但不能直接算，常用首项估计。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "交错级数余项估计。",
+        "余项绝对值≤下一项。"
+      ],
+      "solution": [
+        "交错级数余项|R_n|≤a_{n+1}。",
+        "第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "误差等于首舍弃项",
+          "why": "是最多不超过。"
+        },
+        {
+          "wrong": "无法估计",
+          "why": "莱布尼茨给估计。"
+        }
+      ],
+      "pet": "交错级数误差界：不超过首个舍弃项。",
+      "check": "独立验证：∑(−1)^{n+1}/n前三项误差约0.04，首弃项1/4，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §12.5 近似计算与误差估计（PDF p.285–292 / 书页278–285）",
+        "solutionRef": "教材交错级数余项估计",
+        "solutionMode": "依据教材方法独立辨析并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N02",
+      "category": "基础题",
+      "level": "L1",
+      "skill": "series-limit-sin-minus-x",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "用幂级数求lim_{x→0}(sin x−x)/x³。",
+      "options": [],
+      "answer": "-1/6",
+      "hints": [
+        "sin x=x−x³/6+x^5/120−…。",
+        "相减后最低次x³。"
+      ],
+      "solution": [
+        "sin x−x=−x³/6+…。",
+        "除以x³极限−1/6。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/6",
+          "why": "漏sin展开x³项负号。"
+        },
+        {
+          "wrong": "0",
+          "why": "只取首项sin x≈x；需取到x³。"
+        }
+      ],
+      "pet": "sin x−x∼−x³/6，极限−1/6。",
+      "check": "独立验证：泰勒展开得−1/6，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §12.5 用幂级数求极限（PDF p.285–292 / 书页278–285）",
+        "solutionRef": "教材sin x展开式",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N03",
+      "category": "基础题",
+      "level": "L1",
+      "skill": "series-limit-one-minus-cos",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "用幂级数求lim_{x→0}(1−cos x)/x²。",
+      "options": [],
+      "answer": "1/2",
+      "hints": [
+        "cos x=1−x²/2+x4/24−…。",
+        "1−cos x=x²/2−…。"
+      ],
+      "solution": [
+        "除以x²后得1/2+O(x²)。",
+        "极限1/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "0",
+          "why": "只取cos≈1会丢主项；需取x²。"
+        },
+        {
+          "wrong": "−1/2",
+          "why": "符号算反；1−cos为正。"
+        }
+      ],
+      "pet": "1−cos x∼x²/2，极限1/2。",
+      "check": "独立验证：极限1/2，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §12.5 用幂级数求极限（PDF p.285–292 / 书页278–285）",
+        "solutionRef": "教材cos x展开式",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N04",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "series-limit-tan-minus-x",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "用幂级数求lim_{x→0}(tan x−x)/x³。",
+      "options": [],
+      "answer": "1/3",
+      "hints": [
+        "tan x=x+x³/3+2x^5/15+…。",
+        "相减后最低次x³系数1/3。"
+      ],
+      "solution": [
+        "tan x−x=x³/3+…。",
+        "极限1/3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1",
+          "why": "直接猜导数为1；tan x展开系数1/3。"
+        },
+        {
+          "wrong": "−1/6",
+          "why": "混用sin x展开；tan x为+1/3。"
+        }
+      ],
+      "pet": "tan x=x+x³/3+…，极限1/3。",
+      "check": "独立验证：泰勒展开或洛必达得1/3，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §12.5 用幂级数求极限（PDF p.285–292 / 书页278–285）",
+        "solutionRef": "教材常用展开式",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N05",
+      "category": "基础题",
+      "level": "L1",
+      "skill": "series-limit-log-minus-x",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "用幂级数求lim_{x→0}[ln(1+x)−x]/x²。",
+      "options": [],
+      "answer": "-1/2",
+      "hints": [
+        "ln(1+x)=x−x²/2+x³/3−…。",
+        "相减后主项−x²/2。"
+      ],
+      "solution": [
+        "ln(1+x)−x=−x²/2+…。",
+        "极限−1/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/2",
+          "why": "漏二次项负号；极限−1/2。"
+        },
+        {
+          "wrong": "0",
+          "why": "只取一次项；需展开到x²。"
+        }
+      ],
+      "pet": "ln(1+x)−x∼−x²/2，极限−1/2。",
+      "check": "独立验证：−1/2，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §12.5 用幂级数求极限（PDF p.285–292 / 书页278–285）",
+        "solutionRef": "教材ln展开式",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N06",
+      "category": "基础题",
+      "level": "L1",
+      "skill": "series-approx-exp-point-one",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "用e^x≈1+x+x²/2计算e^{0.1}的近似值，结果用最简分数表示是多少？",
+      "options": [],
+      "answer": "221/200",
+      "hints": [
+        "x=0.1=1/10。",
+        "1+x+x²/2=1+1/10+1/200。"
+      ],
+      "solution": [
+        "=1+0.1+0.005=1.105。",
+        "化为分数221/200。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "21/20",
+          "why": "漏x²/2项；结果221/200。"
+        },
+        {
+          "wrong": "111/100",
+          "why": "只算到x项。"
+        }
+      ],
+      "pet": "1+1/10+1/200=221/200。",
+      "check": "独立验证：1.105=221/200，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §12.5 近似计算（PDF p.285–292 / 书页278–285）",
+        "solutionRef": "教材e^x展开式近似",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N07",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "series-approx-factorial-error",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "用1−1/2!+1/3!近似∑_{n=1}∞ (−1)^{n+1}/n!，按交错级数误差估计，误差上界是多少？",
+      "options": [],
+      "answer": "1/24",
+      "hints": [
+        "级数从1−1/2+1/6−1/24+…。",
+        "首个舍弃项是1/4!"
+      ],
+      "solution": [
+        "误差不超过首舍弃项绝对值1/4!。",
+        "=1/24。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/6",
+          "why": "把最后保留项当误差界；首弃是1/24。"
+        },
+        {
+          "wrong": "1/12",
+          "why": "阶乘算错；4!=24。"
+        }
+      ],
+      "pet": "首弃1/4!=1/24。",
+      "check": "独立验证：误差界1/24，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §12.5 交错级数误差估计（PDF p.285–292 / 书页278–285）",
+        "solutionRef": "教材交错级数余项估计",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N08",
+      "category": "综合应用",
+      "level": "L2",
+      "skill": "series-approx-sin-over-t-integral",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "用幂级数展开计算∫_0^1 sin t/t dt，若只取被积函数展开式的前两项1−t²/6，积分近似值是多少？",
+      "options": [],
+      "answer": "17/18",
+      "hints": [
+        "sin t/t=1−t²/6+t4/120−…。",
+        "积分∫0¹(1−t²/6)dt。"
+      ],
+      "solution": [
+        "∫0¹1dt=1，∫0¹t²/6 dt=1/18。",
+        "近似值1−1/18=17/18。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "5/6",
+          "why": "把∫t²算成1/3再漏除6；应为1/18。"
+        },
+        {
+          "wrong": "1",
+          "why": "只积第一项；题要求前两项。"
+        }
+      ],
+      "pet": "∫(1−t²/6)=1−1/18=17/18。",
+      "check": "独立验证：17/18，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §12.5 定积分的幂级数近似（PDF p.285–292 / 书页278–285）",
+        "solutionRef": "教材逐项积分近似",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N09",
+      "category": "概念辨析",
+      "level": "L2",
+      "skill": "series-approx-arctan-pi",
+      "requires": [
+        "N01"
+      ],
+      "type": "choice",
+      "stem": "利用arctan x的幂级数在x=1处可得什么结论？",
+      "options": [
+        {
+          "text": "1−1/3+1/5−1/7+…=π/4",
+          "why": "对：arctan1=π/4，代入交错奇数倒数级数。"
+        },
+        {
+          "text": "1+1/3+1/5+…=π/4",
+          "why": "错：arctan x展开是交错级数。"
+        },
+        {
+          "text": "1−1/2+1/3−…=π/4",
+          "why": "错：那是ln2。"
+        },
+        {
+          "text": "arctan级数在x=1发散",
+          "why": "错：交错奇数级数收敛到π/4。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "arctan x=∑(−1)^n x^{2n+1}/(2n+1)。",
+        "代x=1，arctan1=π/4。"
+      ],
+      "solution": [
+        "x=1得∑(−1)^n/(2n+1)=π/4，即1−1/3+1/5−…=π/4。",
+        "第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "全正",
+          "why": "漏交错符号。"
+        },
+        {
+          "wrong": "发散",
+          "why": "莱布尼茨收敛。"
+        }
+      ],
+      "pet": "arctan1=π/4给交错奇数级数。",
+      "check": "独立验证：π/4≈0.785，部分和吻合，第一项正确。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §12.5 幂级数在近似计算中的应用（PDF p.285–292 / 书页278–285）",
+        "solutionRef": "教材arctan x展开式",
+        "solutionMode": "依据教材结论独立辨析并验证",
+        "verified": true
+      }
+    }
+  ]
+}

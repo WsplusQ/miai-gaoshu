@@ -1,0 +1,364 @@
+{
+  "sectionId": "7.6",
+  "questions": [
+    {
+      "id": "N01",
+      "category": "概念辨析",
+      "level": "L1",
+      "skill": "ode-highlinear-structure-basic",
+      "requires": [],
+      "type": "choice",
+      "stem": "关于二阶线性微分方程解的结构，下列说法正确的是哪一项？",
+      "options": [
+        {
+          "text": "齐次方程若有两个线性无关解y₁,y₂，通解为C₁y₁+C₂y₂；非齐次通解等于对应齐次通解加一个非齐次特解",
+          "why": "对：二阶齐次通解由两个线性无关解线性组合构成；非齐次通解=齐次通解+y*。"
+        },
+        {
+          "text": "齐次方程任意两个解线性组合一定包含全部解，不需要线性无关",
+          "why": "错：若两解线性相关，组合只含一个独立常数，不能作二阶通解。"
+        },
+        {
+          "text": "非齐次方程两个特解相加仍是非齐次方程的解",
+          "why": "错：L[y1+y2]=L[y1]+L[y2]=f+f=2f，不是f（除非f≡0）。"
+        },
+        {
+          "text": "非齐次通解就是对应齐次通解，特解不用加",
+          "why": "错：非齐次通解必须包含一个非齐次特解。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "齐次通解需要两个线性无关解。",
+        "非齐次通解=齐次通解+一个特解。"
+      ],
+      "solution": [
+        "二阶齐次线性方程通解为C₁y₁+C₂y₂，其中y₁,y₂线性无关。",
+        "非齐次方程通解为C₁y₁+C₂y₂+y*。",
+        "第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "不要求线性无关",
+          "why": "相关解缺一个独立常数。"
+        },
+        {
+          "wrong": "非齐次特解相加",
+          "why": "叠加后右边变2f。"
+        }
+      ],
+      "pet": "二阶齐次：C₁y₁+C₂y₂（两解线性无关）；非齐次：齐次通解+一个特解y*。",
+      "check": "独立验证：y″−y=0两解e^x,e^{−x}线性无关，通解C₁e^x+C₂e^{−x}；y″−y=1特解−1，通解加−1，第一项吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §7.6 高阶线性微分方程解的结构（PDF p.338–346 / 书页321–329）",
+        "solutionRef": "教材线性方程解的结构定理",
+        "solutionMode": "依据教材定理独立改写并实例验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N02",
+      "category": "基础题",
+      "level": "L1",
+      "skill": "ode-wronskian-exp-pair",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "令 u=e^{2x}，v=e^{−3x}，求 W(0)，其中 W=u v′−u′ v。",
+      "options": [],
+      "answer": "-5",
+      "hints": [
+        "u′=2e^{2x}，v′=−3e^{−3x}。",
+        "W=(−3−2)e^{−x}=−5e^{−x}，代x=0。"
+      ],
+      "solution": [
+        "u(0)=1,v(0)=1,u′(0)=2,v′(0)=−3。",
+        "W(0)=1×(−3)−2×1=−5。",
+        "也可先算W=−5e^{−x}，x=0得−5。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "5",
+          "why": "符号顺序算反；W=uv′−u′v=−3−2=−5。"
+        },
+        {
+          "wrong": "1",
+          "why": "可能把指数系数相乘；正确−5。"
+        }
+      ],
+      "pet": "W(0)=u(0)v′(0)−u′(0)v(0)=1×(−3)−2×1=−5。",
+      "check": "独立验证：W=−5e^{−x}，x=0得−5，且W≠0说明两解线性无关，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §7.6 朗斯基行列式与线性无关（PDF p.338–346 / 书页321–329）",
+        "solutionRef": "教材朗斯基行列式定义",
+        "solutionMode": "依据教材定义独立计算并化简验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N03",
+      "category": "基础题",
+      "level": "L1",
+      "skill": "ode-wronskian-sin-cos",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "令 u=sin x，v=cos x，求 W(0)，其中 W=u v′−u′ v。",
+      "options": [],
+      "answer": "-1",
+      "hints": [
+        "u(0)=0,v(0)=1，u′(0)=1,v′(0)=0。",
+        "代入W=uv′−u′v。"
+      ],
+      "solution": [
+        "u′(x)=cosx，v′(x)=−sinx。",
+        "W=sinx(−sinx)−cosx·cosx=−(sin²x+cos²x)=−1。",
+        "所以W(0)=−1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1",
+          "why": "定义顺序写成u′v−uv′；本题W=uv′−u′v=−1。"
+        },
+        {
+          "wrong": "0",
+          "why": "把sin0、cos0代错；W(0)=0×0−1×1=−1。"
+        }
+      ],
+      "pet": "W=sinx(−sinx)−cosx·cosx=−1，恒定；W(0)=−1。",
+      "check": "独立验证：W=−1，W≠0说明sinx与cosx线性无关，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §7.6 朗斯基行列式（PDF p.338–346 / 书页321–329）",
+        "solutionRef": "教材朗斯基行列式定义",
+        "solutionMode": "依据教材定义独立计算并化简验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N04",
+      "category": "基础题",
+      "level": "L1",
+      "skill": "ode-wronskian-polynomial",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "令 u=x，v=x²，求 W(2)，其中 W=u v′−u′ v。",
+      "options": [],
+      "answer": "4",
+      "hints": [
+        "u′=1，v′=2x。",
+        "W=x·2x−1·x²=x²，代x=2。"
+      ],
+      "solution": [
+        "u′=1，v′=2x。",
+        "W=x·2x−1·x²=2x²−x²=x²。",
+        "W(2)=4。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "8",
+          "why": "没减去x²项；W=x²，结果4。"
+        },
+        {
+          "wrong": "2",
+          "why": "误算W=x；正确W=x²，W(2)=4。"
+        }
+      ],
+      "pet": "W=x(2x)−1·x²=x²，W(2)=4。",
+      "check": "独立验证：u=x,v=x²，W=x·2x−1·x²=x²，x=2时4；W≠0（x>0）说明线性无关，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §7.6 朗斯基行列式（PDF p.338–346 / 书页321–329）",
+        "solutionRef": "教材朗斯基行列式定义",
+        "solutionMode": "依据教材定义独立计算并化简验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N05",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "ode-second-linear-initial",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "已知 y=C₁e^{2x}+C₂e^{−x} 是 y″−y′−2y=0 的通解。若 y(0)=1，y′(0)=0，求 C₁。",
+      "options": [],
+      "answer": "1/3",
+      "hints": [
+        "y(0)=C₁+C₂=1。",
+        "y′=2C₁e^{2x}−C₂e^{−x}，y′(0)=2C₁−C₂=0；联立求C₁。"
+      ],
+      "solution": [
+        "y(0)=C₁+C₂=1；y′(0)=2C₁−C₂=0，所以C₂=2C₁。",
+        "代入C₁+2C₁=1⇒3C₁=1⇒C₁=1/3（C₂=2/3）。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "2/3",
+          "why": "把C₁,C₂解反了；C₁=1/3。"
+        },
+        {
+          "wrong": "1/2",
+          "why": "漏了系数2的关系；正确1/3。"
+        }
+      ],
+      "pet": "C₁+C₂=1，2C₁−C₂=0→C₂=2C₁→3C₁=1→C₁=1/3。",
+      "check": "独立验证：C₁=1/3,C₂=2/3时y=(1/3)e^{2x}+(2/3)e^{−x}，y(0)=1，y′(0)=2/3−2/3=0，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §7.6 线性方程通解与初值（PDF p.338–346 / 书页321–329）",
+        "solutionRef": "教材通解与初始条件",
+        "solutionMode": "依据教材方法独立解方程组并代回验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N06",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "ode-nonhomogeneous-general-constant",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "已知 y=C₁e^x+C₂e^{−x}−1 是微分方程 y″−y=1 的通解。若 y(0)=0，y′(0)=1，求 y(ln 2)。",
+      "options": [],
+      "answer": "1",
+      "hints": [
+        "y(0)=C₁+C₂−1=0；y′(0)=C₁−C₂=1。",
+        "解得C₁=1,C₂=0，所以y=e^x−1。"
+      ],
+      "solution": [
+        "y(0)=C₁+C₂−1=0⇒C₁+C₂=1。",
+        "y′(0)=C₁−C₂=1，联立得C₁=1,C₂=0。",
+        "y=e^x−1，y(ln2)=2−1=1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "2",
+          "why": "漏掉特解−1；e^{ln2}−1=1。"
+        },
+        {
+          "wrong": "0",
+          "why": "把e^{ln2}当1；应为2，结果1。"
+        }
+      ],
+      "pet": "由初值C₁=1,C₂=0，y=e^x−1；y(ln2)=2−1=1。",
+      "check": "独立验证：y=e^x−1，y″−y=e^x−(e^x−1)=1，y(0)=0，y′(0)=1，y(ln2)=1，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §7.6 非齐次线性方程通解结构（PDF p.338–346 / 书页321–329）",
+        "solutionRef": "教材非齐次通解=齐次通解+特解",
+        "solutionMode": "依据教材方法独立求解并代回验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N07",
+      "category": "概念辨析",
+      "level": "L2",
+      "skill": "ode-wronskian-criterion-choice",
+      "requires": [
+        "N01"
+      ],
+      "type": "choice",
+      "stem": "在方程 y″+P(x)y′+Q(x)y=0 的系数连续区间上，关于两个解y₁,y₂线性无关的判定，下列说法正确的是哪一项？",
+      "options": [
+        {
+          "text": "y₁,y₂线性无关当且仅当它们的朗斯基行列式W(x)≠0；在区间上任一点W≠0即可",
+          "why": "对：对二阶齐次线性方程的两个解，W′= −P W，W要么恒为0要么处处不为0；W≠0等价于线性无关。"
+        },
+        {
+          "text": "只要在区间上某一点W=0，就能断定两解线性无关",
+          "why": "错：对线性方程的解，若某点W=0则W恒为0，两解线性相关。"
+        },
+        {
+          "text": "W≠0是判断任意两个函数线性无关的充分必要条件，不需要它们是方程的解",
+          "why": "错：对一般函数，W=0不一定线性相关；本题结论依赖它们是二阶线性方程的解。"
+        },
+        {
+          "text": "两解线性无关只需y₁≠y₂",
+          "why": "错：例如y₂=2y₁不同但线性相关；需看比值是否为常数，或用W判定。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "朗斯基行列式W=uv′−u′v。",
+        "二阶线性方程两解的W具有恒零或恒非零性质。"
+      ],
+      "solution": [
+        "设y₁,y₂是方程两解，W=y₁y₂′−y₁′y₂。",
+        "由方程可推W′=−P(x)W，所以W要么恒0要么处处非0。",
+        "W≠0⇔y₁,y₂比值不为常数⇔线性无关；第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "W=0判无关",
+          "why": "对解而言W=0是线性相关。"
+        },
+        {
+          "wrong": "只看函数不等",
+          "why": "可能相差常数倍。"
+        }
+      ],
+      "pet": "二阶线性方程两解：W≠0⇔线性无关；W在某点0则恒0相关。",
+      "check": "独立验证：y₁=sinx,y₂=cosx的W=−1≠0，线性无关；y₁=x,y₂=2x的W=0，线性相关，第一项吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §7.6 线性无关与朗斯基行列式（PDF p.338–346 / 书页321–329）",
+        "solutionRef": "教材朗斯基判定定理",
+        "solutionMode": "依据教材定理独立辨析并实例验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N08",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "ode-reduction-second-power",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "在 x>0 上，微分方程 x y″−2y′=0 有解 y₁=1。另一线性无关解取 y₂=x^k，求 k。",
+      "options": [],
+      "answer": "3",
+      "hints": [
+        "把y=x^k代入：y′=kx^{k−1}，y″=k(k−1)x^{k−2}。",
+        "方程变为k(k−1)x^{k−1}−2k x^{k−1}=0。"
+      ],
+      "solution": [
+        "代入y=x^k：k(k−1)x^{k−1}−2k x^{k−1}=0。",
+        "k≠0时约去k x^{k−1}得(k−1)−2=0，即k=3。",
+        "所以y₂=x³，与y₁=1线性无关。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "2",
+          "why": "漏了y″的k−1因子；k(k−1)−2k=k(k−3)，k=3。"
+        },
+        {
+          "wrong": "1",
+          "why": "k=1时1−2≠0；正确k=3。"
+        }
+      ],
+      "pet": "y=x^k代入xy″−2y′=0：k(k−3)x^{k−1}=0，非零解k=3，y₂=x³。",
+      "check": "独立验证：y₂=x³，y′=3x²，y″=6x；xy″−2y′=6x²−6x²=0，y₁=1与x³线性无关，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §7.6 降阶法与线性无关解（PDF p.338–346 / 书页321–329）",
+        "solutionRef": "教材降阶求第二解",
+        "solutionMode": "依据教材方法独立求解并代回验证",
+        "verified": true
+      }
+    }
+  ]
+}

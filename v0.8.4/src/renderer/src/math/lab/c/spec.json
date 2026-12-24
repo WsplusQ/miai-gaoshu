@@ -1,0 +1,390 @@
+{
+  "contract": "miai.lab.more.1.C",
+  "scenes": [
+    {
+      "id": "S25",
+      "section": "6.3",
+      "title": "拉弹簧的功",
+      "controls": "k 劲度系数，b 终点位移",
+      "params": {
+        "k": {
+          "real": [
+            1,
+            10
+          ]
+        },
+        "b": {
+          "real": [
+            0,
+            2
+          ]
+        }
+      },
+      "start": {
+        "k": 2,
+        "b": 0
+      },
+      "first": {
+        "k": 2,
+        "b": 1
+      },
+      "second": {
+        "k": 2,
+        "b": 2
+      },
+      "transfer": {
+        "k": 4,
+        "b": 1
+      },
+      "read": [
+        "force",
+        "work"
+      ],
+      "math": "force=kb work=kb²/2 box=kb²",
+      "domain": {
+        "x": {
+          "real": [
+            0,
+            2
+          ]
+        }
+      },
+      "plot": "force=kx work=kx²/2",
+      "caution": "从0准静态拉伸到b，外力做功，单位N、m、J。末力乘位移对应矩形，实际是三角形。",
+      "readings": [
+        "force",
+        "work",
+        "box"
+      ],
+      "channels": [
+        "force",
+        "work"
+      ],
+      "lessonTitle": "定积分在物理学上的应用"
+    },
+    {
+      "id": "S26",
+      "section": "7.1",
+      "title": "方向场里找轨迹",
+      "controls": "c 初值，x 观察位置",
+      "params": {
+        "c": {
+          "real": [
+            -2,
+            2
+          ]
+        },
+        "x": {
+          "real": [
+            -1,
+            1
+          ]
+        }
+      },
+      "start": {
+        "c": 0,
+        "x": 0
+      },
+      "first": {
+        "c": 1,
+        "x": 0
+      },
+      "second": {
+        "c": 1,
+        "x": 1
+      },
+      "transfer": {
+        "c": 0,
+        "x": 1
+      },
+      "read": [
+        "slope",
+        "value"
+      ],
+      "math": "value=x+1+(c−1)e^x slope=value−x",
+      "domain": {
+        "x": {
+          "real": [
+            -1,
+            1
+          ]
+        },
+        "y": {
+          "real": [
+            -6,
+            6
+          ]
+        }
+      },
+      "plot": "slope=y−x solution=x+1+(c−1)e^x",
+      "caution": "y′=y−x，y(0)=c。读数取解曲线上，方向场斜率取probe的(x,y)，不要混用。解可以超出绘图区。",
+      "readings": [
+        "value",
+        "slope"
+      ],
+      "channels": [
+        "slope",
+        "solution"
+      ],
+      "lessonTitle": "微分方程的基本概念"
+    },
+    {
+      "id": "S27",
+      "section": "7.7",
+      "title": "弹簧还会穿过平衡点吗",
+      "controls": "b 阻尼参数，t 时间",
+      "params": {
+        "b": {
+          "oneOf": [
+            0,
+            0.5,
+            1,
+            2
+          ]
+        },
+        "t": {
+          "real": [
+            0,
+            8
+          ]
+        }
+      },
+      "start": {
+        "b": 0,
+        "t": 0
+      },
+      "first": {
+        "b": 0,
+        "t": 3
+      },
+      "second": {
+        "b": 1,
+        "t": 3
+      },
+      "transfer": {
+        "b": 2,
+        "t": 3
+      },
+      "read": [
+        "position",
+        "position"
+      ],
+      "math": "position=y(t) velocity=y′(t) energy=(y²+y′²)/2",
+      "domain": {
+        "t": {
+          "real": [
+            0,
+            8
+          ]
+        }
+      },
+      "plot": "position=y(t) velocity=y′(t)",
+      "caution": "方程y″+2by′+y=0，y(0)=1，y′(0)=0。b=0无阻尼，0.5欠阻尼，1重根，2过阻尼。须用解析解，不能把某时刻的位置当振幅。",
+      "readings": [
+        "position",
+        "velocity",
+        "energy"
+      ],
+      "channels": [
+        "position",
+        "velocity"
+      ],
+      "lessonTitle": "常系数齐次线性微分方程"
+    },
+    {
+      "id": "S28",
+      "section": "11.6",
+      "title": "球面上的水流",
+      "controls": "r 球半径，a 场强系数",
+      "params": {
+        "r": {
+          "real": [
+            0.25,
+            2
+          ]
+        },
+        "a": {
+          "real": [
+            -2,
+            2
+          ]
+        }
+      },
+      "start": {
+        "r": 1,
+        "a": 1
+      },
+      "first": {
+        "r": 2,
+        "a": 1
+      },
+      "second": {
+        "r": 2,
+        "a": -1
+      },
+      "transfer": {
+        "r": 2,
+        "a": 0
+      },
+      "read": [
+        "flux",
+        "divergence"
+      ],
+      "math": "flux=向外通量 divergence=3a volume=4πr³/3 normal=ar",
+      "domain": {
+        "u": {
+          "real": [
+            0,
+            1
+          ]
+        },
+        "v": {
+          "real": [
+            0,
+            1
+          ]
+        }
+      },
+      "plot": "x=r·sin(πv)cos(2πu) y=r·sin(πv)sin(2πu) z=r·cos(πv) fx=ax fy=ay fz=az",
+      "caution": "原点球面，F=a(x,y,z)，normal是向外单位法向分量。用散度定理，换场的方向不改变球体体积。",
+      "readings": [
+        "flux",
+        "divergence",
+        "volume",
+        "normal"
+      ],
+      "channels": [
+        "x",
+        "y",
+        "z",
+        "fx",
+        "fy",
+        "fz"
+      ],
+      "lessonTitle": "高斯公式 *通量与散度"
+    },
+    {
+      "id": "S29",
+      "section": "12.3",
+      "title": "收敛半径以内和边界",
+      "controls": "x 观察位置，n 项数",
+      "params": {
+        "x": {
+          "real": [
+            -1.25,
+            1.25
+          ]
+        },
+        "n": {
+          "int": [
+            1,
+            32
+          ]
+        }
+      },
+      "start": {
+        "x": 0.5,
+        "n": 4
+      },
+      "first": {
+        "x": 1,
+        "n": 4
+      },
+      "second": {
+        "x": -1,
+        "n": 4
+      },
+      "transfer": {
+        "x": 1.25,
+        "n": 4
+      },
+      "read": [
+        "term",
+        "sum"
+      ],
+      "math": "sum=Sₙ(x)=从j=0到n−1求和x^j term=x^(n−1) radius=1 limit=|x|<1时1/(1−x)，否则null",
+      "domain": {
+        "x": {
+          "real": [
+            -1.25,
+            1.25
+          ]
+        }
+      },
+      "plot": "sum=Sₙ(x) term=x^(n−1)",
+      "caution": "固定同一幂级数，观察位置变化。x=0且n=1首项为1。端点逐个判别，不把区间外代数式当和函数。",
+      "readings": [
+        "sum",
+        "term",
+        "radius",
+        "limit"
+      ],
+      "channels": [
+        "sum",
+        "term"
+      ],
+      "lessonTitle": "幂级数"
+    },
+    {
+      "id": "S30",
+      "section": "12.7",
+      "title": "奇次谐波合成方波",
+      "controls": "n 奇次谐波个数，u 位置占π的倍数",
+      "params": {
+        "n": {
+          "int": [
+            1,
+            32
+          ]
+        },
+        "u": {
+          "real": [
+            -1,
+            1
+          ]
+        }
+      },
+      "start": {
+        "n": 1,
+        "u": 0.5
+      },
+      "first": {
+        "n": 2,
+        "u": 0.5
+      },
+      "second": {
+        "n": 2,
+        "u": 0
+      },
+      "transfer": {
+        "n": 5,
+        "u": 0.5
+      },
+      "read": [
+        "sum",
+        "target"
+      ],
+      "math": "sum=Fₙ(u) target=g(u) error=|Fₙ(u)−g(u)|",
+      "domain": {
+        "u": {
+          "real": [
+            -1,
+            1
+          ]
+        }
+      },
+      "plot": "sum=Fₙ(u) target=g(u)",
+      "caution": "横坐标x=πu。Fₙ(u)=(4/π)Σ[j=0到n−1]sin((2j+1)πu)/(2j+1)。g在−1、0、1为0，其他点取sign(u)。周期2π。跳点取左右极限平均，有限项不能消除邻近过冲。勿用sign(sin π)判端点。",
+      "readings": [
+        "sum",
+        "target",
+        "error"
+      ],
+      "channels": [
+        "sum",
+        "target"
+      ],
+      "lessonTitle": "傅里叶级数"
+    }
+  ]
+}

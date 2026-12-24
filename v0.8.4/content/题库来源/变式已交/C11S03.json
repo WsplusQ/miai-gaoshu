@@ -1,0 +1,1267 @@
+{
+  "sectionId": "11.3",
+  "methods": [
+    {
+      "id": "M01",
+      "skill": "green-rectangle",
+      "source": "矩形格林公式；参数族改变区域尺度。",
+      "boundary": "边界正向按逆时针；多连通区域内边界方向相反。"
+    },
+    {
+      "id": "M02",
+      "skill": "circle-area",
+      "source": "圆盘面积与边界积分；参数族改变区域尺度。",
+      "boundary": "边界正向按逆时针；多连通区域内边界方向相反。"
+    },
+    {
+      "id": "M03",
+      "skill": "ellipse-area",
+      "source": "椭圆面积；参数族改变区域尺度。",
+      "boundary": "边界正向按逆时针；多连通区域内边界方向相反。"
+    },
+    {
+      "id": "M04",
+      "skill": "path-independent",
+      "source": "路径无关判定与积分；参数族改变区域尺度。",
+      "boundary": "边界正向按逆时针；多连通区域内边界方向相反。"
+    },
+    {
+      "id": "M05",
+      "skill": "green-circle",
+      "source": "圆周旋度积分；参数族改变区域尺度。",
+      "boundary": "边界正向按逆时针；多连通区域内边界方向相反。"
+    },
+    {
+      "id": "M06",
+      "skill": "green-annulus",
+      "source": "环域边界积分；参数族改变区域尺度。",
+      "boundary": "边界正向按逆时针；多连通区域内边界方向相反。"
+    }
+  ],
+  "variants": [
+    {
+      "id": "11.3:M01:V01",
+      "parentId": "M01",
+      "slot": 1,
+      "params": {
+        "a": 1,
+        "b": 2
+      },
+      "skill": "green-rectangle",
+      "type": "number",
+      "stem": "正向矩形边界[0,1]×[0,2]，求∮(−1y dx+2x dy)。",
+      "options": [],
+      "answer": "6",
+      "hints": [
+        "格林公式被积函数Q_x−P_y。",
+        "此处旋度常数为2。"
+      ],
+      "solution": [
+        "Q_x−P_y=1+2。",
+        "积分=(1+2)12=6。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "2",
+          "why": "旋度少算一项。"
+        },
+        {
+          "wrong": "4",
+          "why": "误用单位旋度。"
+        }
+      ],
+      "pet": "格林公式先辨认正向边界，环域内边界方向与外边界相反。",
+      "check": "独立复算：对四条矩形边逐段参数化积分。"
+    },
+    {
+      "id": "11.3:M01:V02",
+      "parentId": "M01",
+      "slot": 2,
+      "params": {
+        "a": 2,
+        "b": 3
+      },
+      "skill": "green-rectangle",
+      "type": "number",
+      "stem": "正向矩形边界[0,2]×[0,3]，求∮(−2y dx+3x dy)。",
+      "options": [],
+      "answer": "30",
+      "hints": [
+        "格林公式被积函数Q_x−P_y。",
+        "此处旋度常数为2。"
+      ],
+      "solution": [
+        "Q_x−P_y=2+3。",
+        "积分=(2+3)23=30。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "6",
+          "why": "旋度少算一项。"
+        },
+        {
+          "wrong": "12",
+          "why": "误用单位旋度。"
+        }
+      ],
+      "pet": "格林公式先辨认正向边界，环域内边界方向与外边界相反。",
+      "check": "独立复算：对四条矩形边逐段参数化积分。"
+    },
+    {
+      "id": "11.3:M01:V03",
+      "parentId": "M01",
+      "slot": 3,
+      "params": {
+        "a": 3,
+        "b": 1
+      },
+      "skill": "green-rectangle",
+      "type": "number",
+      "stem": "正向矩形边界[0,3]×[0,1]，求∮(−3y dx+1x dy)。",
+      "options": [],
+      "answer": "12",
+      "hints": [
+        "格林公式被积函数Q_x−P_y。",
+        "此处旋度常数为2。"
+      ],
+      "solution": [
+        "Q_x−P_y=3+1。",
+        "积分=(3+1)31=12。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "3",
+          "why": "旋度少算一项。"
+        },
+        {
+          "wrong": "6",
+          "why": "误用单位旋度。"
+        }
+      ],
+      "pet": "格林公式先辨认正向边界，环域内边界方向与外边界相反。",
+      "check": "独立复算：对四条矩形边逐段参数化积分。"
+    },
+    {
+      "id": "11.3:M01:V04",
+      "parentId": "M01",
+      "slot": 4,
+      "params": {
+        "a": 4,
+        "b": 2
+      },
+      "skill": "green-rectangle",
+      "type": "number",
+      "stem": "正向矩形边界[0,4]×[0,2]，求∮(−4y dx+2x dy)。",
+      "options": [],
+      "answer": "48",
+      "hints": [
+        "格林公式被积函数Q_x−P_y。",
+        "此处旋度常数为2。"
+      ],
+      "solution": [
+        "Q_x−P_y=4+2。",
+        "积分=(4+2)42=48。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "8",
+          "why": "旋度少算一项。"
+        },
+        {
+          "wrong": "16",
+          "why": "误用单位旋度。"
+        }
+      ],
+      "pet": "格林公式先辨认正向边界，环域内边界方向与外边界相反。",
+      "check": "独立复算：对四条矩形边逐段参数化积分。"
+    },
+    {
+      "id": "11.3:M01:V05",
+      "parentId": "M01",
+      "slot": 5,
+      "params": {
+        "a": 5,
+        "b": 3
+      },
+      "skill": "green-rectangle",
+      "type": "number",
+      "stem": "正向矩形边界[0,5]×[0,3]，求∮(−5y dx+3x dy)。",
+      "options": [],
+      "answer": "120",
+      "hints": [
+        "格林公式被积函数Q_x−P_y。",
+        "此处旋度常数为2。"
+      ],
+      "solution": [
+        "Q_x−P_y=5+3。",
+        "积分=(5+3)53=120。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "15",
+          "why": "旋度少算一项。"
+        },
+        {
+          "wrong": "30",
+          "why": "误用单位旋度。"
+        }
+      ],
+      "pet": "格林公式先辨认正向边界，环域内边界方向与外边界相反。",
+      "check": "独立复算：对四条矩形边逐段参数化积分。"
+    },
+    {
+      "id": "11.3:M01:V06",
+      "parentId": "M01",
+      "slot": 6,
+      "params": {
+        "a": 6,
+        "b": 1
+      },
+      "skill": "green-rectangle",
+      "type": "number",
+      "stem": "正向矩形边界[0,6]×[0,1]，求∮(−6y dx+1x dy)。",
+      "options": [],
+      "answer": "42",
+      "hints": [
+        "格林公式被积函数Q_x−P_y。",
+        "此处旋度常数为2。"
+      ],
+      "solution": [
+        "Q_x−P_y=6+1。",
+        "积分=(6+1)61=42。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "6",
+          "why": "旋度少算一项。"
+        },
+        {
+          "wrong": "12",
+          "why": "误用单位旋度。"
+        }
+      ],
+      "pet": "格林公式先辨认正向边界，环域内边界方向与外边界相反。",
+      "check": "独立复算：对四条矩形边逐段参数化积分。"
+    },
+    {
+      "id": "11.3:M02:V01",
+      "parentId": "M02",
+      "slot": 1,
+      "params": {
+        "a": 1,
+        "b": 2
+      },
+      "skill": "circle-area",
+      "type": "number",
+      "stem": "圆盘 x²+y²≤1 正向边界，求∮(−y dx+x dy)/(2π)。",
+      "options": [],
+      "answer": "1",
+      "hints": [
+        "格林公式旋度为2。",
+        "圆盘面积为πa²。"
+      ],
+      "solution": [
+        "积分=2πa²。",
+        "除以2π得a²。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/2",
+          "why": "把旋度漏一半。"
+        },
+        {
+          "wrong": "2",
+          "why": "把边界积分重复计算。"
+        }
+      ],
+      "pet": "格林公式先辨认正向边界，环域内边界方向与外边界相反。",
+      "check": "独立复算：圆周参数化或格林公式。"
+    },
+    {
+      "id": "11.3:M02:V02",
+      "parentId": "M02",
+      "slot": 2,
+      "params": {
+        "a": 2,
+        "b": 3
+      },
+      "skill": "circle-area",
+      "type": "number",
+      "stem": "圆盘 x²+y²≤4 正向边界，求∮(−y dx+x dy)/(2π)。",
+      "options": [],
+      "answer": "4",
+      "hints": [
+        "格林公式旋度为2。",
+        "圆盘面积为πa²。"
+      ],
+      "solution": [
+        "积分=2πa²。",
+        "除以2π得a²。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "2",
+          "why": "把旋度漏一半。"
+        },
+        {
+          "wrong": "8",
+          "why": "把边界积分重复计算。"
+        }
+      ],
+      "pet": "格林公式先辨认正向边界，环域内边界方向与外边界相反。",
+      "check": "独立复算：圆周参数化或格林公式。"
+    },
+    {
+      "id": "11.3:M02:V03",
+      "parentId": "M02",
+      "slot": 3,
+      "params": {
+        "a": 3,
+        "b": 1
+      },
+      "skill": "circle-area",
+      "type": "number",
+      "stem": "圆盘 x²+y²≤9 正向边界，求∮(−y dx+x dy)/(2π)。",
+      "options": [],
+      "answer": "9",
+      "hints": [
+        "格林公式旋度为2。",
+        "圆盘面积为πa²。"
+      ],
+      "solution": [
+        "积分=2πa²。",
+        "除以2π得a²。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "9/2",
+          "why": "把旋度漏一半。"
+        },
+        {
+          "wrong": "18",
+          "why": "把边界积分重复计算。"
+        }
+      ],
+      "pet": "格林公式先辨认正向边界，环域内边界方向与外边界相反。",
+      "check": "独立复算：圆周参数化或格林公式。"
+    },
+    {
+      "id": "11.3:M02:V04",
+      "parentId": "M02",
+      "slot": 4,
+      "params": {
+        "a": 4,
+        "b": 2
+      },
+      "skill": "circle-area",
+      "type": "number",
+      "stem": "圆盘 x²+y²≤16 正向边界，求∮(−y dx+x dy)/(2π)。",
+      "options": [],
+      "answer": "16",
+      "hints": [
+        "格林公式旋度为2。",
+        "圆盘面积为πa²。"
+      ],
+      "solution": [
+        "积分=2πa²。",
+        "除以2π得a²。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "8",
+          "why": "把旋度漏一半。"
+        },
+        {
+          "wrong": "32",
+          "why": "把边界积分重复计算。"
+        }
+      ],
+      "pet": "格林公式先辨认正向边界，环域内边界方向与外边界相反。",
+      "check": "独立复算：圆周参数化或格林公式。"
+    },
+    {
+      "id": "11.3:M02:V05",
+      "parentId": "M02",
+      "slot": 5,
+      "params": {
+        "a": 5,
+        "b": 3
+      },
+      "skill": "circle-area",
+      "type": "number",
+      "stem": "圆盘 x²+y²≤25 正向边界，求∮(−y dx+x dy)/(2π)。",
+      "options": [],
+      "answer": "25",
+      "hints": [
+        "格林公式旋度为2。",
+        "圆盘面积为πa²。"
+      ],
+      "solution": [
+        "积分=2πa²。",
+        "除以2π得a²。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "25/2",
+          "why": "把旋度漏一半。"
+        },
+        {
+          "wrong": "50",
+          "why": "把边界积分重复计算。"
+        }
+      ],
+      "pet": "格林公式先辨认正向边界，环域内边界方向与外边界相反。",
+      "check": "独立复算：圆周参数化或格林公式。"
+    },
+    {
+      "id": "11.3:M02:V06",
+      "parentId": "M02",
+      "slot": 6,
+      "params": {
+        "a": 6,
+        "b": 1
+      },
+      "skill": "circle-area",
+      "type": "number",
+      "stem": "圆盘 x²+y²≤36 正向边界，求∮(−y dx+x dy)/(2π)。",
+      "options": [],
+      "answer": "36",
+      "hints": [
+        "格林公式旋度为2。",
+        "圆盘面积为πa²。"
+      ],
+      "solution": [
+        "积分=2πa²。",
+        "除以2π得a²。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "18",
+          "why": "把旋度漏一半。"
+        },
+        {
+          "wrong": "72",
+          "why": "把边界积分重复计算。"
+        }
+      ],
+      "pet": "格林公式先辨认正向边界，环域内边界方向与外边界相反。",
+      "check": "独立复算：圆周参数化或格林公式。"
+    },
+    {
+      "id": "11.3:M03:V01",
+      "parentId": "M03",
+      "slot": 1,
+      "params": {
+        "a": 1,
+        "b": 2
+      },
+      "skill": "ellipse-area",
+      "type": "number",
+      "stem": "椭圆 x²/1+y²/4=1 所围面积除π是多少？",
+      "options": [],
+      "answer": "2",
+      "hints": [
+        "半轴为a、b。",
+        "椭圆面积为πab。"
+      ],
+      "solution": [
+        "A=πab。",
+        "A/π=1×2=2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1",
+          "why": "把两个半轴平方。"
+        },
+        {
+          "wrong": "4",
+          "why": "误以b²替代ab。"
+        }
+      ],
+      "pet": "格林公式先辨认正向边界，环域内边界方向与外边界相反。",
+      "check": "独立复算：线性变换单位圆的面积乘Jacobian ab。"
+    },
+    {
+      "id": "11.3:M03:V02",
+      "parentId": "M03",
+      "slot": 2,
+      "params": {
+        "a": 2,
+        "b": 3
+      },
+      "skill": "ellipse-area",
+      "type": "number",
+      "stem": "椭圆 x²/4+y²/9=1 所围面积除π是多少？",
+      "options": [],
+      "answer": "6",
+      "hints": [
+        "半轴为a、b。",
+        "椭圆面积为πab。"
+      ],
+      "solution": [
+        "A=πab。",
+        "A/π=2×3=6。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "4",
+          "why": "把两个半轴平方。"
+        },
+        {
+          "wrong": "9",
+          "why": "误以b²替代ab。"
+        }
+      ],
+      "pet": "格林公式先辨认正向边界，环域内边界方向与外边界相反。",
+      "check": "独立复算：线性变换单位圆的面积乘Jacobian ab。"
+    },
+    {
+      "id": "11.3:M03:V03",
+      "parentId": "M03",
+      "slot": 3,
+      "params": {
+        "a": 3,
+        "b": 1
+      },
+      "skill": "ellipse-area",
+      "type": "number",
+      "stem": "椭圆 x²/9+y²/1=1 所围面积除π是多少？",
+      "options": [],
+      "answer": "3",
+      "hints": [
+        "半轴为a、b。",
+        "椭圆面积为πab。"
+      ],
+      "solution": [
+        "A=πab。",
+        "A/π=3×1=3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "9",
+          "why": "把两个半轴平方。"
+        },
+        {
+          "wrong": "1",
+          "why": "误以b²替代ab。"
+        }
+      ],
+      "pet": "格林公式先辨认正向边界，环域内边界方向与外边界相反。",
+      "check": "独立复算：线性变换单位圆的面积乘Jacobian ab。"
+    },
+    {
+      "id": "11.3:M03:V04",
+      "parentId": "M03",
+      "slot": 4,
+      "params": {
+        "a": 4,
+        "b": 2
+      },
+      "skill": "ellipse-area",
+      "type": "number",
+      "stem": "椭圆 x²/16+y²/4=1 所围面积除π是多少？",
+      "options": [],
+      "answer": "8",
+      "hints": [
+        "半轴为a、b。",
+        "椭圆面积为πab。"
+      ],
+      "solution": [
+        "A=πab。",
+        "A/π=4×2=8。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "16",
+          "why": "把两个半轴平方。"
+        },
+        {
+          "wrong": "4",
+          "why": "误以b²替代ab。"
+        }
+      ],
+      "pet": "格林公式先辨认正向边界，环域内边界方向与外边界相反。",
+      "check": "独立复算：线性变换单位圆的面积乘Jacobian ab。"
+    },
+    {
+      "id": "11.3:M03:V05",
+      "parentId": "M03",
+      "slot": 5,
+      "params": {
+        "a": 5,
+        "b": 3
+      },
+      "skill": "ellipse-area",
+      "type": "number",
+      "stem": "椭圆 x²/25+y²/9=1 所围面积除π是多少？",
+      "options": [],
+      "answer": "15",
+      "hints": [
+        "半轴为a、b。",
+        "椭圆面积为πab。"
+      ],
+      "solution": [
+        "A=πab。",
+        "A/π=5×3=15。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "25",
+          "why": "把两个半轴平方。"
+        },
+        {
+          "wrong": "9",
+          "why": "误以b²替代ab。"
+        }
+      ],
+      "pet": "格林公式先辨认正向边界，环域内边界方向与外边界相反。",
+      "check": "独立复算：线性变换单位圆的面积乘Jacobian ab。"
+    },
+    {
+      "id": "11.3:M03:V06",
+      "parentId": "M03",
+      "slot": 6,
+      "params": {
+        "a": 6,
+        "b": 1
+      },
+      "skill": "ellipse-area",
+      "type": "number",
+      "stem": "椭圆 x²/36+y²/1=1 所围面积除π是多少？",
+      "options": [],
+      "answer": "6",
+      "hints": [
+        "半轴为a、b。",
+        "椭圆面积为πab。"
+      ],
+      "solution": [
+        "A=πab。",
+        "A/π=6×1=6。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "36",
+          "why": "把两个半轴平方。"
+        },
+        {
+          "wrong": "1",
+          "why": "误以b²替代ab。"
+        }
+      ],
+      "pet": "格林公式先辨认正向边界，环域内边界方向与外边界相反。",
+      "check": "独立复算：线性变换单位圆的面积乘Jacobian ab。"
+    },
+    {
+      "id": "11.3:M04:V01",
+      "parentId": "M04",
+      "slot": 1,
+      "params": {
+        "a": 1,
+        "b": 2
+      },
+      "skill": "path-independent",
+      "type": "number",
+      "stem": "计算从(0,0)到(1,2)的∫(2x dx+2y dy)，路径任意分段光滑。",
+      "options": [],
+      "answer": "5",
+      "hints": [
+        "被积形式为d(x²+y²)。",
+        "积分仅依赖端点。"
+      ],
+      "solution": [
+        "势函数φ=x²+y²。",
+        "积分=φ(1,2)−φ(0,0)=5。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1",
+          "why": "漏掉y端点贡献。"
+        },
+        {
+          "wrong": "4",
+          "why": "漏掉x端点贡献。"
+        }
+      ],
+      "pet": "格林公式先辨认正向边界，环域内边界方向与外边界相反。",
+      "check": "独立复算：沿先水平后竖直的折线路径分段积分。"
+    },
+    {
+      "id": "11.3:M04:V02",
+      "parentId": "M04",
+      "slot": 2,
+      "params": {
+        "a": 2,
+        "b": 3
+      },
+      "skill": "path-independent",
+      "type": "number",
+      "stem": "计算从(0,0)到(2,3)的∫(2x dx+2y dy)，路径任意分段光滑。",
+      "options": [],
+      "answer": "13",
+      "hints": [
+        "被积形式为d(x²+y²)。",
+        "积分仅依赖端点。"
+      ],
+      "solution": [
+        "势函数φ=x²+y²。",
+        "积分=φ(2,3)−φ(0,0)=13。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "4",
+          "why": "漏掉y端点贡献。"
+        },
+        {
+          "wrong": "9",
+          "why": "漏掉x端点贡献。"
+        }
+      ],
+      "pet": "格林公式先辨认正向边界，环域内边界方向与外边界相反。",
+      "check": "独立复算：沿先水平后竖直的折线路径分段积分。"
+    },
+    {
+      "id": "11.3:M04:V03",
+      "parentId": "M04",
+      "slot": 3,
+      "params": {
+        "a": 3,
+        "b": 1
+      },
+      "skill": "path-independent",
+      "type": "number",
+      "stem": "计算从(0,0)到(3,1)的∫(2x dx+2y dy)，路径任意分段光滑。",
+      "options": [],
+      "answer": "10",
+      "hints": [
+        "被积形式为d(x²+y²)。",
+        "积分仅依赖端点。"
+      ],
+      "solution": [
+        "势函数φ=x²+y²。",
+        "积分=φ(3,1)−φ(0,0)=10。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "9",
+          "why": "漏掉y端点贡献。"
+        },
+        {
+          "wrong": "1",
+          "why": "漏掉x端点贡献。"
+        }
+      ],
+      "pet": "格林公式先辨认正向边界，环域内边界方向与外边界相反。",
+      "check": "独立复算：沿先水平后竖直的折线路径分段积分。"
+    },
+    {
+      "id": "11.3:M04:V04",
+      "parentId": "M04",
+      "slot": 4,
+      "params": {
+        "a": 4,
+        "b": 2
+      },
+      "skill": "path-independent",
+      "type": "number",
+      "stem": "计算从(0,0)到(4,2)的∫(2x dx+2y dy)，路径任意分段光滑。",
+      "options": [],
+      "answer": "20",
+      "hints": [
+        "被积形式为d(x²+y²)。",
+        "积分仅依赖端点。"
+      ],
+      "solution": [
+        "势函数φ=x²+y²。",
+        "积分=φ(4,2)−φ(0,0)=20。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "16",
+          "why": "漏掉y端点贡献。"
+        },
+        {
+          "wrong": "4",
+          "why": "漏掉x端点贡献。"
+        }
+      ],
+      "pet": "格林公式先辨认正向边界，环域内边界方向与外边界相反。",
+      "check": "独立复算：沿先水平后竖直的折线路径分段积分。"
+    },
+    {
+      "id": "11.3:M04:V05",
+      "parentId": "M04",
+      "slot": 5,
+      "params": {
+        "a": 5,
+        "b": 3
+      },
+      "skill": "path-independent",
+      "type": "number",
+      "stem": "计算从(0,0)到(5,3)的∫(2x dx+2y dy)，路径任意分段光滑。",
+      "options": [],
+      "answer": "34",
+      "hints": [
+        "被积形式为d(x²+y²)。",
+        "积分仅依赖端点。"
+      ],
+      "solution": [
+        "势函数φ=x²+y²。",
+        "积分=φ(5,3)−φ(0,0)=34。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "25",
+          "why": "漏掉y端点贡献。"
+        },
+        {
+          "wrong": "9",
+          "why": "漏掉x端点贡献。"
+        }
+      ],
+      "pet": "格林公式先辨认正向边界，环域内边界方向与外边界相反。",
+      "check": "独立复算：沿先水平后竖直的折线路径分段积分。"
+    },
+    {
+      "id": "11.3:M04:V06",
+      "parentId": "M04",
+      "slot": 6,
+      "params": {
+        "a": 6,
+        "b": 1
+      },
+      "skill": "path-independent",
+      "type": "number",
+      "stem": "计算从(0,0)到(6,1)的∫(2x dx+2y dy)，路径任意分段光滑。",
+      "options": [],
+      "answer": "37",
+      "hints": [
+        "被积形式为d(x²+y²)。",
+        "积分仅依赖端点。"
+      ],
+      "solution": [
+        "势函数φ=x²+y²。",
+        "积分=φ(6,1)−φ(0,0)=37。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "36",
+          "why": "漏掉y端点贡献。"
+        },
+        {
+          "wrong": "1",
+          "why": "漏掉x端点贡献。"
+        }
+      ],
+      "pet": "格林公式先辨认正向边界，环域内边界方向与外边界相反。",
+      "check": "独立复算：沿先水平后竖直的折线路径分段积分。"
+    },
+    {
+      "id": "11.3:M05:V01",
+      "parentId": "M05",
+      "slot": 1,
+      "params": {
+        "a": 1,
+        "b": 2
+      },
+      "skill": "green-circle",
+      "type": "number",
+      "stem": "圆 x²+y²=1 逆时针，求∮(−2y dx+2x dy)/(2π)。",
+      "options": [],
+      "answer": "2",
+      "hints": [
+        "旋度Q_x−P_y=2b。",
+        "圆盘面积πa²。"
+      ],
+      "solution": [
+        "积分=2b·πa²。",
+        "除以2π得2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1",
+          "why": "旋度少一半。"
+        },
+        {
+          "wrong": "-2",
+          "why": "边界方向取反。"
+        }
+      ],
+      "pet": "格林公式先辨认正向边界，环域内边界方向与外边界相反。",
+      "check": "独立复算：格林公式给2b乘圆盘面积。"
+    },
+    {
+      "id": "11.3:M05:V02",
+      "parentId": "M05",
+      "slot": 2,
+      "params": {
+        "a": 2,
+        "b": 3
+      },
+      "skill": "green-circle",
+      "type": "number",
+      "stem": "圆 x²+y²=4 逆时针，求∮(−3y dx+3x dy)/(2π)。",
+      "options": [],
+      "answer": "12",
+      "hints": [
+        "旋度Q_x−P_y=2b。",
+        "圆盘面积πa²。"
+      ],
+      "solution": [
+        "积分=2b·πa²。",
+        "除以2π得12。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "6",
+          "why": "旋度少一半。"
+        },
+        {
+          "wrong": "-12",
+          "why": "边界方向取反。"
+        }
+      ],
+      "pet": "格林公式先辨认正向边界，环域内边界方向与外边界相反。",
+      "check": "独立复算：格林公式给2b乘圆盘面积。"
+    },
+    {
+      "id": "11.3:M05:V03",
+      "parentId": "M05",
+      "slot": 3,
+      "params": {
+        "a": 3,
+        "b": 1
+      },
+      "skill": "green-circle",
+      "type": "number",
+      "stem": "圆 x²+y²=9 逆时针，求∮(−1y dx+1x dy)/(2π)。",
+      "options": [],
+      "answer": "9",
+      "hints": [
+        "旋度Q_x−P_y=2b。",
+        "圆盘面积πa²。"
+      ],
+      "solution": [
+        "积分=2b·πa²。",
+        "除以2π得9。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "9/2",
+          "why": "旋度少一半。"
+        },
+        {
+          "wrong": "-9",
+          "why": "边界方向取反。"
+        }
+      ],
+      "pet": "格林公式先辨认正向边界，环域内边界方向与外边界相反。",
+      "check": "独立复算：格林公式给2b乘圆盘面积。"
+    },
+    {
+      "id": "11.3:M05:V04",
+      "parentId": "M05",
+      "slot": 4,
+      "params": {
+        "a": 4,
+        "b": 2
+      },
+      "skill": "green-circle",
+      "type": "number",
+      "stem": "圆 x²+y²=16 逆时针，求∮(−2y dx+2x dy)/(2π)。",
+      "options": [],
+      "answer": "32",
+      "hints": [
+        "旋度Q_x−P_y=2b。",
+        "圆盘面积πa²。"
+      ],
+      "solution": [
+        "积分=2b·πa²。",
+        "除以2π得32。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "16",
+          "why": "旋度少一半。"
+        },
+        {
+          "wrong": "-32",
+          "why": "边界方向取反。"
+        }
+      ],
+      "pet": "格林公式先辨认正向边界，环域内边界方向与外边界相反。",
+      "check": "独立复算：格林公式给2b乘圆盘面积。"
+    },
+    {
+      "id": "11.3:M05:V05",
+      "parentId": "M05",
+      "slot": 5,
+      "params": {
+        "a": 5,
+        "b": 3
+      },
+      "skill": "green-circle",
+      "type": "number",
+      "stem": "圆 x²+y²=25 逆时针，求∮(−3y dx+3x dy)/(2π)。",
+      "options": [],
+      "answer": "75",
+      "hints": [
+        "旋度Q_x−P_y=2b。",
+        "圆盘面积πa²。"
+      ],
+      "solution": [
+        "积分=2b·πa²。",
+        "除以2π得75。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "75/2",
+          "why": "旋度少一半。"
+        },
+        {
+          "wrong": "-75",
+          "why": "边界方向取反。"
+        }
+      ],
+      "pet": "格林公式先辨认正向边界，环域内边界方向与外边界相反。",
+      "check": "独立复算：格林公式给2b乘圆盘面积。"
+    },
+    {
+      "id": "11.3:M05:V06",
+      "parentId": "M05",
+      "slot": 6,
+      "params": {
+        "a": 6,
+        "b": 1
+      },
+      "skill": "green-circle",
+      "type": "number",
+      "stem": "圆 x²+y²=36 逆时针，求∮(−1y dx+1x dy)/(2π)。",
+      "options": [],
+      "answer": "36",
+      "hints": [
+        "旋度Q_x−P_y=2b。",
+        "圆盘面积πa²。"
+      ],
+      "solution": [
+        "积分=2b·πa²。",
+        "除以2π得36。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "18",
+          "why": "旋度少一半。"
+        },
+        {
+          "wrong": "-36",
+          "why": "边界方向取反。"
+        }
+      ],
+      "pet": "格林公式先辨认正向边界，环域内边界方向与外边界相反。",
+      "check": "独立复算：格林公式给2b乘圆盘面积。"
+    },
+    {
+      "id": "11.3:M06:V01",
+      "parentId": "M06",
+      "slot": 1,
+      "params": {
+        "a": 1,
+        "b": 2
+      },
+      "skill": "green-annulus",
+      "type": "number",
+      "stem": "环域 1≤x²+y²≤4，外边界逆时针、内边界顺时针，求∮(−y dx+x dy)/(2π)。",
+      "options": [],
+      "answer": "3",
+      "hints": [
+        "多连通区域内边��方向反向。",
+        "旋度为2，环域面积π(b²−a²)。"
+      ],
+      "solution": [
+        "积分=2π(b²−a²)。",
+        "除以2π得3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "5",
+          "why": "把内边界方向当成正向相加。"
+        },
+        {
+          "wrong": "3/2",
+          "why": "旋度因子漏一半。"
+        }
+      ],
+      "pet": "格林公式先辨认正向边界，环域内边界方向与外边界相反。",
+      "check": "独立复算：外圆积分2πb²减去内圆2πa²。"
+    },
+    {
+      "id": "11.3:M06:V02",
+      "parentId": "M06",
+      "slot": 2,
+      "params": {
+        "a": 2,
+        "b": 3
+      },
+      "skill": "green-annulus",
+      "type": "number",
+      "stem": "环域 4≤x²+y²≤9，外边界逆时针、内边界顺时针，求∮(−y dx+x dy)/(2π)。",
+      "options": [],
+      "answer": "5",
+      "hints": [
+        "多连通区域内边��方向反向。",
+        "旋度为2，环域面积π(b²−a²)。"
+      ],
+      "solution": [
+        "积分=2π(b²−a²)。",
+        "除以2π得5。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "13",
+          "why": "把内边界方向当成正向相加。"
+        },
+        {
+          "wrong": "5/2",
+          "why": "旋度因子漏一半。"
+        }
+      ],
+      "pet": "格林公式先辨认正向边界，环域内边界方向与外边界相反。",
+      "check": "独立复算：外圆积分2πb²减去内圆2πa²。"
+    },
+    {
+      "id": "11.3:M06:V03",
+      "parentId": "M06",
+      "slot": 3,
+      "params": {
+        "a": 3,
+        "b": 1
+      },
+      "skill": "green-annulus",
+      "type": "number",
+      "stem": "环域 9≤x²+y²≤1，外边界逆时针、内边界顺时针，求∮(−y dx+x dy)/(2π)。",
+      "options": [],
+      "answer": "-8",
+      "hints": [
+        "多连通区域内边��方向反向。",
+        "旋度为2，环域面积π(b²−a²)。"
+      ],
+      "solution": [
+        "积分=2π(b²−a²)。",
+        "除以2π得-8。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "10",
+          "why": "把内边界方向当成正向相加。"
+        },
+        {
+          "wrong": "-4",
+          "why": "旋度因子漏一半。"
+        }
+      ],
+      "pet": "格林公式先辨认正向边界，环域内边界方向与外边界相反。",
+      "check": "独立复算：外圆积分2πb²减去内圆2πa²。"
+    },
+    {
+      "id": "11.3:M06:V04",
+      "parentId": "M06",
+      "slot": 4,
+      "params": {
+        "a": 4,
+        "b": 2
+      },
+      "skill": "green-annulus",
+      "type": "number",
+      "stem": "环域 16≤x²+y²≤4，外边界逆时针、内边界顺时针，求∮(−y dx+x dy)/(2π)。",
+      "options": [],
+      "answer": "-12",
+      "hints": [
+        "多连通区域内边��方向反向。",
+        "旋度为2，环域面积π(b²−a²)。"
+      ],
+      "solution": [
+        "积分=2π(b²−a²)。",
+        "除以2π得-12。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "20",
+          "why": "把内边界方向当成正向相加。"
+        },
+        {
+          "wrong": "-6",
+          "why": "旋度因子漏一半。"
+        }
+      ],
+      "pet": "格林公式先辨认正向边界，环域内边界方向与外边界相反。",
+      "check": "独立复算：外圆积分2πb²减去内圆2πa²。"
+    },
+    {
+      "id": "11.3:M06:V05",
+      "parentId": "M06",
+      "slot": 5,
+      "params": {
+        "a": 5,
+        "b": 3
+      },
+      "skill": "green-annulus",
+      "type": "number",
+      "stem": "环域 25≤x²+y²≤9，外边界逆时针、内边界顺时针，求∮(−y dx+x dy)/(2π)。",
+      "options": [],
+      "answer": "-16",
+      "hints": [
+        "多连通区域内边��方向反向。",
+        "旋度为2，环域面积π(b²−a²)。"
+      ],
+      "solution": [
+        "积分=2π(b²−a²)。",
+        "除以2π得-16。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "34",
+          "why": "把内边界方向当成正向相加。"
+        },
+        {
+          "wrong": "-8",
+          "why": "旋度因子漏一半。"
+        }
+      ],
+      "pet": "格林公式先辨认正向边界，环域内边界方向与外边界相反。",
+      "check": "独立复算：外圆积分2πb²减去内圆2πa²。"
+    },
+    {
+      "id": "11.3:M06:V06",
+      "parentId": "M06",
+      "slot": 6,
+      "params": {
+        "a": 6,
+        "b": 1
+      },
+      "skill": "green-annulus",
+      "type": "number",
+      "stem": "环域 36≤x²+y²≤1，外边界逆时针、内边界顺时针，求∮(−y dx+x dy)/(2π)。",
+      "options": [],
+      "answer": "-35",
+      "hints": [
+        "多连通区域内边��方向反向。",
+        "旋度为2，环域面积π(b²−a²)。"
+      ],
+      "solution": [
+        "积分=2π(b²−a²)。",
+        "除以2π得-35。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "37",
+          "why": "把内边界方向当成正向相加。"
+        },
+        {
+          "wrong": "-35/2",
+          "why": "旋度因子漏一半。"
+        }
+      ],
+      "pet": "格林公式先辨认正向边界，环域内边界方向与外边界相反。",
+      "check": "独立复算：外圆积分2πb²减去内圆2πa²。"
+    }
+  ]
+}

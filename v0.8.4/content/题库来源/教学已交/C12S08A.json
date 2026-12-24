@@ -1,0 +1,495 @@
+{
+  "sectionId": "12.8",
+  "questions": [
+    {
+      "id": "N01",
+      "category": "概念辨析",
+      "level": "L1",
+      "skill": "general-fourier-an-formula",
+      "requires": [],
+      "type": "choice",
+      "stem": "周期为2l的函数f(x)的傅里叶系数a_n（n≥1）公式是哪项？",
+      "options": [
+        {
+          "text": "a_n=(1/l)∫_{-l}^{l} f(x)cos(nπx/l)dx",
+          "why": "对：周期2l时系数前为1/l，角频率为nπ/l。"
+        },
+        {
+          "text": "a_n=(1/π)∫_{-l}^{l} f(x)cos(nπx/l)dx",
+          "why": "错：归一化系数应为1/l而不是1/π。"
+        },
+        {
+          "text": "a_n=(1/l)∫_{-l}^{l} f(x)sin(nπx/l)dx",
+          "why": "错：那是b_n。"
+        },
+        {
+          "text": "a_n=(1/l)∫_{-l}^{l} f(x)cos(nx)dx",
+          "why": "错：漏频率中的π/l。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "令t=πx/l把区间变到[-π,π]。",
+        "cos内是nπx/l，前面是1/l。"
+      ],
+      "solution": [
+        "作换元t=πx/l，dx=l/π dt，[-l,l]变[-π,π]。",
+        "系数化为教材标准式，得a_n=(1/l)∫f cos(nπx/l)dx，第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "漏π/l",
+          "why": "角频率是nπ/l。"
+        },
+        {
+          "wrong": "用1/π",
+          "why": "一般周期归一化是1/l。"
+        }
+      ],
+      "pet": "周期2l的a_n=(1/l)∫_{-l}^l f cos(nπx/l)dx。",
+      "check": "独立验证：取l=π还原为1/π∫cos nx，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §12.8 周期2l的傅里叶系数（PDF p.314–319 / 书页307–312）",
+        "solutionRef": "教材公式与换元",
+        "solutionMode": "依据教材公式独立辨析并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N02",
+      "category": "基础题",
+      "level": "L1",
+      "skill": "general-period-half-l",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "若函数f(x)的周期T=10，则傅里叶展开中半周期l等于多少？",
+      "options": [],
+      "answer": "5",
+      "hints": [
+        "周期T=2l。",
+        "10=2l。"
+      ],
+      "solution": [
+        "T=2l=10。",
+        "l=5。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "10",
+          "why": "10是T，l是半周期5。"
+        },
+        {
+          "wrong": "20",
+          "why": "误把l当周期翻倍。"
+        }
+      ],
+      "pet": "周期T=2l，T=10时l=5（正弦谐波频率πx/l）。",
+      "check": "独立验证：l=5吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §12.8 周期2l记号（PDF p.314–319 / 书页307–312）",
+        "solutionRef": "教材周期记号",
+        "solutionMode": "依据教材定义独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N03",
+      "category": "基础题",
+      "level": "L1",
+      "skill": "general-constant-a0",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "设f(x)=1（周期2l），按a0=(1/l)∫_{-l}^{l}f(x)dx，求a0。",
+      "options": [],
+      "answer": "2",
+      "hints": [
+        "∫_{-l}^{l}1 dx=2l。",
+        "再乘1/l。"
+      ],
+      "solution": [
+        "a0=(1/l)×2l。",
+        "=2，与l无关。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1",
+          "why": "1是常数项a0/2。"
+        },
+        {
+          "wrong": "2l",
+          "why": "漏除l。"
+        }
+      ],
+      "pet": "常数1在任意周期2l下a0=(1/l)×2l=2。",
+      "check": "独立验证：a0/2=1为平均值，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §12.8 傅里叶系数（PDF p.314–319 / 书页307–312）",
+        "solutionRef": "教材系数公式",
+        "solutionMode": "依据教材公式独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N04",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "general-x-b1",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "设f(x)=x（-l<x<l，周期2l），若其傅里叶系数b1=k l/π，求k。",
+      "options": [],
+      "answer": "2",
+      "hints": [
+        "f为奇函数，b1=(2/l)∫0^l x sin(πx/l)dx。",
+        "令t=πx/l，积分=l²/π。"
+      ],
+      "solution": [
+        "b1=(2/l)∫0^l x sin(πx/l)dx。",
+        "∫0^l x sin(πx/l)dx=l²/π。",
+        "b1=2l/π，k=2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1",
+          "why": "漏奇函数半区间公式中的因子2。"
+        },
+        {
+          "wrong": "2/π",
+          "why": "k是系数不含π的部分；b1=2l/π故k=2。"
+        }
+      ],
+      "pet": "b1=(2/l)×(l²/π)=2l/π，k=2。",
+      "check": "独立验证：l=π时b1=2与§12.7 x的b1=2一致，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §12.8 系数计算（PDF p.314–319 / 书页307–312）",
+        "solutionRef": "教材系数公式与换元积分",
+        "solutionMode": "依据教材公式独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N05",
+      "category": "概念辨析",
+      "level": "L1",
+      "skill": "general-even-simplify",
+      "requires": [
+        "N01"
+      ],
+      "type": "choice",
+      "stem": "周期2l的偶函数f(x)在[-l,l]上展开，其系数有什么特点？",
+      "options": [
+        {
+          "text": "b_n=0，a_n=(2/l)∫_0^l f(x)cos(nπx/l)dx",
+          "why": "对：偶×sin为奇故b_n=0；偶×cos为偶，对称积分折半。"
+        },
+        {
+          "text": "a_n=0，只余正弦项",
+          "why": "错：那是奇函数。"
+        },
+        {
+          "text": "a_n=(1/l)∫_0^l f cos(nπx/l)dx",
+          "why": "错：漏因子2。"
+        },
+        {
+          "text": "所有系数均为0",
+          "why": "错：偶函数一般有非零余弦系数。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "偶函数正弦系数为0。",
+        "余弦系数由对称积分变两倍半区间。"
+      ],
+      "solution": [
+        "f偶，f sin为奇，b_n=0。",
+        "f cos为偶，a_n=(2/l)∫0^l f cos(nπx/l)dx，第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "只余正弦",
+          "why": "奇偶弄反。"
+        },
+        {
+          "wrong": "漏2",
+          "why": "对称区间积分要乘2。"
+        }
+      ],
+      "pet": "偶函数只有余弦项，a_n=(2/l)∫0^l f cos(nπx/l)dx。",
+      "check": "独立验证：l=π还原§12.7公式，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §12.8 奇偶性简化（PDF p.314–319 / 书页307–312）",
+        "solutionRef": "教材偶函数系数公式",
+        "solutionMode": "依据教材性质独立辨析并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N06",
+      "category": "基础题",
+      "level": "L1",
+      "skill": "general-first-harmonic",
+      "requires": [
+        "N02"
+      ],
+      "type": "number",
+      "stem": "周期T=4的函数做傅里叶展开，一次谐波正弦项写作sin(Bπx)，规定B>0，求B。",
+      "options": [],
+      "answer": "1/2",
+      "hints": [
+        "T=2l，先求l=2。",
+        "一次谐波频率nπ/l，n=1。"
+      ],
+      "solution": [
+        "l=T/2=2。",
+        "频率π/l=π/2，故B=1/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "2",
+          "why": "把l当频率；频率是π/2。"
+        },
+        {
+          "wrong": "1",
+          "why": "误用周期2π情形。"
+        }
+      ],
+      "pet": "T=4时l=2，基频π/2，B=1/2。",
+      "check": "独立验证：sin(πx/2)周期4，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §12.8 谐波频率（PDF p.314–319 / 书页307–312）",
+        "solutionRef": "教材nπx/l公式",
+        "solutionMode": "依据教材公式独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N07",
+      "category": "基础题",
+      "level": "L1",
+      "skill": "general-constant2-a0",
+      "requires": [
+        "N03"
+      ],
+      "type": "number",
+      "stem": "设f(x)=2（周期2l），按a0=(1/l)∫_{-l}^{l}f(x)dx，求a0。",
+      "options": [],
+      "answer": "4",
+      "hints": [
+        "∫_{-l}^{l}2 dx=4l。",
+        "乘1/l。"
+      ],
+      "solution": [
+        "a0=(1/l)×4l。",
+        "=4。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "2",
+          "why": "2是常数项a0/2；a0=4。"
+        },
+        {
+          "wrong": "1",
+          "why": "漏乘2。"
+        }
+      ],
+      "pet": "常数2的平均值2，a0=2×2=4。",
+      "check": "独立验证：a0/2=2吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §12.8 傅里叶系数（PDF p.314–319 / 书页307–312）",
+        "solutionRef": "教材系数公式",
+        "solutionMode": "依据教材公式独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N08",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "general-mean-piecewise",
+      "requires": [
+        "N03"
+      ],
+      "type": "number",
+      "stem": "周期T=6的函数在[0,2)上取1，在[2,6)上取5。求其傅里叶展开式的常数项a0/2。",
+      "options": [],
+      "answer": "11/3",
+      "hints": [
+        "常数项等于一个周期上的平均值。",
+        "平均值=(1×2+5×4)/6。"
+      ],
+      "solution": [
+        "平均值=(2+20)/6。",
+        "=22/6=11/3，即常数项a0/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "3",
+          "why": "3是两端简单平均；段长不等要加权。"
+        },
+        {
+          "wrong": "11",
+          "why": "漏除6。"
+        }
+      ],
+      "pet": "常数项=一个周期平均值=(1×2+5×4)/6=11/3。",
+      "check": "独立验证：a0=22/3，a0/2=11/3吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §12.8 常数项与平均值（PDF p.314–319 / 书页307–312）",
+        "solutionRef": "教材平均常数项",
+        "solutionMode": "依据教材定义独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N09",
+      "category": "概念辨析",
+      "level": "L1",
+      "skill": "general-constant-an-zero",
+      "requires": [
+        "N03"
+      ],
+      "type": "choice",
+      "stem": "设f(x)=1（周期2l），它的傅里叶级数中系数满足什么？",
+      "options": [
+        {
+          "text": "a0=2，n≥1时a_n=b_n=0",
+          "why": "对：常数已由a0/2=1表示，其余项系数全0。"
+        },
+        {
+          "text": "a0=1，a_n全0",
+          "why": "错：按积分公式a0=2。"
+        },
+        {
+          "text": "b1=1",
+          "why": "错：偶函数正弦系数0。"
+        },
+        {
+          "text": "a1=1",
+          "why": "错：常数乘cos nx积分为0。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "a0=(1/l)∫1 dx=2。",
+        "n≥1的cos、sin在一个周期上积分为0。"
+      ],
+      "solution": [
+        "a0=2，常数项a0/2=1。",
+        "高次余弦、正弦系数为0，第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "a0=1",
+          "why": "混淆a0与常数项a0/2。"
+        },
+        {
+          "wrong": "有高次项",
+          "why": "常数不需要谐波叠加。"
+        }
+      ],
+      "pet": "常数的级数就是它自己：a0=2，其余系数0。",
+      "check": "独立验证：常数项1吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §12.8 傅里叶系数（PDF p.314–319 / 书页307–312）",
+        "solutionRef": "教材系数计算",
+        "solutionMode": "依据教材公式独立辨析并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N10",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "general-endpoint-average",
+      "requires": [
+        "N04"
+      ],
+      "type": "number",
+      "stem": "设f(x)=x（-3<x<3，周期6），S(x)为其傅里叶级数的和函数，求S(3)。",
+      "options": [],
+      "answer": "0",
+      "hints": [
+        "x=3处左右周期极限分别是3和−3。",
+        "取平均值。"
+      ],
+      "solution": [
+        "左极限f(3−0)=3，右侧周期起点极限f(−3+0)=−3。",
+        "S(3)=(3−3)/2=0。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "3",
+          "why": "只取左极限；端点要两侧平均。"
+        },
+        {
+          "wrong": "−3",
+          "why": "只取右极限。"
+        }
+      ],
+      "pet": "周期3端点两侧3与−3，平均0。",
+      "check": "独立验证：S(3)=0吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §12.8 收敛定理端点（PDF p.314–319 / 书页307–312）",
+        "solutionRef": "教材狄利克雷定理",
+        "solutionMode": "依据教材定理独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N11",
+      "category": "提高题",
+      "level": "L2",
+      "skill": "general-x2-a1",
+      "requires": [
+        "N05"
+      ],
+      "type": "number",
+      "stem": "设f(x)=x²（周期4，在[-2,2]上定义），若其傅里叶系数a1=k/π²，求k。",
+      "options": [],
+      "answer": "-16",
+      "hints": [
+        "T=4得l=2，f偶，a1=(2/l)∫0^l x²cos(πx/l)dx。",
+        "∫0²x²cos(πx/2)dx=−16/π²。"
+      ],
+      "solution": [
+        "l=2，a1=∫0²x²cos(πx/2)dx。",
+        "分部积分得a1=−16/π²，k=−16。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "16",
+          "why": "符号错；cosπ=−1使积分负。"
+        },
+        {
+          "wrong": "−4",
+          "why": "计算或系数错；k=−16。"
+        }
+      ],
+      "pet": "l=2，a1=−16/π²，k=−16。",
+      "check": "独立验证：∫0²x²cos(πx/2)dx=−16/π²，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §12.8 偶函数系数计算（PDF p.314–319 / 书页307–312）",
+        "solutionRef": "教材系数公式与分部积分",
+        "solutionMode": "依据教材公式独立求解并验证",
+        "verified": true
+      }
+    }
+  ]
+}

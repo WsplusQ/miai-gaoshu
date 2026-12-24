@@ -1,0 +1,407 @@
+{
+  "sectionId": "2.3",
+  "questions": [
+    {
+      "id": "N01",
+      "category": "概念辨析",
+      "level": "L1",
+      "skill": "higher-derivative-definition-notation",
+      "requires": [],
+      "type": "choice",
+      "stem": "设 y=f(x) 二阶可导，则 f″(x) 表示下列哪一项？",
+      "options": [
+        {
+          "text": "f′(x) 的导数，即 (f′(x))′",
+          "why": "对：二阶导数是导数的导数，记作 f″(x)=[f′(x)]′，也记作 d²y/dx²。"
+        },
+        {
+          "text": "[f(x)]²",
+          "why": "错：f″(x) 是求导两次，不是把函数值平方；f(x)=x 时 f″(x)=0，而 [f(x)]²=x²。"
+        },
+        {
+          "text": "f(x) 的导数 f′(x) 再取平方",
+          "why": "错：二阶导数是 (f′(x))′，不是 [f′(x)]²；如 f(x)=x²，f′(x)=2x，f″(x)=2，而 (2x)²=4x²。"
+        },
+        {
+          "text": "f(2x)",
+          "why": "错：f(2x) 是自变量替换，与求导无关。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "一阶导数 f′(x) 仍是 x 的函数，对它再求一次导数就是二阶导数。",
+        "记号 f″(x) 表示 (f′(x))′；d²y/dx² 也是二阶导数的莱布尼茨记号，不是平方。"
+      ],
+      "solution": [
+        "高阶导数是对导数继续求导：y′=f′(x)，y″=f″(x)=[f′(x)]′，y‴=f‴(x)=[f″(x)]′，依此类推。",
+        "因此 f″(x) 是 f′(x) 的导数，不是 [f(x)]²、[f′(x)]² 或 f(2x)。",
+        "故选第一项。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "f″(x)=[f(x)]²",
+          "why": "把上标 2 误认成平方；二阶导数记号表示二阶导数，不是平方。"
+        },
+        {
+          "wrong": "f″(x)=[f′(x)]²",
+          "why": "把求导与乘方混淆；f″(x) 是再求一次导，不是导数值平方。"
+        }
+      ],
+      "pet": "二阶就是“再求一次导”：f″=(f′)′；上标 2 表示阶数，不是平方。",
+      "check": "独立验证：f(x)=x³，f′(x)=3x²，f″(x)=(3x²)′=6x；而 [f(x)]²=x⁶、[f′(x)]²=9x⁴，均不相同。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §2.3 高阶导数的定义与记号（PDF p.111–114 / 书页94–97）",
+        "solutionRef": "教材二阶导数定义与记号",
+        "solutionMode": "依据教材定义独立改写并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N02",
+      "category": "基础题",
+      "level": "L1",
+      "skill": "second-derivative-polynomial",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "求函数 f(x)=x⁴+3x² 在 x=1 处的二阶导数 f″(1)。",
+      "options": [],
+      "answer": "18",
+      "hints": [
+        "先求一阶导数：f′(x)=4x³+6x。",
+        "再对 f′(x) 求一次导得 f″(x)=12x²+6，然后代入 x=1。"
+      ],
+      "solution": [
+        "f′(x)=4x³+6x。",
+        "f″(x)=(4x³+6x)′=12x²+6。",
+        "代入 x=1：f″(1)=12+6=18。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "10",
+          "why": "只算了一阶导数 f′(1)=4+6=10，忘记题目问二阶导数。"
+        },
+        {
+          "wrong": "6",
+          "why": "可能是 3x² 求导两次得 6 的一部分，或漏算 x⁴ 的二阶导 12x²；合计 18。"
+        }
+      ],
+      "pet": "求两次导再代值：f′=4x³+6x，f″=12x²+6，x=1 得 18。",
+      "check": "独立验算：f″(x)=12x²+6，f″(1)=18；也可由 f(1+h)=1+4h+6h²+4h³+h⁴ 加上 3(1+2h+h²)=3+6h+3h² 得 h² 系数 9，二阶导为 2×9=18。",
+      "source": {
+        "type": "original",
+        "ref": "《高等数学》第八版上册 §2.3 高阶导数计算（PDF p.111–114 / 书页94–97）；原创题",
+        "solutionRef": "依据教材二阶导数定义独立推导并复算",
+        "solutionMode": "原创：多项式二阶导数代值并复算",
+        "verified": true
+      }
+    },
+    {
+      "id": "N03",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "third-derivative-power",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "求函数 f(x)=x⁵ 在 x=1 处的三阶导数 f‴(1)。",
+      "options": [],
+      "answer": "60",
+      "hints": [
+        "逐次求导：f′=5x⁴，f″=20x³，f‴=60x²。",
+        "把 x=1 代入 f‴(x)=60x²。"
+      ],
+      "solution": [
+        "f′(x)=5x⁴。",
+        "f″(x)=(5x⁴)′=20x³。",
+        "f‴(x)=(20x³)′=60x²；代入 x=1 得 f‴(1)=60。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "20",
+          "why": "只求到二阶导数 20x³ 在 1 处为 20，题目要求三阶导数。"
+        },
+        {
+          "wrong": "5",
+          "why": "只求了一阶导数；高阶导数要继续对导数求导到第三阶，得 60。"
+        }
+      ],
+      "pet": "x⁵ 连求三次导：5x⁴→20x³→60x²；x=1 时是 60。",
+      "check": "独立验算：幂函数 x⁵ 的三阶导数为 5×4×3·x²=60x²，x=1 得 60。",
+      "source": {
+        "type": "original",
+        "ref": "《高等数学》第八版上册 §2.3 高阶导数逐次求导（PDF p.111–114 / 书页94–97）；原创题",
+        "solutionRef": "依据教材高阶导数定义与幂函数公式独立推导",
+        "solutionMode": "原创：五次幂三阶导数代值并公式复算",
+        "verified": true
+      }
+    },
+    {
+      "id": "N04",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "nth-derivative-cos",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "求函数 y=cos x 的十阶导数在 x=0 处的值 y⁽¹⁰⁾(0)。",
+      "options": [],
+      "answer": "-1",
+      "hints": [
+        "逐次求导看周期：cos→−sin→−cos→sin→cos，每 4 阶循环一次。",
+        "一般公式 (cos x)⁽ⁿ⁾=cos(x+nπ/2)，代入 n=10 得 cos(x+5π)，再令 x=0。"
+      ],
+      "solution": [
+        "cos x 的各阶导数为：cos x，−sin x，−cos x，sin x，cos x，…周期为 4。",
+        "10=4×2+2，所以 y⁽¹⁰⁾=y″=−cos x；或由公式 cos(x+10π/2)=cos(x+5π)=−cos x。",
+        "x=0 时 y⁽¹⁰⁾(0)=−cos 0=−1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1",
+          "why": "符号判断错；10π/2=5π，cos(x+5π)=−cos x，在 0 处为 −1。"
+        },
+        {
+          "wrong": "0",
+          "why": "把 cos 的十阶导数误当成 sin 型在 0 处为 0；cos 的偶数阶导仍为余弦型，n=10 时为 −cos x。"
+        }
+      ],
+      "pet": "cos 的导数周期为 4；10 除以 4 余 2，所以十阶导等于二阶导 −cos x，在 0 处是 −1。",
+      "check": "独立验证：cos⁽¹⁰⁾(x)=cos(x+5π)=−cosx；在 0 处 −cos0=−1，吻合。",
+      "source": {
+        "type": "original",
+        "ref": "《高等数学》第八版上册 §2.3 正弦余弦的 n 阶导数（PDF p.111–114 / 书页94–97）；原创题",
+        "solutionRef": "依据教材三角函数高阶导数公式独立推导",
+        "solutionMode": "原创：余弦十阶导数在 0 处求值并复算",
+        "verified": true
+      }
+    },
+    {
+      "id": "N05",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "nth-derivative-exp-linear",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "求函数 y=e^{3x} 的五阶导数在 x=0 处的值 y⁽⁵⁾(0)。",
+      "options": [],
+      "answer": "243",
+      "hints": [
+        "逐次求导：e^{3x} 每求一次导会乘出内层系数 3。",
+        "y⁽ⁿ⁾=3ⁿe^{3x}；n=5，x=0 时 e⁰=1，计算 3⁵。"
+      ],
+      "solution": [
+        "y′=3e^{3x}，y″=3²e^{3x}，一般地 y⁽ⁿ⁾=3ⁿe^{3x}。",
+        "n=5 时 y⁽⁵⁾(x)=3⁵e^{3x}=243e^{3x}。",
+        "代入 x=0：y⁽⁵⁾(0)=243×1=243。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "15",
+          "why": "把 5 阶导误算成 5×3=15，应为 3 的 5 次方 3⁵=243。"
+        },
+        {
+          "wrong": "81",
+          "why": "3⁴=81 是四阶导数的系数，五阶要多乘一个 3，得 243。"
+        }
+      ],
+      "pet": "e^{3x} 每求一次导乘 3；五阶导系数 3⁵=243，x=0 时 e⁰=1，结果 243。",
+      "check": "独立验算：y⁽⁵⁾=3⁵e^{3x}=243e^{3x}，x=0 得 243；3⁵=3×3×3×3×3=243。",
+      "source": {
+        "type": "original",
+        "ref": "《高等数学》第八版上册 §2.3 指数函数的 n 阶导数（PDF p.111–114 / 书页94–97）；原创题",
+        "solutionRef": "依据教材指数函数高阶导数规律独立推导",
+        "solutionMode": "原创：线性指数函数五阶导数在 0 处求值并复算",
+        "verified": true
+      }
+    },
+    {
+      "id": "N06",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "leibniz-x-exp",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "求函数 y=x e^x 的五阶导数在 x=0 处的值 y⁽⁵⁾(0)。",
+      "options": [],
+      "answer": "5",
+      "hints": [
+        "用莱布尼茨公式，只有 x 的一阶导 1 和二阶导 0；高阶项只留 k=0、1。",
+        "y⁽ⁿ⁾=(x e^x)⁽ⁿ⁾=x e^x+n e^x；n=5 时令 x=0。"
+      ],
+      "solution": [
+        "由莱布尼茨公式：y⁽ⁿ⁾=C(n,0)x(e^x)⁽ⁿ⁾+C(n,1)(x)′(e^x)⁽ⁿ⁻¹⁾，其余项含 x″=0。",
+        "=x e^x+n e^x。",
+        "n=5 且 x=0 时：y⁽⁵⁾(0)=0+5×1=5。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "0",
+          "why": "只算了第一项 x e^x 在 0 处为 0，漏掉第二项 n e^x=5。"
+        },
+        {
+          "wrong": "1",
+          "why": "只算了 e⁰=1，漏乘莱布尼茨系数 n=5；结果为 5。"
+        }
+      ],
+      "pet": "x e^x 的 n 阶导：x e^x + n e^x；x=0 时只剩 n，五阶就是 5。",
+      "check": "独立验证：n=2 时 y″=(x e^x)″=2e^x+x e^x，与公式一致；n=5、x=0 得 5。",
+      "source": {
+        "type": "original",
+        "ref": "《高等数学》第八版上册 §2.3 乘积的莱布尼茨公式（PDF p.111–114 / 书页94–97）；原创题",
+        "solutionRef": "依据教材莱布尼茨公式独立推导并低阶验证",
+        "solutionMode": "原创：一次式乘指数五阶导数在 0 处求值并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N07",
+      "category": "概念辨析",
+      "level": "L2",
+      "skill": "leibniz-second-order-expansion",
+      "requires": [
+        "N01"
+      ],
+      "type": "choice",
+      "stem": "设 u(x)、v(x) 均二阶可导，则乘积 (uv)″ 等于哪一项？",
+      "options": [
+        {
+          "text": "u″v+2u′v′+uv″",
+          "why": "对：乘积二阶导按莱布尼茨公式展开有三项：u″v + 2u′v′ + uv″，中间项系数为 2。"
+        },
+        {
+          "text": "u″v+uv″",
+          "why": "错：漏掉中间交叉项 2u′v′；对 (x·sin x)″ 会产生错误结果。"
+        },
+        {
+          "text": "u″v′+u′v″",
+          "why": "错：求导阶数分配错误，两项都应分别对 u、v 共求二阶，而不是各一阶。"
+        },
+        {
+          "text": "u″v−2u′v′+uv″",
+          "why": "错：中间交叉项系数为 +2，不是 −2；负号出现在别的公式中不适用这里。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "先一阶：(uv)′=u′v+uv′；再对两项分别用乘积法则求导。",
+        "展开得 (u″v+u′v′)+(u′v′+uv″)=u″v+2u′v′+uv″。"
+      ],
+      "solution": [
+        "(uv)′=u′v+uv′。",
+        "再求导：(uv)″=(u′v)′+(uv′)′=(u″v+u′v′)+(u′v′+uv″)=u″v+2u′v′+uv″。",
+        "所以三项中间系数为 2，第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "u″v+uv″",
+          "why": "漏掉交叉项；乘积求两次导时 u′v′ 出现两次，需合并为 2u′v′。"
+        },
+        {
+          "wrong": "u″v−2u′v′+uv″",
+          "why": "交叉项符号错；两个乘积项都为正，所以中间为 +2u′v′。"
+        }
+      ],
+      "pet": "先一阶 u′v+uv′，再各自求导，交叉项 u′v′ 出现两次，所以中间是 +2u′v′。",
+      "check": "独立验证：u=x²，v=sin x；直接展开 x² sin x 的 y″=2sinx+4x cosx−x² sinx；莱布尼茨 u″v+2u′v′+uv″=2sinx+2(2x)cosx+x²(−sinx)，一致。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §2.3 莱布尼茨公式（PDF p.111–114 / 书页94–97）",
+        "solutionRef": "教材乘积高阶导数莱布尼茨公式",
+        "solutionMode": "依据教材公式独立展开并具体验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N08",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "leibniz-x2-cos-second",
+      "requires": [
+        "N07"
+      ],
+      "type": "number",
+      "stem": "求函数 y=x² cos x 的二阶导数在 x=0 处的值 y″(0)。",
+      "options": [],
+      "answer": "2",
+      "hints": [
+        "用乘积二阶展开：y″=(x²)″cos x+2(x²)′(cos x)′+x²(cos x)″。",
+        "(x²)″=2，(x²)′=2x，cos′=−sin，cos″=−cos；代入 x=0。"
+      ],
+      "solution": [
+        "由乘积二阶导数公式：y″=2cos x+2(2x)(−sin x)+x²(−cos x)。",
+        "化简：y″=2cos x−4x sin x−x²cos x。",
+        "代入 x=0：y″(0)=2×1−0−0=2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "0",
+          "why": "只看到含 x 的项，忘记 (x²)″cosx 在 0 处等于 2。"
+        },
+        {
+          "wrong": "−1",
+          "why": "可能只取了 x²(cosx)″ 或符号弄错；在 0 处该项为 0，主项 2cos0=2。"
+        }
+      ],
+      "pet": "x²cosx 用二阶莱布尼茨：2cosx−4x sinx−x²cosx；x=0 时只剩 2。",
+      "check": "独立验算：y′=2x cosx−x²sinx；y″=2cosx−2x sinx−2x sinx−x²cosx=2cosx−4x sinx−x²cosx；x=0 得 2。",
+      "source": {
+        "type": "original",
+        "ref": "《高等数学》第八版上册 §2.3 莱布尼茨公式的应用（PDF p.111–114 / 书页94–97）；原创题",
+        "solutionRef": "依据教材乘积二阶导数公式独立推导",
+        "solutionMode": "原创：二次式乘余弦二阶导在 0 处求值并复算",
+        "verified": true
+      }
+    },
+    {
+      "id": "N09",
+      "category": "综合应用",
+      "level": "L3",
+      "skill": "second-order-ode-parameter-exp",
+      "requires": [
+        "N05"
+      ],
+      "type": "number",
+      "stem": "若函数 y=e^{kx}（k 为常数）满足 y″−3y′+2y=0，求 k 的所有可能值之和。",
+      "options": [],
+      "answer": "3",
+      "hints": [
+        "y=e^{kx} 的一阶导数是 k e^{kx}，二阶导数是 k² e^{kx}。",
+        "代入方程得 (k²−3k+2)e^{kx}=0；因为 e^{kx}>0，所以 k²−3k+2=0。"
+      ],
+      "solution": [
+        "y′=k e^{kx}，y″=k²e^{kx}。",
+        "代入 y″−3y′+2y=0：e^{kx}(k²−3k+2)=0。",
+        "e^{kx}>0，所以 k²−3k+2=0，即 (k−1)(k−2)=0，k=1 或 k=2。",
+        "所有可能值之和=1+2=3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "2",
+          "why": "可能是只取了一个根 k=1 并与另一个混淆，或算成两根之积；两根和是 1+2=3。"
+        },
+        {
+          "wrong": "−3",
+          "why": "解方程时符号写成 k²+3k+2=0，根为 −1、−2；原方程是 −3k，根应为 1、2。"
+        }
+      ],
+      "pet": "把 y′=k e^{kx}、y″=k²e^{kx} 代入，约掉正因子 e^{kx}，得 (k−1)(k−2)=0；两根和 3。",
+      "check": "独立验算：k=1 时 y=e^x，y″−3y′+2y=(1−3+2)e^x=0；k=2 时 y=e^{2x}，(4−6+2)e^{2x}=0；均满足，和为 3。",
+      "source": {
+        "type": "original",
+        "ref": "《高等数学》第八版上册 §2.3 指数函数高阶导数与方程应用（PDF p.111–114 / 书页94–97）；原创题",
+        "solutionRef": "依据教材指数函数二阶导数公式独立推导",
+        "solutionMode": "原创：指数函数代入二阶线性方程求参数并验证",
+        "verified": true
+      }
+    }
+  ]
+}

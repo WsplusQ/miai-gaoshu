@@ -1,0 +1,49 @@
+{
+  "sectionId": "10.1",
+  "questions": [
+    {
+      "id": "mx-c10-s01-01",
+      "type": "number",
+      "stem": "D 为 −1≤x≤1、0≤y≤2 的矩形。求 ∬_D (x³y+3) dA。",
+      "options": [],
+      "answer": "12",
+      "origin": "练习场同 ID，采用在用版本",
+      "details": {
+        "id": "mx-c10-s01-01",
+        "sectionId": "10.1",
+        "skillId": "double-symmetry",
+        "role": "基础题",
+        "level": 1,
+        "kind": "numeric",
+        "prompt": "D 为 −1≤x≤1、0≤y≤2 的矩形。求 ∬_D (x³y+3) dA。",
+        "answer": {
+          "type": "number",
+          "value": "12"
+        },
+        "hints": [
+          "观察区域关于哪条轴对称。",
+          "把被积函数拆成奇函数部分和常数部分。"
+        ],
+        "solution": [
+          "固定 y 时 x³y 关于 x 为奇函数，左右两半的贡献抵消。",
+          "矩形面积为 4，故积分为 4×3=12。",
+          "自查：取对称点 (x,y) 和 (−x,y)，两处函数值相加还剩 6。"
+        ],
+        "commonErrors": [
+          {
+            "wrong": "把常数也当成奇函数抵消",
+            "why": "取对称点 (x,y) 和 (−x,y)，两处函数值相加还剩 6。"
+          }
+        ],
+        "source": {
+          "type": "original",
+          "ref": "咪爱高数 · 离线规则 v1 · B11 · double-symmetry · k=3",
+          "url": "",
+          "verified": false
+        },
+        "work": "\\iint_D x^3y\\,dA=0\\ (x^3\\text{ 关于 }x\\text{ 为奇函数，区域关于 }y\\text{ 轴对称});\\quad \\iint_D 3\\,dA=3\\cdot(2\\cdot2)=12",
+        "key": "10.1:arena-mx-c10-s01-01"
+      }
+    }
+  ]
+}

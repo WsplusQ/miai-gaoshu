@@ -1,0 +1,49 @@
+{
+  "sectionId": "7.8",
+  "questions": [
+    {
+      "id": "mx-c07-s08-01",
+      "type": "number",
+      "stem": "求 y″−36y=exp(6x) 的特解 y=A x exp(6x) 中的 A。",
+      "options": [],
+      "answer": "1/12",
+      "origin": "练习场同 ID，采用在用版本",
+      "details": {
+        "id": "mx-c07-s08-01",
+        "sectionId": "7.8",
+        "skillId": "resonant-trial",
+        "role": "基础题",
+        "level": 1,
+        "kind": "numeric",
+        "prompt": "求 y″−36y=exp(6x) 的特解 y=A x exp(6x) 中的 A。",
+        "answer": {
+          "type": "number",
+          "value": "1/12"
+        },
+        "hints": [
+          "先检查指数函数是否为齐次解。",
+          "对 x 与指数的乘积求两次导数。"
+        ],
+        "solution": [
+          "单独的 exp(6x) 是齐次解。乘 x 后，y″=A(12+36x)exp(6x)。",
+          "减去 36y 后只剩 12A exp(6x)，所以 A=1/12。",
+          "自查：不乘 x 时左边恒为零，无法产生题目给定的右端。"
+        ],
+        "commonErrors": [
+          {
+            "wrong": "只试常数乘指数",
+            "why": "不乘 x 时左边恒为零，无法产生题目给定的右端。"
+          }
+        ],
+        "source": {
+          "type": "original",
+          "ref": "咪爱高数 · 离线规则 v1 · B08 · resonant-trial · k=6",
+          "url": "",
+          "verified": false
+        },
+        "work": "y=Ax e^{6x}\\Rightarrow y'=A(1+6x)e^{6x},\\ y''=A(2\\cdot6+36x)e^{6x};\\quad y''-36y=2\\cdot6Ae^{6x}=e^{6x}\\Rightarrow A=\\frac{1}{12}=\\frac{1}{12}",
+        "key": "7.8:arena-mx-c07-s08-01"
+      }
+    }
+  ]
+}

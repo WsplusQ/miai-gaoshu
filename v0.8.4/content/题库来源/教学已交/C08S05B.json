@@ -1,0 +1,479 @@
+{
+  "sectionId": "8.5",
+  "questions": [
+    {
+      "id": "N12",
+      "category": "易错辨析",
+      "level": "L2",
+      "skill": "sphere-radius-square-negative-diagnosis",
+      "requires": [
+        "N01",
+        "N02"
+      ],
+      "type": "choice",
+      "stem": "小苏把 x²+y²+z²+2x+2y+2z+10=0 配方成(x+1)²+(y+1)²+(z+1)²=−7，却说这是一个半径√7的球面。问题在哪里？",
+      "options": [
+        {
+          "text": "右边是负数，平方和不可能等于−7，所以方程不表示任何实曲面",
+          "why": "对：三个实数平方和恒非负，R²=−7<0，无实点满足方程。"
+        },
+        {
+          "text": "左边配方错，应该是(x+1)²+(y+1)²+(z+1)²=7",
+          "why": "错：配方常数是1+1+1−10=−7，不是7。"
+        },
+        {
+          "text": "半径应为√7，但球心是(1,1,1)",
+          "why": "错：右边仍为负，且球心是(−1,−1,−1)。"
+        },
+        {
+          "text": "应该开方取绝对值把−7变成7",
+          "why": "错：平方和等于负数本身无解，不能人为变号。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "配方后先看右边常数正负。",
+        "平方和等于负数时没有实数点。"
+      ],
+      "solution": [
+        "(x+1)²+(y+1)²+(z+1)²=1+1+1−10=−7。",
+        "三个平方项之和≥0，不可能等于−7。",
+        "所以方程不表示实曲面（空集），第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "当作半径√7",
+          "why": "R²必须为正。"
+        },
+        {
+          "wrong": "强行取绝对值",
+          "why": "负常数说明无实轨迹。"
+        }
+      ],
+      "pet": "配方后看右边：R²<0就没有实曲面；这题右边−7，空集。",
+      "check": "独立验证：取任意实数左边配方后≥0，不可能为−7，第一项吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §8.5 球面一般方程与配方（PDF p.43–50 / 书页36–43）",
+        "solutionRef": "教材球面方程配方",
+        "solutionMode": "依据教材方法独立辨析并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N13",
+      "category": "易错辨析",
+      "level": "L2",
+      "skill": "rotation-axis-wrong-diagnosis",
+      "requires": [
+        "N03"
+      ],
+      "type": "choice",
+      "stem": "yOz面上的抛物线 z=y² 绕y轴旋转一周，小苏写成 z=x²+y²。问题在哪里？",
+      "options": [
+        {
+          "text": "绕y轴时y不变，应把z换成±√(x²+z²)，得x²+z²=y⁴，不是把y²换成x²+y²",
+          "why": "对：绕y轴旋转保持y，距离到y轴是√(x²+z²)，故x²+z²=y⁴。"
+        },
+        {
+          "text": "绕y轴应该把y换成√(x²+y²)",
+          "why": "错：绕y轴y不变，不能替换y。"
+        },
+        {
+          "text": "绕y轴结果应是z²=x²+y²",
+          "why": "错：那是把z当旋转轴的错误做法。"
+        },
+        {
+          "text": "抛物线不能旋转成曲面",
+          "why": "错：曲线绕坐标轴可生成旋转曲面。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "绕哪个轴，哪个变量不变。",
+        "到y轴距离是√(x²+z²)，替换原方程中的z。"
+      ],
+      "solution": [
+        "绕y轴旋转，y保持为原值。",
+        "原曲线上|z|=y²，旋转后到y轴距离√(x²+z²)=y²。",
+        "平方得x²+z²=y⁴，第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "替换y²",
+          "why": "绕y轴时y不变。"
+        },
+        {
+          "wrong": "写成z=x²+y²",
+          "why": "那是绕z轴的结果。"
+        }
+      ],
+      "pet": "绕谁转谁不变：绕y轴，y不变，z²→x²+z²；z=y²平方后替换得x²+z²=y⁴。",
+      "check": "独立验证：在x=0平面，x²+z²=y⁴给出z=±y²，含母线z=y²，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §8.5 旋转曲面绕不同坐标轴（PDF p.43–50 / 书页36–43）",
+        "solutionRef": "教材旋转曲面求法",
+        "solutionMode": "依据教材方法独立辨析并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N14",
+      "category": "易错辨析",
+      "level": "L2",
+      "skill": "degenerate-surface-axis-line",
+      "requires": [
+        "N06"
+      ],
+      "type": "choice",
+      "stem": "在空间直角坐标系中，方程 x²+y²=0 表示什么几何对象？",
+      "options": [
+        {
+          "text": "z轴（一条直线）",
+          "why": "对：x²+y²=0⇔x=0且y=0，z可任意，正是z轴。"
+        },
+        {
+          "text": "一个点(0,0,0)",
+          "why": "错：z没有限制，是整条z轴而不只有原点。"
+        },
+        {
+          "text": "半径0的球面，只有原点",
+          "why": "错：缺z²，不是球面。"
+        },
+        {
+          "text": "圆柱面",
+          "why": "错：x²+y²=0退化成z轴，不是半径非零的柱面。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "平方和为0意味着每一项都为0。",
+        "x=0,y=0，z没有约束。"
+      ],
+      "solution": [
+        "x²+y²=0⇒x=0,y=0。",
+        "z任取实数，得到{(0,0,z)}。",
+        "这是z轴，第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "一个点",
+          "why": "忽略z任意。"
+        },
+        {
+          "wrong": "球面",
+          "why": "方程不含z²。"
+        }
+      ],
+      "pet": "x²+y²=0⇒x=y=0，z任意，是一条z轴，不是一个点。",
+      "check": "独立验证：z轴上点(0,0,z)均满足x²+y²=0，非z轴点至少x或y非零使左边>0，第一项吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §8.5 退化二次曲面（PDF p.43–50 / 书页36–43）",
+        "solutionRef": "教材曲面方程概念",
+        "solutionMode": "依据教材概念独立辨析并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N15",
+      "category": "基础题",
+      "level": "L1",
+      "skill": "rotation-circle-sphere-radius",
+      "requires": [
+        "N03"
+      ],
+      "type": "number",
+      "stem": "xOz面上的圆 x²+z²=25 绕x轴旋转一周得到球面，求该球面的半径。",
+      "options": [],
+      "answer": "5",
+      "hints": [
+        "绕x轴保持x，z²换成y²+z²。",
+        "所得球面x²+y²+z²=25，半径√25。"
+      ],
+      "solution": [
+        "绕x轴：x²+z²=25→x²+y²+z²=25。",
+        "这是半径R=√25=5的球面。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "25",
+          "why": "25是半径平方；半径为5。"
+        },
+        {
+          "wrong": "√5",
+          "why": "开方错；√25=5。"
+        }
+      ],
+      "pet": "绕x轴z²→y²+z²，得x²+y²+z²=25，半径5。",
+      "check": "独立验证：球面x²+y²+z²=25与xOz面交线x²+z²=25，母线圆吻合，半径5。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §8.5 旋转曲面生成球面（PDF p.43–50 / 书页36–43）",
+        "solutionRef": "教材旋转曲面求法",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N16",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "hyperboloid-section-semiaxes",
+      "requires": [],
+      "type": "number",
+      "stem": "曲面 x²/9+y²/16−z²=1 与平面z=0的交线是椭圆，求该椭圆两个半轴长之和。",
+      "options": [],
+      "answer": "7",
+      "hints": [
+        "令z=0得x²/9+y²/16=1。",
+        "半轴为√9和√16。"
+      ],
+      "solution": [
+        "z=0代入得x²/9+y²/16=1。",
+        "x方向半轴3，y方向半轴4。",
+        "和=3+4=7。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "25",
+          "why": "把9+16当和；开方后3+4=7。"
+        },
+        {
+          "wrong": "12",
+          "why": "把半轴乘积当和；和7。"
+        }
+      ],
+      "pet": "z=0→x²/9+y²/16=1，半轴3和4，和7。",
+      "check": "独立验证：z=0截线椭圆半轴3、4，和为7，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §8.5 单叶双曲面截痕（PDF p.43–50 / 书页36–43）",
+        "solutionRef": "教材二次曲面截痕法",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N17",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "sphere-diameter-radius",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "以A(0,0,0)、B(2,4,4)为直径端点的球面，求其半径。",
+      "options": [],
+      "answer": "3",
+      "hints": [
+        "直径=|AB|，半径=|AB|/2。",
+        "AB=(2,4,4)，|AB|=√(4+16+16)。"
+      ],
+      "solution": [
+        "|AB|=√(2²+4²+4²)=√36=6。",
+        "半径R=|AB|/2=3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "6",
+          "why": "那是直径；半径为3。"
+        },
+        {
+          "wrong": "√14",
+          "why": "模算错；√36=6，半径3。"
+        }
+      ],
+      "pet": "直径|AB|=√36=6，半径3。",
+      "check": "独立验证：中点(1,2,2)到A距离√(1+4+4)=3，半径3，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §8.5 球面方程与直径（PDF p.43–50 / 书页36–43）",
+        "solutionRef": "教材球面方程",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N18",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "sphere-plane-section-radius",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "球面 x²+y²+z²=25 与平面z=3相交，交线是一个圆，求该圆半径。",
+      "options": [],
+      "answer": "4",
+      "hints": [
+        "球半径5，球心到平面z=3距离为3。",
+        "截面圆半径r=√(R²−d²)=√(25−9)。"
+      ],
+      "solution": [
+        "代入z=3得x²+y²=25−9=16。",
+        "圆半径r=√16=4。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "5",
+          "why": "那是球半径；截面圆半径4。"
+        },
+        {
+          "wrong": "√34",
+          "why": "误把9相加；应为25−9=16，r=4。"
+        }
+      ],
+      "pet": "z=3→x²+y²=16，截面圆半径4。",
+      "check": "独立验证：球心到平面距离3，R=5，截面圆半径√(25−9)=4，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §8.5 球面与平面截线（PDF p.43–50 / 书页36–43）",
+        "solutionRef": "教材球面截痕",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N19",
+      "category": "综合应用",
+      "level": "L3",
+      "skill": "sphere-center-origin-distance",
+      "requires": [
+        "N01",
+        "N10"
+      ],
+      "type": "number",
+      "stem": "球面方程为 x²+y²+z²−2x−4y−4z+5=0，求它的球心到原点的距离。",
+      "options": [],
+      "answer": "3",
+      "hints": [
+        "配方求球心：(x−1)²+(y−2)²+(z−2)²=R²。",
+        "球心(1,2,2)，到原点距离√(1+4+4)。"
+      ],
+      "solution": [
+        "配方得(x−1)²+(y−2)²+(z−2)²=4。",
+        "球心C(1,2,2)。",
+        "|OC|=√(1+4+4)=3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "2",
+          "why": "那是半径；球心到原点距离3。"
+        },
+        {
+          "wrong": "5",
+          "why": "漏开方或坐标和；距离3。"
+        }
+      ],
+      "pet": "配方得球心(1,2,2)，|OC|=√(1+4+4)=3。",
+      "check": "独立验证：展开配方式常数=1+4+4−R²=5⇒R²=4；球心(1,2,2)，|OC|=3，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §8.5 球面一般方程与球心（PDF p.43–50 / 书页36–43）",
+        "solutionRef": "教材球面方程配方",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N20",
+      "category": "综合应用",
+      "level": "L2",
+      "skill": "ellipsoid-section-semiaxes-product",
+      "requires": [
+        "N07",
+        "N16"
+      ],
+      "type": "number",
+      "stem": "椭球面 x²/9+y²/16+z²=1 与平面z=0的交线是椭圆，求该椭圆两个半轴长之积。",
+      "options": [],
+      "answer": "12",
+      "hints": [
+        "令z=0得x²/9+y²/16=1。",
+        "半轴3和4，求积。"
+      ],
+      "solution": [
+        "z=0得x²/9+y²/16=1。",
+        "半轴a=3，b=4。",
+        "积ab=12。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "7",
+          "why": "那是半轴之和；乘积为12。"
+        },
+        {
+          "wrong": "144",
+          "why": "把分母乘积当半轴积；半轴为3,4，积12。"
+        }
+      ],
+      "pet": "z=0半轴3、4，乘积12。",
+      "check": "独立验证：椭圆x²/9+y²/16=1半轴3、4，乘积12，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §8.5 椭球面截痕（PDF p.43–50 / 书页36–43）",
+        "solutionRef": "教材二次曲面截痕法",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N21",
+      "category": "概念辨析",
+      "level": "L1",
+      "skill": "quadric-hyperbolic-paraboloid-identify",
+      "requires": [],
+      "type": "choice",
+      "stem": "下列方程中，表示双曲抛物面（马鞍面）的是哪一个？",
+      "options": [
+        {
+          "text": "z=x²−y²",
+          "why": "对：一正一负二次项加一次项z，是双曲抛物面（马鞍面）。"
+        },
+        {
+          "text": "z=x²+y²",
+          "why": "错：两个二次项同号，是椭圆抛物面。"
+        },
+        {
+          "text": "z²=x²+y²",
+          "why": "错：这是圆锥面。"
+        },
+        {
+          "text": "x²+y²+z²=1",
+          "why": "错：这是球面。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "马鞍面方程一边是两个异号平方项，另一边是一次项。",
+        "z=x²−y²的截痕一方向开口向上、另一方向向下。"
+      ],
+      "solution": [
+        "z=x²−y²含异号x²、−y²，且z为一次，是双曲抛物面。",
+        "其余分别椭圆抛物面、圆锥面、球面。",
+        "第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "z=x²+y²",
+          "why": "同号是椭圆抛物面。"
+        },
+        {
+          "wrong": "z²=x²+y²",
+          "why": "是圆锥面。"
+        }
+      ],
+      "pet": "马鞍面看异号平方：z=x²−y²；同号z=x²+y²是椭圆抛物面。",
+      "check": "独立验证：z=x²−y²在xOz截面开口向上，在yOz截面开口向下，呈马鞍形，第一项吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §8.5 双曲抛物面（PDF p.43–50 / 书页36–43）",
+        "solutionRef": "教材常见二次曲面",
+        "solutionMode": "依据教材分类独立辨析并验证",
+        "verified": true
+      }
+    }
+  ]
+}

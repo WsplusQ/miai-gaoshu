@@ -1,0 +1,423 @@
+{
+  "sectionId": "5.3",
+  "questions": [
+    {
+      "id": "N01",
+      "category": "概念辨析",
+      "level": "L1",
+      "skill": "def-sub-change-limits-rule",
+      "requires": [],
+      "type": "choice",
+      "stem": "关于定积分的换元法，下列说法正确的是哪一项？",
+      "options": [
+        {
+          "text": "换元时被积表达式、微分和积分上下限要一起换；若在最后用新变量直接代上下限，就不必回代原变量",
+          "why": "对：定积分换元必须同步换限；换限后直接算新变量定积分即可，不需要回代。"
+        },
+        {
+          "text": "定积分换元后仍要把结果换回原变量，再代原上下限",
+          "why": "错：若已经换成新变量的上下限，就不必回代；若回代则直接用原上下限。"
+        },
+        {
+          "text": "定积分换元法和不定积分一样，最后要加任意常数C",
+          "why": "错：定积分结果是确定的数，不是原函数族，不加C。"
+        },
+        {
+          "text": "定积分换元时只换被积函数，上下限可以保持不变",
+          "why": "错：新变量对应新上下限；不换限会代错区间。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "定积分换元三步：换被积式、换微分、换上下限。",
+        "定积分的结果是一个数，不需要加C。"
+      ],
+      "solution": [
+        "定积分换元公式：令x=φ(t)，则∫ₐᵇf(x)dx=∫_{φ⁻¹(a)}^{φ⁻¹(b)}f(φ(t))φ′(t)dt。",
+        "被积式、微分、上下限同时换成新变量；结果直接是数值。",
+        "所以第一项正确，既不用加C，也不必回代原变量。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "换元后加C",
+          "why": "定积分是数值，没有任意常数。"
+        },
+        {
+          "wrong": "只换被积式不换限",
+          "why": "上下限必须一起换成新变量的范围。"
+        }
+      ],
+      "pet": "定积分换元口诀：被积式、dx、上下限一起换；换限后直接算，不加C不回代。",
+      "check": "独立验证：∫₀¹2x(x²+1)dx，令u=x²+1得限1→2，∫₁²du=1；直接展开积分也得1，第一项正确。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §5.3 定积分的换元法（PDF p.257–265 / 书页240–248）",
+        "solutionRef": "教材定积分换元公式",
+        "solutionMode": "依据教材换元规则独立改写并实例验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N02",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "def-sub-linear-power",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "计算 ∫₀¹ (2x+1)² dx。",
+      "options": [],
+      "answer": "13/3",
+      "hints": [
+        "令u=2x+1，则du=2dx，dx=du/2；x=0→u=1，x=1→u=3。",
+        "原式=(1/2)∫₁³u²du，再代上下限。"
+      ],
+      "solution": [
+        "令u=2x+1，du=2dx；当x=0时u=1，当x=1时u=3。",
+        "∫₀¹(2x+1)²dx=(1/2)∫₁³u²du=(1/2)[u³/3]₁³。",
+        "(1/2)(27/3−1/3)=(1/2)(26/3)=13/3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "26/3",
+          "why": "漏乘du前的1/2；应为13/3。"
+        },
+        {
+          "wrong": "7/3",
+          "why": "可能漏换限仍用0到1；正确13/3。"
+        }
+      ],
+      "pet": "u=2x+1：限1→3，dx=du/2，原式=(1/2)∫₁³u²du=(1/2)(26/3)=13/3。",
+      "check": "独立验证：展开(2x+1)²=4x²+4x+1，∫₀¹=4/3+2+1=13/3，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §5.3 定积分换元法（PDF p.257–265 / 书页240–248）",
+        "solutionRef": "教材定积分换元法",
+        "solutionMode": "依据教材换元法独立推导并展开复核",
+        "verified": true
+      }
+    },
+    {
+      "id": "N03",
+      "category": "基础题",
+      "level": "L1",
+      "skill": "def-sub-sin-cos",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "计算 ∫₀^{π/2} sin x cos x dx。",
+      "options": [],
+      "answer": "1/2",
+      "hints": [
+        "令u=sinx，则du=cosx dx；x=0→u=0，x=π/2→u=1。",
+        "原式=∫₀¹u du。"
+      ],
+      "solution": [
+        "令u=sinx，du=cosx dx；上下限变为0到1。",
+        "∫₀^{π/2}sinx cosx dx=∫₀¹u du=[u²/2]₀¹=1/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1",
+          "why": "忘记积分u得u²/2；∫₀¹u du=1/2。"
+        },
+        {
+          "wrong": "0",
+          "why": "可能把上下限仍当0到π/2；换元后为0到1。"
+        }
+      ],
+      "pet": "u=sinx，限0→1，∫₀¹u du=1/2；也可用sin2x/2积得1/2。",
+      "check": "独立验证：sinx cosx=sin2x/2，∫₀^{π/2}= [−cos2x/4]₀^{π/2}=(1/4)−(−1/4)=1/2，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §5.3 定积分换元法（PDF p.257–265 / 书页240–248）",
+        "solutionRef": "教材定积分换元法与倍角公式",
+        "solutionMode": "依据教材换元法独立推导并倍角复核",
+        "verified": true
+      }
+    },
+    {
+      "id": "N04",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "def-parts-log",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "计算 ∫₁^{e} ln x dx。",
+      "options": [],
+      "answer": "1",
+      "hints": [
+        "分部积分：u=lnx，dv=dx，则du=dx/x，v=x。",
+        "原式=[xlnx]₁ᵉ−∫₁ᵉ1 dx，再代上下限。"
+      ],
+      "solution": [
+        "∫₁ᵉlnx dx=[xlnx]₁ᵉ−∫₁ᵉx·(1/x)dx。",
+        "=[xlnx]₁ᵉ−[x]₁ᵉ=(e·1−0)−(e−1)。",
+        "=e−e+1=1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "0",
+          "why": "可能把xlnx下限0算错；下限1处xlnx=0，最终为1。"
+        },
+        {
+          "wrong": "e−1",
+          "why": "漏减∫1dx或算成面积的近似；正确1。"
+        }
+      ],
+      "pet": "∫lnx dx=xlnx−x；代e得0，代1得−1，差0−(−1)=1。",
+      "check": "独立验证：原函数xlnx−x求导=lnx+1−1=lnx；端点差( e−e)−(0−1)=1，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §5.3 定积分的分部积分法（PDF p.257–265 / 书页240–248）",
+        "solutionRef": "教材定积分分部积分公式",
+        "solutionMode": "依据教材公式独立推导并求导复核",
+        "verified": true
+      }
+    },
+    {
+      "id": "N05",
+      "category": "基础题",
+      "level": "L1",
+      "skill": "def-symmetric-parity-trig",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "计算 ∫_{-π/2}^{π/2} x cos x dx。",
+      "options": [],
+      "answer": "0",
+      "hints": [
+        "区间关于原点对称，检查被积函数奇偶性。",
+        "x是奇函数，cosx是偶函数，乘积x cosx是奇函数。"
+      ],
+      "solution": [
+        "积分区间[−π/2,π/2]关于原点对称。",
+        "x为奇函数，cosx为偶函数，所以x cosx为奇函数。",
+        "奇函数在对称区间上的积分为0。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "π",
+          "why": "可能把x当常数提出；被积函数是奇函数，积分为0。"
+        },
+        {
+          "wrong": "2",
+          "why": "可能误按偶函数乘2；x cosx为奇函数。"
+        }
+      ],
+      "pet": "对称区间先看奇偶：x奇×cosx偶=奇，对称区间积分为0。",
+      "check": "独立验证：∫xcosx dx=xsinx+cosx，代π/2得π/2，代−π/2得−π/2（cos项均为0），差0，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §5.3 对称区间上的奇偶简化（PDF p.257–265 / 书页240–248）",
+        "solutionRef": "教材对称区间奇偶函数积分性质",
+        "solutionMode": "依据教材性质独立判定并原函数复核",
+        "verified": true
+      }
+    },
+    {
+      "id": "N06",
+      "category": "基础题",
+      "level": "L1",
+      "skill": "def-symmetric-even-poly",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "计算 ∫_{-1}^{1} (x²+1)dx。",
+      "options": [],
+      "answer": "8/3",
+      "hints": [
+        "x²+1是偶函数，对称区间积分等于2∫₀¹(x²+1)dx。",
+        "∫₀¹(x²+1)dx=1/3+1=4/3。"
+      ],
+      "solution": [
+        "x²+1为偶函数，∫_{-1}^{1}(x²+1)dx=2∫₀¹(x²+1)dx。",
+        "∫₀¹(x²+1)dx=[x³/3+x]₀¹=1/3+1=4/3。",
+        "乘2得8/3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "4/3",
+          "why": "漏乘对称区间因子2；应为8/3。"
+        },
+        {
+          "wrong": "2",
+          "why": "只积了常数1部分；正确8/3。"
+        }
+      ],
+      "pet": "偶函数对称区间乘2：2∫₀¹(x²+1)=2×(4/3)=8/3。",
+      "check": "独立验证：原函数x³/3+x，代1得4/3，代−1得−4/3，差8/3，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §5.3 对称区间上的奇偶简化（PDF p.257–265 / 书页240–248）",
+        "solutionRef": "教材对称区间偶函数积分性质",
+        "solutionMode": "依据教材性质独立推导并原函数复核",
+        "verified": true
+      }
+    },
+    {
+      "id": "N07",
+      "category": "易错辨析",
+      "level": "L2",
+      "skill": "def-sub-limit-change-diagnosis",
+      "requires": [
+        "N01"
+      ],
+      "type": "choice",
+      "stem": "计算 ∫₁² x e^{x²} dx，小苏令 u=x²。下列哪一项是正确的换元变形？",
+      "options": [
+        {
+          "text": "(1/2)∫₁⁴ e^u du",
+          "why": "对：x dx=du/2；x=1→u=1，x=2→u=4；所以原式=1/2∫₁⁴e^u du。"
+        },
+        {
+          "text": "∫₁² e^u du",
+          "why": "错：既漏了x dx=du/2的1/2，又没把上下限换成u的范围1到4。"
+        },
+        {
+          "text": "(1/2)∫₁² e^u du",
+          "why": "错：保留了1/2但上下限仍是x的1到2；应换成u的1到4。"
+        },
+        {
+          "text": "∫₁⁴ e^u du",
+          "why": "错：上下限换对了，但漏了dx=du/(2x)产生的1/2因子。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "u=x²时du=2x dx，所以x dx=du/2。",
+        "x=1时u=1；x=2时u=4。"
+      ],
+      "solution": [
+        "令u=x²，du=2x dx，即x dx=du/2。",
+        "下限x=1→u=1；上限x=2→u=4。",
+        "原式=∫₁⁴e^u(du/2)=1/2∫₁⁴e^u du，第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "漏1/2",
+          "why": "xdx要换成du/2。"
+        },
+        {
+          "wrong": "不换限",
+          "why": "x的1到2对应u的1到4。"
+        }
+      ],
+      "pet": "u=x²：xdx=du/2，限1→4；正确答案(1/2)∫₁⁴e^u du。",
+      "check": "独立验证：原式=1/2[e^{x²}]₁²=(e⁴−e)/2；变形1/2[e^u]₁⁴=(e⁴−e)/2，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §5.3 定积分换元法与换限（PDF p.257–265 / 书页240–248）",
+        "solutionRef": "教材定积分换元法",
+        "solutionMode": "依据教材换元规则独立辨析并原函数复核",
+        "verified": true
+      }
+    },
+    {
+      "id": "N08",
+      "category": "易错辨析",
+      "level": "L2",
+      "skill": "def-parts-setup-diagnosis",
+      "requires": [
+        "N01"
+      ],
+      "type": "choice",
+      "stem": "用分部积分计算 ∫₀¹ x sin x dx，下列设元与展开正确的是哪一项？",
+      "options": [
+        {
+          "text": "取u=x，dv=sinx dx，则∫₀¹xsinx dx=[−xcosx]₀¹+∫₀¹cosx dx",
+          "why": "对：v=−cosx，du=dx，uv−∫vdu=[−xcosx]₀¹−∫₀¹(−cosx)dx=[−xcosx]₀¹+∫₀¹cosx dx。"
+        },
+        {
+          "text": "取u=x，dv=sinx dx，则∫₀¹xsinx dx=[−xcosx]₀¹−∫₀¹cosx dx",
+          "why": "错：v=−cosx，−∫vdu=−∫(−cosx)dx=+∫cosx dx，中间应为加号。"
+        },
+        {
+          "text": "取u=x，dv=sinx dx，则∫₀¹xsinx dx=[xcosx]₀¹+∫₀¹cosx dx",
+          "why": "错：sinx的原函数是−cosx，v应为−cosx，不是cosx。"
+        },
+        {
+          "text": "取u=sinx，dv=x dx，则∫₀¹xsinx dx=[x²sinx/2]₀¹+∫₀¹x²cosx/2 dx",
+          "why": "错：uv−∫vdu应为−∫x²cosx/2 dx，不是加号；且此设法会升幂，不宜采用。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "选u=x（求导变简单），dv=sinx dx。",
+        "v=∫sinx dx=−cosx；套∫udv=uv−∫vdu。"
+      ],
+      "solution": [
+        "取u=x，dv=sinx dx，则du=dx，v=−cosx。",
+        "∫₀¹xsinx dx=[−xcosx]₀¹−∫₀¹(−cosx)dx=[−xcosx]₀¹+∫₀¹cosx dx。",
+        "第一项正确；其余选项在v符号或负负得正上出错。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "v取cosx",
+          "why": "∫sinx=−cosx，少负号。"
+        },
+        {
+          "wrong": "负号不翻转",
+          "why": "−∫vdu中v带负号，故变加。"
+        }
+      ],
+      "pet": "x sinx分部：u=x，v=−cosx；uv−∫vdu=[−xcosx]+∫cosx，注意负负得正。",
+      "check": "独立验证：展开[−xcosx]₀¹+[sinx]₀¹=−cos1+sin1；对−xcosx+sinx求导得−cosx+xsinx+cosx=xsinx，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §5.3 定积分分部积分法（PDF p.257–265 / 书页240–248）",
+        "solutionRef": "教材分部积分公式",
+        "solutionMode": "依据教材公式独立辨析并求导复核",
+        "verified": true
+      }
+    },
+    {
+      "id": "N09",
+      "category": "综合应用",
+      "level": "L2",
+      "skill": "def-sub-sin-cube",
+      "requires": [
+        "N01",
+        "N03"
+      ],
+      "type": "number",
+      "stem": "计算 ∫₀^{π} sin³x dx。",
+      "options": [],
+      "answer": "4/3",
+      "hints": [
+        "把sin³x写成sinx(1−cos²x)。",
+        "令u=cosx，则du=−sinx dx；x=0→u=1，x=π→u=−1。"
+      ],
+      "solution": [
+        "sin³x dx=sinx(1−cos²x)dx。令u=cosx，du=−sinx dx。",
+        "上下限：x=0→u=1；x=π→u=−1。",
+        "∫₀^πsin³x dx=∫₁^{−1}(1−u²)(−du)=∫_{−1}^{1}(1−u²)du=[u−u³/3]_{−1}^{1}=(2/3)−(−2/3)=4/3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "0",
+          "why": "可能把上下限次序搞乱；sin³x在(0,π)为正，积分应为正4/3。"
+        },
+        {
+          "wrong": "2/3",
+          "why": "只算了一半或漏对称因子2；正确4/3。"
+        }
+      ],
+      "pet": "sin³x=sinx(1−cos²x)，u=cosx限1→−1，换序后∫₋₁¹(1−u²)du=4/3。",
+      "check": "独立验证：∫₋₁¹(1−u²)du=[u−u³/3]₋₁¹=2/3+2/3=4/3；sin³x在0到π为正，合理，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §5.3 定积分换元法（PDF p.257–265 / 书页240–248）",
+        "solutionRef": "教材定积分换元法",
+        "solutionMode": "依据教材换元法独立推导并对称性复核",
+        "verified": true
+      }
+    }
+  ]
+}

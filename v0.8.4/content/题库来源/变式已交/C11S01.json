@@ -1,0 +1,1267 @@
+{
+  "sectionId": "11.1",
+  "methods": [
+    {
+      "id": "M01",
+      "skill": "segment-constant",
+      "source": "线段常数弧长积分；独立参数族。",
+      "boundary": "弧长元取非负速度模；定向反转不改变第一类曲线积分。"
+    },
+    {
+      "id": "M02",
+      "skill": "segment-linear",
+      "source": "线段线性密度；独立参数族。",
+      "boundary": "弧长元取非负速度模；定向反转不改变第一类曲线积分。"
+    },
+    {
+      "id": "M03",
+      "skill": "circle-radius",
+      "source": "圆弧径向函数积分；独立参数族。",
+      "boundary": "弧长元取非负速度模；定向反转不改变第一类曲线积分。"
+    },
+    {
+      "id": "M04",
+      "skill": "graph-power",
+      "source": "曲线幂函数弧长积分；独立参数族。",
+      "boundary": "弧长元取非负速度模；定向反转不改变第一类曲线积分。"
+    },
+    {
+      "id": "M05",
+      "skill": "helix-length",
+      "source": "螺旋线常数弧长积分；独立参数族。",
+      "boundary": "弧长元取非负速度模；定向反转不改变第一类曲线积分。"
+    },
+    {
+      "id": "M06",
+      "skill": "ellipse-arc",
+      "source": "半椭圆线性积分；独立参数族。",
+      "boundary": "弧长元取非负速度模；定向反转不改变第一类曲线积分。"
+    }
+  ],
+  "variants": [
+    {
+      "id": "11.1:M01:V01",
+      "parentId": "M01",
+      "slot": 1,
+      "params": {
+        "a": 3,
+        "b": 4
+      },
+      "skill": "segment-constant",
+      "type": "number",
+      "stem": "从(0,0)到(3,4)的线段L，求∫_L 1 ds。",
+      "options": [],
+      "answer": "5",
+      "hints": [
+        "常数对弧长积分等于常数乘曲线长度。",
+        "线段长度由两点距离公式求得。"
+      ],
+      "solution": [
+        "长度L=√(3²+4²)=5。",
+        "积分值=5。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "7",
+          "why": "把两段坐标增量相加。"
+        },
+        {
+          "wrong": "12",
+          "why": "把坐标增量相乘。"
+        }
+      ],
+      "pet": "第一类曲线积分不随方向反转变号，关键是正确计算速度模。",
+      "check": "独立复算：用欧氏距离公式。"
+    },
+    {
+      "id": "11.1:M01:V02",
+      "parentId": "M01",
+      "slot": 2,
+      "params": {
+        "a": 5,
+        "b": 12
+      },
+      "skill": "segment-constant",
+      "type": "number",
+      "stem": "从(0,0)到(5,12)的线段L，求∫_L 1 ds。",
+      "options": [],
+      "answer": "13",
+      "hints": [
+        "常数对弧长积分等于常数乘曲线长度。",
+        "线段长度由两点距离公式求得。"
+      ],
+      "solution": [
+        "长度L=√(5²+12²)=13。",
+        "积分值=13。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "17",
+          "why": "把两段坐标增量相加。"
+        },
+        {
+          "wrong": "60",
+          "why": "把坐标增量相乘。"
+        }
+      ],
+      "pet": "第一类曲线积分不随方向反转变号，关键是正确计算速度模。",
+      "check": "独立复算：用欧氏距离公式。"
+    },
+    {
+      "id": "11.1:M01:V03",
+      "parentId": "M01",
+      "slot": 3,
+      "params": {
+        "a": 8,
+        "b": 15
+      },
+      "skill": "segment-constant",
+      "type": "number",
+      "stem": "从(0,0)到(8,15)的线段L，求∫_L 1 ds。",
+      "options": [],
+      "answer": "17",
+      "hints": [
+        "常数对弧长积分等于常数乘曲线长度。",
+        "线段长度由两点距离公式求得。"
+      ],
+      "solution": [
+        "长度L=√(8²+15²)=17。",
+        "积分值=17。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "23",
+          "why": "把两段坐标增量相加。"
+        },
+        {
+          "wrong": "120",
+          "why": "把坐标增量相乘。"
+        }
+      ],
+      "pet": "第一类曲线积分不随方向反转变号，关键是正确计算速度模。",
+      "check": "独立复算：用欧氏距离公式。"
+    },
+    {
+      "id": "11.1:M01:V04",
+      "parentId": "M01",
+      "slot": 4,
+      "params": {
+        "a": 7,
+        "b": 24
+      },
+      "skill": "segment-constant",
+      "type": "number",
+      "stem": "从(0,0)到(7,24)的线段L，求∫_L 1 ds。",
+      "options": [],
+      "answer": "25",
+      "hints": [
+        "常数对弧长积分等于常数乘曲线长度。",
+        "线段长度由两点距离公式求得。"
+      ],
+      "solution": [
+        "长度L=√(7²+24²)=25。",
+        "积分值=25。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "31",
+          "why": "把两段坐标增量相加。"
+        },
+        {
+          "wrong": "168",
+          "why": "把坐标增量相乘。"
+        }
+      ],
+      "pet": "第一类曲线积分不随方向反转变号，关键是正确计算速度模。",
+      "check": "独立复算：用欧氏距离公式。"
+    },
+    {
+      "id": "11.1:M01:V05",
+      "parentId": "M01",
+      "slot": 5,
+      "params": {
+        "a": 20,
+        "b": 21
+      },
+      "skill": "segment-constant",
+      "type": "number",
+      "stem": "从(0,0)到(20,21)的线段L，求∫_L 1 ds。",
+      "options": [],
+      "answer": "29",
+      "hints": [
+        "常数对弧长积分等于常数乘曲线长度。",
+        "线段长度由两点距离公式求得。"
+      ],
+      "solution": [
+        "长度L=√(20²+21²)=29。",
+        "积分值=29。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "41",
+          "why": "把两段坐标增量相加。"
+        },
+        {
+          "wrong": "420",
+          "why": "把坐标增量相乘。"
+        }
+      ],
+      "pet": "第一类曲线积分不随方向反转变号，关键是正确计算速度模。",
+      "check": "独立复算：用欧氏距离公式。"
+    },
+    {
+      "id": "11.1:M01:V06",
+      "parentId": "M01",
+      "slot": 6,
+      "params": {
+        "a": 12,
+        "b": 35
+      },
+      "skill": "segment-constant",
+      "type": "number",
+      "stem": "从(0,0)到(12,35)的线段L，求∫_L 1 ds。",
+      "options": [],
+      "answer": "37",
+      "hints": [
+        "常数对弧长积分等于常数乘曲线长度。",
+        "线段长度由两点距离公式求得。"
+      ],
+      "solution": [
+        "长度L=√(12²+35²)=37。",
+        "积分值=37。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "47",
+          "why": "把两段坐标增量相加。"
+        },
+        {
+          "wrong": "420",
+          "why": "把坐标增量相乘。"
+        }
+      ],
+      "pet": "第一类曲线积分不随方向反转变号，关键是正确计算速度模。",
+      "check": "独立复算：用欧氏距离公式。"
+    },
+    {
+      "id": "11.1:M02:V01",
+      "parentId": "M02",
+      "slot": 1,
+      "params": {
+        "a": 3,
+        "b": 4
+      },
+      "skill": "segment-linear",
+      "type": "number",
+      "stem": "从(0,0)到(3,0)的线段L，求∫_L 4x ds。",
+      "options": [],
+      "answer": "18",
+      "hints": [
+        "以x为参数，线段上ds=dx。",
+        "直接积 bx。"
+      ],
+      "solution": [
+        "∫₀ᵃ4x dx。",
+        "结果=18,1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "12",
+          "why": "把端点高度误作全程常量。"
+        },
+        {
+          "wrong": "19",
+          "why": "幂次积分分母错写3。"
+        }
+      ],
+      "pet": "第一类曲线积分不随方向反转变号，关键是正确计算速度模。",
+      "check": "独立复算：线密度沿线段的平均值为ba/2，乘弧长a。"
+    },
+    {
+      "id": "11.1:M02:V02",
+      "parentId": "M02",
+      "slot": 2,
+      "params": {
+        "a": 5,
+        "b": 12
+      },
+      "skill": "segment-linear",
+      "type": "number",
+      "stem": "从(0,0)到(5,0)的线段L，求∫_L 12x ds。",
+      "options": [],
+      "answer": "150",
+      "hints": [
+        "以x为参数，线段上ds=dx。",
+        "直接积 bx。"
+      ],
+      "solution": [
+        "∫₀ᵃ12x dx。",
+        "结果=150,1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "60",
+          "why": "把端点高度误作全程常量。"
+        },
+        {
+          "wrong": "151",
+          "why": "幂次积分分母错写3。"
+        }
+      ],
+      "pet": "第一类曲线积分不随方向反转变号，关键是正确计算速度模。",
+      "check": "独立复算：线密度沿线段的平均值为ba/2，乘弧长a。"
+    },
+    {
+      "id": "11.1:M02:V03",
+      "parentId": "M02",
+      "slot": 3,
+      "params": {
+        "a": 8,
+        "b": 15
+      },
+      "skill": "segment-linear",
+      "type": "number",
+      "stem": "从(0,0)到(8,0)的线段L，求∫_L 15x ds。",
+      "options": [],
+      "answer": "480",
+      "hints": [
+        "以x为参数，线段上ds=dx。",
+        "直接积 bx。"
+      ],
+      "solution": [
+        "∫₀ᵃ15x dx。",
+        "结果=480,1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "120",
+          "why": "把端点高度误作全程常量。"
+        },
+        {
+          "wrong": "481",
+          "why": "幂次积分分母错写3。"
+        }
+      ],
+      "pet": "第一类曲线积分不随方向反转变号，关键是正确计算速度模。",
+      "check": "独立复算：线密度沿线段的平均值为ba/2，乘弧长a。"
+    },
+    {
+      "id": "11.1:M02:V04",
+      "parentId": "M02",
+      "slot": 4,
+      "params": {
+        "a": 7,
+        "b": 24
+      },
+      "skill": "segment-linear",
+      "type": "number",
+      "stem": "从(0,0)到(7,0)的线段L，求∫_L 24x ds。",
+      "options": [],
+      "answer": "588",
+      "hints": [
+        "以x为参数，线段上ds=dx。",
+        "直接积 bx。"
+      ],
+      "solution": [
+        "∫₀ᵃ24x dx。",
+        "结果=588,1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "168",
+          "why": "把端点高度误作全程常量。"
+        },
+        {
+          "wrong": "589",
+          "why": "幂次积分分母错写3。"
+        }
+      ],
+      "pet": "第一类曲线积分不随方向反转变号，关键是正确计算速度模。",
+      "check": "独立复算：线密度沿线段的平均值为ba/2，乘弧长a。"
+    },
+    {
+      "id": "11.1:M02:V05",
+      "parentId": "M02",
+      "slot": 5,
+      "params": {
+        "a": 20,
+        "b": 21
+      },
+      "skill": "segment-linear",
+      "type": "number",
+      "stem": "从(0,0)到(20,0)的线段L，求∫_L 21x ds。",
+      "options": [],
+      "answer": "4200",
+      "hints": [
+        "以x为参数，线段上ds=dx。",
+        "直接积 bx。"
+      ],
+      "solution": [
+        "∫₀ᵃ21x dx。",
+        "结果=4200,1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "420",
+          "why": "把端点高度误作全程常量。"
+        },
+        {
+          "wrong": "4201",
+          "why": "幂次积分分母错写3。"
+        }
+      ],
+      "pet": "第一类曲线积分不随方向反转变号，关键是正确计算速度模。",
+      "check": "独立复算：线密度沿线段的平均值为ba/2，乘弧长a。"
+    },
+    {
+      "id": "11.1:M02:V06",
+      "parentId": "M02",
+      "slot": 6,
+      "params": {
+        "a": 12,
+        "b": 35
+      },
+      "skill": "segment-linear",
+      "type": "number",
+      "stem": "从(0,0)到(12,0)的线段L，求∫_L 35x ds。",
+      "options": [],
+      "answer": "2520",
+      "hints": [
+        "以x为参数，线段上ds=dx。",
+        "直接积 bx。"
+      ],
+      "solution": [
+        "∫₀ᵃ35x dx。",
+        "结果=2520,1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "420",
+          "why": "把端点高度误作全程常量。"
+        },
+        {
+          "wrong": "2521",
+          "why": "幂次积分分母错写3。"
+        }
+      ],
+      "pet": "第一类曲线积分不随方向反转变号，关键是正确计算速度模。",
+      "check": "独立复算：线密度沿线段的平均值为ba/2，乘弧长a。"
+    },
+    {
+      "id": "11.1:M03:V01",
+      "parentId": "M03",
+      "slot": 1,
+      "params": {
+        "a": 3,
+        "b": 4
+      },
+      "skill": "circle-radius",
+      "type": "number",
+      "stem": "半径3的上半圆弧 L：x=3cos t,y=3sin t,0≤t≤π，求∫_L (x²+y²)ds / π。",
+      "options": [],
+      "answer": "27",
+      "hints": [
+        "圆弧上x²+y²=a²恒定。",
+        "弧长为πa。"
+      ],
+      "solution": [
+        "积分=a²·πa=πa³。",
+        "除以π得27。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "9",
+          "why": "漏乘弧长因子a。"
+        },
+        {
+          "wrong": "54",
+          "why": "把弧长重复乘2。"
+        }
+      ],
+      "pet": "第一类曲线积分不随方向反转变号，关键是正确计算速度模。",
+      "check": "独立复算：被积函数恒为a²，半圆弧长πa。"
+    },
+    {
+      "id": "11.1:M03:V02",
+      "parentId": "M03",
+      "slot": 2,
+      "params": {
+        "a": 5,
+        "b": 12
+      },
+      "skill": "circle-radius",
+      "type": "number",
+      "stem": "半径5的上半圆弧 L：x=5cos t,y=5sin t,0≤t≤π，求∫_L (x²+y²)ds / π。",
+      "options": [],
+      "answer": "125",
+      "hints": [
+        "圆弧上x²+y²=a²恒定。",
+        "弧长为πa。"
+      ],
+      "solution": [
+        "积分=a²·πa=πa³。",
+        "除以π得125。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "25",
+          "why": "漏乘弧长因子a。"
+        },
+        {
+          "wrong": "250",
+          "why": "把弧长重复乘2。"
+        }
+      ],
+      "pet": "第一类曲线积分不随方向反转变号，关键是正确计算速度模。",
+      "check": "独立复算：被积函数恒为a²，半圆弧长πa。"
+    },
+    {
+      "id": "11.1:M03:V03",
+      "parentId": "M03",
+      "slot": 3,
+      "params": {
+        "a": 8,
+        "b": 15
+      },
+      "skill": "circle-radius",
+      "type": "number",
+      "stem": "半径8的上半圆弧 L：x=8cos t,y=8sin t,0≤t≤π，求∫_L (x²+y²)ds / π。",
+      "options": [],
+      "answer": "512",
+      "hints": [
+        "圆弧上x²+y²=a²恒定。",
+        "弧长为πa。"
+      ],
+      "solution": [
+        "积分=a²·πa=πa³。",
+        "除以π得512。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "64",
+          "why": "漏乘弧长因子a。"
+        },
+        {
+          "wrong": "1024",
+          "why": "把弧长重复乘2。"
+        }
+      ],
+      "pet": "第一类曲线积分不随方向反转变号，关键是正确计算速度模。",
+      "check": "独立复算：被积函数恒为a²，半圆弧长πa。"
+    },
+    {
+      "id": "11.1:M03:V04",
+      "parentId": "M03",
+      "slot": 4,
+      "params": {
+        "a": 7,
+        "b": 24
+      },
+      "skill": "circle-radius",
+      "type": "number",
+      "stem": "半径7的上半圆弧 L：x=7cos t,y=7sin t,0≤t≤π，求∫_L (x²+y²)ds / π。",
+      "options": [],
+      "answer": "343",
+      "hints": [
+        "圆弧上x²+y²=a²恒定。",
+        "弧长为πa。"
+      ],
+      "solution": [
+        "积分=a²·πa=πa³。",
+        "除以π得343。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "49",
+          "why": "漏乘弧长因子a。"
+        },
+        {
+          "wrong": "686",
+          "why": "把弧长重复乘2。"
+        }
+      ],
+      "pet": "第一类曲线积分不随方向反转变号，关键是正确计算速度模。",
+      "check": "独立复算：被积函数恒为a²，半圆弧长πa。"
+    },
+    {
+      "id": "11.1:M03:V05",
+      "parentId": "M03",
+      "slot": 5,
+      "params": {
+        "a": 20,
+        "b": 21
+      },
+      "skill": "circle-radius",
+      "type": "number",
+      "stem": "半径20的上半圆弧 L：x=20cos t,y=20sin t,0≤t≤π，求∫_L (x²+y²)ds / π。",
+      "options": [],
+      "answer": "8000",
+      "hints": [
+        "圆弧上x²+y²=a²恒定。",
+        "弧长为πa。"
+      ],
+      "solution": [
+        "积分=a²·πa=πa³。",
+        "除以π得8000。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "400",
+          "why": "漏乘弧长因子a。"
+        },
+        {
+          "wrong": "16000",
+          "why": "把弧长重复乘2。"
+        }
+      ],
+      "pet": "第一类曲线积分不随方向反转变号，关键是正确计算速度模。",
+      "check": "独立复算：被积函数恒为a²，半圆弧长πa。"
+    },
+    {
+      "id": "11.1:M03:V06",
+      "parentId": "M03",
+      "slot": 6,
+      "params": {
+        "a": 12,
+        "b": 35
+      },
+      "skill": "circle-radius",
+      "type": "number",
+      "stem": "半径12的上半圆弧 L：x=12cos t,y=12sin t,0≤t≤π，求∫_L (x²+y²)ds / π。",
+      "options": [],
+      "answer": "1728",
+      "hints": [
+        "圆弧上x²+y²=a²恒定。",
+        "弧长为πa。"
+      ],
+      "solution": [
+        "积分=a²·πa=πa³。",
+        "除以π得1728。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "144",
+          "why": "漏乘弧长因子a。"
+        },
+        {
+          "wrong": "3456",
+          "why": "把弧长重复乘2。"
+        }
+      ],
+      "pet": "第一类曲线积分不随方向反转变号，关键是正确计算速度模。",
+      "check": "独立复算：被积函数恒为a²，半圆弧长πa。"
+    },
+    {
+      "id": "11.1:M04:V01",
+      "parentId": "M04",
+      "slot": 1,
+      "params": {
+        "a": 3,
+        "b": 4
+      },
+      "skill": "graph-power",
+      "type": "number",
+      "stem": "曲线 y=3x，0≤x≤4，求∫_L x ds / √(1+3²)。",
+      "options": [],
+      "answer": "8",
+      "hints": [
+        "直线速度模为√(1+a²)。",
+        "ds=√(1+a²)dx。"
+      ],
+      "solution": [
+        "积分为√(1+a²)∫₀ᵇx dx。",
+        "除以√(1+a²)得8,1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "16",
+          "why": "把x在全区间取终点值。"
+        },
+        {
+          "wrong": "16/3",
+          "why": "幂次积分分母误写3。"
+        }
+      ],
+      "pet": "第一类曲线积分不随方向反转变号，关键是正确计算速度模。",
+      "check": "独立复算：归一化后就是∫₀ᵇx dx。"
+    },
+    {
+      "id": "11.1:M04:V02",
+      "parentId": "M04",
+      "slot": 2,
+      "params": {
+        "a": 5,
+        "b": 12
+      },
+      "skill": "graph-power",
+      "type": "number",
+      "stem": "曲线 y=5x，0≤x≤12，求∫_L x ds / √(1+5²)。",
+      "options": [],
+      "answer": "72",
+      "hints": [
+        "直线速度模为√(1+a²)。",
+        "ds=√(1+a²)dx。"
+      ],
+      "solution": [
+        "积分为√(1+a²)∫₀ᵇx dx。",
+        "除以√(1+a²)得72,1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "144",
+          "why": "把x在全区间取终点值。"
+        },
+        {
+          "wrong": "48",
+          "why": "幂次积分分母误写3。"
+        }
+      ],
+      "pet": "第一类曲线积分不随方向反转变号，关键是正确计算速度模。",
+      "check": "独立复算：归一化后就是∫₀ᵇx dx。"
+    },
+    {
+      "id": "11.1:M04:V03",
+      "parentId": "M04",
+      "slot": 3,
+      "params": {
+        "a": 8,
+        "b": 15
+      },
+      "skill": "graph-power",
+      "type": "number",
+      "stem": "曲线 y=8x，0≤x≤15，求∫_L x ds / √(1+8²)。",
+      "options": [],
+      "answer": "225/2",
+      "hints": [
+        "直线速度模为√(1+a²)。",
+        "ds=√(1+a²)dx。"
+      ],
+      "solution": [
+        "积分为√(1+a²)∫₀ᵇx dx。",
+        "除以√(1+a²)得225,2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "225",
+          "why": "把x在全区间取终点值。"
+        },
+        {
+          "wrong": "75",
+          "why": "幂次积分分母误写3。"
+        }
+      ],
+      "pet": "第一类曲线积分不随方向反转变号，关键是正确计算速度模。",
+      "check": "独立复算：归一化后就是∫₀ᵇx dx。"
+    },
+    {
+      "id": "11.1:M04:V04",
+      "parentId": "M04",
+      "slot": 4,
+      "params": {
+        "a": 7,
+        "b": 24
+      },
+      "skill": "graph-power",
+      "type": "number",
+      "stem": "曲线 y=7x，0≤x≤24，求∫_L x ds / √(1+7²)。",
+      "options": [],
+      "answer": "288",
+      "hints": [
+        "直线速度模为√(1+a²)。",
+        "ds=√(1+a²)dx。"
+      ],
+      "solution": [
+        "积分为√(1+a²)∫₀ᵇx dx。",
+        "除以√(1+a²)得288,1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "576",
+          "why": "把x在全区间取终点值。"
+        },
+        {
+          "wrong": "192",
+          "why": "幂次积分分母误写3。"
+        }
+      ],
+      "pet": "第一类曲线积分不随方向反转变号，关键是正确计算速度模。",
+      "check": "独立复算：归一化后就是∫₀ᵇx dx。"
+    },
+    {
+      "id": "11.1:M04:V05",
+      "parentId": "M04",
+      "slot": 5,
+      "params": {
+        "a": 20,
+        "b": 21
+      },
+      "skill": "graph-power",
+      "type": "number",
+      "stem": "曲线 y=20x，0≤x≤21，求∫_L x ds / √(1+20²)。",
+      "options": [],
+      "answer": "441/2",
+      "hints": [
+        "直线速度模为√(1+a²)。",
+        "ds=√(1+a²)dx。"
+      ],
+      "solution": [
+        "积分为√(1+a²)∫₀ᵇx dx。",
+        "除以√(1+a²)得441,2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "441",
+          "why": "把x在全区间取终点值。"
+        },
+        {
+          "wrong": "147",
+          "why": "幂次积分分母误写3。"
+        }
+      ],
+      "pet": "第一类曲线积分不随方向反转变号，关键是正确计算速度模。",
+      "check": "独立复算：归一化后就是∫₀ᵇx dx。"
+    },
+    {
+      "id": "11.1:M04:V06",
+      "parentId": "M04",
+      "slot": 6,
+      "params": {
+        "a": 12,
+        "b": 35
+      },
+      "skill": "graph-power",
+      "type": "number",
+      "stem": "曲线 y=12x，0≤x≤35，求∫_L x ds / √(1+12²)。",
+      "options": [],
+      "answer": "1225/2",
+      "hints": [
+        "直线速度模为√(1+a²)。",
+        "ds=√(1+a²)dx。"
+      ],
+      "solution": [
+        "积分为√(1+a²)∫₀ᵇx dx。",
+        "除以√(1+a²)得1225,2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1225",
+          "why": "把x在全区间取终点值。"
+        },
+        {
+          "wrong": "1225/3",
+          "why": "幂次积分分母误写3。"
+        }
+      ],
+      "pet": "第一类曲线积分不随方向反转变号，关键是正确计算速度模。",
+      "check": "独立复算：归一化后就是∫₀ᵇx dx。"
+    },
+    {
+      "id": "11.1:M05:V01",
+      "parentId": "M05",
+      "slot": 1,
+      "params": {
+        "a": 3,
+        "b": 4
+      },
+      "skill": "helix-length",
+      "type": "number",
+      "stem": "螺旋线 r(t)=(cos t,sin t,3t)，0≤t≤4，求∫_L1 ds / √(1+3²)。",
+      "options": [],
+      "answer": "4",
+      "hints": [
+        "速度模恒为√(1+a²)。",
+        "积分长度为b√(1+a²)。"
+      ],
+      "solution": [
+        "|r′(t)|=√(1+a²)。",
+        "归一化弧长=b。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "12",
+          "why": "把螺距系数误乘到区间长度。"
+        },
+        {
+          "wrong": "2",
+          "why": "把积分区间取半。"
+        }
+      ],
+      "pet": "第一类曲线积分不随方向反转变号，关键是正确计算速度模。",
+      "check": "独立复算：速度恒定，弧长等于速度乘区间长度。"
+    },
+    {
+      "id": "11.1:M05:V02",
+      "parentId": "M05",
+      "slot": 2,
+      "params": {
+        "a": 5,
+        "b": 12
+      },
+      "skill": "helix-length",
+      "type": "number",
+      "stem": "螺旋线 r(t)=(cos t,sin t,5t)，0≤t≤12，求∫_L1 ds / √(1+5²)。",
+      "options": [],
+      "answer": "12",
+      "hints": [
+        "速度模恒为√(1+a²)。",
+        "积分长度为b√(1+a²)。"
+      ],
+      "solution": [
+        "|r′(t)|=√(1+a²)。",
+        "归一化弧长=b。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "60",
+          "why": "把螺距系数误乘到区间长度。"
+        },
+        {
+          "wrong": "6",
+          "why": "把积分区间取半。"
+        }
+      ],
+      "pet": "第一类曲线积分不随方向反转变号，关键是正确计算速度模。",
+      "check": "独立复算：速度恒定，弧长等于速度乘区间长度。"
+    },
+    {
+      "id": "11.1:M05:V03",
+      "parentId": "M05",
+      "slot": 3,
+      "params": {
+        "a": 8,
+        "b": 15
+      },
+      "skill": "helix-length",
+      "type": "number",
+      "stem": "螺旋线 r(t)=(cos t,sin t,8t)，0≤t≤15，求∫_L1 ds / √(1+8²)。",
+      "options": [],
+      "answer": "15",
+      "hints": [
+        "速度模恒为√(1+a²)。",
+        "积分长度为b√(1+a²)。"
+      ],
+      "solution": [
+        "|r′(t)|=√(1+a²)。",
+        "归一化弧长=b。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "120",
+          "why": "把螺距系数误乘到区间长度。"
+        },
+        {
+          "wrong": "15/2",
+          "why": "把积分区间取半。"
+        }
+      ],
+      "pet": "第一类曲线积分不随方向反转变号，关键是正确计算速度模。",
+      "check": "独立复算：速度恒定，弧长等于速度乘区间长度。"
+    },
+    {
+      "id": "11.1:M05:V04",
+      "parentId": "M05",
+      "slot": 4,
+      "params": {
+        "a": 7,
+        "b": 24
+      },
+      "skill": "helix-length",
+      "type": "number",
+      "stem": "螺旋线 r(t)=(cos t,sin t,7t)，0≤t≤24，求∫_L1 ds / √(1+7²)。",
+      "options": [],
+      "answer": "24",
+      "hints": [
+        "速度模恒为√(1+a²)。",
+        "积分长度为b√(1+a²)。"
+      ],
+      "solution": [
+        "|r′(t)|=√(1+a²)。",
+        "归一化弧长=b。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "168",
+          "why": "把螺距系数误乘到区间长度。"
+        },
+        {
+          "wrong": "12",
+          "why": "把积分区间取半。"
+        }
+      ],
+      "pet": "第一类曲线积分不随方向反转变号，关键是正确计算速度模。",
+      "check": "独立复算：速度恒定，弧长等于速度乘区间长度。"
+    },
+    {
+      "id": "11.1:M05:V05",
+      "parentId": "M05",
+      "slot": 5,
+      "params": {
+        "a": 20,
+        "b": 21
+      },
+      "skill": "helix-length",
+      "type": "number",
+      "stem": "螺旋线 r(t)=(cos t,sin t,20t)，0≤t≤21，求∫_L1 ds / √(1+20²)。",
+      "options": [],
+      "answer": "21",
+      "hints": [
+        "速度模恒为√(1+a²)。",
+        "积分长度为b√(1+a²)。"
+      ],
+      "solution": [
+        "|r′(t)|=√(1+a²)。",
+        "归一化弧长=b。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "420",
+          "why": "把螺距系数误乘到区间长度。"
+        },
+        {
+          "wrong": "21/2",
+          "why": "把积分区间取半。"
+        }
+      ],
+      "pet": "第一类曲线积分不随方向反转变号，关键是正确计算速度模。",
+      "check": "独立复算：速度恒定，弧长等于速度乘区间长度。"
+    },
+    {
+      "id": "11.1:M05:V06",
+      "parentId": "M05",
+      "slot": 6,
+      "params": {
+        "a": 12,
+        "b": 35
+      },
+      "skill": "helix-length",
+      "type": "number",
+      "stem": "螺旋线 r(t)=(cos t,sin t,12t)，0≤t≤35，求∫_L1 ds / √(1+12²)。",
+      "options": [],
+      "answer": "35",
+      "hints": [
+        "速度模恒为√(1+a²)。",
+        "积分长度为b√(1+a²)。"
+      ],
+      "solution": [
+        "|r′(t)|=√(1+a²)。",
+        "归一化弧长=b。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "420",
+          "why": "把螺距系数误乘到区间长度。"
+        },
+        {
+          "wrong": "35/2",
+          "why": "把积分区间取半。"
+        }
+      ],
+      "pet": "第一类曲线积分不随方向反转变号，关键是正确计算速度模。",
+      "check": "独立复算：速度恒定，弧长等于速度乘区间长度。"
+    },
+    {
+      "id": "11.1:M06:V01",
+      "parentId": "M06",
+      "slot": 1,
+      "params": {
+        "a": 3,
+        "b": 4
+      },
+      "skill": "ellipse-arc",
+      "type": "number",
+      "stem": "半圆弧 x=3cos t,y=3sin t,0≤t≤π，求∫_L x² ds / π。",
+      "options": [],
+      "answer": "27/2",
+      "hints": [
+        "圆弧速度模为a。",
+        "x²=a²cos²t，积分cos²半周期为π/2。"
+      ],
+      "solution": [
+        "积分=a³∫₀^πcos²t dt=a³π/2。",
+        "除以π得27,2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "27",
+          "why": "把cos²平均值误作1。"
+        },
+        {
+          "wrong": "27/4",
+          "why": "把半周期积分再除2。"
+        }
+      ],
+      "pet": "第一类曲线积分不随方向反转变号，关键是正确计算速度模。",
+      "check": "独立复算：cos²t=(1+cos2t)/2，积分为π/2。"
+    },
+    {
+      "id": "11.1:M06:V02",
+      "parentId": "M06",
+      "slot": 2,
+      "params": {
+        "a": 5,
+        "b": 12
+      },
+      "skill": "ellipse-arc",
+      "type": "number",
+      "stem": "半圆弧 x=5cos t,y=5sin t,0≤t≤π，求∫_L x² ds / π。",
+      "options": [],
+      "answer": "125/2",
+      "hints": [
+        "圆弧速度模为a。",
+        "x²=a²cos²t，积分cos²半周期为π/2。"
+      ],
+      "solution": [
+        "积分=a³∫₀^πcos²t dt=a³π/2。",
+        "除以π得125,2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "125",
+          "why": "把cos²平均值误作1。"
+        },
+        {
+          "wrong": "125/4",
+          "why": "把半周期积分再除2。"
+        }
+      ],
+      "pet": "第一类曲线积分不随方向反转变号，关键是正确计算速度模。",
+      "check": "独立复算：cos²t=(1+cos2t)/2，积分为π/2。"
+    },
+    {
+      "id": "11.1:M06:V03",
+      "parentId": "M06",
+      "slot": 3,
+      "params": {
+        "a": 8,
+        "b": 15
+      },
+      "skill": "ellipse-arc",
+      "type": "number",
+      "stem": "半圆弧 x=8cos t,y=8sin t,0≤t≤π，求∫_L x² ds / π。",
+      "options": [],
+      "answer": "256",
+      "hints": [
+        "圆弧速度模为a。",
+        "x²=a²cos²t，积分cos²半周期为π/2。"
+      ],
+      "solution": [
+        "积分=a³∫₀^πcos²t dt=a³π/2。",
+        "除以π得256,1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "512",
+          "why": "把cos²平均值误作1。"
+        },
+        {
+          "wrong": "128",
+          "why": "把半周期积分再除2。"
+        }
+      ],
+      "pet": "第一类曲线积分不随方向反转变号，关键是正确计算速度模。",
+      "check": "独立复算：cos²t=(1+cos2t)/2，积分为π/2。"
+    },
+    {
+      "id": "11.1:M06:V04",
+      "parentId": "M06",
+      "slot": 4,
+      "params": {
+        "a": 7,
+        "b": 24
+      },
+      "skill": "ellipse-arc",
+      "type": "number",
+      "stem": "半圆弧 x=7cos t,y=7sin t,0≤t≤π，求∫_L x² ds / π。",
+      "options": [],
+      "answer": "343/2",
+      "hints": [
+        "圆弧速度模为a。",
+        "x²=a²cos²t，积分cos²半周期为π/2。"
+      ],
+      "solution": [
+        "积分=a³∫₀^πcos²t dt=a³π/2。",
+        "除以π得343,2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "343",
+          "why": "把cos²平均值误作1。"
+        },
+        {
+          "wrong": "343/4",
+          "why": "把半周期积分再除2。"
+        }
+      ],
+      "pet": "第一类曲线积分不随方向反转变号，关键是正确计算速度模。",
+      "check": "独立复算：cos²t=(1+cos2t)/2，积分为π/2。"
+    },
+    {
+      "id": "11.1:M06:V05",
+      "parentId": "M06",
+      "slot": 5,
+      "params": {
+        "a": 20,
+        "b": 21
+      },
+      "skill": "ellipse-arc",
+      "type": "number",
+      "stem": "半圆弧 x=20cos t,y=20sin t,0≤t≤π，求∫_L x² ds / π。",
+      "options": [],
+      "answer": "4000",
+      "hints": [
+        "圆弧速度模为a。",
+        "x²=a²cos²t，积分cos²半周期为π/2。"
+      ],
+      "solution": [
+        "积分=a³∫₀^πcos²t dt=a³π/2。",
+        "除以π得4000,1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "8000",
+          "why": "把cos²平均值误作1。"
+        },
+        {
+          "wrong": "2000",
+          "why": "把半周期积分再除2。"
+        }
+      ],
+      "pet": "第一类曲线积分不随方向反转变号，关键是正确计算速度模。",
+      "check": "独立复算：cos²t=(1+cos2t)/2，积分为π/2。"
+    },
+    {
+      "id": "11.1:M06:V06",
+      "parentId": "M06",
+      "slot": 6,
+      "params": {
+        "a": 12,
+        "b": 35
+      },
+      "skill": "ellipse-arc",
+      "type": "number",
+      "stem": "半圆弧 x=12cos t,y=12sin t,0≤t≤π，求∫_L x² ds / π。",
+      "options": [],
+      "answer": "864",
+      "hints": [
+        "圆弧速度模为a。",
+        "x²=a²cos²t，积分cos²半周期为π/2。"
+      ],
+      "solution": [
+        "积分=a³∫₀^πcos²t dt=a³π/2。",
+        "除以π得864,1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1728",
+          "why": "把cos²平均值误作1。"
+        },
+        {
+          "wrong": "432",
+          "why": "把半周期积分再除2。"
+        }
+      ],
+      "pet": "第一类曲线积分不随方向反转变号，关键是正确计算速度模。",
+      "check": "独立复算：cos²t=(1+cos2t)/2，积分为π/2。"
+    }
+  ]
+}

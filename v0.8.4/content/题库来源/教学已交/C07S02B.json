@@ -1,0 +1,432 @@
+{
+  "sectionId": "7.2",
+  "questions": [
+    {
+      "id": "N11",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "ode-sep-square-reciprocal",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "微分方程 y′=y² 满足 y(0)=1/2，求 y(1)。",
+      "options": [],
+      "answer": "1",
+      "hints": [
+        "分离得dy/y²=dx，积分−1/y=x+C。",
+        "代入y(0)=1/2求C，再解出y=1/(2−x)并代x=1。"
+      ],
+      "solution": [
+        "dy/y²=dx，积分−1/y=x+C。",
+        "y(0)=1/2⇒−2=C，所以−1/y=x−2，得y=1/(2−x)。",
+        "y(1)=1/(2−1)=1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/2",
+          "why": "把初值直接当x=1的函数值；需积分代条件，y(1)=1。"
+        },
+        {
+          "wrong": "−1",
+          "why": "符号或C解错；C=−2，2−x在x=1为1，y=1。"
+        }
+      ],
+      "pet": "−1/y=x+C，y(0)=1/2得C=−2，y=1/(2−x)，y(1)=1。",
+      "check": "独立验证：y=1/(2−x)，y′=1/(2−x)²=y²，y(0)=1/2，y(1)=1，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §7.2 可分离变量方程（PDF p.311–317 / 书页294–300）",
+        "solutionRef": "教材分离变量法",
+        "solutionMode": "依据教材方法独立求解并代回验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N12",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "ode-sep-shift-exp",
+      "requires": [
+        "N01",
+        "N07"
+      ],
+      "type": "number",
+      "stem": "微分方程 y′=6x²(y+1) 满足 y(0)=0。若 y(1)+1=e^k，求 k。",
+      "options": [],
+      "answer": "2",
+      "hints": [
+        "分离dy/(y+1)=6x²dx，积分ln|y+1|=2x³+C。",
+        "y(0)=0定出y+1=e^{2x³}，再令x=1。"
+      ],
+      "solution": [
+        "dy/(y+1)=6x²dx，积分ln|y+1|=2x³+C。",
+        "y(0)=0⇒ln1=0+C⇒C=0，所以y+1=e^{2x³}。",
+        "x=1时y(1)+1=e²，故k=2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "6",
+          "why": "忘记把6x²积分成2x³；∫6x²dx=2x³，k=2。"
+        },
+        {
+          "wrong": "1",
+          "why": "可能把∫6x²dx算成6x³或2x；积分应为2x³，k=2。"
+        }
+      ],
+      "pet": "ln(y+1)=2x³+C，y(0)=0给C=0；y(1)+1=e²，k=2。",
+      "check": "独立验证：y=e^{2x³}−1，y′=6x²e^{2x³}=6x²(y+1)，y(0)=0，y(1)+1=e²，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §7.2 分离变量与初值（PDF p.311–317 / 书页294–300）",
+        "solutionRef": "教材分离变量法",
+        "solutionMode": "依据教材方法独立求解并求导代回验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N13",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "ode-sep-arctan-ratio",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "微分方程 y′=(1+y²)/(1+x²) 满足 y(1)=1，求 y(2)。",
+      "options": [],
+      "answer": "2",
+      "hints": [
+        "分离dy/(1+y²)=dx/(1+x²)。",
+        "积分得arctan y=arctan x+C，代x=1,y=1求C。"
+      ],
+      "solution": [
+        "dy/(1+y²)=dx/(1+x²)，积分arctan y=arctan x+C。",
+        "x=1,y=1⇒π/4=π/4+C⇒C=0。",
+        "所以y=x（在常用分支内），y(2)=2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1",
+          "why": "漏积分或以为y不变；C=0得y=x，y(2)=2。"
+        },
+        {
+          "wrong": "π/2",
+          "why": "把arctan值当函数值；由C=0得y=x。"
+        }
+      ],
+      "pet": "arctan y−arctan x=C；x=1,y=1给C=0，所以y=x，y(2)=2。",
+      "check": "独立验证：y=x时y′=1，右边(1+x²)/(1+x²)=1，y(1)=1，y(2)=2，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §7.2 可分离变量方程（PDF p.311–317 / 书页294–300）",
+        "solutionRef": "教材分离变量法",
+        "solutionMode": "依据教材方法独立求解并代回验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N14",
+      "category": "易错辨析",
+      "level": "L2",
+      "skill": "ode-sep-exp-constant-diagnosis",
+      "requires": [
+        "N01",
+        "N07"
+      ],
+      "type": "choice",
+      "stem": "解 y′=y 时小苏分离积分得 ln|y|=x+C，然后直接写成 y=e^x+C。错在哪里？",
+      "options": [
+        {
+          "text": "由ln|y|=x+C应得|y|=e^{x+C}=e^C·e^x，即y=C₁e^x；常数是相乘不是相加",
+          "why": "对：指数上的和e^{x+C}=e^C e^x变成乘积常数，写成e^x+C是错误的指数化简。"
+        },
+        {
+          "text": "y=e^x+C其实也对，因为C可以任意取",
+          "why": "错：对y=e^x+C求导得y′=e^x，而右边y=e^x+C，只有C=0且不恒满足一般情况，不能作通解。"
+        },
+        {
+          "text": "应该写成ln|y|=x+C后再加一个C",
+          "why": "错：积分只需一个任意常数，关键是指数化简不是多加C。"
+        },
+        {
+          "text": "应改写成y=x+C",
+          "why": "错：指数式错写成多项式，求导y′=1不等于y。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "e^{x+C}可拆成e^x·e^C。",
+        "把e^C记成新的正常数C₁。"
+      ],
+      "solution": [
+        "由ln|y|=x+C得|y|=e^{x+C}=e^C e^x。",
+        "去掉绝对值把符号并入常数，得y=C₁e^x，其中C₁任意。",
+        "所以第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "y=e^x+C",
+          "why": "把指数上的加法误当加法常数。"
+        },
+        {
+          "wrong": "多加常数",
+          "why": "两边常数早已合并为一个C。"
+        }
+      ],
+      "pet": "ln|y|=x+C→|y|=e^C e^x→y=C₁e^x；指数里的C变乘积常数。",
+      "check": "独立验证：y=Ce^x，y′=Ce^x=y；而y=e^x+C求导e^x≠e^x+C（C≠0），第一项吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §7.2 分离变量与常数化简（PDF p.311–317 / 书页294–300）",
+        "solutionRef": "教材分离变量法",
+        "solutionMode": "依据教材方法独立辨析并求导验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N15",
+      "category": "易错辨析",
+      "level": "L2",
+      "skill": "ode-sep-singular-y0-diagnosis",
+      "requires": [
+        "N08",
+        "N11"
+      ],
+      "type": "choice",
+      "stem": "解 y′=y² 时，小苏写成 dy/y²=dx，积分得 −1/y=x+C，所以通解 y=−1/(x+C)。有人说这样漏了 y=0。确实漏了吗？",
+      "options": [
+        {
+          "text": "确实漏了：y=0满足y′=y²，又没有任何有限C能让−1/(x+C)恒为0，必须单独补上",
+          "why": "对：y=0时y′=0=y²，是解；而−1/(x+C)对任意有限C都不恒为0，所以它是不含在通解中的解。"
+        },
+        {
+          "text": "没漏：因为y=0不满足y′=y²",
+          "why": "错：y=0代入两边都是0，满足方程。"
+        },
+        {
+          "text": "没漏：取C=0就得到y=0",
+          "why": "错：C=0得y=−1/x，不是y=0。"
+        },
+        {
+          "text": "漏的不是y=0，而是y=−1",
+          "why": "错：y=−1代入y′=0，而y²=1，不满足；漏的是y=0。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "把y=0代入y′=y²检验。",
+        "看−1/(x+C)是否能恒等于0。"
+      ],
+      "solution": [
+        "y=0时y′=0，y²=0，方程成立，所以y=0是解。",
+        "−1/(x+C)对任何有限C都不是恒为0的函数。",
+        "因此确实漏了y=0，且不能并入通解，必须单独补上，第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "C=0得0",
+          "why": "C=0得−1/x。"
+        },
+        {
+          "wrong": "y=0不是解",
+          "why": "代入两边均为0。"
+        }
+      ],
+      "pet": "除以y²前查y=0：它满足方程；−1/(x+C)取不到它，必须单独补上。",
+      "check": "独立验证：y=0恒满足y′=y²；通解族（x+C)y=−1不含恒零函数，第一项吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §7.2 分离变量时漏解（PDF p.311–317 / 书页294–300）",
+        "solutionRef": "教材分离变量法与漏解检查",
+        "solutionMode": "依据教材方法独立辨析并代回验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N16",
+      "category": "易错辨析",
+      "level": "L2",
+      "skill": "ode-sep-integration-coefficient-diagnosis",
+      "requires": [
+        "N04"
+      ],
+      "type": "choice",
+      "stem": "解 y′=x²/y 时小苏写 y dy=x²dx，然后在两边写 y²=x³+C。他错在哪里？",
+      "options": [
+        {
+          "text": "两边积分应得y²/2=x³/3+C₁，即y²=(2/3)x³+C，x³的系数2/3不能漏",
+          "why": "对：∫y dy=y²/2，∫x²dx=x³/3，整理后2/3不能省，也不能并入常数C。"
+        },
+        {
+          "text": "漏乘2得到y²=2x³/3+C，但小苏写x³也可通过改C补救",
+          "why": "错：2/3系数是线性项系数，不能通过调整常数C补成x³。"
+        },
+        {
+          "text": "y dy积分应为y²，不用除以2",
+          "why": "错：∫y dy=(1/2)y²，幂函数积分要加1再除。"
+        },
+        {
+          "text": "x²积分应为2x",
+          "why": "错：∫x²dx=x³/3，不是求导。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "分别算∫y dy与∫x²dx。",
+        "整理后y²=(2/3)x³+C，对比y²=x³+C。"
+      ],
+      "solution": [
+        "∫y dy=y²/2，∫x²dx=x³/3+C₁。",
+        "所以y²/2=x³/3+C₁，即y²=(2/3)x³+C。",
+        "小苏漏了x³的系数2/3，第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "直接略过系数",
+          "why": "两边积分系数不同，必须整理。"
+        },
+        {
+          "wrong": "积分不除幂次",
+          "why": "∫y dy=y²/2，∫x²dx=x³/3。"
+        }
+      ],
+      "pet": "∫y dy=y²/2，∫x²dx=x³/3；整理y²=2x³/3+C，漏2/3就错了。",
+      "check": "独立验证：对y²=(2/3)x³+C求导2yy′=2x²，即y′=x²/y；而y²=x³+C求导2yy′=3x²，得y′=3x²/(2y)，不吻合，第一项正确。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §7.2 分离变量积分（PDF p.311–317 / 书页294–300）",
+        "solutionRef": "教材分离变量法",
+        "solutionMode": "依据教材方法独立辨析并求导反验",
+        "verified": true
+      }
+    },
+    {
+      "id": "N17",
+      "category": "综合应用",
+      "level": "L2",
+      "skill": "ode-sep-doubling-model",
+      "requires": [
+        "N03",
+        "N08"
+      ],
+      "type": "number",
+      "stem": "某细菌群落数量 y(t) 的变化率与当时数量成正比，即 y′=ky。已知 y(0)=100，y(2)=200（每2小时翻倍），求 y(6)。",
+      "options": [],
+      "answer": "800",
+      "hints": [
+        "解y′=ky得y=100e^{kt}。",
+        "每2小时乘2，6小时是3个周期，即×2³。"
+      ],
+      "solution": [
+        "由y′=ky得y(t)=100e^{kt}。",
+        "y(2)=200⇒e^{2k}=2。",
+        "y(6)=100e^{6k}=100(e^{2k})³=100×2³=800。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "600",
+          "why": "按每2小时加100线性算；实际指数翻倍，800。"
+        },
+        {
+          "wrong": "400",
+          "why": "只翻了2次；6小时有3个2小时，800。"
+        }
+      ],
+      "pet": "y=100e^{kt}，e^{2k}=2；y(6)=100(e^{2k})³=800。",
+      "check": "独立验证：k=(ln2)/2，y(6)=100e^{3ln2}=100×8=800，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §7.2 可分离变量的应用模型（PDF p.311–317 / 书页294–300）",
+        "solutionRef": "教材指数增长模型",
+        "solutionMode": "依据教材方法独立建模求解并代回验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N18",
+      "category": "综合应用",
+      "level": "L3",
+      "skill": "ode-sep-newton-cooling",
+      "requires": [
+        "N03",
+        "N08"
+      ],
+      "type": "number",
+      "stem": "一杯热水在室温 20℃ 的房间里冷却，温度 T 的变化率满足 T′=−k(T−20)。初始 T(0)=80℃，10分钟后 T(10)=50℃。求 T(30)（单位：℃）。",
+      "options": [],
+      "answer": "55/2",
+      "hints": [
+        "令u=T−20，则u′=−ku，解u=60e^{−kt}。",
+        "T(10)=50给u(10)=30，所以e^{−10k}=1/2；30分钟是3个10分钟。"
+      ],
+      "solution": [
+        "令u=T−20，则u(0)=60且u=60e^{−kt}。",
+        "u(10)=50−20=30⇒60e^{−10k}=30⇒e^{−10k}=1/2。",
+        "u(30)=60(e^{−10k})³=60×(1/8)=15/2。",
+        "T(30)=20+15/2=55/2℃。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "25/2",
+          "why": "忘记加室温20；T=20+7.5=27.5=55/2。"
+        },
+        {
+          "wrong": "15/2",
+          "why": "只算温差u(30)就停；还需加20℃得55/2。"
+        }
+      ],
+      "pet": "u=T−20=60e^{−kt}，u10=30得每10分钟减半；u30=7.5，T=27.5=55/2℃。",
+      "check": "独立验证：u(30)=60/8=7.5；T=27.5=55/2；每10分钟温差减半，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §7.2 可分离变量的应用模型（PDF p.311–317 / 书页294–300）",
+        "solutionRef": "教材冷却模型与分离变量",
+        "solutionMode": "依据教材方法独立平移建模并数值验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N19",
+      "category": "综合应用",
+      "level": "L3",
+      "skill": "ode-sep-tan-secant",
+      "requires": [
+        "N03",
+        "N05"
+      ],
+      "type": "number",
+      "stem": "微分方程 y′=y tan x 满足 y(0)=2，求 y(π/3)。",
+      "options": [],
+      "answer": "4",
+      "hints": [
+        "分离dy/y=tanx dx，积分得ln|y|=−ln|cosx|+C。",
+        "y=2/cosx，y(0)=2吻合，代x=π/3（cos=1/2）。"
+      ],
+      "solution": [
+        "dy/y=tanx dx，积分ln|y|=−ln|cosx|+C。",
+        "所以y=C₁/cosx；y(0)=2⇒C₁=2，即y=2secx。",
+        "y(π/3)=2/cos(π/3)=2/(1/2)=4。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1",
+          "why": "把cos(π/3)误当1；cos(π/3)=1/2，结果4。"
+        },
+        {
+          "wrong": "2",
+          "why": "忘记除以cos；y(π/3)=2/(1/2)=4。"
+        }
+      ],
+      "pet": "ln|y|=−ln|cosx|+C→y=2/cosx；cos(π/3)=1/2，y(π/3)=4。",
+      "check": "独立验证：y=2secx，y′=2secx tanx=y tanx，y(0)=2，y(π/3)=4，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §7.2 分离变量与初值（PDF p.311–317 / 书页294–300）",
+        "solutionRef": "教材分离变量法",
+        "solutionMode": "依据教材方法独立求解并求导代回验证",
+        "verified": true
+      }
+    }
+  ]
+}

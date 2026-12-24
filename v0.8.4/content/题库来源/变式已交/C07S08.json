@@ -1,0 +1,1321 @@
+{
+  "sectionId": "7.8",
+  "methods": [
+    {
+      "id": "M01",
+      "skill": "nonhomogeneous-polynomial-undetermined-coefficients",
+      "source": "对多项式右端设一次多项式特解，由系数比较求常数项系数。",
+      "boundary": "q≠0，参数为有理数。"
+    },
+    {
+      "id": "M02",
+      "skill": "nonhomogeneous-exponential-nonresonant",
+      "source": "对非共振指数右端设指数特解并比较系数。",
+      "boundary": "λ²+pλ+q≠0。"
+    },
+    {
+      "id": "M03",
+      "skill": "nonhomogeneous-double-root-resonance",
+      "source": "识别二重根共振，设带 x² 因子的指数特解并求系数。",
+      "boundary": "r>0，a>0。"
+    },
+    {
+      "id": "M04",
+      "skill": "nonhomogeneous-trigonometric-nonresonant",
+      "source": "对非共振三角右端设正弦余弦特解并比较系数。",
+      "boundary": "k>0，ω>0，k≠ω。"
+    },
+    {
+      "id": "M05",
+      "skill": "nonhomogeneous-trigonometric-resonance",
+      "source": "识别三角共振，设带 x 因子的正弦余弦特解并求余弦项系数。",
+      "boundary": "k>1，a>0。"
+    },
+    {
+      "id": "M06",
+      "skill": "nonhomogeneous-polynomial-exponential-nonresonant",
+      "source": "对非共振的一次多项式乘指数右端设同型特解并求常数项系数。",
+      "boundary": "λ²+pλ+q≠0。"
+    }
+  ],
+  "variants": [
+    {
+      "id": "7.8:M01:V01",
+      "parentId": "M01",
+      "slot": 1,
+      "params": {
+        "p": 1,
+        "q": 2,
+        "a": 3,
+        "b": 4
+      },
+      "skill": "nonhomogeneous-polynomial-undetermined-coefficients",
+      "type": "number",
+      "stem": "方程 y″+(1)y′+(2)y=(3)x+(4) 有特解 y=Ax+B，求 B。",
+      "options": [],
+      "answer": "5/4",
+      "hints": [
+        "代入 y=Ax+B，比较 x 的系数得 qA=a。",
+        "比较常数项得 pA+qB=b，再求 B。"
+      ],
+      "solution": [
+        "A=a/q=3/2。",
+        "B=(b−pA)/q=5/4。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "2",
+          "why": "比较常数项时漏掉了 pA 项。"
+        },
+        {
+          "wrong": "11/4",
+          "why": "把 pA+qB=b 移项时把 pA 的符号写反。"
+        }
+      ],
+      "pet": "右端是多项式时，待定系数法通常设同次多项式为特解，再逐项比较。",
+      "check": "独立验算：qA=3=a，pA+qB=4=b。"
+    },
+    {
+      "id": "7.8:M01:V02",
+      "parentId": "M01",
+      "slot": 2,
+      "params": {
+        "p": 2,
+        "q": 3,
+        "a": 1,
+        "b": 5
+      },
+      "skill": "nonhomogeneous-polynomial-undetermined-coefficients",
+      "type": "number",
+      "stem": "方程 y″+(2)y′+(3)y=(1)x+(5) 有特解 y=Ax+B，求 B。",
+      "options": [],
+      "answer": "13/9",
+      "hints": [
+        "代入 y=Ax+B，比较 x 的系数得 qA=a。",
+        "比较常数项得 pA+qB=b，再求 B。"
+      ],
+      "solution": [
+        "A=a/q=1/3。",
+        "B=(b−pA)/q=13/9。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "5/3",
+          "why": "比较常数项时漏掉了 pA 项。"
+        },
+        {
+          "wrong": "17/9",
+          "why": "把 pA+qB=b 移项时把 pA 的符号写反。"
+        }
+      ],
+      "pet": "右端是多项式时，待定系数法通常设同次多项式为特解，再逐项比较。",
+      "check": "独立验算：qA=1=a，pA+qB=5=b。"
+    },
+    {
+      "id": "7.8:M01:V03",
+      "parentId": "M01",
+      "slot": 3,
+      "params": {
+        "p": 1,
+        "q": 4,
+        "a": 2,
+        "b": 3
+      },
+      "skill": "nonhomogeneous-polynomial-undetermined-coefficients",
+      "type": "number",
+      "stem": "方程 y″+(1)y′+(4)y=(2)x+(3) 有特解 y=Ax+B，求 B。",
+      "options": [],
+      "answer": "5/8",
+      "hints": [
+        "代入 y=Ax+B，比较 x 的系数得 qA=a。",
+        "比较常数项得 pA+qB=b，再求 B。"
+      ],
+      "solution": [
+        "A=a/q=1/2。",
+        "B=(b−pA)/q=5/8。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "3/4",
+          "why": "比较常数项时漏掉了 pA 项。"
+        },
+        {
+          "wrong": "7/8",
+          "why": "把 pA+qB=b 移项时把 pA 的符号写反。"
+        }
+      ],
+      "pet": "右端是多项式时，待定系数法通常设同次多项式为特解，再逐项比较。",
+      "check": "独立验算：qA=2=a，pA+qB=3=b。"
+    },
+    {
+      "id": "7.8:M01:V04",
+      "parentId": "M01",
+      "slot": 4,
+      "params": {
+        "p": 3,
+        "q": 2,
+        "a": 4,
+        "b": 8
+      },
+      "skill": "nonhomogeneous-polynomial-undetermined-coefficients",
+      "type": "number",
+      "stem": "方程 y″+(3)y′+(2)y=(4)x+(8) 有特解 y=Ax+B，求 B。",
+      "options": [],
+      "answer": "1",
+      "hints": [
+        "代入 y=Ax+B，比较 x 的系数得 qA=a。",
+        "比较常数项得 pA+qB=b，再求 B。"
+      ],
+      "solution": [
+        "A=a/q=2。",
+        "B=(b−pA)/q=1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "4",
+          "why": "比较常数项时漏掉了 pA 项。"
+        },
+        {
+          "wrong": "7",
+          "why": "把 pA+qB=b 移项时把 pA 的符号写反。"
+        }
+      ],
+      "pet": "右端是多项式时，待定系数法通常设同次多项式为特解，再逐项比较。",
+      "check": "独立验算：qA=4=a，pA+qB=8=b。"
+    },
+    {
+      "id": "7.8:M01:V05",
+      "parentId": "M01",
+      "slot": 5,
+      "params": {
+        "p": 2,
+        "q": 5,
+        "a": 3,
+        "b": 7
+      },
+      "skill": "nonhomogeneous-polynomial-undetermined-coefficients",
+      "type": "number",
+      "stem": "方程 y″+(2)y′+(5)y=(3)x+(7) 有特解 y=Ax+B，求 B。",
+      "options": [],
+      "answer": "29/25",
+      "hints": [
+        "代入 y=Ax+B，比较 x 的系数得 qA=a。",
+        "比较常数项得 pA+qB=b，再求 B。"
+      ],
+      "solution": [
+        "A=a/q=3/5。",
+        "B=(b−pA)/q=29/25。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "7/5",
+          "why": "比较常数项时漏掉了 pA 项。"
+        },
+        {
+          "wrong": "41/25",
+          "why": "把 pA+qB=b 移项时把 pA 的符号写反。"
+        }
+      ],
+      "pet": "右端是多项式时，待定系数法通常设同次多项式为特解，再逐项比较。",
+      "check": "独立验算：qA=3=a，pA+qB=7=b。"
+    },
+    {
+      "id": "7.8:M01:V06",
+      "parentId": "M01",
+      "slot": 6,
+      "params": {
+        "p": 4,
+        "q": 3,
+        "a": 2,
+        "b": 9
+      },
+      "skill": "nonhomogeneous-polynomial-undetermined-coefficients",
+      "type": "number",
+      "stem": "方程 y″+(4)y′+(3)y=(2)x+(9) 有特解 y=Ax+B，求 B。",
+      "options": [],
+      "answer": "19/9",
+      "hints": [
+        "代入 y=Ax+B，比较 x 的系数得 qA=a。",
+        "比较常数项得 pA+qB=b，再求 B。"
+      ],
+      "solution": [
+        "A=a/q=2/3。",
+        "B=(b−pA)/q=19/9。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "3",
+          "why": "比较常数项时漏掉了 pA 项。"
+        },
+        {
+          "wrong": "35/9",
+          "why": "把 pA+qB=b 移项时把 pA 的符号写反。"
+        }
+      ],
+      "pet": "右端是多项式时，待定系数法通常设同次多项式为特解，再逐项比较。",
+      "check": "独立验算：qA=2=a，pA+qB=9=b。"
+    },
+    {
+      "id": "7.8:M02:V01",
+      "parentId": "M02",
+      "slot": 1,
+      "params": {
+        "p": 1,
+        "q": 2,
+        "lambda": 1,
+        "a": 3
+      },
+      "skill": "nonhomogeneous-exponential-nonresonant",
+      "type": "number",
+      "stem": "方程 y″+(1)y′+(2)y=(3)e^(1x) 有特解 y=Ae^(1x)，求 A。",
+      "options": [],
+      "answer": "3/4",
+      "hints": [
+        "代入特解并约去非零因子 e^(λx)。",
+        "得到 A(λ²+pλ+q)=a。"
+      ],
+      "solution": [
+        "A=a/(λ²+pλ+q)。",
+        "代入 λ=1、p=1、q=2，得 A=3/4。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-3/4",
+          "why": "把 A 的符号写反。"
+        },
+        {
+          "wrong": "1/2",
+          "why": "计算特征多项式时把 q 项误写成 2q。"
+        }
+      ],
+      "pet": "指数右端先设同指数特解；若指数不是特征根，直接比较系数即可。",
+      "check": "独立验算：(λ²+pλ+q)A=3=a。"
+    },
+    {
+      "id": "7.8:M02:V02",
+      "parentId": "M02",
+      "slot": 2,
+      "params": {
+        "p": 2,
+        "q": 3,
+        "lambda": 1,
+        "a": 5
+      },
+      "skill": "nonhomogeneous-exponential-nonresonant",
+      "type": "number",
+      "stem": "方程 y″+(2)y′+(3)y=(5)e^(1x) 有特解 y=Ae^(1x)，求 A。",
+      "options": [],
+      "answer": "5/6",
+      "hints": [
+        "代入特解并约去非零因子 e^(λx)。",
+        "得到 A(λ²+pλ+q)=a。"
+      ],
+      "solution": [
+        "A=a/(λ²+pλ+q)。",
+        "代入 λ=1、p=2、q=3，得 A=5/6。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-5/6",
+          "why": "把 A 的符号写反。"
+        },
+        {
+          "wrong": "5/9",
+          "why": "计算特征多项式时把 q 项误写成 2q。"
+        }
+      ],
+      "pet": "指数右端先设同指数特解；若指数不是特征根，直接比较系数即可。",
+      "check": "独立验算：(λ²+pλ+q)A=5=a。"
+    },
+    {
+      "id": "7.8:M02:V03",
+      "parentId": "M02",
+      "slot": 3,
+      "params": {
+        "p": 1,
+        "q": 4,
+        "lambda": 2,
+        "a": 2
+      },
+      "skill": "nonhomogeneous-exponential-nonresonant",
+      "type": "number",
+      "stem": "方程 y″+(1)y′+(4)y=(2)e^(2x) 有特解 y=Ae^(2x)，求 A。",
+      "options": [],
+      "answer": "1/5",
+      "hints": [
+        "代入特解并约去非零因子 e^(λx)。",
+        "得到 A(λ²+pλ+q)=a。"
+      ],
+      "solution": [
+        "A=a/(λ²+pλ+q)。",
+        "代入 λ=2、p=1、q=4，得 A=1/5。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-1/5",
+          "why": "把 A 的符号写反。"
+        },
+        {
+          "wrong": "1/7",
+          "why": "计算特征多项式时把 q 项误写成 2q。"
+        }
+      ],
+      "pet": "指数右端先设同指数特解；若指数不是特征根，直接比较系数即可。",
+      "check": "独立验算：(λ²+pλ+q)A=2=a。"
+    },
+    {
+      "id": "7.8:M02:V04",
+      "parentId": "M02",
+      "slot": 4,
+      "params": {
+        "p": 3,
+        "q": 2,
+        "lambda": 1,
+        "a": 4
+      },
+      "skill": "nonhomogeneous-exponential-nonresonant",
+      "type": "number",
+      "stem": "方程 y″+(3)y′+(2)y=(4)e^(1x) 有特解 y=Ae^(1x)，求 A。",
+      "options": [],
+      "answer": "2/3",
+      "hints": [
+        "代入特解并约去非零因子 e^(λx)。",
+        "得到 A(λ²+pλ+q)=a。"
+      ],
+      "solution": [
+        "A=a/(λ²+pλ+q)。",
+        "代入 λ=1、p=3、q=2，得 A=2/3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-2/3",
+          "why": "把 A 的符号写反。"
+        },
+        {
+          "wrong": "1/2",
+          "why": "计算特征多项式时把 q 项误写成 2q。"
+        }
+      ],
+      "pet": "指数右端先设同指数特解；若指数不是特征根，直接比较系数即可。",
+      "check": "独立验算：(λ²+pλ+q)A=4=a。"
+    },
+    {
+      "id": "7.8:M02:V05",
+      "parentId": "M02",
+      "slot": 5,
+      "params": {
+        "p": 2,
+        "q": 5,
+        "lambda": 3,
+        "a": 3
+      },
+      "skill": "nonhomogeneous-exponential-nonresonant",
+      "type": "number",
+      "stem": "方程 y″+(2)y′+(5)y=(3)e^(3x) 有特解 y=Ae^(3x)，求 A。",
+      "options": [],
+      "answer": "3/20",
+      "hints": [
+        "代入特解并约去非零因子 e^(λx)。",
+        "得到 A(λ²+pλ+q)=a。"
+      ],
+      "solution": [
+        "A=a/(λ²+pλ+q)。",
+        "代入 λ=3、p=2、q=5，得 A=3/20。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-3/20",
+          "why": "把 A 的符号写反。"
+        },
+        {
+          "wrong": "3/25",
+          "why": "计算特征多项式时把 q 项误写成 2q。"
+        }
+      ],
+      "pet": "指数右端先设同指数特解；若指数不是特征根，直接比较系数即可。",
+      "check": "独立验算：(λ²+pλ+q)A=3=a。"
+    },
+    {
+      "id": "7.8:M02:V06",
+      "parentId": "M02",
+      "slot": 6,
+      "params": {
+        "p": 4,
+        "q": 3,
+        "lambda": 2,
+        "a": 9
+      },
+      "skill": "nonhomogeneous-exponential-nonresonant",
+      "type": "number",
+      "stem": "方程 y″+(4)y′+(3)y=(9)e^(2x) 有特解 y=Ae^(2x)，求 A。",
+      "options": [],
+      "answer": "3/5",
+      "hints": [
+        "代入特解并约去非零因子 e^(λx)。",
+        "得到 A(λ²+pλ+q)=a。"
+      ],
+      "solution": [
+        "A=a/(λ²+pλ+q)。",
+        "代入 λ=2、p=4、q=3，得 A=3/5。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-3/5",
+          "why": "把 A 的符号写反。"
+        },
+        {
+          "wrong": "1/2",
+          "why": "计算特征多项式时把 q 项误写成 2q。"
+        }
+      ],
+      "pet": "指数右端先设同指数特解；若指数不是特征根，直接比较系数即可。",
+      "check": "独立验算：(λ²+pλ+q)A=9=a。"
+    },
+    {
+      "id": "7.8:M03:V01",
+      "parentId": "M03",
+      "slot": 1,
+      "params": {
+        "r": 1,
+        "a": 4
+      },
+      "skill": "nonhomogeneous-double-root-resonance",
+      "type": "number",
+      "stem": "方程 y″−(2)y′+(1)y=(4)e^(1x) 有特解 y=Ax²e^(1x)，求 A。",
+      "options": [],
+      "answer": "2",
+      "hints": [
+        "特征方程为 (λ−r)²，右端指数对应二重根。",
+        "代入 y=Ax²e^(rx)，约去 e^(rx) 后得 2A=a。"
+      ],
+      "solution": [
+        "L[Ax²e^(rx)]=2Ae^(rx)。",
+        "A=a/2=2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "4",
+          "why": "把 2A=a 误写成 A=a。"
+        },
+        {
+          "wrong": "-2",
+          "why": "把 A=a/2 的符号写反。"
+        }
+      ],
+      "pet": "共振时待定特解要乘 x^m，m 等于对应特征根的重数；二重根对应 x²。",
+      "check": "独立验算：对 x²e^(rx) 作用 (D−r)² 得 2e^(rx)，故 2A=4=a。"
+    },
+    {
+      "id": "7.8:M03:V02",
+      "parentId": "M03",
+      "slot": 2,
+      "params": {
+        "r": 2,
+        "a": 6
+      },
+      "skill": "nonhomogeneous-double-root-resonance",
+      "type": "number",
+      "stem": "方程 y″−(4)y′+(4)y=(6)e^(2x) 有特解 y=Ax²e^(2x)，求 A。",
+      "options": [],
+      "answer": "3",
+      "hints": [
+        "特征方程为 (λ−r)²，右端指数对应二重根。",
+        "代入 y=Ax²e^(rx)，约去 e^(rx) 后得 2A=a。"
+      ],
+      "solution": [
+        "L[Ax²e^(rx)]=2Ae^(rx)。",
+        "A=a/2=3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "6",
+          "why": "把 2A=a 误写成 A=a。"
+        },
+        {
+          "wrong": "-3",
+          "why": "把 A=a/2 的符号写反。"
+        }
+      ],
+      "pet": "共振时待定特解要乘 x^m，m 等于对应特征根的重数；二重根对应 x²。",
+      "check": "独立验算：对 x²e^(rx) 作用 (D−r)² 得 2e^(rx)，故 2A=6=a。"
+    },
+    {
+      "id": "7.8:M03:V03",
+      "parentId": "M03",
+      "slot": 3,
+      "params": {
+        "r": 3,
+        "a": 2
+      },
+      "skill": "nonhomogeneous-double-root-resonance",
+      "type": "number",
+      "stem": "方程 y″−(6)y′+(9)y=(2)e^(3x) 有特解 y=Ax²e^(3x)，求 A。",
+      "options": [],
+      "answer": "1",
+      "hints": [
+        "特征方程为 (λ−r)²，右端指数对应二重根。",
+        "代入 y=Ax²e^(rx)，约去 e^(rx) 后得 2A=a。"
+      ],
+      "solution": [
+        "L[Ax²e^(rx)]=2Ae^(rx)。",
+        "A=a/2=1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "2",
+          "why": "把 2A=a 误写成 A=a。"
+        },
+        {
+          "wrong": "-1",
+          "why": "把 A=a/2 的符号写反。"
+        }
+      ],
+      "pet": "共振时待定特解要乘 x^m，m 等于对应特征根的重数；二重根对应 x²。",
+      "check": "独立验算：对 x²e^(rx) 作用 (D−r)² 得 2e^(rx)，故 2A=2=a。"
+    },
+    {
+      "id": "7.8:M03:V04",
+      "parentId": "M03",
+      "slot": 4,
+      "params": {
+        "r": 4,
+        "a": 8
+      },
+      "skill": "nonhomogeneous-double-root-resonance",
+      "type": "number",
+      "stem": "方程 y″−(8)y′+(16)y=(8)e^(4x) 有特解 y=Ax²e^(4x)，求 A。",
+      "options": [],
+      "answer": "4",
+      "hints": [
+        "特征方程为 (λ−r)²，右端指数对应二重根。",
+        "代入 y=Ax²e^(rx)，约去 e^(rx) 后得 2A=a。"
+      ],
+      "solution": [
+        "L[Ax²e^(rx)]=2Ae^(rx)。",
+        "A=a/2=4。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "8",
+          "why": "把 2A=a 误写成 A=a。"
+        },
+        {
+          "wrong": "-4",
+          "why": "把 A=a/2 的符号写反。"
+        }
+      ],
+      "pet": "共振时待定特解要乘 x^m，m 等于对应特征根的重数；二重根对应 x²。",
+      "check": "独立验算：对 x²e^(rx) 作用 (D−r)² 得 2e^(rx)，故 2A=8=a。"
+    },
+    {
+      "id": "7.8:M03:V05",
+      "parentId": "M03",
+      "slot": 5,
+      "params": {
+        "r": 2,
+        "a": 10
+      },
+      "skill": "nonhomogeneous-double-root-resonance",
+      "type": "number",
+      "stem": "方程 y″−(4)y′+(4)y=(10)e^(2x) 有特解 y=Ax²e^(2x)，求 A。",
+      "options": [],
+      "answer": "5",
+      "hints": [
+        "特征方程为 (λ−r)²，右端指数对应二重根。",
+        "代入 y=Ax²e^(rx)，约去 e^(rx) 后得 2A=a。"
+      ],
+      "solution": [
+        "L[Ax²e^(rx)]=2Ae^(rx)。",
+        "A=a/2=5。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "10",
+          "why": "把 2A=a 误写成 A=a。"
+        },
+        {
+          "wrong": "-5",
+          "why": "把 A=a/2 的符号写反。"
+        }
+      ],
+      "pet": "共振时待定特解要乘 x^m，m 等于对应特征根的重数；二重根对应 x²。",
+      "check": "独立验算：对 x²e^(rx) 作用 (D−r)² 得 2e^(rx)，故 2A=10=a。"
+    },
+    {
+      "id": "7.8:M03:V06",
+      "parentId": "M03",
+      "slot": 6,
+      "params": {
+        "r": 5,
+        "a": 12
+      },
+      "skill": "nonhomogeneous-double-root-resonance",
+      "type": "number",
+      "stem": "方程 y″−(10)y′+(25)y=(12)e^(5x) 有特解 y=Ax²e^(5x)，求 A。",
+      "options": [],
+      "answer": "6",
+      "hints": [
+        "特征方程为 (λ−r)²，右端指数对应二重根。",
+        "代入 y=Ax²e^(rx)，约去 e^(rx) 后得 2A=a。"
+      ],
+      "solution": [
+        "L[Ax²e^(rx)]=2Ae^(rx)。",
+        "A=a/2=6。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "12",
+          "why": "把 2A=a 误写成 A=a。"
+        },
+        {
+          "wrong": "-6",
+          "why": "把 A=a/2 的符号写反。"
+        }
+      ],
+      "pet": "共振时待定特解要乘 x^m，m 等于对应特征根的重数；二重根对应 x²。",
+      "check": "独立验算：对 x²e^(rx) 作用 (D−r)² 得 2e^(rx)，故 2A=12=a。"
+    },
+    {
+      "id": "7.8:M04:V01",
+      "parentId": "M04",
+      "slot": 1,
+      "params": {
+        "k": 3,
+        "omega": 1,
+        "a": 2,
+        "b": 4
+      },
+      "skill": "nonhomogeneous-trigonometric-nonresonant",
+      "type": "number",
+      "stem": "方程 y″+(9)y=(2)cos(1x)+(4)sin(1x) 有特解 y=Acos(1x)+Bsin(1x)，求 A。",
+      "options": [],
+      "answer": "1/4",
+      "hints": [
+        "代入后比较 cos(ωx) 的系数。",
+        "得到 (k²−ω²)A=a。"
+      ],
+      "solution": [
+        "A=a/(k²−ω²)。",
+        "代入 k=3、ω=1，得 A=1/4。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-1/4",
+          "why": "把 A 的符号写反。"
+        },
+        {
+          "wrong": "1/5",
+          "why": "把分母 k²−ω² 误写成 k²+ω²。"
+        }
+      ],
+      "pet": "三角右端可设正弦余弦组合；非共振时分母来自 `k²−ω²`。",
+      "check": "独立验算：(k²−ω²)A=2=a。"
+    },
+    {
+      "id": "7.8:M04:V02",
+      "parentId": "M04",
+      "slot": 2,
+      "params": {
+        "k": 2,
+        "omega": 1,
+        "a": 3,
+        "b": 5
+      },
+      "skill": "nonhomogeneous-trigonometric-nonresonant",
+      "type": "number",
+      "stem": "方程 y″+(4)y=(3)cos(1x)+(5)sin(1x) 有特解 y=Acos(1x)+Bsin(1x)，求 A。",
+      "options": [],
+      "answer": "1",
+      "hints": [
+        "代入后比较 cos(ωx) 的系数。",
+        "得到 (k²−ω²)A=a。"
+      ],
+      "solution": [
+        "A=a/(k²−ω²)。",
+        "代入 k=2、ω=1，得 A=1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-1",
+          "why": "把 A 的符号写反。"
+        },
+        {
+          "wrong": "3/5",
+          "why": "把分母 k²−ω² 误写成 k²+ω²。"
+        }
+      ],
+      "pet": "三角右端可设正弦余弦组合；非共振时分母来自 `k²−ω²`。",
+      "check": "独立验算：(k²−ω²)A=3=a。"
+    },
+    {
+      "id": "7.8:M04:V03",
+      "parentId": "M04",
+      "slot": 3,
+      "params": {
+        "k": 4,
+        "omega": 2,
+        "a": 6,
+        "b": 8
+      },
+      "skill": "nonhomogeneous-trigonometric-nonresonant",
+      "type": "number",
+      "stem": "方程 y″+(16)y=(6)cos(2x)+(8)sin(2x) 有特解 y=Acos(2x)+Bsin(2x)，求 A。",
+      "options": [],
+      "answer": "1/2",
+      "hints": [
+        "代入后比较 cos(ωx) 的系数。",
+        "得到 (k²−ω²)A=a。"
+      ],
+      "solution": [
+        "A=a/(k²−ω²)。",
+        "代入 k=4、ω=2，得 A=1/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-1/2",
+          "why": "把 A 的符号写反。"
+        },
+        {
+          "wrong": "3/10",
+          "why": "把分母 k²−ω² 误写成 k²+ω²。"
+        }
+      ],
+      "pet": "三角右端可设正弦余弦组合；非共振时分母来自 `k²−ω²`。",
+      "check": "独立验算：(k²−ω²)A=6=a。"
+    },
+    {
+      "id": "7.8:M04:V04",
+      "parentId": "M04",
+      "slot": 4,
+      "params": {
+        "k": 3,
+        "omega": 2,
+        "a": 4,
+        "b": 6
+      },
+      "skill": "nonhomogeneous-trigonometric-nonresonant",
+      "type": "number",
+      "stem": "方程 y″+(9)y=(4)cos(2x)+(6)sin(2x) 有特解 y=Acos(2x)+Bsin(2x)，求 A。",
+      "options": [],
+      "answer": "4/5",
+      "hints": [
+        "代入后比较 cos(ωx) 的系数。",
+        "得到 (k²−ω²)A=a。"
+      ],
+      "solution": [
+        "A=a/(k²−ω²)。",
+        "代入 k=3、ω=2，得 A=4/5。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-4/5",
+          "why": "把 A 的符号写反。"
+        },
+        {
+          "wrong": "4/13",
+          "why": "把分母 k²−ω² 误写成 k²+ω²。"
+        }
+      ],
+      "pet": "三角右端可设正弦余弦组合；非共振时分母来自 `k²−ω²`。",
+      "check": "独立验算：(k²−ω²)A=4=a。"
+    },
+    {
+      "id": "7.8:M04:V05",
+      "parentId": "M04",
+      "slot": 5,
+      "params": {
+        "k": 5,
+        "omega": 1,
+        "a": 8,
+        "b": 10
+      },
+      "skill": "nonhomogeneous-trigonometric-nonresonant",
+      "type": "number",
+      "stem": "方程 y″+(25)y=(8)cos(1x)+(10)sin(1x) 有特解 y=Acos(1x)+Bsin(1x)，求 A。",
+      "options": [],
+      "answer": "1/3",
+      "hints": [
+        "代入后比较 cos(ωx) 的系数。",
+        "得到 (k²−ω²)A=a。"
+      ],
+      "solution": [
+        "A=a/(k²−ω²)。",
+        "代入 k=5、ω=1，得 A=1/3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-1/3",
+          "why": "把 A 的符号写反。"
+        },
+        {
+          "wrong": "4/13",
+          "why": "把分母 k²−ω² 误写成 k²+ω²。"
+        }
+      ],
+      "pet": "三角右端可设正弦余弦组合；非共振时分母来自 `k²−ω²`。",
+      "check": "独立验算：(k²−ω²)A=8=a。"
+    },
+    {
+      "id": "7.8:M04:V06",
+      "parentId": "M04",
+      "slot": 6,
+      "params": {
+        "k": 4,
+        "omega": 1,
+        "a": 9,
+        "b": 12
+      },
+      "skill": "nonhomogeneous-trigonometric-nonresonant",
+      "type": "number",
+      "stem": "方程 y″+(16)y=(9)cos(1x)+(12)sin(1x) 有特解 y=Acos(1x)+Bsin(1x)，求 A。",
+      "options": [],
+      "answer": "3/5",
+      "hints": [
+        "代入后比较 cos(ωx) 的系数。",
+        "得到 (k²−ω²)A=a。"
+      ],
+      "solution": [
+        "A=a/(k²−ω²)。",
+        "代入 k=4、ω=1，得 A=3/5。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-3/5",
+          "why": "把 A 的符号写反。"
+        },
+        {
+          "wrong": "9/17",
+          "why": "把分母 k²−ω² 误写成 k²+ω²。"
+        }
+      ],
+      "pet": "三角右端可设正弦余弦组合；非共振时分母来自 `k²−ω²`。",
+      "check": "独立验算：(k²−ω²)A=9=a。"
+    },
+    {
+      "id": "7.8:M05:V01",
+      "parentId": "M05",
+      "slot": 1,
+      "params": {
+        "k": 2,
+        "a": 4
+      },
+      "skill": "nonhomogeneous-trigonometric-resonance",
+      "type": "number",
+      "stem": "方程 y″+(4)y=(4)sin(2x) 有特解 y=x[Acos(2x)+Bsin(2x)]，求 A。",
+      "options": [],
+      "answer": "-1",
+      "hints": [
+        "右端正弦函数与齐次解共振，待定特解需乘 x。",
+        "代入后比较 sin(kx) 的系数，得 −2kA=a。"
+      ],
+      "solution": [
+        "L[x(Acos kx+Bsin kx)]=−2kA sin kx+2kB cos kx。",
+        "A=−a/(2k)=-1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1",
+          "why": "把 −2kA=a 移项时把 A 的符号写反。"
+        },
+        {
+          "wrong": "-4",
+          "why": "把 A=−a/(2k) 误写成 A=−ak/2。"
+        }
+      ],
+      "pet": "正弦或余弦共振时，特解要乘 x；代入后利用倍角公式比较系数。",
+      "check": "独立验算：−2kA=−2·2·-1=4。"
+    },
+    {
+      "id": "7.8:M05:V02",
+      "parentId": "M05",
+      "slot": 2,
+      "params": {
+        "k": 3,
+        "a": 8
+      },
+      "skill": "nonhomogeneous-trigonometric-resonance",
+      "type": "number",
+      "stem": "方程 y″+(9)y=(8)sin(3x) 有特解 y=x[Acos(3x)+Bsin(3x)]，求 A。",
+      "options": [],
+      "answer": "-4/3",
+      "hints": [
+        "右端正弦函数与齐次解共振，待定特解需乘 x。",
+        "代入后比较 sin(kx) 的系数，得 −2kA=a。"
+      ],
+      "solution": [
+        "L[x(Acos kx+Bsin kx)]=−2kA sin kx+2kB cos kx。",
+        "A=−a/(2k)=-4/3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "4/3",
+          "why": "把 −2kA=a 移项时把 A 的符号写反。"
+        },
+        {
+          "wrong": "-12",
+          "why": "把 A=−a/(2k) 误写成 A=−ak/2。"
+        }
+      ],
+      "pet": "正弦或余弦共振时，特解要乘 x；代入后利用倍角公式比较系数。",
+      "check": "独立验算：−2kA=−2·3·-4/3=8。"
+    },
+    {
+      "id": "7.8:M05:V03",
+      "parentId": "M05",
+      "slot": 3,
+      "params": {
+        "k": 4,
+        "a": 4
+      },
+      "skill": "nonhomogeneous-trigonometric-resonance",
+      "type": "number",
+      "stem": "方程 y″+(16)y=(4)sin(4x) 有特解 y=x[Acos(4x)+Bsin(4x)]，求 A。",
+      "options": [],
+      "answer": "-1/2",
+      "hints": [
+        "右端正弦函数与齐次解共振，待定特解需乘 x。",
+        "代入后比较 sin(kx) 的系数，得 −2kA=a。"
+      ],
+      "solution": [
+        "L[x(Acos kx+Bsin kx)]=−2kA sin kx+2kB cos kx。",
+        "A=−a/(2k)=-1/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/2",
+          "why": "把 −2kA=a 移项时把 A 的符号写反。"
+        },
+        {
+          "wrong": "-8",
+          "why": "把 A=−a/(2k) 误写成 A=−ak/2。"
+        }
+      ],
+      "pet": "正弦或余弦共振时，特解要乘 x；代入后利用倍角公式比较系数。",
+      "check": "独立验算：−2kA=−2·4·-1/2=4。"
+    },
+    {
+      "id": "7.8:M05:V04",
+      "parentId": "M05",
+      "slot": 4,
+      "params": {
+        "k": 5,
+        "a": 15
+      },
+      "skill": "nonhomogeneous-trigonometric-resonance",
+      "type": "number",
+      "stem": "方程 y″+(25)y=(15)sin(5x) 有特解 y=x[Acos(5x)+Bsin(5x)]，求 A。",
+      "options": [],
+      "answer": "-3/2",
+      "hints": [
+        "右端正弦函数与齐次解共振，待定特解需乘 x。",
+        "代入后比较 sin(kx) 的系数，得 −2kA=a。"
+      ],
+      "solution": [
+        "L[x(Acos kx+Bsin kx)]=−2kA sin kx+2kB cos kx。",
+        "A=−a/(2k)=-3/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "3/2",
+          "why": "把 −2kA=a 移项时把 A 的符号写反。"
+        },
+        {
+          "wrong": "-75/2",
+          "why": "把 A=−a/(2k) 误写成 A=−ak/2。"
+        }
+      ],
+      "pet": "正弦或余弦共振时，特解要乘 x；代入后利用倍角公式比较系数。",
+      "check": "独立验算：−2kA=−2·5·-3/2=15。"
+    },
+    {
+      "id": "7.8:M05:V05",
+      "parentId": "M05",
+      "slot": 5,
+      "params": {
+        "k": 2,
+        "a": 8
+      },
+      "skill": "nonhomogeneous-trigonometric-resonance",
+      "type": "number",
+      "stem": "方程 y″+(4)y=(8)sin(2x) 有特解 y=x[Acos(2x)+Bsin(2x)]，求 A。",
+      "options": [],
+      "answer": "-2",
+      "hints": [
+        "右端正弦函数与齐次解共振，待定特解需乘 x。",
+        "代入后比较 sin(kx) 的系数，得 −2kA=a。"
+      ],
+      "solution": [
+        "L[x(Acos kx+Bsin kx)]=−2kA sin kx+2kB cos kx。",
+        "A=−a/(2k)=-2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "2",
+          "why": "把 −2kA=a 移项时把 A 的符号写反。"
+        },
+        {
+          "wrong": "-8",
+          "why": "把 A=−a/(2k) 误写成 A=−ak/2。"
+        }
+      ],
+      "pet": "正弦或余弦共振时，特解要乘 x；代入后利用倍角公式比较系数。",
+      "check": "独立验算：−2kA=−2·2·-2=8。"
+    },
+    {
+      "id": "7.8:M05:V06",
+      "parentId": "M05",
+      "slot": 6,
+      "params": {
+        "k": 6,
+        "a": 30
+      },
+      "skill": "nonhomogeneous-trigonometric-resonance",
+      "type": "number",
+      "stem": "方程 y″+(36)y=(30)sin(6x) 有特解 y=x[Acos(6x)+Bsin(6x)]，求 A。",
+      "options": [],
+      "answer": "-5/2",
+      "hints": [
+        "右端正弦函数与齐次解共振，待定特解需乘 x。",
+        "代入后比较 sin(kx) 的系数，得 −2kA=a。"
+      ],
+      "solution": [
+        "L[x(Acos kx+Bsin kx)]=−2kA sin kx+2kB cos kx。",
+        "A=−a/(2k)=-5/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "5/2",
+          "why": "把 −2kA=a 移项时把 A 的符号写反。"
+        },
+        {
+          "wrong": "-90",
+          "why": "把 A=−a/(2k) 误写成 A=−ak/2。"
+        }
+      ],
+      "pet": "正弦或余弦共振时，特解要乘 x；代入后利用倍角公式比较系数。",
+      "check": "独立验算：−2kA=−2·6·-5/2=30。"
+    },
+    {
+      "id": "7.8:M06:V01",
+      "parentId": "M06",
+      "slot": 1,
+      "params": {
+        "p": 1,
+        "q": 2,
+        "lambda": 1,
+        "a": 3,
+        "b": 4
+      },
+      "skill": "nonhomogeneous-polynomial-exponential-nonresonant",
+      "type": "number",
+      "stem": "方程 y″+(1)y′+(2)y=[(3)x+(4)]e^(1x) 有特解 y=(Ax+B)e^(1x)，求 B。",
+      "options": [],
+      "answer": "7/16",
+      "hints": [
+        "约去 e^(λx)，比较 x 的系数得 DA=a，其中 D=λ²+pλ+q。",
+        "比较常数项得 DB+(2λ+p)A=b。"
+      ],
+      "solution": [
+        "A=a/D=3/4。",
+        "B=[b−(2λ+p)A]/D=7/16。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1",
+          "why": "比较常数项时漏掉了 (2λ+p)A 项。"
+        },
+        {
+          "wrong": "25/16",
+          "why": "移项时把 (2λ+p)A 的符号写反。"
+        }
+      ],
+      "pet": "多项式乘指数右端要设同次多项式乘同一指数，求导时还会产生低一次项。",
+      "check": "独立验算：DA=3=a，DB+(2λ+p)A=4=b。"
+    },
+    {
+      "id": "7.8:M06:V02",
+      "parentId": "M06",
+      "slot": 2,
+      "params": {
+        "p": 2,
+        "q": 3,
+        "lambda": 1,
+        "a": 1,
+        "b": 5
+      },
+      "skill": "nonhomogeneous-polynomial-exponential-nonresonant",
+      "type": "number",
+      "stem": "方程 y″+(2)y′+(3)y=[(1)x+(5)]e^(1x) 有特解 y=(Ax+B)e^(1x)，求 B。",
+      "options": [],
+      "answer": "13/18",
+      "hints": [
+        "约去 e^(λx)，比较 x 的系数得 DA=a，其中 D=λ²+pλ+q。",
+        "比较常数项得 DB+(2λ+p)A=b。"
+      ],
+      "solution": [
+        "A=a/D=1/6。",
+        "B=[b−(2λ+p)A]/D=13/18。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "5/6",
+          "why": "比较常数项时漏掉了 (2λ+p)A 项。"
+        },
+        {
+          "wrong": "17/18",
+          "why": "移项时把 (2λ+p)A 的符号写反。"
+        }
+      ],
+      "pet": "多项式乘指数右端要设同次多项式乘同一指数，求导时还会产生低一次项。",
+      "check": "独立验算：DA=1=a，DB+(2λ+p)A=5=b。"
+    },
+    {
+      "id": "7.8:M06:V03",
+      "parentId": "M06",
+      "slot": 3,
+      "params": {
+        "p": 1,
+        "q": 4,
+        "lambda": 2,
+        "a": 2,
+        "b": 3
+      },
+      "skill": "nonhomogeneous-polynomial-exponential-nonresonant",
+      "type": "number",
+      "stem": "方程 y″+(1)y′+(4)y=[(2)x+(3)]e^(2x) 有特解 y=(Ax+B)e^(2x)，求 B。",
+      "options": [],
+      "answer": "1/5",
+      "hints": [
+        "约去 e^(λx)，比较 x 的系数得 DA=a，其中 D=λ²+pλ+q。",
+        "比较常数项得 DB+(2λ+p)A=b。"
+      ],
+      "solution": [
+        "A=a/D=1/5。",
+        "B=[b−(2λ+p)A]/D=1/5。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "3/10",
+          "why": "比较常数项时漏掉了 (2λ+p)A 项。"
+        },
+        {
+          "wrong": "2/5",
+          "why": "移项时把 (2λ+p)A 的符号写反。"
+        }
+      ],
+      "pet": "多项式乘指数右端要设同次多项式乘同一指数，求导时还会产生低一次项。",
+      "check": "独立验算：DA=2=a，DB+(2λ+p)A=3=b。"
+    },
+    {
+      "id": "7.8:M06:V04",
+      "parentId": "M06",
+      "slot": 4,
+      "params": {
+        "p": 3,
+        "q": 2,
+        "lambda": 1,
+        "a": 4,
+        "b": 8
+      },
+      "skill": "nonhomogeneous-polynomial-exponential-nonresonant",
+      "type": "number",
+      "stem": "方程 y″+(3)y′+(2)y=[(4)x+(8)]e^(1x) 有特解 y=(Ax+B)e^(1x)，求 B。",
+      "options": [],
+      "answer": "7/9",
+      "hints": [
+        "约去 e^(λx)，比较 x 的系数得 DA=a，其中 D=λ²+pλ+q。",
+        "比较常数项得 DB+(2λ+p)A=b。"
+      ],
+      "solution": [
+        "A=a/D=2/3。",
+        "B=[b−(2λ+p)A]/D=7/9。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "4/3",
+          "why": "比较常数项时漏掉了 (2λ+p)A 项。"
+        },
+        {
+          "wrong": "17/9",
+          "why": "移项时把 (2λ+p)A 的符号写反。"
+        }
+      ],
+      "pet": "多项式乘指数右端要设同次多项式乘同一指数，求导时还会产生低一次项。",
+      "check": "独立验算：DA=4=a，DB+(2λ+p)A=8=b。"
+    },
+    {
+      "id": "7.8:M06:V05",
+      "parentId": "M06",
+      "slot": 5,
+      "params": {
+        "p": 2,
+        "q": 5,
+        "lambda": 3,
+        "a": 3,
+        "b": 7
+      },
+      "skill": "nonhomogeneous-polynomial-exponential-nonresonant",
+      "type": "number",
+      "stem": "方程 y″+(2)y′+(5)y=[(3)x+(7)]e^(3x) 有特解 y=(Ax+B)e^(3x)，求 B。",
+      "options": [],
+      "answer": "29/100",
+      "hints": [
+        "约去 e^(λx)，比较 x 的系数得 DA=a，其中 D=λ²+pλ+q。",
+        "比较常数项得 DB+(2λ+p)A=b。"
+      ],
+      "solution": [
+        "A=a/D=3/20。",
+        "B=[b−(2λ+p)A]/D=29/100。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "7/20",
+          "why": "比较常数项时漏掉了 (2λ+p)A 项。"
+        },
+        {
+          "wrong": "41/100",
+          "why": "移项时把 (2λ+p)A 的符号写反。"
+        }
+      ],
+      "pet": "多项式乘指数右端要设同次多项式乘同一指数，求导时还会产生低一次项。",
+      "check": "独立验算：DA=3=a，DB+(2λ+p)A=7=b。"
+    },
+    {
+      "id": "7.8:M06:V06",
+      "parentId": "M06",
+      "slot": 6,
+      "params": {
+        "p": 4,
+        "q": 3,
+        "lambda": 2,
+        "a": 2,
+        "b": 9
+      },
+      "skill": "nonhomogeneous-polynomial-exponential-nonresonant",
+      "type": "number",
+      "stem": "方程 y″+(4)y′+(3)y=[(2)x+(9)]e^(2x) 有特解 y=(Ax+B)e^(2x)，求 B。",
+      "options": [],
+      "answer": "119/225",
+      "hints": [
+        "约去 e^(λx)，比较 x 的系数得 DA=a，其中 D=λ²+pλ+q。",
+        "比较常数项得 DB+(2λ+p)A=b。"
+      ],
+      "solution": [
+        "A=a/D=2/15。",
+        "B=[b−(2λ+p)A]/D=119/225。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "3/5",
+          "why": "比较常数项时漏掉了 (2λ+p)A 项。"
+        },
+        {
+          "wrong": "151/225",
+          "why": "移项时把 (2λ+p)A 的符号写反。"
+        }
+      ],
+      "pet": "多项式乘指数右端要设同次多项式乘同一指数，求导时还会产生低一次项。",
+      "check": "独立验算：DA=2=a，DB+(2λ+p)A=9=b。"
+    }
+  ]
+}

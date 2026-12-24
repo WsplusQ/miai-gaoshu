@@ -1,0 +1,363 @@
+{
+  "sectionId": "9.9",
+  "questions": [
+    {
+      "id": "N01",
+      "category": "概念辨析",
+      "level": "L1",
+      "skill": "taylor-first-order-polynomial",
+      "requires": [],
+      "type": "choice",
+      "stem": "f(x,y)在点P(x₀,y₀)可微，则它在P处的一阶泰勒多项式是什么？",
+      "options": [
+        {
+          "text": "f(P)+f_x(P)(x−x₀)+f_y(P)(y−y₀)",
+          "why": "对：一阶泰勒多项式就是切平面近似的表达式。"
+        },
+        {
+          "text": "f(P)+f_x(x,y)(x−x₀)+f_y(x,y)(y−y₀)",
+          "why": "错：偏导必须在点P取值。"
+        },
+        {
+          "text": "f_x(P)(x−x₀)+f_y(P)(y−y₀)",
+          "why": "错：漏掉常数项f(P)。"
+        },
+        {
+          "text": "f(P)+f_x(P)+f_y(P)",
+          "why": "错：漏掉增量因子x−x₀,y−y₀。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "一阶泰勒多项式=常数项+线性项。",
+        "系数是P点处偏导，变量是增量x−x₀,y−y₀。"
+      ],
+      "solution": [
+        "一阶泰勒展开f(P)+f_x(P)Δx+f_y(P)Δy+o(ρ)。",
+        "多项式部分即f(P)+f_x(P)(x−x₀)+f_y(P)(y−y₀)。",
+        "第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "漏f(P)",
+          "why": "常数项是函数在P的值。"
+        },
+        {
+          "wrong": "偏导在动点取值",
+          "why": "应在展开点P取值。"
+        }
+      ],
+      "pet": "一阶泰勒多项式=切平面：f(P)+fx(P)dx+fy(P)dy。",
+      "check": "独立验证：f=x²+y²在(1,1)展开得2+2(x−1)+2(y−1)，与切平面z=2x+2y−2一致，第一项吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §9.9 二阶泰勒公式（PDF p.125–129 / 书页118–122）",
+        "solutionRef": "教材二元泰勒公式",
+        "solutionMode": "依据教材公式独立辨析并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N02",
+      "category": "概念辨析",
+      "level": "L1",
+      "skill": "taylor-second-order-formula",
+      "requires": [
+        "N01"
+      ],
+      "type": "choice",
+      "stem": "f(x,y)在点P(x₀,y₀)某邻域有二阶连续偏导，则二阶泰勒多项式的二次项部分是哪一项？",
+      "options": [
+        {
+          "text": "(1/2)[f_xx(P)Δx²+2f_xy(P)ΔxΔy+f_yy(P)Δy²]",
+          "why": "对：按泰勒公式二次型带1/2因子，交叉项系数是2f_xy。"
+        },
+        {
+          "text": "f_xx(P)Δx²+2f_xy(P)ΔxΔy+f_yy(P)Δy²",
+          "why": "错：整个二次型前面漏掉1/2。"
+        },
+        {
+          "text": "(1/2)[f_xx(P)Δx²+f_xy(P)ΔxΔy+f_yy(P)Δy²]",
+          "why": "错：交叉项漏掉系数2。"
+        },
+        {
+          "text": "[f_xx(P)Δx²+2f_xy(P)ΔxΔy+f_yy(P)Δy²]",
+          "why": "错：同样漏掉前面的1/2。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "二元二阶泰勒二次型 = (1/2)(f_xx dx²+2f_xy dxdy+f_yy dy²)。",
+        "交叉项有系数2，外面有1/2。"
+      ],
+      "solution": [
+        "二阶泰勒多项式=f+fxΔx+fyΔy+(1/2)(f_xxΔx²+2f_xyΔxΔy+f_yyΔy²)。",
+        "第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "漏1/2",
+          "why": "泰勒系数有1/2。"
+        },
+        {
+          "wrong": "交叉项漏2",
+          "why": "展开二次型交叉项为2fxyΔxΔy。"
+        }
+      ],
+      "pet": "二次项=(1/2)[f_xx dx²+2f_xy dxdy+f_yy dy²]。",
+      "check": "独立验证：f=x²+y²在原点二阶泰勒为1/2(2x²+2y²)=x²+y²，与原函数一致，第一项吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §9.9 二元二阶泰勒公式（PDF p.125–129 / 书页118–122）",
+        "solutionRef": "教材二阶泰勒多项式",
+        "solutionMode": "依据教材公式独立辨析并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N03",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "taylor-exp-cos-no-mixed",
+      "requires": [
+        "N02"
+      ],
+      "type": "number",
+      "stem": "求f(x,y)=e^x cos y在原点二阶泰勒多项式中xy的系数。",
+      "options": [],
+      "answer": "0",
+      "hints": [
+        "e^x≈1+x+x²/2，cos y≈1−y²/2。",
+        "相乘后没有xy交叉项。"
+      ],
+      "solution": [
+        "e^x=1+x+x²/2+…，cos y=1−y²/2+…。",
+        "保留到二次：1+x+x²/2−y²/2+…。",
+        "xy项系数为0。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1",
+          "why": "把e^x的x与cos y的一次项相乘；cos y没有一次项，乘积为0。"
+        },
+        {
+          "wrong": "−1/2",
+          "why": "把y²误作y；xy系数是0。"
+        }
+      ],
+      "pet": "e^x cos y展开只有x、x²、y²，没有xy项，系数0。",
+      "check": "独立验证：f_x=e^x cos y，f_xy=−e^x sin y，在原点f_xy(0,0)=0；xy系数等于f_xy(0,0)，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §9.9 常见二元函数麦克劳林展开（PDF p.125–129 / 书页118–122）",
+        "solutionRef": "教材泰勒展开",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N04",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "taylor-exp-sin-mixed",
+      "requires": [
+        "N02"
+      ],
+      "type": "number",
+      "stem": "求f(x,y)=e^x sin y在原点二阶泰勒多项式中xy的系数。",
+      "options": [],
+      "answer": "1",
+      "hints": [
+        "e^x≈1+x，sin y≈y。",
+        "相乘保留二次：y+xy+…。"
+      ],
+      "solution": [
+        "e^x=1+x+…，sin y=y+…。",
+        "乘积=y+xy+…。",
+        "xy项系数为1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "0",
+          "why": "漏掉x与y相乘的交叉项；系数1。"
+        },
+        {
+          "wrong": "2",
+          "why": "把泰勒交叉系数误当2；实际展开xy系数1。"
+        }
+      ],
+      "pet": "e^x sin y=(1+x)(y+…)=y+xy+…，xy系数1。",
+      "check": "独立验证：f_x=e^x sin y，f_xy=e^x cos y，在原点f_xy(0,0)=1；xy系数等于f_xy(0,0)，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §9.9 麦克劳林展开（PDF p.125–129 / 书页118–122）",
+        "solutionRef": "教材泰勒展开",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N05",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "taylor-sqrt-mixed-coeff",
+      "requires": [
+        "N02"
+      ],
+      "type": "number",
+      "stem": "求f(x,y)=√(1+x+y)在原点二阶泰勒多项式中xy的系数。",
+      "options": [],
+      "answer": "-1/4",
+      "hints": [
+        "令u=x+y，√(1+u)=1+u/2−u²/8+…。",
+        "−u²/8中xy部分为−2xy/8。"
+      ],
+      "solution": [
+        "u=x+y，√(1+u)=1+u/2−u²/8+…。",
+        "u²=x²+2xy+y²。",
+        "xy项系数=−1/8×2=−1/4。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-1/8",
+          "why": "漏掉u²中交叉项2xy；系数−1/4。"
+        },
+        {
+          "wrong": "1/4",
+          "why": "漏负号；展开第二项是−u²/8。"
+        }
+      ],
+      "pet": "√(1+u)≈1+u/2−u²/8，xy系数−2/8=−1/4。",
+      "check": "独立验证：f_x=1/(2√(1+x+y))，f_xy=−1/[4(1+x+y)^{3/2}]，在原点f_xy(0,0)=−1/4；xy系数等于f_xy(0,0)，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §9.9 根式函数展开（PDF p.125–129 / 书页118–122）",
+        "solutionRef": "教材麦克劳林展开",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N06",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "taylor-geometric-mixed-coeff",
+      "requires": [
+        "N02"
+      ],
+      "type": "number",
+      "stem": "求f(x,y)=1/(1−x−y)在原点二阶泰勒多项式中xy的系数。",
+      "options": [],
+      "answer": "2",
+      "hints": [
+        "令u=x+y，1/(1−u)=1+u+u²+…。",
+        "u²中xy项是2xy。"
+      ],
+      "solution": [
+        "1/(1−u)=1+u+u²+…。",
+        "u²=(x+y)²=x²+2xy+y²。",
+        "xy项系数为2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1",
+          "why": "漏掉u²展开的系数2；xy系数2。"
+        },
+        {
+          "wrong": "−2",
+          "why": "符号错；分母是1−x−y，展开为正系数2。"
+        }
+      ],
+      "pet": "1/(1−x−y)=1+(x+y)+(x+y)²+…，xy系数2。",
+      "check": "独立验证：f_x=1/(1−x−y)²，对y求偏导得f_xy=2/(1−x−y)³，在原点f_xy(0,0)=2；xy系数等于f_xy(0,0)，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §9.9 分式函数展开（PDF p.125–129 / 书页118–122）",
+        "solutionRef": "教材麦克劳林展开",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N07",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "taylor-sqrt-approx",
+      "requires": [
+        "N05"
+      ],
+      "type": "number",
+      "stem": "利用原点处的二阶泰勒多项式近似计算√(1+0.1+0.1)的值。",
+      "options": [],
+      "answer": "1.095",
+      "hints": [
+        "令u=0.2，√(1+u)≈1+u/2−u²/8。",
+        "1+0.1−0.04/8。"
+      ],
+      "solution": [
+        "u=0.1+0.1=0.2。",
+        "√(1+u)≈1+u/2−u²/8。",
+        "=1+0.1−0.04/8=1.1−0.005=1.095。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1.1",
+          "why": "只用了线性近似；二阶项−0.005，结果1.095。"
+        },
+        {
+          "wrong": "1.09",
+          "why": "把u²算错；u²=0.04，−0.04/8=−0.005。"
+        }
+      ],
+      "pet": "u=0.2：1+0.1−0.005=1.095。",
+      "check": "独立验证：精确√1.2≈1.095445，二阶近似1.095，误差约0.00045，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §9.9 泰勒公式近似计算（PDF p.125–129 / 书页118–122）",
+        "solutionRef": "教材泰勒近似",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N08",
+      "category": "综合应用",
+      "level": "L3",
+      "skill": "taylor-rational-approx",
+      "requires": [
+        "N06"
+      ],
+      "type": "number",
+      "stem": "利用原点处的二阶泰勒多项式近似计算1/(1−0.1−0.1)的值。",
+      "options": [],
+      "answer": "1.24",
+      "hints": [
+        "1/(1−x−y)≈1+(x+y)+(x+y)²。",
+        "x=y=0.1时x+y=0.2。"
+      ],
+      "solution": [
+        "二阶泰勒多项式为1+x+y+x²+2xy+y²。",
+        "代入x=y=0.1：1+0.2+0.01+0.02+0.01=1.24。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1.22",
+          "why": "交叉项2xy漏掉0.02；结果1.24。"
+        },
+        {
+          "wrong": "1.2",
+          "why": "只取一阶1+x+y；二阶还有0.04，结果1.24。"
+        }
+      ],
+      "pet": "1+0.2+(0.2)²=1.24。",
+      "check": "独立验证：精确1/(1−0.2)=1.25，二阶近似1.24，误差0.01，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §9.9 二阶泰勒近似计算（PDF p.125–129 / 书页118–122）",
+        "solutionRef": "教材泰勒近似",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    }
+  ]
+}

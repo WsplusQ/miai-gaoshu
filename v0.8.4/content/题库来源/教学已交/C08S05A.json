@@ -1,0 +1,496 @@
+{
+  "sectionId": "8.5",
+  "questions": [
+    {
+      "id": "N01",
+      "category": "概念辨析",
+      "level": "L1",
+      "skill": "sphere-standard-equation",
+      "requires": [],
+      "type": "choice",
+      "stem": "球心为(a,b,c)、半径为R的球面的标准方程是哪一项？",
+      "options": [
+        {
+          "text": "(x−a)²+(y−b)²+(z−c)²=R²",
+          "why": "对：球面上任一点到球心距离等于R，平方即得标准方程。"
+        },
+        {
+          "text": "(x+a)²+(y+b)²+(z+c)²=R²",
+          "why": "错：应为坐标减球心坐标，加号球心变成(−a,−b,−c)。"
+        },
+        {
+          "text": "(x−a)²+(y−b)²+(z−c)²=R",
+          "why": "错：右边应为半径平方R²。"
+        },
+        {
+          "text": "x²+y²+z²=R²",
+          "why": "错：这是球心在原点的特殊情形，一般球心(a,b,c)需写坐标差。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "用两点间距离公式：球面上点到球心距离为R。",
+        "距离平方等于R²。"
+      ],
+      "solution": [
+        "设球面上点P(x,y,z)，则|OP−OC|=R。",
+        "平方得(x−a)²+(y−b)²+(z−c)²=R²。",
+        "第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "右边写R",
+          "why": "距离平方为R²。"
+        },
+        {
+          "wrong": "坐标用加号",
+          "why": "球心坐标要相减。"
+        }
+      ],
+      "pet": "球面标准式：(x−a)²+(y−b)²+(z−c)²=R²，球心(a,b,c)，半径R。",
+      "check": "独立验证：取a=b=c=0,R=1得x²+y²+z²=1，单位球面，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §8.5 球面方程（PDF p.43–50 / 书页36–43）",
+        "solutionRef": "教材球面方程",
+        "solutionMode": "依据教材定义独立辨析并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N02",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "sphere-complete-square-radius",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "求球面 x²+y²+z²−4x+2y−4=0 的半径。",
+      "options": [],
+      "answer": "3",
+      "hints": [
+        "对x、y分别配方：(x−2)²+(y+1)²+z²=常数。",
+        "常数=4+1+4=9，半径是√9。"
+      ],
+      "solution": [
+        "(x−2)²−4+(y+1)²−1+z²−4=0。",
+        "整理(x−2)²+(y+1)²+z²=9。",
+        "半径R=√9=3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "9",
+          "why": "那是半径平方；半径为3。"
+        },
+        {
+          "wrong": "4",
+          "why": "常数配方漏项；R²=9。"
+        }
+      ],
+      "pet": "配方得(x−2)²+(y+1)²+z²=9，半径3。",
+      "check": "独立验证：展开配方式=x²−4x+4+y²+2y+1+z²−9=x²+y²+z²−4x+2y−4，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §8.5 球面的一般方程配方（PDF p.43–50 / 书页36–43）",
+        "solutionRef": "教材球面方程",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N03",
+      "category": "概念辨析",
+      "level": "L1",
+      "skill": "rotation-surface-coordinate-rule",
+      "requires": [],
+      "type": "choice",
+      "stem": "yOz面上的曲线 f(y,z)=0 绕z轴旋转一周生成旋转曲面，其方程如何由原曲线方程得到？",
+      "options": [
+        {
+          "text": "把其中的y换成±√(x²+y²)，即用y²→x²+y²得到 f(±√(x²+y²), z)=0",
+          "why": "对：旋转时到z轴距离√(x²+y²)等于原曲线上的|y|，所以替换y²为x²+y²。"
+        },
+        {
+          "text": "把z换成±√(x²+y²)，y保持不变",
+          "why": "错：绕z轴旋转时z保持不变，距离坐标y被√(x²+y²)替换。"
+        },
+        {
+          "text": "直接把x换y，得到f(x,z)=0",
+          "why": "错：只换字母得不到旋转后的三维曲面。"
+        },
+        {
+          "text": "把y换成z，得到f(z,z)=0",
+          "why": "错：这不是旋转操作。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "绕z轴旋转，空间点到z轴的距离是√(x²+y²)。",
+        "这个距离对应原曲线上的|y|。"
+      ],
+      "solution": [
+        "曲面上点(x,y,z)由原曲线上点(0,y₀,z)绕z轴旋转得到。",
+        "旋转保持z不变且x²+y²=y₀²，所以把y²换成x²+y²。",
+        "第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "换z",
+          "why": "绕z轴时z不变。"
+        },
+        {
+          "wrong": "直接换字母",
+          "why": "旋转曲面需要距离替换。"
+        }
+      ],
+      "pet": "绕谁转谁不变：绕z轴，z不变，y²→x²+y²。",
+      "check": "独立验证：y²=z绕z轴，按规则x²+y²=z为旋转抛物面，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §8.5 旋转曲面的方程（PDF p.43–50 / 书页36–43）",
+        "solutionRef": "教材旋转曲面求法",
+        "solutionMode": "依据教材方法独立辨析并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N04",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "rotation-paraboloid-section-radius",
+      "requires": [
+        "N03"
+      ],
+      "type": "number",
+      "stem": "yOz面上的曲线 z=y² 绕z轴旋转一周得到曲面Σ，Σ与平面z=4的交线是一个圆，求该圆半径。",
+      "options": [],
+      "answer": "2",
+      "hints": [
+        "绕z轴旋转：y²换成x²+y²，得z=x²+y²。",
+        "令z=4得x²+y²=4，半径√4。"
+      ],
+      "solution": [
+        "旋转曲面：z=x²+y²。",
+        "z=4时x²+y²=4。",
+        "圆半径r=√4=2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "4",
+          "why": "4是r²，半径2。"
+        },
+        {
+          "wrong": "16",
+          "why": "把z当半径平方外的量；r=2。"
+        }
+      ],
+      "pet": "绕z轴得z=x²+y²；z=4→r²=4→r=2。",
+      "check": "独立验证：z=4上x²+y²=4为半径2的圆，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §8.5 旋转曲面（PDF p.43–50 / 书页36–43）",
+        "solutionRef": "教材旋转曲面求法",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N05",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "rotation-cone-coefficient",
+      "requires": [
+        "N03"
+      ],
+      "type": "number",
+      "stem": "yOz面上的直线 z=3y 绕z轴旋转一周所得曲面为 z²=k(x²+y²)，求k。",
+      "options": [],
+      "answer": "9",
+      "hints": [
+        "绕z轴：y²换成x²+y²。",
+        "把z=3y两边平方再替换。"
+      ],
+      "solution": [
+        "z=3y两边平方z²=9y²。",
+        "绕z轴把y²换成x²+y²：z²=9(x²+y²)。",
+        "所以k=9。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "3",
+          "why": "漏平方；z=3y平方后系数9。"
+        },
+        {
+          "wrong": "1",
+          "why": "误把y直接换r不平方；正确k=9。"
+        }
+      ],
+      "pet": "z=3y平方得z²=9y²，绕z轴y²→x²+y²，k=9。",
+      "check": "独立验证：曲面z²=9(x²+y²)与yOz平面(x=0)交线z²=9y²即z=±3y，母线吻合，k=9。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §8.5 旋转锥面（PDF p.43–50 / 书页36–43）",
+        "solutionRef": "教材旋转曲面求法",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N06",
+      "category": "概念辨析",
+      "level": "L1",
+      "skill": "cylinder-surface-classify",
+      "requires": [],
+      "type": "choice",
+      "stem": "在空间直角坐标系中，方程 x²+z²=4 表示什么曲面？",
+      "options": [
+        {
+          "text": "母线平行于y轴、半径为2的圆柱面",
+          "why": "对：方程缺y，表示沿y方向无限延伸的圆柱面，x²+z²=4半径2。"
+        },
+        {
+          "text": "球心在原点的球面",
+          "why": "错：球面应含x²+y²+z²，这里缺y²。"
+        },
+        {
+          "text": "母线平行于x轴的圆柱面",
+          "why": "错：缺的是y，母线平行y轴。"
+        },
+        {
+          "text": "一个圆",
+          "why": "错：在空间方程表示曲面，不只是一条平面曲线。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "缺哪个变量，母线就平行哪个坐标轴。",
+        "这里是x²+z²=4，半径√4=2。"
+      ],
+      "solution": [
+        "方程不含y，表示y任意时都满足。",
+        "截面在xOz面为圆x²+z²=4，沿y方向平移成圆柱面，半径2。",
+        "第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "球面",
+          "why": "缺y²不是球面。"
+        },
+        {
+          "wrong": "圆",
+          "why": "空间中缺一个变量是柱面。"
+        }
+      ],
+      "pet": "缺y→母线平行y轴的圆柱面；x²+z²=4半径2。",
+      "check": "独立验证：任取y，x²+z²=4成立，截面都是半径2的圆，沿y方向母线，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §8.5 柱面方程（PDF p.43–50 / 书页36–43）",
+        "solutionRef": "教材柱面概念",
+        "solutionMode": "依据教材定义独立辨析并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N07",
+      "category": "基础题",
+      "level": "L1",
+      "skill": "ellipsoid-semiaxes-sum",
+      "requires": [],
+      "type": "number",
+      "stem": "求椭球面 x²/4+y²/9+z²/16=1 的三个半轴长之和。",
+      "options": [],
+      "answer": "9",
+      "hints": [
+        "椭球面x²/a²+y²/b²+z²/c²=1半轴为a、b、c。",
+        "这里a=√4=2，b=√9=3，c=√16=4。"
+      ],
+      "solution": [
+        "a=2，b=3，c=4。",
+        "半轴长之和=2+3+4=9。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "7",
+          "why": "漏了一个半轴；2+3+4=9。"
+        },
+        {
+          "wrong": "29",
+          "why": "把平方分母当半轴；先开方再相加得9。"
+        }
+      ],
+      "pet": "分母开方得半轴2、3、4，和为9。",
+      "check": "独立验证：x轴截距±2、y轴截距±3、z轴截距±4，半轴2,3,4，和9，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §8.5 椭球面（PDF p.43–50 / 书页36–43）",
+        "solutionRef": "教材椭球面标准方程",
+        "solutionMode": "依据教材方程独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N08",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "elliptic-paraboloid-section-semiaxes",
+      "requires": [],
+      "type": "number",
+      "stem": "曲面 z=x²/4+y²/9 与平面z=1的交线是一个椭圆，求该椭圆两个半轴长之和。",
+      "options": [],
+      "answer": "5",
+      "hints": [
+        "令z=1得x²/4+y²/9=1。",
+        "半轴分别是√4和√9。"
+      ],
+      "solution": [
+        "z=1代入得x²/4+y²/9=1。",
+        "x方向半轴2，y方向半轴3。",
+        "和=2+3=5。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "13",
+          "why": "把4+9当和；先开方再加得5。"
+        },
+        {
+          "wrong": "6",
+          "why": "把半轴当直径；2+3=5。"
+        }
+      ],
+      "pet": "z=1给x²/4+y²/9=1，半轴2和3，和5。",
+      "check": "独立验证：椭圆在z=1平面内x半轴2、y半轴3，和为5，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §8.5 椭圆抛物面截线（PDF p.43–50 / 书页36–43）",
+        "solutionRef": "教材二次曲面截痕法",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N09",
+      "category": "基础题",
+      "level": "L1",
+      "skill": "cylinder-quasi-line-radius",
+      "requires": [
+        "N06"
+      ],
+      "type": "number",
+      "stem": "柱面 y²+z²=16 的母线平行于x轴，求它准线圆的半径。",
+      "options": [],
+      "answer": "4",
+      "hints": [
+        "准线方程y²+z²=16，是半径√16的圆。",
+        "母线平行x轴，x任意。"
+      ],
+      "solution": [
+        "在x=0截面为准线圆y²+z²=16。",
+        "半径r=√16=4。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "16",
+          "why": "16是半径平方，半径为4。"
+        },
+        {
+          "wrong": "8",
+          "why": "误把16/2当半径；应为√16=4。"
+        }
+      ],
+      "pet": "准线y²+z²=16是半径4的圆，母线平行x轴。",
+      "check": "独立验证：准线圆方程y²+z²=4²，半径4，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §8.5 柱面的准线与母线（PDF p.43–50 / 书页36–43）",
+        "solutionRef": "教材柱面方程",
+        "solutionMode": "依据教材定义独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N10",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "sphere-complete-square-radius-two",
+      "requires": [
+        "N01",
+        "N02"
+      ],
+      "type": "number",
+      "stem": "求球面 x²+y²+z²+4x−6y+2z+10=0 的半径。",
+      "options": [],
+      "answer": "2",
+      "hints": [
+        "分别配方成(x+2)²+(y−3)²+(z+1)²=常数。",
+        "常数=4+9+1−10=4，半径√4。"
+      ],
+      "solution": [
+        "(x+2)²−4+(y−3)²−9+(z+1)²−1+10=0。",
+        "整理(x+2)²+(y−3)²+(z+1)²=4。",
+        "R=√4=2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "4",
+          "why": "那是半径平方R²，半径为2。"
+        },
+        {
+          "wrong": "√10",
+          "why": "常数项搬家符号错；R²=4。"
+        }
+      ],
+      "pet": "配方得(x+2)²+(y−3)²+(z+1)²=4，半径2。",
+      "check": "独立验证：展开配方式=x²+y²+z²+4x−6y+2z+(4+9+1−4)=...+10，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §8.5 球面一般方程配方（PDF p.43–50 / 书页36–43）",
+        "solutionRef": "教材球面方程",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N11",
+      "category": "综合应用",
+      "level": "L3",
+      "skill": "sphere-tangent-plane-radius",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "球心为(1,2,3)的球面与平面 2x+2y+z=15 相切，求该球面的半径。",
+      "options": [],
+      "answer": "2",
+      "hints": [
+        "相切时半径等于球心到平面的距离。",
+        "d=|2×1+2×2+3−15|/√(4+4+1)。"
+      ],
+      "solution": [
+        "相切时半径R等于球心到平面的距离。",
+        "平面2x+2y+z−15=0，分子|2+4+3−15|=6，分母√(4+4+1)=3，R=6/3=2。",
+        "所以半径R=2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "6",
+          "why": "漏除法向量模3；半径R=6/3=2。"
+        },
+        {
+          "wrong": "2/3",
+          "why": "分子误算成2；分子为|9−15|=6，R=2。"
+        }
+      ],
+      "pet": "相切时R=球心到平面距离：|2+4+3−15|/√9=6/3=2。",
+      "check": "独立验证：球心(1,2,3)到平面2x+2y+z=15距离=|2+4+3−15|/3=6/3=2，相切半径R=2，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §8.5 球面与平面相切（PDF p.43–50 / 书页36–43）",
+        "solutionRef": "教材球面方程与点到平面距离",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    }
+  ]
+}

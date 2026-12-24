@@ -1,0 +1,546 @@
+{
+  "sectionId": "4.3",
+  "questions": [
+    {
+      "id": "N01",
+      "category": "概念辨析",
+      "level": "L1",
+      "skill": "by-parts-formula",
+      "requires": [],
+      "type": "choice",
+      "stem": "关于分部积分公式，下列哪一项是正确的？",
+      "options": [
+        {
+          "text": "∫u dv=uv−∫v du",
+          "why": "对：由乘积求导公式(uv)′=u′v+uv′两边积分移项得到分部积分公式。"
+        },
+        {
+          "text": "∫u dv=uv+∫v du",
+          "why": "错：中间是减号，不是加号；符号来自移项。"
+        },
+        {
+          "text": "∫u dv=∫u du−uv",
+          "why": "错：右边应为−∫vdu，且第一项是uv，不是∫u du。"
+        },
+        {
+          "text": "∫u dv=uv−∫u dv",
+          "why": "错：右边积分应是∫v du，不是∫u dv。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "从(uv)′=u′v+uv′出发两边积分。",
+        "∫u dv=uv−∫v du。"
+      ],
+      "solution": [
+        "由(uv)′=u′v+uv′，积分得 uv=∫u′v dx+∫u v′ dx。",
+        "把v′dx记作dv、u′dx记作du，移项得∫u dv=uv−∫v du。",
+        "所以第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "中间加号",
+          "why": "符号记错；乘积求导移项后是减号。"
+        },
+        {
+          "wrong": "留∫udv",
+          "why": "右边要用v du，否则循环无意义。"
+        }
+      ],
+      "pet": "分部积分口径：∫u dv=uv−∫v du；口诀“选u求导，选dv积分，乘起来减交换”。",
+      "check": "独立验证：取u=x,dv=e^xdx：∫x e^x dx=x e^x−∫e^x dx=e^x(x−1)+C；公式吻合，且求导得x e^x。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §4.3 分部积分公式（PDF p.221–224 / 书页204–207）",
+        "solutionRef": "教材分部积分公式",
+        "solutionMode": "依据教材公式独立改写并实例验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N02",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "by-parts-x-cosx",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "已知 ∫x cos x dx=x sin x+A cos x+C，求 A。",
+      "options": [],
+      "answer": "1",
+      "hints": [
+        "令u=x，dv=cosx dx，则du=dx，v=sinx。",
+        "原式=x sinx−∫sinx dx=x sinx+cosx+C。"
+      ],
+      "solution": [
+        "取u=x，dv=cosx dx ⇒du=dx，v=sinx。",
+        "∫x cosx dx=x sinx−∫sinx dx=x sinx+cosx+C。",
+        "对照得 A=1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "−1",
+          "why": "∫sinx dx=−cosx，前面有减号，−(−cosx)=+cosx，A=1。"
+        },
+        {
+          "wrong": "0",
+          "why": "漏掉第二项；A=1。"
+        }
+      ],
+      "pet": "u=x，v=sinx；∫x cosx dx=xsinx−∫sinx dx=xsinx+cosx+C，A=1。",
+      "check": "独立验证：(xsinx+cosx)′=sinx+xcosx−sinx=xcosx，A=1吻合。",
+      "source": {
+        "type": "original",
+        "ref": "《高等数学》第八版上册 §4.3 分部积分法（PDF p.221–224 / 书页204–207）；原创题",
+        "solutionRef": "依据教材分部积分公式独立推导",
+        "solutionMode": "原创：x乘余弦分部积分并求导复核",
+        "verified": true
+      }
+    },
+    {
+      "id": "N03",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "by-parts-x-exp2x",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "已知 ∫x e^{2x}dx=e^{2x}(a x+b)+C，求 a。",
+      "options": [],
+      "answer": "1/2",
+      "hints": [
+        "令u=x，dv=e^{2x}dx，则du=dx，v=(1/2)e^{2x}。",
+        "原式=(1/2)x e^{2x}−(1/2)∫e^{2x}dx。"
+      ],
+      "solution": [
+        "取u=x，dv=e^{2x}dx ⇒du=dx，v=(1/2)e^{2x}。",
+        "∫x e^{2x}dx=(1/2)x e^{2x}−(1/2)∫e^{2x}dx=(1/2)x e^{2x}−(1/4)e^{2x}+C=e^{2x}((1/2)x−1/4)+C。",
+        "对照得 a=1/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "2",
+          "why": "v=(1/2)e^{2x}，系数是1/2不是2。"
+        },
+        {
+          "wrong": "−1/2",
+          "why": "符号错；第一项系数+1/2。"
+        }
+      ],
+      "pet": "v=(1/2)e^{2x}；∫x e^{2x}dx=e^{2x}(x/2−1/4)+C，a=1/2。",
+      "check": "独立验证：d[e^{2x}(x/2−1/4)]/dx=e^{2x}(x/2−1/4)+e^{2x}(1/2)=x e^{2x}，a=1/2吻合。",
+      "source": {
+        "type": "original",
+        "ref": "《高等数学》第八版上册 §4.3 分部积分法（PDF p.221–224 / 书页204–207）；原创题",
+        "solutionRef": "依据教材分部积分公式独立推导",
+        "solutionMode": "原创：x乘指数分部积分并求导复核",
+        "verified": true
+      }
+    },
+    {
+      "id": "N04",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "by-parts-x-sinx",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "已知 ∫x sin x dx=−x cos x+A sin x+C，求 A。",
+      "options": [],
+      "answer": "1",
+      "hints": [
+        "选u=x，dv=sinxdx，则du=dx，v=−cosx。",
+        "原式=−x cosx+∫cosx dx。"
+      ],
+      "solution": [
+        "取u=x，dv=sinxdx ⇒du=dx，v=−cosx。",
+        "∫x sinx dx=−x cosx−∫(−cosx)dx=−x cosx+sinx+C。",
+        "所以 A=1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "−1",
+          "why": "v=−cosx带入负号：∫−vdu=+∫cosx=+sinx，A=1。"
+        },
+        {
+          "wrong": "0",
+          "why": "漏掉第二项；A=1。"
+        }
+      ],
+      "pet": "v=−cosx；∫x sinx dx=−xcosx+∫cosx dx=−xcosx+sinx+C，A=1。",
+      "check": "独立验证：(−xcosx+sinx)′=−cosx+xsinx+cosx=xsinx，A=1吻合。",
+      "source": {
+        "type": "original",
+        "ref": "《高等数学》第八版上册 §4.3 分部积分法（PDF p.221–224 / 书页204–207）；原创题",
+        "solutionRef": "依据教材分部积分公式独立推导",
+        "solutionMode": "原创：x乘正弦分部积分并求导复核",
+        "verified": true
+      }
+    },
+    {
+      "id": "N05",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "by-parts-arctan",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "已知 ∫arctan x dx=x arctan x+A ln(1+x²)+C，求 A。",
+      "options": [],
+      "answer": "-1/2",
+      "hints": [
+        "令u=arctanx，dv=dx，则du=dx/(1+x²)，v=x。",
+        "原式=x arctanx−∫x/(1+x²)dx；后一积分令t=1+x²。"
+      ],
+      "solution": [
+        "∫arctanx dx=x arctanx−∫x/(1+x²)dx。",
+        "令t=1+x²，dt=2xdx，∫x/(1+x²)dx=1/2 ln(1+x²)。",
+        "所以 ∫arctanx dx=x arctanx−1/2 ln(1+x²)+C，A=−1/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/2",
+          "why": "漏掉分部公式的减号；A=−1/2。"
+        },
+        {
+          "wrong": "−1",
+          "why": "漏掉t=1+x²凑微分的1/2；A=−1/2。"
+        }
+      ],
+      "pet": "u=arctanx，dv=dx；∫=xarctanx−1/2ln(1+x²)+C，A=−1/2。",
+      "check": "独立验证：d[xarctanx−1/2ln(1+x²)]/dx=arctanx+x/(1+x²)−x/(1+x²)=arctanx，A=−1/2吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §4.3 分部积分法（PDF p.221–224 / 书页204–207）",
+        "solutionRef": "教材反三角函数分部积分",
+        "solutionMode": "依据教材方法独立改写并求导验算",
+        "verified": true
+      }
+    },
+    {
+      "id": "N06",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "by-parts-x-sec2",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "已知 ∫x sec²x dx=x tan x+A ln|cos x|+C，求 A。",
+      "options": [],
+      "answer": "1",
+      "hints": [
+        "令u=x，dv=sec²x dx，则du=dx，v=tanx。",
+        "原式=x tanx−∫tanx dx；而∫tanx dx=−ln|cosx|+C。"
+      ],
+      "solution": [
+        "∫x sec²x dx=x tanx−∫tanx dx。",
+        "因为∫tanx dx=−ln|cosx|+C，所以原式=x tanx+ln|cosx|+C。",
+        "对照得 A=1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "−1",
+          "why": "∫tanx dx=−ln|cosx|，前面再减变加，A=1。"
+        },
+        {
+          "wrong": "0",
+          "why": "漏掉∫tanx项；A=1。"
+        }
+      ],
+      "pet": "v=tanx；∫xsec²x dx=xtanx−∫tanx dx=xtanx+ln|cosx|+C，A=1。",
+      "check": "独立验证：(x tanx+ln|cosx|)′=tanx+xsec²x−tanx=xsec²x，A=1吻合。",
+      "source": {
+        "type": "original",
+        "ref": "《高等数学》第八版上册 §4.3 分部积分法（PDF p.221–224 / 书页204–207）；原创题",
+        "solutionRef": "依据教材分部积分公式独立推导",
+        "solutionMode": "原创：x乘正割平方分部积分并求导复核",
+        "verified": true
+      }
+    },
+    {
+      "id": "N07",
+      "category": "易错辨析",
+      "level": "L1",
+      "skill": "by-parts-u-selection",
+      "requires": [
+        "N01"
+      ],
+      "type": "choice",
+      "stem": "求 ∫x² ln x dx 时，下列 u 与 dv 的选取最合适的是哪一项？",
+      "options": [
+        {
+          "text": "取 u=ln x，dv=x²dx",
+          "why": "对：对数函数求导变1/x简化，幂函数x²易积分为x³/3，分部后积分变易。"
+        },
+        {
+          "text": "取 u=x²，dv=ln x dx",
+          "why": "错：lnx的原函数不好直接写出，dv不易积分，会使问题复杂。"
+        },
+        {
+          "text": "取 u=1，dv=x² ln x dx",
+          "why": "错：dv本身仍是难积分，无法先求v。"
+        },
+        {
+          "text": "取 u=x² ln x，dv=dx",
+          "why": "错：u求导后含2xlnx+x，反而更复杂，通常不可取。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "选u原则：求导后变简单（对数、反三角、幂）；选dv原则：容易积分。",
+        "lnx求导成1/x简化，x²容易积分。"
+      ],
+      "solution": [
+        "∫x²lnx dx中，取u=lnx求导得1/x，dv=x²dx积分得x³/3。",
+        "原式=(1/3)x³lnx−1/3∫x²dx=(1/3)x³lnx−x³/9+C，确实可行。",
+        "所以第一项最合适。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "u=x²",
+          "why": "dv=lnx dx难积分，方向反了。"
+        },
+        {
+          "wrong": "u=x²lnx",
+          "why": "求导更复杂，不合选取原则。"
+        }
+      ],
+      "pet": "分部选u口诀“反对幂指三”：对数ln放u，幂函数放dv；∫x²lnx取u=lnx。",
+      "check": "独立验证：按第一项得 (1/3)x³lnx−x³/9；求导=x²lnx+x³/(3x)−x²/3=x²lnx，积分正确。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §4.3 u与dv的选取原则（PDF p.221–224 / 书页204–207）",
+        "solutionRef": "教材分部积分u与dv选取原则",
+        "solutionMode": "依据教材原则独立改写并积分验算",
+        "verified": true
+      }
+    },
+    {
+      "id": "N08",
+      "category": "易错辨析",
+      "level": "L2",
+      "skill": "by-parts-cycle-sign-diagnosis",
+      "requires": [
+        "N01"
+      ],
+      "type": "choice",
+      "stem": "设 I=∫e^x sin x dx。两次分部后得到 I=e^x(sin x−cos x)−I。整理求解 I，正确的是哪一项？",
+      "options": [
+        {
+          "text": "2I=e^x(sin x−cos x)，I=1/2 e^x(sin x−cos x)+C",
+          "why": "对：把右边−I移到左边得2I=e^x(sinx−cosx)，再除以2并加任意常数C。"
+        },
+        {
+          "text": "I=−1/2 e^x(sin x−cos x)+C",
+          "why": "错：移项后−I变+2I，应为正1/2，不是负。"
+        },
+        {
+          "text": "I=e^x(sin x−cos x)+C",
+          "why": "错：漏了除以2；左边I移到右边得2I。"
+        },
+        {
+          "text": "I=1/2 e^x(sin x+cos x)+C",
+          "why": "错：括号内符号或第二次分部符号搞反；求导核验不对。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "方程 I=A−I，移项得 2I=A。",
+        "再两边除以2，最后别忘了+C。"
+      ],
+      "solution": [
+        "由 I=e^x(sinx−cosx)−I，两边加I：2I=e^x(sinx−cosx)。",
+        "除以2得 I=1/2 e^x(sinx−cosx)+C。",
+        "所以第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "负系数",
+          "why": "移项符号错；−I移左成+2I。"
+        },
+        {
+          "wrong": "漏除2",
+          "why": "2I要除以2，不能直接写I=A。"
+        }
+      ],
+      "pet": "循环积分：I=A−I ⇒2I=A ⇒I=A/2+C；别漏除2、别写反符号。",
+      "check": "独立验证：对1/2e^x(sinx−cosx)求导=1/2e^x(sinx−cosx+cosx+sinx)=e^x sinx；正确，第一项吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §4.3 循环积分与移项（PDF p.221–224 / 书页204–207）",
+        "solutionRef": "教材循环分部积分方法",
+        "solutionMode": "依据教材方法独立改写并求导验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N09",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "by-parts-x2-exp",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "已知 ∫x² e^x dx=e^x(x²+A x+2)+C，求 A。",
+      "options": [],
+      "answer": "-2",
+      "hints": [
+        "第一次：u=x²，dv=e^x dx，得x²e^x−2∫x e^x dx。",
+        "再用∫x e^x dx=e^x(x−1)+C。"
+      ],
+      "solution": [
+        "∫x² e^x dx=x²e^x−2∫x e^x dx。",
+        "∫x e^x dx=e^x(x−1)+C，所以原式=x²e^x−2e^x(x−1)+C=e^x(x²−2x+2)+C。",
+        "对照得 A=−2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "2",
+          "why": "符号错；−2∫xe^x dx给−2x项，A=−2。"
+        },
+        {
+          "wrong": "−1",
+          "why": "可能只做一次分部或漏系数2；A=−2。"
+        }
+      ],
+      "pet": "两次分部：∫x²e^x dx=e^x(x²−2x+2)+C，A=−2。",
+      "check": "独立验证：d[e^x(x²−2x+2)]/dx=e^x(x²−2x+2+2x−2)=x²e^x，A=−2吻合。",
+      "source": {
+        "type": "original",
+        "ref": "《高等数学》第八版上册 §4.3 多次分部积分（PDF p.221–224 / 书页204–207）；原创题",
+        "solutionRef": "依据教材多次分部积分独立推导",
+        "solutionMode": "原创：x²乘指数两次分部并求导复核",
+        "verified": true
+      }
+    },
+    {
+      "id": "N10",
+      "category": "基础题",
+      "level": "L3",
+      "skill": "by-parts-exp-cos-cycle",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "已知 ∫e^x cos x dx=b e^x(sin x+cos x)+C，求 b。",
+      "options": [],
+      "answer": "1/2",
+      "hints": [
+        "令I=∫e^x cosx dx，第一次分部u=cosx，dv=e^x dx得I=e^x cosx+∫e^x sinx dx。",
+        "再对∫e^x sinx dx分部，得循环方程后移项除以2。"
+      ],
+      "solution": [
+        "I=e^x cosx+∫e^x sinx dx。",
+        "∫e^x sinx dx=e^x sinx−I（可由两次分部得到），所以 I=e^x cosx+e^x sinx−I。",
+        "2I=e^x(sinx+cosx)，I=1/2e^x(sinx+cosx)+C，b=1/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1",
+          "why": "漏掉循环移项后除以2；b=1/2。"
+        },
+        {
+          "wrong": "−1/2",
+          "why": "括号内符号或移项符号错；求导可验b=+1/2。"
+        }
+      ],
+      "pet": "循环得2I=e^x(sinx+cosx)，I=1/2e^x(sinx+cosx)+C，b=1/2。",
+      "check": "独立验证：d[1/2e^x(sinx+cosx)]/dx=1/2e^x(sinx+cosx+cosx−sinx)=e^x cosx，b=1/2吻合。",
+      "source": {
+        "type": "original",
+        "ref": "《高等数学》第八版上册 §4.3 循环积分（PDF p.221–224 / 书页204–207）；原创题",
+        "solutionRef": "依据教材循环分部积分独立推导",
+        "solutionMode": "原创：指数乘余弦循环并求导复核",
+        "verified": true
+      }
+    },
+    {
+      "id": "N11",
+      "category": "综合应用",
+      "level": "L2",
+      "skill": "by-parts-x-arctan",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "已知 ∫x arctan x dx=(1/2)(x²+1)arctan x+a x+C，求 a。",
+      "options": [],
+      "answer": "-1/2",
+      "hints": [
+        "令u=arctanx，dv=x dx，则du=dx/(1+x²)，v=x²/2。",
+        "原式=(x²/2)arctanx−1/2∫x²/(1+x²)dx；x²/(1+x²)=1−1/(1+x²)。"
+      ],
+      "solution": [
+        "∫x arctanx dx=(x²/2)arctanx−1/2∫x²/(1+x²)dx。",
+        "x²/(1+x²)=1−1/(1+x²)，积分得x−arctanx。",
+        "所以原式=(x²/2)arctanx−x/2+(1/2)arctanx+C=(1/2)(x²+1)arctanx−x/2+C，a=−1/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/2",
+          "why": "符号错；中间是减去∫x²/(1+x²)，a=−1/2。"
+        },
+        {
+          "wrong": "−1",
+          "why": "漏乘1/2；∫x²/(1+x²)=x−arctanx，整体先有−1/2系数，a=−1/2。"
+        }
+      ],
+      "pet": "u=arctanx，dv=xdx；x²/(1+x²)=1−1/(1+x²)，得(1/2)(x²+1)arctanx−x/2+C，a=−1/2。",
+      "check": "独立验证：d[(1/2)(x²+1)arctanx−x/2]/dx=x arctanx+(x²+1)/(2(1+x²))−1/2=x arctanx，a=−1/2吻合。",
+      "source": {
+        "type": "original",
+        "ref": "《高等数学》第八版上册 §4.3 分部积分法综合（PDF p.221–224 / 书页204–207）；原创题",
+        "solutionRef": "依据教材分部积分法独立推导",
+        "solutionMode": "原创：x乘反正切分部积分并求导复核",
+        "verified": true
+      }
+    },
+    {
+      "id": "N12",
+      "category": "综合应用",
+      "level": "L3",
+      "skill": "by-parts-lnx-square",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "已知 ∫(ln x)² dx=x[(ln x)²+A ln x+B]+C（x>0），求 B。",
+      "options": [],
+      "answer": "2",
+      "hints": [
+        "令u=(lnx)²，dv=dx，则du=2lnx·(1/x)dx，v=x。",
+        "原式=x(lnx)²−2∫lnx dx=x(lnx)²−2(xlnx−x)+C。"
+      ],
+      "solution": [
+        "∫(lnx)²dx=x(lnx)²−∫x·2lnx·(1/x)dx=x(lnx)²−2∫lnx dx。",
+        "∫lnx dx=xlnx−x+C，所以原式=x(lnx)²−2xlnx+2x+C=x[(lnx)²−2lnx+2]+C。",
+        "所以 B=2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "−2",
+          "why": "−2是lnx项系数A；常数项B=+2。"
+        },
+        {
+          "wrong": "−1",
+          "why": "可能漏用∫lnx=xlnx−x；代入后常数项为+2。"
+        }
+      ],
+      "pet": "∫(lnx)²dx=xlnx²−2∫lnx=x[(lnx)²−2lnx+2]+C，B=2。",
+      "check": "独立验证：d[x((lnx)²−2lnx+2)]/dx=(lnx)²−2lnx+2+2lnx−2=(lnx)²，B=2吻合。",
+      "source": {
+        "type": "original",
+        "ref": "《高等数学》第八版上册 §4.3 多次分部积分（PDF p.221–224 / 书页204–207）；原创题",
+        "solutionRef": "依据教材分部积分独立推导",
+        "solutionMode": "原创：对数平方分部积分并求导复核",
+        "verified": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,417 @@
+{
+  "sectionId": "5.2",
+  "questions": [
+    {
+      "id": "N01",
+      "category": "概念辨析",
+      "level": "L1",
+      "skill": "ftc-upper-limit-derivative",
+      "requires": [],
+      "type": "choice",
+      "stem": "关于变上限积分及其导数，下列说法正确的是哪一项？",
+      "options": [
+        {
+          "text": "若 f 在 [a,b] 上连续，Φ(x)=∫ₐˣ f(t)dt，则 Φ′(x)=f(x)，即变上限积分是f的一个原函数",
+          "why": "对：这是微积分基本公式第一部分；连续保证变上限积分可导且导数等于上限处f(x)。"
+        },
+        {
+          "text": "Φ(x)=∫ₐˣ f(t)dt 的导数等于 f(a)",
+          "why": "错：导数等于上限处函数值f(x)，不是固定下限f(a)。"
+        },
+        {
+          "text": "只要f在[a,b]上有定义，Φ(x)就一定可导",
+          "why": "错：需f连续；仅有定义甚至不连续时，Φ可能不可导。"
+        },
+        {
+          "text": "d/dx∫ₐˣ f(t)dt = f′(x)",
+          "why": "错：变上限积分求导还原被积函数f(x)，不是求f的导数f′(x)。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "微积分基本公式：若f连续，Φ(x)=∫ₐˣf(t)dt，则Φ′=f(x)。",
+        "变上限积分本质是f的一个原函数。"
+      ],
+      "solution": [
+        "由微积分基本公式，f连续时d/dx∫ₐˣf(t)dt=f(x)。",
+        "所以Φ是f的一个原函数；导数还原为f(x)。",
+        "第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "等f(a)",
+          "why": "上限x变化，导数看重x处值。"
+        },
+        {
+          "wrong": "等f′(x)",
+          "why": "积分与求导互逆，应还原f(x)。"
+        }
+      ],
+      "pet": "变上限积分求导：d/dx∫ₐˣf(t)dt=f(x)；前提f连续，它是f的一个原函数。",
+      "check": "独立验证：f(t)=t，Φ(x)=∫₀ˣt dt=x²/2，Φ′(x)=x=f(x)，第一项吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §5.2 积分上限函数及其导数（PDF p.249–256 / 书页232–239）",
+        "solutionRef": "教材微积分基本公式第一部分",
+        "solutionMode": "依据教材公式独立改写并实例验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N02",
+      "category": "基础题",
+      "level": "L1",
+      "skill": "ftc-upper-derivative-value",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "设 Φ(x)=∫₀ˣ (t²+1)dt，求 Φ′(2)。",
+      "options": [],
+      "answer": "5",
+      "hints": [
+        "变上限求导直接还原被积函数：Φ′(x)=x²+1。",
+        "代入x=2。"
+      ],
+      "solution": [
+        "由微积分基本公式，Φ′(x)=x²+1。",
+        "所以Φ′(2)=2²+1=5。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "3",
+          "why": "3是Φ(2)的值或积分结果的一部分；题目问导数Φ′(2)=5。"
+        },
+        {
+          "wrong": "1",
+          "why": "可能只取了常数项；应为x²+1在2处得5。"
+        }
+      ],
+      "pet": "Φ′(x)=(x²+1)，Φ′(2)=4+1=5；不用先算出Φ再求导。",
+      "check": "独立验证：Φ(x)=x³/3+x，Φ′(x)=x²+1，在2处=5，吻合。",
+      "source": {
+        "type": "original",
+        "ref": "《高等数学》第八版上册 §5.2 变上限积分求导（PDF p.249–256 / 书页232–239）；原创题",
+        "solutionRef": "依据教材变上限求导公式独立推导",
+        "solutionMode": "原创：变上限积分求导并展开复核",
+        "verified": true
+      }
+    },
+    {
+      "id": "N03",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "ftc-upper-composite-chain",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "设 F(x)=∫₁^{x²} (t+1)dt，求 F′(1)。",
+      "options": [],
+      "answer": "4",
+      "hints": [
+        "上限为x²，用链式法则：F′(x)=(x²+1)·(x²)′。",
+        "F′(x)=2x(x²+1)；代入x=1。"
+      ],
+      "solution": [
+        "设u=x²，F(x)=∫₁^u(t+1)dt，F′(x)=(u+1)·u′=(x²+1)·2x。",
+        "F′(1)=2×1×(1+1)=4。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "2",
+          "why": "漏乘上限导数2x；x=1时2x=2，f(1)=2，乘积4。"
+        },
+        {
+          "wrong": "1",
+          "why": "可能把上限当x；复合上限需乘2x。"
+        }
+      ],
+      "pet": "上限x²：F′=(x²+1)·2x；x=1得2×2=4，别漏链式因子。",
+      "check": "独立验证：F(x)=[t²/2+t]₁^{x²}=x⁴/2+x²−3/2，F′=2x³+2x，在1处4，吻合。",
+      "source": {
+        "type": "original",
+        "ref": "《高等数学》第八版上册 §5.2 变上下限积分求导（PDF p.249–256 / 书页232–239）；原创题",
+        "solutionRef": "依据教材复合上限求导规则独立推导",
+        "solutionMode": "原创：复合上限变上限求导并展开复核",
+        "verified": true
+      }
+    },
+    {
+      "id": "N04",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "ftc-lower-variable-derivative",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "设 F(x)=∫_x² (3t+1)dt，求 F′(1)。",
+      "options": [],
+      "answer": "-4",
+      "hints": [
+        "下限含x，交换上下限：F(x)=−∫₂ˣ(3t+1)dt。",
+        "所以F′(x)=−(3x+1)；代入x=1。"
+      ],
+      "solution": [
+        "F(x)=∫_x²(3t+1)dt=−∫₂ˣ(3t+1)dt。",
+        "求导得F′(x)=−(3x+1)，F′(1)=−4。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "4",
+          "why": "漏了交换上下限的负号；下限变量求导带负号，F′(1)=−4。"
+        },
+        {
+          "wrong": "0",
+          "why": "误以为上限常数2导致导数为0；变量在下限仍影响积分。"
+        }
+      ],
+      "pet": "下限有x要变号：∫_x²=−∫₂ˣ；F′=−(3x+1)，F′(1)=−4。",
+      "check": "独立验证：F(x)=[3t²/2+t]_x²=(6+2)−(3x²/2+x)=8−3x²/2−x，F′=−3x−1，在1处−4，吻合。",
+      "source": {
+        "type": "original",
+        "ref": "《高等数学》第八版上册 §5.2 变上下限积分求导（PDF p.249–256 / 书页232–239）；原创题",
+        "solutionRef": "依据教材下限变量求导规则独立推导",
+        "solutionMode": "原创：下限含x积分求导并展开复核",
+        "verified": true
+      }
+    },
+    {
+      "id": "N05",
+      "category": "基础题",
+      "level": "L1",
+      "skill": "ftc-definite-polynomial",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "利用牛顿—莱布尼茨公式计算 ∫₀¹ (4x³−2x+1)dx。",
+      "options": [],
+      "answer": "1",
+      "hints": [
+        "原函数：x⁴−x²+x。",
+        "代入上限1和下限0作差。"
+      ],
+      "solution": [
+        "∫(4x³−2x+1)dx=x⁴−x²+x+C。",
+        "∫₀¹=[x⁴−x²+x]₀¹=(1−1+1)−0=1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "0",
+          "why": "可能把1−1部分误当全部；还有+x项，值1。"
+        },
+        {
+          "wrong": "2",
+          "why": "可能漏−x²项或符号算错；结果1。"
+        }
+      ],
+      "pet": "原函数x⁴−x²+x；代1得1，代0得0，结果1。",
+      "check": "独立验证：d(x⁴−x²+x)=4x³−2x+1；代端点差1−0=1，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §5.2 牛顿—莱布尼茨公式（PDF p.249–256 / 书页232–239）",
+        "solutionRef": "教材牛顿—莱布尼茨公式",
+        "solutionMode": "依据教材公式独立改写并求导复核",
+        "verified": true
+      }
+    },
+    {
+      "id": "N06",
+      "category": "基础题",
+      "level": "L1",
+      "skill": "ftc-definite-cos",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "计算 ∫₀^{π/2} cos x dx。",
+      "options": [],
+      "answer": "1",
+      "hints": [
+        "cosx的原函数是sinx。",
+        "代入π/2和0：sin(π/2)−sin0。"
+      ],
+      "solution": [
+        "∫₀^{π/2}cosx dx=[sinx]₀^{π/2}=sin(π/2)−sin0。",
+        "sin(π/2)=1，sin0=0，所以结果为1−0=1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "0",
+          "why": "sin(π/2)=1不是0；结果1。"
+        },
+        {
+          "wrong": "π/2",
+          "why": "可能把积分区间长当结果；余弦积分为1。"
+        }
+      ],
+      "pet": "∫cosx=sinx；上限π/2给1，下限0给0，结果1。",
+      "check": "独立验证：[sinx]₀^{π/2}=1−0=1，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §5.2 牛顿—莱布尼茨公式（PDF p.249–256 / 书页232–239）",
+        "solutionRef": "教材基本积分表与牛顿—莱布尼茨公式",
+        "solutionMode": "依据教材公式独立改写并计算复核",
+        "verified": true
+      }
+    },
+    {
+      "id": "N07",
+      "category": "易错辨析",
+      "level": "L2",
+      "skill": "ftc-chain-rule-diagnosis",
+      "requires": [
+        "N01"
+      ],
+      "type": "choice",
+      "stem": "设 f 连续，Φ(x)=∫₀^{x²} f(t)dt。小苏写 Φ′(x)=f(x²)。正确结果应是什么？",
+      "options": [
+        {
+          "text": "Φ′(x)=2x f(x²)",
+          "why": "对：上限x²是复合函数，链式法则乘以上限导数2x；Φ′(x)=f(x²)·(x²)′=2x f(x²)。"
+        },
+        {
+          "text": "Φ′(x)=f(x²)",
+          "why": "错：漏乘上限导数2x；只对上限是x时才直接得f(x)。"
+        },
+        {
+          "text": "Φ′(x)=2x f(x²)+C",
+          "why": "错：求导结果不含任意常数C，C只出现在不定积分原函数族。"
+        },
+        {
+          "text": "Φ′(x)=f(2x)",
+          "why": "错：链式法则是乘2x，不是把内层改成2x。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "变上限积分求导公式：d/dx∫ₐ^{φ(x)}f(t)dt=f(φ(x))·φ′(x)。",
+        "这里φ(x)=x²，φ′=2x。"
+      ],
+      "solution": [
+        "由公式Φ′(x)=f(x²)·(x²)′=2x f(x²)。",
+        "小苏漏了链式因子2x；第一项正确且不含+ C。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "漏2x",
+          "why": "复合上限必须乘φ′。"
+        },
+        {
+          "wrong": "加+C",
+          "why": "求导是函数，不加任意常数。"
+        }
+      ],
+      "pet": "上限不是x时用链式：d/dx∫₀^{φ(x)}f=f(φ(x))·φ′(x)；上限x²多乘2x。",
+      "check": "独立验证：取f(t)=1，Φ=∫₀^{x²}1dt=x²，Φ′=2x；公式2x·f(x²)=2x，吻合，第一项正确。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §5.2 变上限积分复合求导（PDF p.249–256 / 书页232–239）",
+        "solutionRef": "教材变上限积分求导公式",
+        "solutionMode": "依据教材公式独立辨析并常函数验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N08",
+      "category": "易错辨析",
+      "level": "L2",
+      "skill": "ftc-lower-sign-diagnosis",
+      "requires": [
+        "N01"
+      ],
+      "type": "choice",
+      "stem": "小苏写 d/dx∫_x⁰ f(t)dt=f(x)（f连续）。正确结果应是什么？",
+      "options": [
+        {
+          "text": "−f(x)，因为∫_x⁰ f(t)dt=−∫₀ˣ f(t)dt，再求导得−f(x)",
+          "why": "对：下限变量求导要带负号；交换上下限后∫₀ˣf的导数是f(x)，整体−f(x)。"
+        },
+        {
+          "text": "f(x)，因为变上限积分求导就是被积函数",
+          "why": "错：这里变量在下限，不是上限；需先换限变负号。"
+        },
+        {
+          "text": "0，因为上限0是常数",
+          "why": "错：积分下限含x，积分值随x变化，不可能导数为0。"
+        },
+        {
+          "text": "−f(0)，因为上限是0",
+          "why": "错：导数应代下限变量x处函数值并带负号，为−f(x)，不是−f(0)。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "先把下限变量变成上限变量：∫_x⁰f=−∫₀ˣf。",
+        "再对上限积分求导，得−f(x)。"
+      ],
+      "solution": [
+        "∫_x⁰f(t)dt=−∫₀ˣf(t)dt。",
+        "求导得−(f(x))=−f(x)。",
+        "所以第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "f(x)",
+          "why": "漏下限变量负号。"
+        },
+        {
+          "wrong": "0",
+          "why": "变量在下限，积分仍依赖x。"
+        }
+      ],
+      "pet": "变量在下限先换限：∫_x⁰=−∫₀ˣ，求导=−f(x)。",
+      "check": "独立验证：取f(t)=1，∫_x⁰1dt=−x，导数−1=−f(x)，第一项吻合。",
+      "source": {
+        "type": "original",
+        "ref": "《高等数学》第八版上册 §5.2 变上下限积分求导符号（PDF p.249–256 / 书页232–239）；原创题",
+        "solutionRef": "依据教材下限变量求导规则独立辨析",
+        "solutionMode": "原创：下限漏负号诊断并常函数验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N09",
+      "category": "综合应用",
+      "level": "L2",
+      "skill": "ftc-both-limits-derivative",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "设 F(x)=∫_x^{x²} t dt，求 F′(1)。",
+      "options": [],
+      "answer": "1",
+      "hints": [
+        "上下限都含x：F′(x)=f(x²)·(x²)′−f(x)·(x)′，其中f(t)=t。",
+        "F′(x)=x²·2x−x·1=2x³−x；代入x=1。"
+      ],
+      "solution": [
+        "由变上下限积分求导公式：F′(x)=x²·2x−x·1=2x³−x。",
+        "F′(1)=2−1=1。",
+        "也可直接算F(x)=(x²)²/2−x²/2=(x⁴−x²)/2，求导2x³−x，在1处1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "0",
+          "why": "可能漏算下限项或粗心写0；上限项在1为2，下限项为1，结果1。"
+        },
+        {
+          "wrong": "3",
+          "why": "把两项相加；下限项应相减，2−1=1。"
+        }
+      ],
+      "pet": "上下限都变：上限代x²乘2x，减下限代x乘1；F′(1)=2−1=1。",
+      "check": "独立验证：F=(x⁴−x²)/2，F′=2x³−x，x=1得1，吻合。",
+      "source": {
+        "type": "original",
+        "ref": "《高等数学》第八版上册 §5.2 变上下限积分求导完整规则（PDF p.249–256 / 书页232–239）；原创题",
+        "solutionRef": "依据教材变上下限求导公式独立推导",
+        "solutionMode": "原创：双变限积分求导并显式积分复核",
+        "verified": true
+      }
+    }
+  ]
+}

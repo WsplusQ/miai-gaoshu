@@ -1,0 +1,49 @@
+{
+  "sectionId": "8.3",
+  "questions": [
+    {
+      "id": "mx-c08-s03-01",
+      "type": "number",
+      "stem": "求原点到平面 3x+4y−35=0 的距离。",
+      "options": [],
+      "answer": "7",
+      "origin": "练习场同 ID，采用在用版本",
+      "details": {
+        "id": "mx-c08-s03-01",
+        "sectionId": "8.3",
+        "skillId": "plane-distance",
+        "role": "基础题",
+        "level": 1,
+        "kind": "numeric",
+        "prompt": "求原点到平面 3x+4y−35=0 的距离。",
+        "answer": {
+          "type": "number",
+          "value": "7"
+        },
+        "hints": [
+          "找出平面的法向量。",
+          "把原点代入左端，取绝对值再除以法向量的长度。"
+        ],
+        "solution": [
+          "法向量是 (3,4,0)，其长度为 5。原点代入平面左端得 −35。",
+          "距离为 35/5=7。",
+          "自查：把平面方程两边同乘 2 不会改变距离，分子分母必须同时缩放。"
+        ],
+        "commonErrors": [
+          {
+            "wrong": "漏掉法向量的长度",
+            "why": "把平面方程两边同乘 2 不会改变距离，分子分母必须同时缩放。"
+          }
+        ],
+        "source": {
+          "type": "original",
+          "ref": "咪爱高数 · 离线规则 v1 · B09 · plane-distance · k=7",
+          "url": "",
+          "verified": false
+        },
+        "work": "d=\\frac{|3\\cdot0+4\\cdot0-35|}{\\sqrt{3^2+4^2}}=\\frac{35}{5}=7",
+        "key": "8.3:arena-mx-c08-s03-01"
+      }
+    }
+  ]
+}

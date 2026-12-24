@@ -1,0 +1,430 @@
+{
+  "sectionId": "9.8",
+  "questions": [
+    {
+      "id": "N10",
+      "category": "概念辨析",
+      "level": "L2",
+      "skill": "second-test-inconclusive",
+      "requires": [
+        "N04"
+      ],
+      "type": "choice",
+      "stem": "在驻点P处若AC−B²=0，关于f(P)是否为极值，下列说法正确的是哪项？",
+      "options": [
+        {
+          "text": "二阶判别法失效，可能有极值也可能没有，需要另行判断",
+          "why": "对：判别式等于0时二阶信息不足，不能直接下结论。"
+        },
+        {
+          "text": "一定是极大值",
+          "why": "错：判别式0不决定极值类型。"
+        },
+        {
+          "text": "一定没有极值",
+          "why": "错：可能有极值。"
+        },
+        {
+          "text": "一定是极小值",
+          "why": "错：不一定，需要进一步分析。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "二阶判别法的三种情形：>0有极值，<0无，=0失效。",
+        "等于0时不能直接判断。"
+      ],
+      "solution": [
+        "AC−B²=0时判别法失效。",
+        "可能取极值也可能不取，需用定义或其他方法。",
+        "第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "认为必无极值",
+          "why": "可能有极值。"
+        },
+        {
+          "wrong": "硬套A符号",
+          "why": "判别式必须>0才可直接判。"
+        }
+      ],
+      "pet": "AC−B²=0判别式失效，需另行判断。",
+      "check": "独立验证：f=x⁴+y⁴在原点二阶判别式AC−B²=0但取极小；f=x⁴−y⁴在原点判别式也为0且非极值，说明判别式等于0时不能一概而论，第一项吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §9.8 二阶充分条件的边界情形（PDF p.115–124 / 书页108–117）",
+        "solutionRef": "教材二阶判别法",
+        "solutionMode": "依据教材定理独立辨析并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N11",
+      "category": "易错辨析",
+      "level": "L1",
+      "skill": "stationary-not-extreme-counterexample",
+      "requires": [
+        "N01",
+        "N05"
+      ],
+      "type": "choice",
+      "stem": "关于“驻点一定是极值点”这一说法，下列哪项正确？",
+      "options": [
+        {
+          "text": "不成立，例如f(x,y)=x²−y²在(0,0)是驻点但不是极值点",
+          "why": "对：在原点沿x轴增、沿y轴减，是鞍点。"
+        },
+        {
+          "text": "成立，驻点必为极大值点",
+          "why": "错：鞍点不是极值点。"
+        },
+        {
+          "text": "成立，驻点必为极小值点",
+          "why": "错：同样有鞍点反例。"
+        },
+        {
+          "text": "驻点一定不是极值点",
+          "why": "错：也有驻点取极值，如x²+y²在原点。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "鞍点既非极大也非极小。",
+        "f=x²−y²在原点两个方向变化相反。"
+      ],
+      "solution": [
+        "驻点只是极值的必要条件产物。",
+        "f=x²−y²在原点∇f=0，但沿x轴函数增加，沿y轴减小，非极值。",
+        "第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "驻点必极值",
+          "why": "鞍点反例。"
+        },
+        {
+          "wrong": "驻点必非极值",
+          "why": "x²+y²的驻点就是极小。"
+        }
+      ],
+      "pet": "驻点不等于极值点；x²−y²在原点就是鞍点。",
+      "check": "独立验证：f=x²−y²在(0,0)fx=fy=0，且f(x,0)=x²≥0,f(0,y)=−y²≤0，非极值，第一项吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §9.8 驻点与极值点区别（PDF p.115–124 / 书页108–117）",
+        "solutionRef": "教材极值判别",
+        "solutionMode": "依据教材定理独立辨析并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N12",
+      "category": "综合应用",
+      "level": "L3",
+      "skill": "closed-disk-max-boundary",
+      "requires": [
+        "N04",
+        "N11"
+      ],
+      "type": "number",
+      "stem": "求f(x,y)=x²+y²−2x在闭圆盘x²+y²≤4上的最大值。",
+      "options": [],
+      "answer": "8",
+      "hints": [
+        "内部驻点(1,0)，f=−1。",
+        "边界x²+y²=4：f=4−2x，x∈[−2,2]，最大在x=−2。"
+      ],
+      "solution": [
+        "内部：f_x=2x−2=0，f_y=2y=0，驻点(1,0)，f=−1。",
+        "边界x²+y²=4上，f=4−2x。",
+        "x∈[−2,2]，x=−2时f最大=4+4=8，对应点(−2,0)。",
+        "比较内部−1和边界8，最大值为8。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "4",
+          "why": "只算了圆上的常数项；当x=−2时还要+4，得8。"
+        },
+        {
+          "wrong": "0",
+          "why": "取了x=2边界值；最大在x=−2，为8。"
+        }
+      ],
+      "pet": "内部驻点−1，边界f=4−2x在x=−2最大8，取8。",
+      "check": "独立验证：在(−2,0)满足x²+y²=4且f=4+4+0=8；圆盘上x²+y²≤4且−2x≤4，f≤4+4=8，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §9.8 有界闭区域上的最值（PDF p.115–124 / 书页108–117）",
+        "solutionRef": "教材闭区域最值求法",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N13",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "lagrange-linear-on-circle-five",
+      "requires": [
+        "N08"
+      ],
+      "type": "number",
+      "stem": "求函数f(x,y)=2x+y在约束条件x²+y²=5下的最大值。",
+      "options": [],
+      "answer": "5",
+      "hints": [
+        "用柯西不等式：(2x+y)²≤(2²+1²)(x²+y²)。",
+        "或用拉格朗日：2=2λx，1=2λy，得x=2y。"
+      ],
+      "solution": [
+        "(2x+y)²≤(4+1)(x²+y²)=5×5=25。",
+        "所以2x+y≤5。",
+        "当(x,y)=(2,1)时满足x²+y²=5且f=5，最大值5。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "√5",
+          "why": "漏乘√(2²+1²)；最大为√5×√5=5。"
+        },
+        {
+          "wrong": "25",
+          "why": "忘记开平方；最大为5。"
+        }
+      ],
+      "pet": "柯西：最大=√5×√5=5。",
+      "check": "独立验证：柯西不等式给出上界5，在(2,1)取到5，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §9.8 拉格朗日乘数法（PDF p.115–124 / 书页108–117）",
+        "solutionRef": "教材条件极值",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N14",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "lagrange-product-line-constraint",
+      "requires": [
+        "N09"
+      ],
+      "type": "number",
+      "stem": "在2x+y=6的条件下，求f(x,y)=xy的最大值。",
+      "options": [],
+      "answer": "9/2",
+      "hints": [
+        "令L=xy+λ(2x+y−6)，得y+2λ=0，x+λ=0。",
+        "所以y=2x，代入2x+y=6。"
+      ],
+      "solution": [
+        "y=−2λ，x=−λ，所以y=2x。",
+        "代入2x+y=6：2x+2x=6，x=3/2，y=3。",
+        "f=xy=9/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "9",
+          "why": "忘记乘1/2；x=3/2，y=3，积9/2。"
+        },
+        {
+          "wrong": "3",
+          "why": "求成x或y；乘积9/2。"
+        }
+      ],
+      "pet": "y=2x代入约束得x=3/2,y=3，积9/2。",
+      "check": "独立验证：y=6−2x，f=x(6−2x)=6x−2x²=−2(x−3/2)²+9/2≤9/2，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §9.8 拉格朗日乘数法（PDF p.115–124 / 书页108–117）",
+        "solutionRef": "教材条件极值",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N15",
+      "category": "概念辨析",
+      "level": "L2",
+      "skill": "lagrange-method-conditions",
+      "requires": [
+        "N08"
+      ],
+      "type": "choice",
+      "stem": "用拉格朗日乘数法求f(x,y)在约束g(x,y)=0下的条件极值，正确的方程组是哪项？",
+      "options": [
+        {
+          "text": "∇f=λ∇g且g=0（在∇g≠0处）",
+          "why": "对：这是拉格朗日乘数法的必要条件。"
+        },
+        {
+          "text": "∇f=∇g且g=0",
+          "why": "错：漏掉乘数λ，不能直接把梯度相等。"
+        },
+        {
+          "text": "f=g且∇f=λ∇g",
+          "why": "错：约束是g=0，不是f=g。"
+        },
+        {
+          "text": "∇f=0，不需要约束方程",
+          "why": "错：约束极值点不必是f的无约束驻点，必须联立g=0。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "在极值点，目标函数等值线与约束曲线相切。",
+        "两梯度平行：∇f=λ∇g，同时满足约束g=0。"
+      ],
+      "solution": [
+        "拉格朗日函数L=f+λg。",
+        "驻点条件：L_x=0,L_y=0,L_λ=0，即∇f=λ∇g,g=0。",
+        "第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "漏λ",
+          "why": "梯度只平行不一定相等。"
+        },
+        {
+          "wrong": "不用约束方程",
+          "why": "必须联立g=0。"
+        }
+      ],
+      "pet": "拉格朗日：∇f=λ∇g，再联立g=0，且∇g≠0。",
+      "check": "独立验证：f=x+y,g=x²+y²−1，∇f=(1,1)，∇g=(2x,2y)，∇f=λ∇g得x=y，符合条件极值方程，第一项吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §9.8 拉格朗日乘数法条件（PDF p.115–124 / 书页108–117）",
+        "solutionRef": "教材条件极值",
+        "solutionMode": "依据教材方法独立辨析并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N16",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "lagrange-sphere-plane-min",
+      "requires": [
+        "N15"
+      ],
+      "type": "number",
+      "stem": "求f(x,y,z)=x²+y²+z²在约束x+y+z=3下的最小值。",
+      "options": [],
+      "answer": "3",
+      "hints": [
+        "令L=x²+y²+z²+λ(x+y+z−3)。",
+        "得2x=2y=2z=−λ，所以x=y=z。"
+      ],
+      "solution": [
+        "由2x+λ=0，2y+λ=0，2z+λ=0得x=y=z。",
+        "代入x+y+z=3得x=y=z=1。",
+        "f=1+1+1=3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1",
+          "why": "求成单个坐标；f最小值3。"
+        },
+        {
+          "wrong": "9",
+          "why": "把(x+y+z)²当目标；最小值3。"
+        }
+      ],
+      "pet": "x=y=z=1，平方和3最小。",
+      "check": "独立验证：由柯西(x+y+z)²≤3(x²+y²+z²)，得平方和≥9/3=3，在(1,1,1)取到，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §9.8 三元条件极值（PDF p.115–124 / 书页108–117）",
+        "solutionRef": "教材拉格朗日乘数法",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N17",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "lagrange-product-circle-two",
+      "requires": [
+        "N09"
+      ],
+      "type": "number",
+      "stem": "在x²+y²=2的条件下，求f(x,y)=xy的最大值。",
+      "options": [],
+      "answer": "1",
+      "hints": [
+        "令L=xy+λ(x²+y²−2)，得y+2λx=0，x+2λy=0。",
+        "相乘或消元得x²=y²，结合约束取x=y=1。"
+      ],
+      "solution": [
+        "y+2λx=0，x+2λy=0，得x²=y²。",
+        "取x=y，代入2x²=2得x=y=±1。",
+        "f=xy=1（同号）或−1（异号），最大为1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "2",
+          "why": "把约束值当最大值；xy最大1。"
+        },
+        {
+          "wrong": "1/2",
+          "why": "漏算x²=1；x=y=1，积1。"
+        }
+      ],
+      "pet": "x=y=1时xy=1最大。",
+      "check": "独立验证：由2|xy|≤x²+y²=2得xy≤1，在(1,1)取到1，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §9.8 拉格朗日乘数法（PDF p.115–124 / 书页108–117）",
+        "solutionRef": "教材条件极值",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N18",
+      "category": "综合应用",
+      "level": "L3",
+      "skill": "closed-disk-range-saddle",
+      "requires": [
+        "N12",
+        "N17"
+      ],
+      "type": "number",
+      "stem": "求f(x,y)=x²−y²在闭圆盘x²+y²≤1上的最大值与最小值之差。",
+      "options": [],
+      "answer": "2",
+      "hints": [
+        "内部驻点(0,0)，f=0，但它不是最值。",
+        "边界x²+y²=1上f=x²−y²=2x²−1，x∈[−1,1]。"
+      ],
+      "solution": [
+        "内部驻点(0,0)，f=0。",
+        "边界x²+y²=1：f=x²−(1−x²)=2x²−1，x∈[−1,1]。",
+        "最大值1（x=±1），最小值−1（x=0）。",
+        "差为1−(−1)=2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "0",
+          "why": "只用了内部驻点值；边界还有±1。"
+        },
+        {
+          "wrong": "1",
+          "why": "只算最大值或最小值；差为2。"
+        }
+      ],
+      "pet": "边界f=2x²−1∈[−1,1]，最大1最小−1，差2。",
+      "check": "独立验证：f=2x²−1在边界最大1最小−1，内部0介于其间，所以全局范围[−1,1]，差2，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §9.8 有界闭区域上的最值（PDF p.115–124 / 书页108–117）",
+        "solutionRef": "教材闭区域最值求法",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    }
+  ]
+}

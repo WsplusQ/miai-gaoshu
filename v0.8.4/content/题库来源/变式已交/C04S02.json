@@ -1,0 +1,1285 @@
+{
+  "sectionId": "4.2",
+  "methods": [
+    {
+      "id": "M01",
+      "skill": "substitution-linear-power-coefficient",
+      "source": "由一次函数内层的幂函数凑微分确定系数。",
+      "boundary": "b≠0，n≥0。"
+    },
+    {
+      "id": "M02",
+      "skill": "substitution-sine-cosine-double-angle",
+      "source": "由 sin(bx)cos(bx) 的二倍角形式凑微分。",
+      "boundary": "b≠0，原函数项写成 sin²(bx)。"
+    },
+    {
+      "id": "M03",
+      "skill": "substitution-linear-log-coefficient",
+      "source": "由一次分母的对数原函数确定系数。",
+      "boundary": "b≠0，在 bx+c≠0 的区间上成立。"
+    },
+    {
+      "id": "M04",
+      "skill": "substitution-radical-quadratic-coefficient",
+      "source": "由二次根式换元确定原函数项系数。",
+      "boundary": "a>0，在 a x²+b>0 的区间上成立。"
+    },
+    {
+      "id": "M05",
+      "skill": "substitution-arctan-quadratic-coefficient",
+      "source": "由反正切换元计算二次分母积分。",
+      "boundary": "b>0，原函数项写成 arctan(x/b)。"
+    },
+    {
+      "id": "M06",
+      "skill": "substitution-arcsin-radical-coefficient",
+      "source": "由正弦代换计算根式分母积分。",
+      "boundary": "b>0，定义域 |x|<b。"
+    }
+  ],
+  "variants": [
+    {
+      "id": "4.2:M01:V01",
+      "parentId": "M01",
+      "slot": 1,
+      "params": {
+        "a": 2,
+        "b": 1,
+        "c": 0,
+        "n": 1
+      },
+      "skill": "substitution-linear-power-coefficient",
+      "type": "number",
+      "stem": "求不定积分 ∫ (2)((1)x+(0))^1 dx 的一个原函数中 ((1)x+(0))^2 项的系数。",
+      "options": [],
+      "answer": "1",
+      "hints": [
+        "令 u=bx+c，则 du=b dx。",
+        "∫a uⁿ dx=a/[b(n+1)]·u^(n+1)+C。"
+      ],
+      "solution": [
+        "换元后 ∫a(bx+c)ⁿdx=a/[b(n+1)]·(bx+c)^(n+1)+C。",
+        "所求系数为 1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "2",
+          "why": "换元后漏掉内层导数 b 的倒数。"
+        },
+        {
+          "wrong": "4",
+          "why": "把除以 n+1 误写成乘以 n+1。"
+        }
+      ],
+      "pet": "换元别忘 dx=du/b，内层导数要进分母。",
+      "check": "独立验算：系数乘以 b(n+1) 等于 a，求导后还原为被积函数。"
+    },
+    {
+      "id": "4.2:M01:V02",
+      "parentId": "M01",
+      "slot": 2,
+      "params": {
+        "a": -1,
+        "b": 2,
+        "c": 1,
+        "n": 2
+      },
+      "skill": "substitution-linear-power-coefficient",
+      "type": "number",
+      "stem": "求不定积分 ∫ (-1)((2)x+(1))^2 dx 的一个原函数中 ((2)x+(1))^3 项的系数。",
+      "options": [],
+      "answer": "-1/6",
+      "hints": [
+        "令 u=bx+c，则 du=b dx。",
+        "∫a uⁿ dx=a/[b(n+1)]·u^(n+1)+C。"
+      ],
+      "solution": [
+        "换元后 ∫a(bx+c)ⁿdx=a/[b(n+1)]·(bx+c)^(n+1)+C。",
+        "所求系数为 -1/6。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-1/2",
+          "why": "换元后漏掉内层导数 b 的倒数。"
+        },
+        {
+          "wrong": "-3/2",
+          "why": "把除以 n+1 误写成乘以 n+1。"
+        }
+      ],
+      "pet": "换元别忘 dx=du/b，内层导数要进分母。",
+      "check": "独立验算：系数乘以 b(n+1) 等于 a，求导后还原为被积函数。"
+    },
+    {
+      "id": "4.2:M01:V03",
+      "parentId": "M01",
+      "slot": 3,
+      "params": {
+        "a": 3,
+        "b": -1,
+        "c": -2,
+        "n": 3
+      },
+      "skill": "substitution-linear-power-coefficient",
+      "type": "number",
+      "stem": "求不定积分 ∫ (3)((-1)x+(-2))^3 dx 的一个原函数中 ((-1)x+(-2))^4 项的系数。",
+      "options": [],
+      "answer": "-3/4",
+      "hints": [
+        "令 u=bx+c，则 du=b dx。",
+        "∫a uⁿ dx=a/[b(n+1)]·u^(n+1)+C。"
+      ],
+      "solution": [
+        "换元后 ∫a(bx+c)ⁿdx=a/[b(n+1)]·(bx+c)^(n+1)+C。",
+        "所求系数为 -3/4。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-3",
+          "why": "换元后漏掉内层导数 b 的倒数。"
+        },
+        {
+          "wrong": "-12",
+          "why": "把除以 n+1 误写成乘以 n+1。"
+        }
+      ],
+      "pet": "换元别忘 dx=du/b，内层导数要进分母。",
+      "check": "独立验算：系数乘以 b(n+1) 等于 a，求导后还原为被积函数。"
+    },
+    {
+      "id": "4.2:M01:V04",
+      "parentId": "M01",
+      "slot": 4,
+      "params": {
+        "a": "1/2",
+        "b": 2,
+        "c": 3,
+        "n": 0
+      },
+      "skill": "substitution-linear-power-coefficient",
+      "type": "number",
+      "stem": "求不定积分 ∫ (1/2)((2)x+(3))^0 dx 的一个原函数中 ((2)x+(3))^1 项的系数。",
+      "options": [],
+      "answer": "1/4",
+      "hints": [
+        "令 u=bx+c，则 du=b dx。",
+        "∫a uⁿ dx=a/[b(n+1)]·u^(n+1)+C。"
+      ],
+      "solution": [
+        "换元后 ∫a(bx+c)ⁿdx=a/[b(n+1)]·(bx+c)^(n+1)+C。",
+        "所求系数为 1/4。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "5/4",
+          "why": "换元后漏掉内层导数 b 的倒数。"
+        },
+        {
+          "wrong": "5/4",
+          "why": "把除以 n+1 误写成乘以 n+1。"
+        }
+      ],
+      "pet": "换元别忘 dx=du/b，内层导数要进分母。",
+      "check": "独立验算：系数乘以 b(n+1) 等于 a，求导后还原为被积函数。"
+    },
+    {
+      "id": "4.2:M01:V05",
+      "parentId": "M01",
+      "slot": 5,
+      "params": {
+        "a": -2,
+        "b": "1/2",
+        "c": -1,
+        "n": 4
+      },
+      "skill": "substitution-linear-power-coefficient",
+      "type": "number",
+      "stem": "求不定积分 ∫ (-2)((1/2)x+(-1))^4 dx 的一个原函数中 ((1/2)x+(-1))^5 项的系数。",
+      "options": [],
+      "answer": "-4/5",
+      "hints": [
+        "令 u=bx+c，则 du=b dx。",
+        "∫a uⁿ dx=a/[b(n+1)]·u^(n+1)+C。"
+      ],
+      "solution": [
+        "换元后 ∫a(bx+c)ⁿdx=a/[b(n+1)]·(bx+c)^(n+1)+C。",
+        "所求系数为 -4/5。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-4",
+          "why": "换元后漏掉内层导数 b 的倒数。"
+        },
+        {
+          "wrong": "-20",
+          "why": "把除以 n+1 误写成乘以 n+1。"
+        }
+      ],
+      "pet": "换元别忘 dx=du/b，内层导数要进分母。",
+      "check": "独立验算：系数乘以 b(n+1) 等于 a，求导后还原为被积函数。"
+    },
+    {
+      "id": "4.2:M01:V06",
+      "parentId": "M01",
+      "slot": 6,
+      "params": {
+        "a": 4,
+        "b": -2,
+        "c": 2,
+        "n": 1
+      },
+      "skill": "substitution-linear-power-coefficient",
+      "type": "number",
+      "stem": "求不定积分 ∫ (4)((-2)x+(2))^1 dx 的一个原函数中 ((-2)x+(2))^2 项的系数。",
+      "options": [],
+      "answer": "-1",
+      "hints": [
+        "令 u=bx+c，则 du=b dx。",
+        "∫a uⁿ dx=a/[b(n+1)]·u^(n+1)+C。"
+      ],
+      "solution": [
+        "换元后 ∫a(bx+c)ⁿdx=a/[b(n+1)]·(bx+c)^(n+1)+C。",
+        "所求系数为 -1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-2",
+          "why": "换元后漏掉内层导数 b 的倒数。"
+        },
+        {
+          "wrong": "-4",
+          "why": "把除以 n+1 误写成乘以 n+1。"
+        }
+      ],
+      "pet": "换元别忘 dx=du/b，内层导数要进分母。",
+      "check": "独立验算：系数乘以 b(n+1) 等于 a，求导后还原为被积函数。"
+    },
+    {
+      "id": "4.2:M02:V01",
+      "parentId": "M02",
+      "slot": 1,
+      "params": {
+        "a": 2,
+        "b": 1
+      },
+      "skill": "substitution-sine-cosine-double-angle",
+      "type": "number",
+      "stem": "求不定积分 ∫ (2)sin((1)x)cos((1)x) dx 的一个原函数中 sin²((1)x) 项的系数。",
+      "options": [],
+      "answer": "1",
+      "hints": [
+        "利用 sin(bx)cos(bx)=1/2·sin²(bx) 的微分关系。",
+        "d[sin²(bx)]=2b sin(bx)cos(bx)dx。"
+      ],
+      "solution": [
+        "因为 d[sin²(bx)]=2b sin(bx)cos(bx)dx。",
+        "所以积分项为 a/(2b)·sin²(bx)，系数为 1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "2",
+          "why": "凑微分时漏掉二倍角公式中的系数 2。"
+        },
+        {
+          "wrong": "2",
+          "why": "把内层导数 b 放到分子上，且符号混乱。"
+        }
+      ],
+      "pet": "正弦余弦相伴时，优先看 sin² 的微分。",
+      "check": "独立验算：对系数 sin²(bx) 求导，得到 a sin(bx)cos(bx)。"
+    },
+    {
+      "id": "4.2:M02:V02",
+      "parentId": "M02",
+      "slot": 2,
+      "params": {
+        "a": -1,
+        "b": 2
+      },
+      "skill": "substitution-sine-cosine-double-angle",
+      "type": "number",
+      "stem": "求不定积分 ∫ (-1)sin((2)x)cos((2)x) dx 的一个原函数中 sin²((2)x) 项的系数。",
+      "options": [],
+      "answer": "-1/4",
+      "hints": [
+        "利用 sin(bx)cos(bx)=1/2·sin²(bx) 的微分关系。",
+        "d[sin²(bx)]=2b sin(bx)cos(bx)dx。"
+      ],
+      "solution": [
+        "因为 d[sin²(bx)]=2b sin(bx)cos(bx)dx。",
+        "所以积分项为 a/(2b)·sin²(bx)，系数为 -1/4。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-1/2",
+          "why": "凑微分时漏掉二倍角公式中的系数 2。"
+        },
+        {
+          "wrong": "-2",
+          "why": "把内层导数 b 放到分子上，且符号混乱。"
+        }
+      ],
+      "pet": "正弦余弦相伴时，优先看 sin² 的微分。",
+      "check": "独立验算：对系数 sin²(bx) 求导，得到 a sin(bx)cos(bx)。"
+    },
+    {
+      "id": "4.2:M02:V03",
+      "parentId": "M02",
+      "slot": 3,
+      "params": {
+        "a": 3,
+        "b": -1
+      },
+      "skill": "substitution-sine-cosine-double-angle",
+      "type": "number",
+      "stem": "求不定积分 ∫ (3)sin((-1)x)cos((-1)x) dx 的一个原函数中 sin²((-1)x) 项的系数。",
+      "options": [],
+      "answer": "-3/2",
+      "hints": [
+        "利用 sin(bx)cos(bx)=1/2·sin²(bx) 的微分关系。",
+        "d[sin²(bx)]=2b sin(bx)cos(bx)dx。"
+      ],
+      "solution": [
+        "因为 d[sin²(bx)]=2b sin(bx)cos(bx)dx。",
+        "所以积分项为 a/(2b)·sin²(bx)，系数为 -3/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-3",
+          "why": "凑微分时漏掉二倍角公式中的系数 2。"
+        },
+        {
+          "wrong": "-3",
+          "why": "把内层导数 b 放到分子上，且符号混乱。"
+        }
+      ],
+      "pet": "正弦余弦相伴时，优先看 sin² 的微分。",
+      "check": "独立验算：对系数 sin²(bx) 求导，得到 a sin(bx)cos(bx)。"
+    },
+    {
+      "id": "4.2:M02:V04",
+      "parentId": "M02",
+      "slot": 4,
+      "params": {
+        "a": "1/2",
+        "b": 4
+      },
+      "skill": "substitution-sine-cosine-double-angle",
+      "type": "number",
+      "stem": "求不定积分 ∫ (1/2)sin((4)x)cos((4)x) dx 的一个原函数中 sin²((4)x) 项的系数。",
+      "options": [],
+      "answer": "1/16",
+      "hints": [
+        "利用 sin(bx)cos(bx)=1/2·sin²(bx) 的微分关系。",
+        "d[sin²(bx)]=2b sin(bx)cos(bx)dx。"
+      ],
+      "solution": [
+        "因为 d[sin²(bx)]=2b sin(bx)cos(bx)dx。",
+        "所以积分项为 a/(2b)·sin²(bx)，系数为 1/16。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/8",
+          "why": "凑微分时漏掉二倍角公式中的系数 2。"
+        },
+        {
+          "wrong": "2",
+          "why": "把内层导数 b 放到分子上，且符号混乱。"
+        }
+      ],
+      "pet": "正弦余弦相伴时，优先看 sin² 的微分。",
+      "check": "独立验算：对系数 sin²(bx) 求导，得到 a sin(bx)cos(bx)。"
+    },
+    {
+      "id": "4.2:M02:V05",
+      "parentId": "M02",
+      "slot": 5,
+      "params": {
+        "a": -2,
+        "b": "1/2"
+      },
+      "skill": "substitution-sine-cosine-double-angle",
+      "type": "number",
+      "stem": "求不定积分 ∫ (-2)sin((1/2)x)cos((1/2)x) dx 的一个原函数中 sin²((1/2)x) 项的系数。",
+      "options": [],
+      "answer": "-2",
+      "hints": [
+        "利用 sin(bx)cos(bx)=1/2·sin²(bx) 的微分关系。",
+        "d[sin²(bx)]=2b sin(bx)cos(bx)dx。"
+      ],
+      "solution": [
+        "因为 d[sin²(bx)]=2b sin(bx)cos(bx)dx。",
+        "所以积分项为 a/(2b)·sin²(bx)，系数为 -2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-4",
+          "why": "凑微分时漏掉二倍角公式中的系数 2。"
+        },
+        {
+          "wrong": "-1",
+          "why": "把内层导数 b 放到分子上，且符号混乱。"
+        }
+      ],
+      "pet": "正弦余弦相伴时，优先看 sin² 的微分。",
+      "check": "独立验算：对系数 sin²(bx) 求导，得到 a sin(bx)cos(bx)。"
+    },
+    {
+      "id": "4.2:M02:V06",
+      "parentId": "M02",
+      "slot": 6,
+      "params": {
+        "a": 4,
+        "b": 2
+      },
+      "skill": "substitution-sine-cosine-double-angle",
+      "type": "number",
+      "stem": "求不定积分 ∫ (4)sin((2)x)cos((2)x) dx 的一个原函数中 sin²((2)x) 项的系数。",
+      "options": [],
+      "answer": "1",
+      "hints": [
+        "利用 sin(bx)cos(bx)=1/2·sin²(bx) 的微分关系。",
+        "d[sin²(bx)]=2b sin(bx)cos(bx)dx。"
+      ],
+      "solution": [
+        "因为 d[sin²(bx)]=2b sin(bx)cos(bx)dx。",
+        "所以积分项为 a/(2b)·sin²(bx)，系数为 1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "2",
+          "why": "凑微分时漏掉二倍角公式中的系数 2。"
+        },
+        {
+          "wrong": "8",
+          "why": "把内层导数 b 放到分子上，且符号混乱。"
+        }
+      ],
+      "pet": "正弦余弦相伴时，优先看 sin² 的微分。",
+      "check": "独立验算：对系数 sin²(bx) 求导，得到 a sin(bx)cos(bx)。"
+    },
+    {
+      "id": "4.2:M03:V01",
+      "parentId": "M03",
+      "slot": 1,
+      "params": {
+        "a": 2,
+        "b": 1,
+        "c": 0
+      },
+      "skill": "substitution-linear-log-coefficient",
+      "type": "number",
+      "stem": "求不定积分 ∫ (2)/((1)x+(0)) dx 的一个原函数中 ln|(1)x+(0)| 项的系数。",
+      "options": [],
+      "answer": "2",
+      "hints": [
+        "令 u=bx+c，则 du=b dx。",
+        "∫a/(bx+c)dx=(a/b)ln|bx+c|+C。"
+      ],
+      "solution": [
+        "换元后 ∫a/(bx+c)dx=(a/b)ln|bx+c|+C。",
+        "所求系数为 2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "3",
+          "why": "对数积分漏掉除以内层系数 b。"
+        },
+        {
+          "wrong": "3",
+          "why": "把除以 b 误写成乘以 b。"
+        }
+      ],
+      "pet": "一次分母换元后，对数前要除以 b。",
+      "check": "独立验算：系数乘以 b 等于 a，求导还原为 a/(bx+c)。"
+    },
+    {
+      "id": "4.2:M03:V02",
+      "parentId": "M03",
+      "slot": 2,
+      "params": {
+        "a": -1,
+        "b": 2,
+        "c": 1
+      },
+      "skill": "substitution-linear-log-coefficient",
+      "type": "number",
+      "stem": "求不定积分 ∫ (-1)/((2)x+(1)) dx 的一个原函数中 ln|(2)x+(1)| 项的系数。",
+      "options": [],
+      "answer": "-1/2",
+      "hints": [
+        "令 u=bx+c，则 du=b dx。",
+        "∫a/(bx+c)dx=(a/b)ln|bx+c|+C。"
+      ],
+      "solution": [
+        "换元后 ∫a/(bx+c)dx=(a/b)ln|bx+c|+C。",
+        "所求系数为 -1/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-1",
+          "why": "对数积分漏掉除以内层系数 b。"
+        },
+        {
+          "wrong": "-2",
+          "why": "把除以 b 误写成乘以 b。"
+        }
+      ],
+      "pet": "一次分母换元后，对数前要除以 b。",
+      "check": "独立验算：系数乘以 b 等于 a，求导还原为 a/(bx+c)。"
+    },
+    {
+      "id": "4.2:M03:V03",
+      "parentId": "M03",
+      "slot": 3,
+      "params": {
+        "a": 3,
+        "b": -1,
+        "c": -2
+      },
+      "skill": "substitution-linear-log-coefficient",
+      "type": "number",
+      "stem": "求不定积分 ∫ (3)/((-1)x+(-2)) dx 的一个原函数中 ln|(-1)x+(-2)| 项的系数。",
+      "options": [],
+      "answer": "-3",
+      "hints": [
+        "令 u=bx+c，则 du=b dx。",
+        "∫a/(bx+c)dx=(a/b)ln|bx+c|+C。"
+      ],
+      "solution": [
+        "换元后 ∫a/(bx+c)dx=(a/b)ln|bx+c|+C。",
+        "所求系数为 -3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "3",
+          "why": "对数积分漏掉除以内层系数 b。"
+        },
+        {
+          "wrong": "-2",
+          "why": "把除以 b 误写成乘以 b。"
+        }
+      ],
+      "pet": "一次分母换元后，对数前要除以 b。",
+      "check": "独立验算：系数乘以 b 等于 a，求导还原为 a/(bx+c)。"
+    },
+    {
+      "id": "4.2:M03:V04",
+      "parentId": "M03",
+      "slot": 4,
+      "params": {
+        "a": "1/2",
+        "b": 4,
+        "c": 3
+      },
+      "skill": "substitution-linear-log-coefficient",
+      "type": "number",
+      "stem": "求不定积分 ∫ (1/2)/((4)x+(3)) dx 的一个原函数中 ln|(4)x+(3)| 项的系数。",
+      "options": [],
+      "answer": "1/8",
+      "hints": [
+        "令 u=bx+c，则 du=b dx。",
+        "∫a/(bx+c)dx=(a/b)ln|bx+c|+C。"
+      ],
+      "solution": [
+        "换元后 ∫a/(bx+c)dx=(a/b)ln|bx+c|+C。",
+        "所求系数为 1/8。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/2",
+          "why": "对数积分漏掉除以内层系数 b。"
+        },
+        {
+          "wrong": "2",
+          "why": "把除以 b 误写成乘以 b。"
+        }
+      ],
+      "pet": "一次分母换元后，对数前要除以 b。",
+      "check": "独立验算：系数乘以 b 等于 a，求导还原为 a/(bx+c)。"
+    },
+    {
+      "id": "4.2:M03:V05",
+      "parentId": "M03",
+      "slot": 5,
+      "params": {
+        "a": -2,
+        "b": "1/2",
+        "c": -1
+      },
+      "skill": "substitution-linear-log-coefficient",
+      "type": "number",
+      "stem": "求不定积分 ∫ (-2)/((1/2)x+(-1)) dx 的一个原函数中 ln|(1/2)x+(-1)| 项的系数。",
+      "options": [],
+      "answer": "-4",
+      "hints": [
+        "令 u=bx+c，则 du=b dx。",
+        "∫a/(bx+c)dx=(a/b)ln|bx+c|+C。"
+      ],
+      "solution": [
+        "换元后 ∫a/(bx+c)dx=(a/b)ln|bx+c|+C。",
+        "所求系数为 -4。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-2",
+          "why": "对数积分漏掉除以内层系数 b。"
+        },
+        {
+          "wrong": "-1",
+          "why": "把除以 b 误写成乘以 b。"
+        }
+      ],
+      "pet": "一次分母换元后，对数前要除以 b。",
+      "check": "独立验算：系数乘以 b 等于 a，求导还原为 a/(bx+c)。"
+    },
+    {
+      "id": "4.2:M03:V06",
+      "parentId": "M03",
+      "slot": 6,
+      "params": {
+        "a": 4,
+        "b": -2,
+        "c": 2
+      },
+      "skill": "substitution-linear-log-coefficient",
+      "type": "number",
+      "stem": "求不定积分 ∫ (4)/((-2)x+(2)) dx 的一个原函数中 ln|(-2)x+(2)| 项的系数。",
+      "options": [],
+      "answer": "-2",
+      "hints": [
+        "令 u=bx+c，则 du=b dx。",
+        "∫a/(bx+c)dx=(a/b)ln|bx+c|+C。"
+      ],
+      "solution": [
+        "换元后 ∫a/(bx+c)dx=(a/b)ln|bx+c|+C。",
+        "所求系数为 -2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "4",
+          "why": "对数积分漏掉除以内层系数 b。"
+        },
+        {
+          "wrong": "-8",
+          "why": "把除以 b 误写成乘以 b。"
+        }
+      ],
+      "pet": "一次分母换元后，对数前要除以 b。",
+      "check": "独立验算：系数乘以 b 等于 a，求导还原为 a/(bx+c)。"
+    },
+    {
+      "id": "4.2:M04:V01",
+      "parentId": "M04",
+      "slot": 1,
+      "params": {
+        "a": 1,
+        "b": 1
+      },
+      "skill": "substitution-radical-quadratic-coefficient",
+      "type": "number",
+      "stem": "求不定积分 ∫ x/√((1)x²+(1)) dx 的一个原函数中 √((1)x²+(1)) 项的系数。",
+      "options": [],
+      "answer": "1",
+      "hints": [
+        "令 u=ax²+b，则 du=2ax dx。",
+        "原函数项为 (1/a)√(ax²+b)。"
+      ],
+      "solution": [
+        "∫x/√(ax²+b)dx=1/a·√(ax²+b)+C。",
+        "所求系数为 1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "2",
+          "why": "把根式前的系数误写成 a。"
+        },
+        {
+          "wrong": "1/2",
+          "why": "混淆 1/a 与 1/(2a)，漏掉根式求导的系数关系。"
+        }
+      ],
+      "pet": "根式换元先看 du，系数由被积式补齐。",
+      "check": "独立验算：对系数 √(ax²+b) 求导，分子中的 a 与系数相乘得到 x/√(ax²+b)。"
+    },
+    {
+      "id": "4.2:M04:V02",
+      "parentId": "M04",
+      "slot": 2,
+      "params": {
+        "a": 2,
+        "b": -1
+      },
+      "skill": "substitution-radical-quadratic-coefficient",
+      "type": "number",
+      "stem": "求不定积分 ∫ x/√((2)x²+(-1)) dx 的一个原函数中 √((2)x²+(-1)) 项的系数。",
+      "options": [],
+      "answer": "1/2",
+      "hints": [
+        "令 u=ax²+b，则 du=2ax dx。",
+        "原函数项为 (1/a)√(ax²+b)。"
+      ],
+      "solution": [
+        "∫x/√(ax²+b)dx=1/a·√(ax²+b)+C。",
+        "所求系数为 1/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "2",
+          "why": "把根式前的系数误写成 a。"
+        },
+        {
+          "wrong": "1/4",
+          "why": "混淆 1/a 与 1/(2a)，漏掉根式求导的系数关系。"
+        }
+      ],
+      "pet": "根式换元先看 du，系数由被积式补齐。",
+      "check": "独立验算：对系数 √(ax²+b) 求导，分子中的 a 与系数相乘得到 x/√(ax²+b)。"
+    },
+    {
+      "id": "4.2:M04:V03",
+      "parentId": "M04",
+      "slot": 3,
+      "params": {
+        "a": 3,
+        "b": 2
+      },
+      "skill": "substitution-radical-quadratic-coefficient",
+      "type": "number",
+      "stem": "求不定积分 ∫ x/√((3)x²+(2)) dx 的一个原函数中 √((3)x²+(2)) 项的系数。",
+      "options": [],
+      "answer": "1/3",
+      "hints": [
+        "令 u=ax²+b，则 du=2ax dx。",
+        "原函数项为 (1/a)√(ax²+b)。"
+      ],
+      "solution": [
+        "∫x/√(ax²+b)dx=1/a·√(ax²+b)+C。",
+        "所求系数为 1/3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "3",
+          "why": "把根式前的系数误写成 a。"
+        },
+        {
+          "wrong": "1/6",
+          "why": "混淆 1/a 与 1/(2a)，漏掉根式求导的系数关系。"
+        }
+      ],
+      "pet": "根式换元先看 du，系数由被积式补齐。",
+      "check": "独立验算：对系数 √(ax²+b) 求导，分子中的 a 与系数相乘得到 x/√(ax²+b)。"
+    },
+    {
+      "id": "4.2:M04:V04",
+      "parentId": "M04",
+      "slot": 4,
+      "params": {
+        "a": "1/2",
+        "b": 4
+      },
+      "skill": "substitution-radical-quadratic-coefficient",
+      "type": "number",
+      "stem": "求不定积分 ∫ x/√((1/2)x²+(4)) dx 的一个原函数中 √((1/2)x²+(4)) 项的系数。",
+      "options": [],
+      "answer": "2",
+      "hints": [
+        "令 u=ax²+b，则 du=2ax dx。",
+        "原函数项为 (1/a)√(ax²+b)。"
+      ],
+      "solution": [
+        "∫x/√(ax²+b)dx=1/a·√(ax²+b)+C。",
+        "所求系数为 2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/2",
+          "why": "把根式前的系数误写成 a。"
+        },
+        {
+          "wrong": "1",
+          "why": "混淆 1/a 与 1/(2a)，漏掉根式求导的系数关系。"
+        }
+      ],
+      "pet": "根式换元先看 du，系数由被积式补齐。",
+      "check": "独立验算：对系数 √(ax²+b) 求导，分子中的 a 与系数相乘得到 x/√(ax²+b)。"
+    },
+    {
+      "id": "4.2:M04:V05",
+      "parentId": "M04",
+      "slot": 5,
+      "params": {
+        "a": 4,
+        "b": -3
+      },
+      "skill": "substitution-radical-quadratic-coefficient",
+      "type": "number",
+      "stem": "求不定积分 ∫ x/√((4)x²+(-3)) dx 的一个原函数中 √((4)x²+(-3)) 项的系数。",
+      "options": [],
+      "answer": "1/4",
+      "hints": [
+        "令 u=ax²+b，则 du=2ax dx。",
+        "原函数项为 (1/a)√(ax²+b)。"
+      ],
+      "solution": [
+        "∫x/√(ax²+b)dx=1/a·√(ax²+b)+C。",
+        "所求系数为 1/4。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "4",
+          "why": "把根式前的系数误写成 a。"
+        },
+        {
+          "wrong": "1/8",
+          "why": "混淆 1/a 与 1/(2a)，漏掉根式求导的系数关系。"
+        }
+      ],
+      "pet": "根式换元先看 du，系数由被积式补齐。",
+      "check": "独立验算：对系数 √(ax²+b) 求导，分子中的 a 与系数相乘得到 x/√(ax²+b)。"
+    },
+    {
+      "id": "4.2:M04:V06",
+      "parentId": "M04",
+      "slot": 6,
+      "params": {
+        "a": "3/2",
+        "b": 1
+      },
+      "skill": "substitution-radical-quadratic-coefficient",
+      "type": "number",
+      "stem": "求不定积分 ∫ x/√((3/2)x²+(1)) dx 的一个原函数中 √((3/2)x²+(1)) 项的系数。",
+      "options": [],
+      "answer": "2/3",
+      "hints": [
+        "令 u=ax²+b，则 du=2ax dx。",
+        "原函数项为 (1/a)√(ax²+b)。"
+      ],
+      "solution": [
+        "∫x/√(ax²+b)dx=1/a·√(ax²+b)+C。",
+        "所求系数为 2/3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "3/2",
+          "why": "把根式前的系数误写成 a。"
+        },
+        {
+          "wrong": "1/3",
+          "why": "混淆 1/a 与 1/(2a)，漏掉根式求导的系数关系。"
+        }
+      ],
+      "pet": "根式换元先看 du，系数由被积式补齐。",
+      "check": "独立验算：对系数 √(ax²+b) 求导，分子中的 a 与系数相乘得到 x/√(ax²+b)。"
+    },
+    {
+      "id": "4.2:M05:V01",
+      "parentId": "M05",
+      "slot": 1,
+      "params": {
+        "a": 2,
+        "b": 1
+      },
+      "skill": "substitution-arctan-quadratic-coefficient",
+      "type": "number",
+      "stem": "求不定积分 ∫ (2)/((1)+x²) dx 的一个原函数中 arctan(x/(1)) 项的系数。",
+      "options": [],
+      "answer": "2",
+      "hints": [
+        "令 x=b tan t，则 dx=b sec²t dt。",
+        "∫a/(b²+x²)dx=(a/b)arctan(x/b)+C。"
+      ],
+      "solution": [
+        "三角代换后分母为 b²sec²t，积分化为 (a/b)∫dt。",
+        "回代得系数 a/b=2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "3",
+          "why": "回代时漏掉除以 b。"
+        },
+        {
+          "wrong": "3",
+          "why": "把 a/b 误写成 ab。"
+        }
+      ],
+      "pet": "反正切回代后，前面要保留 a/b。",
+      "check": "独立验算：arctan(x/b) 的导数为 b/(b²+x²)，故系数应为 a/b。"
+    },
+    {
+      "id": "4.2:M05:V02",
+      "parentId": "M05",
+      "slot": 2,
+      "params": {
+        "a": -1,
+        "b": 2
+      },
+      "skill": "substitution-arctan-quadratic-coefficient",
+      "type": "number",
+      "stem": "求不定积分 ∫ (-1)/((4)+x²) dx 的一个原函数中 arctan(x/(2)) 项的系数。",
+      "options": [],
+      "answer": "-1/2",
+      "hints": [
+        "令 x=b tan t，则 dx=b sec²t dt。",
+        "∫a/(b²+x²)dx=(a/b)arctan(x/b)+C。"
+      ],
+      "solution": [
+        "三角代换后分母为 b²sec²t，积分化为 (a/b)∫dt。",
+        "回代得系数 a/b=-1/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-1",
+          "why": "回代时漏掉除以 b。"
+        },
+        {
+          "wrong": "-2",
+          "why": "把 a/b 误写成 ab。"
+        }
+      ],
+      "pet": "反正切回代后，前面要保留 a/b。",
+      "check": "独立验算：arctan(x/b) 的导数为 b/(b²+x²)，故系数应为 a/b。"
+    },
+    {
+      "id": "4.2:M05:V03",
+      "parentId": "M05",
+      "slot": 3,
+      "params": {
+        "a": 3,
+        "b": 3
+      },
+      "skill": "substitution-arctan-quadratic-coefficient",
+      "type": "number",
+      "stem": "求不定积分 ∫ (3)/((9)+x²) dx 的一个原函数中 arctan(x/(3)) 项的系数。",
+      "options": [],
+      "answer": "1",
+      "hints": [
+        "令 x=b tan t，则 dx=b sec²t dt。",
+        "∫a/(b²+x²)dx=(a/b)arctan(x/b)+C。"
+      ],
+      "solution": [
+        "三角代换后分母为 b²sec²t，积分化为 (a/b)∫dt。",
+        "回代得系数 a/b=1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "3",
+          "why": "回代时漏掉除以 b。"
+        },
+        {
+          "wrong": "9",
+          "why": "把 a/b 误写成 ab。"
+        }
+      ],
+      "pet": "反正切回代后，前面要保留 a/b。",
+      "check": "独立验算：arctan(x/b) 的导数为 b/(b²+x²)，故系数应为 a/b。"
+    },
+    {
+      "id": "4.2:M05:V04",
+      "parentId": "M05",
+      "slot": 4,
+      "params": {
+        "a": "1/2",
+        "b": 4
+      },
+      "skill": "substitution-arctan-quadratic-coefficient",
+      "type": "number",
+      "stem": "求不定积分 ∫ (1/2)/((16)+x²) dx 的一个原函数中 arctan(x/(4)) 项的系数。",
+      "options": [],
+      "answer": "1/8",
+      "hints": [
+        "令 x=b tan t，则 dx=b sec²t dt。",
+        "∫a/(b²+x²)dx=(a/b)arctan(x/b)+C。"
+      ],
+      "solution": [
+        "三角代换后分母为 b²sec²t，积分化为 (a/b)∫dt。",
+        "回代得系数 a/b=1/8。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/2",
+          "why": "回代时漏掉除以 b。"
+        },
+        {
+          "wrong": "2",
+          "why": "把 a/b 误写成 ab。"
+        }
+      ],
+      "pet": "反正切回代后，前面要保留 a/b。",
+      "check": "独立验算：arctan(x/b) 的导数为 b/(b²+x²)，故系数应为 a/b。"
+    },
+    {
+      "id": "4.2:M05:V05",
+      "parentId": "M05",
+      "slot": 5,
+      "params": {
+        "a": -2,
+        "b": "1/2"
+      },
+      "skill": "substitution-arctan-quadratic-coefficient",
+      "type": "number",
+      "stem": "求不定积分 ∫ (-2)/((1/4)+x²) dx 的一个原函数中 arctan(x/(1/2)) 项的系数。",
+      "options": [],
+      "answer": "-4",
+      "hints": [
+        "令 x=b tan t，则 dx=b sec²t dt。",
+        "∫a/(b²+x²)dx=(a/b)arctan(x/b)+C。"
+      ],
+      "solution": [
+        "三角代换后分母为 b²sec²t，积分化为 (a/b)∫dt。",
+        "回代得系数 a/b=-4。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-2",
+          "why": "回代时漏掉除以 b。"
+        },
+        {
+          "wrong": "-1",
+          "why": "把 a/b 误写成 ab。"
+        }
+      ],
+      "pet": "反正切回代后，前面要保留 a/b。",
+      "check": "独立验算：arctan(x/b) 的导数为 b/(b²+x²)，故系数应为 a/b。"
+    },
+    {
+      "id": "4.2:M05:V06",
+      "parentId": "M05",
+      "slot": 6,
+      "params": {
+        "a": 4,
+        "b": 2
+      },
+      "skill": "substitution-arctan-quadratic-coefficient",
+      "type": "number",
+      "stem": "求不定积分 ∫ (4)/((4)+x²) dx 的一个原函数中 arctan(x/(2)) 项的系数。",
+      "options": [],
+      "answer": "2",
+      "hints": [
+        "令 x=b tan t，则 dx=b sec²t dt。",
+        "∫a/(b²+x²)dx=(a/b)arctan(x/b)+C。"
+      ],
+      "solution": [
+        "三角代换后分母为 b²sec²t，积分化为 (a/b)∫dt。",
+        "回代得系数 a/b=2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "4",
+          "why": "回代时漏掉除以 b。"
+        },
+        {
+          "wrong": "8",
+          "why": "把 a/b 误写成 ab。"
+        }
+      ],
+      "pet": "反正切回代后，前面要保留 a/b。",
+      "check": "独立验算：arctan(x/b) 的导数为 b/(b²+x²)，故系数应为 a/b。"
+    },
+    {
+      "id": "4.2:M06:V01",
+      "parentId": "M06",
+      "slot": 1,
+      "params": {
+        "a": 2,
+        "b": 1
+      },
+      "skill": "substitution-arcsin-radical-coefficient",
+      "type": "number",
+      "stem": "求不定积分 ∫ (2)/√((1)−x²) dx 的一个原函数中 arcsin(x/(1)) 项的系数。",
+      "options": [],
+      "answer": "2",
+      "hints": [
+        "令 x=b sin t，则 dx=b cos t dt，根式化为 b cos t。",
+        "∫a/√(b²−x²)dx=a arcsin(x/b)+C。"
+      ],
+      "solution": [
+        "正弦代换后 dx 与根式中的 b cos t 抵消。",
+        "回代得原函数项 a arcsin(x/b)，系数为 2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "3",
+          "why": "误把 arctan 的系数规律套到 arcsin 上，多除了 b。"
+        },
+        {
+          "wrong": "1/2",
+          "why": "把原函数项系数误写成 1/a。"
+        }
+      ],
+      "pet": "arcsin 与 arctan 的系数规律不同，求导确认最稳。",
+      "check": "独立验算：arcsin(x/b) 的导数为 1/√(b²−x²)，故系数为 a=2。"
+    },
+    {
+      "id": "4.2:M06:V02",
+      "parentId": "M06",
+      "slot": 2,
+      "params": {
+        "a": -1,
+        "b": 2
+      },
+      "skill": "substitution-arcsin-radical-coefficient",
+      "type": "number",
+      "stem": "求不定积分 ∫ (-1)/√((4)−x²) dx 的一个原函数中 arcsin(x/(2)) 项的系数。",
+      "options": [],
+      "answer": "-1",
+      "hints": [
+        "令 x=b sin t，则 dx=b cos t dt，根式化为 b cos t。",
+        "∫a/√(b²−x²)dx=a arcsin(x/b)+C。"
+      ],
+      "solution": [
+        "正弦代换后 dx 与根式中的 b cos t 抵消。",
+        "回代得原函数项 a arcsin(x/b)，系数为 -1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-1/2",
+          "why": "误把 arctan 的系数规律套到 arcsin 上，多除了 b。"
+        },
+        {
+          "wrong": "0",
+          "why": "把原函数项系数误写成 1/a。"
+        }
+      ],
+      "pet": "arcsin 与 arctan 的系数规律不同，求导确认最稳。",
+      "check": "独立验算：arcsin(x/b) 的导数为 1/√(b²−x²)，故系数为 a=-1。"
+    },
+    {
+      "id": "4.2:M06:V03",
+      "parentId": "M06",
+      "slot": 3,
+      "params": {
+        "a": 3,
+        "b": 3
+      },
+      "skill": "substitution-arcsin-radical-coefficient",
+      "type": "number",
+      "stem": "求不定积分 ∫ (3)/√((9)−x²) dx 的一个原函数中 arcsin(x/(3)) 项的系数。",
+      "options": [],
+      "answer": "3",
+      "hints": [
+        "令 x=b sin t，则 dx=b cos t dt，根式化为 b cos t。",
+        "∫a/√(b²−x²)dx=a arcsin(x/b)+C。"
+      ],
+      "solution": [
+        "正弦代换后 dx 与根式中的 b cos t 抵消。",
+        "回代得原函数项 a arcsin(x/b)，系数为 3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1",
+          "why": "误把 arctan 的系数规律套到 arcsin 上，多除了 b。"
+        },
+        {
+          "wrong": "1/3",
+          "why": "把原函数项系数误写成 1/a。"
+        }
+      ],
+      "pet": "arcsin 与 arctan 的系数规律不同，求导确认最稳。",
+      "check": "独立验算：arcsin(x/b) 的导数为 1/√(b²−x²)，故系数为 a=3。"
+    },
+    {
+      "id": "4.2:M06:V04",
+      "parentId": "M06",
+      "slot": 4,
+      "params": {
+        "a": "1/2",
+        "b": 4
+      },
+      "skill": "substitution-arcsin-radical-coefficient",
+      "type": "number",
+      "stem": "求不定积分 ∫ (1/2)/√((16)−x²) dx 的一个原函数中 arcsin(x/(4)) 项的系数。",
+      "options": [],
+      "answer": "1/2",
+      "hints": [
+        "令 x=b sin t，则 dx=b cos t dt，根式化为 b cos t。",
+        "∫a/√(b²−x²)dx=a arcsin(x/b)+C。"
+      ],
+      "solution": [
+        "正弦代换后 dx 与根式中的 b cos t 抵消。",
+        "回代得原函数项 a arcsin(x/b)，系数为 1/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/8",
+          "why": "误把 arctan 的系数规律套到 arcsin 上，多除了 b。"
+        },
+        {
+          "wrong": "2",
+          "why": "把原函数项系数误写成 1/a。"
+        }
+      ],
+      "pet": "arcsin 与 arctan 的系数规律不同，求导确认最稳。",
+      "check": "独立验算：arcsin(x/b) 的导数为 1/√(b²−x²)，故系数为 a=1/2。"
+    },
+    {
+      "id": "4.2:M06:V05",
+      "parentId": "M06",
+      "slot": 5,
+      "params": {
+        "a": -2,
+        "b": "1/2"
+      },
+      "skill": "substitution-arcsin-radical-coefficient",
+      "type": "number",
+      "stem": "求不定积分 ∫ (-2)/√((1/4)−x²) dx 的一个原函数中 arcsin(x/(1/2)) 项的系数。",
+      "options": [],
+      "answer": "-2",
+      "hints": [
+        "令 x=b sin t，则 dx=b cos t dt，根式化为 b cos t。",
+        "∫a/√(b²−x²)dx=a arcsin(x/b)+C。"
+      ],
+      "solution": [
+        "正弦代换后 dx 与根式中的 b cos t 抵消。",
+        "回代得原函数项 a arcsin(x/b)，系数为 -2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-4",
+          "why": "误把 arctan 的系数规律套到 arcsin 上，多除了 b。"
+        },
+        {
+          "wrong": "-1/2",
+          "why": "把原函数项系数误写成 1/a。"
+        }
+      ],
+      "pet": "arcsin 与 arctan 的系数规律不同，求导确认最稳。",
+      "check": "独立验算：arcsin(x/b) 的导数为 1/√(b²−x²)，故系数为 a=-2。"
+    },
+    {
+      "id": "4.2:M06:V06",
+      "parentId": "M06",
+      "slot": 6,
+      "params": {
+        "a": 4,
+        "b": 2
+      },
+      "skill": "substitution-arcsin-radical-coefficient",
+      "type": "number",
+      "stem": "求不定积分 ∫ (4)/√((4)−x²) dx 的一个原函数中 arcsin(x/(2)) 项的系数。",
+      "options": [],
+      "answer": "4",
+      "hints": [
+        "令 x=b sin t，则 dx=b cos t dt，根式化为 b cos t。",
+        "∫a/√(b²−x²)dx=a arcsin(x/b)+C。"
+      ],
+      "solution": [
+        "正弦代换后 dx 与根式中的 b cos t 抵消。",
+        "回代得原函数项 a arcsin(x/b)，系数为 4。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "2",
+          "why": "误把 arctan 的系数规律套到 arcsin 上，多除了 b。"
+        },
+        {
+          "wrong": "1/4",
+          "why": "把原函数项系数误写成 1/a。"
+        }
+      ],
+      "pet": "arcsin 与 arctan 的系数规律不同，求导确认最稳。",
+      "check": "独立验算：arcsin(x/b) 的导数为 1/√(b²−x²)，故系数为 a=4。"
+    }
+  ]
+}

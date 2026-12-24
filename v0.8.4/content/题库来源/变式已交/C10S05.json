@@ -1,0 +1,1267 @@
+{
+  "sectionId": "10.5",
+  "methods": [
+    {
+      "id": "M01",
+      "skill": "fixed-exp-derivative",
+      "source": "固定区间积分号下求导；六组参数独立变化。",
+      "boundary": "参数点与积分端点代入清楚；积分区间有界。"
+    },
+    {
+      "id": "M02",
+      "skill": "moving-upper-bound",
+      "source": "变上限积分求导；六组参数独立变化。",
+      "boundary": "参数点与积分端点代入清楚；积分区间有界。"
+    },
+    {
+      "id": "M03",
+      "skill": "leibniz-bounds",
+      "source": "莱布尼茨公式；六组参数独立变化。",
+      "boundary": "参数点与积分端点代入清楚；积分区间有界。"
+    },
+    {
+      "id": "M04",
+      "skill": "parameter-sine",
+      "source": "含参三角积分求导；六组参数独立变化。",
+      "boundary": "参数点与积分端点代入清楚；积分区间有界。"
+    },
+    {
+      "id": "M05",
+      "skill": "integral-swap",
+      "source": "交换积分次序；六组参数独立变化。",
+      "boundary": "参数点与积分端点代入清楚；积分区间有界。"
+    },
+    {
+      "id": "M06",
+      "skill": "second-derivative",
+      "source": "二阶导数积分；六组参数独立变化。",
+      "boundary": "参数点与积分端点代入清楚；积分区间有界。"
+    }
+  ],
+  "variants": [
+    {
+      "id": "10.5:M01:V01",
+      "parentId": "M01",
+      "slot": 1,
+      "params": {
+        "a": 1,
+        "b": 2
+      },
+      "skill": "fixed-exp-derivative",
+      "type": "number",
+      "stem": "F(t)=∫₀¹ e^{1tx}dx，求 F′(0)。",
+      "options": [],
+      "answer": "1/2",
+      "hints": [
+        "在固定区间内对被积函数关于t求导。",
+        "F′(0)=∫₀¹ ax dx。"
+      ],
+      "solution": [
+        "F′(t)=∫₀¹ ax e^{1tx}dx。",
+        "F′(0)=a∫₀¹x dx=1,2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1",
+          "why": "漏掉积分区间平均因子。"
+        },
+        {
+          "wrong": "1/3",
+          "why": "把∫x dx误算为1/3。"
+        }
+      ],
+      "pet": "先确认端点是否依赖参数，再对积分号内外分别求导。",
+      "check": "独立复算：级数 e^{atx}=1+atx+O(t²)，取t系数。"
+    },
+    {
+      "id": "10.5:M01:V02",
+      "parentId": "M01",
+      "slot": 2,
+      "params": {
+        "a": 2,
+        "b": 3
+      },
+      "skill": "fixed-exp-derivative",
+      "type": "number",
+      "stem": "F(t)=∫₀¹ e^{2tx}dx，求 F′(0)。",
+      "options": [],
+      "answer": "1",
+      "hints": [
+        "在固定区间内对被积函数关于t求导。",
+        "F′(0)=∫₀¹ ax dx。"
+      ],
+      "solution": [
+        "F′(t)=∫₀¹ ax e^{2tx}dx。",
+        "F′(0)=a∫₀¹x dx=1,1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "2",
+          "why": "漏掉积分区间平均因子。"
+        },
+        {
+          "wrong": "2/3",
+          "why": "把∫x dx误算为1/3。"
+        }
+      ],
+      "pet": "先确认端点是否依赖参数，再对积分号内外分别求导。",
+      "check": "独立复算：级数 e^{atx}=1+atx+O(t²)，取t系数。"
+    },
+    {
+      "id": "10.5:M01:V03",
+      "parentId": "M01",
+      "slot": 3,
+      "params": {
+        "a": 3,
+        "b": 1
+      },
+      "skill": "fixed-exp-derivative",
+      "type": "number",
+      "stem": "F(t)=∫₀¹ e^{3tx}dx，求 F′(0)。",
+      "options": [],
+      "answer": "3/2",
+      "hints": [
+        "在固定区间内对被积函数关于t求导。",
+        "F′(0)=∫₀¹ ax dx。"
+      ],
+      "solution": [
+        "F′(t)=∫₀¹ ax e^{3tx}dx。",
+        "F′(0)=a∫₀¹x dx=3,2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "3",
+          "why": "漏掉积分区间平均因子。"
+        },
+        {
+          "wrong": "1",
+          "why": "把∫x dx误算为1/3。"
+        }
+      ],
+      "pet": "先确认端点是否依赖参数，再对积分号内外分别求导。",
+      "check": "独立复算：级数 e^{atx}=1+atx+O(t²)，取t系数。"
+    },
+    {
+      "id": "10.5:M01:V04",
+      "parentId": "M01",
+      "slot": 4,
+      "params": {
+        "a": 4,
+        "b": 2
+      },
+      "skill": "fixed-exp-derivative",
+      "type": "number",
+      "stem": "F(t)=∫₀¹ e^{4tx}dx，求 F′(0)。",
+      "options": [],
+      "answer": "2",
+      "hints": [
+        "在固定区间内对被积函数关于t求导。",
+        "F′(0)=∫₀¹ ax dx。"
+      ],
+      "solution": [
+        "F′(t)=∫₀¹ ax e^{4tx}dx。",
+        "F′(0)=a∫₀¹x dx=2,1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "4",
+          "why": "漏掉积分区间平均因子。"
+        },
+        {
+          "wrong": "4/3",
+          "why": "把∫x dx误算为1/3。"
+        }
+      ],
+      "pet": "先确认端点是否依赖参数，再对积分号内外分别求导。",
+      "check": "独立复算：级数 e^{atx}=1+atx+O(t²)，取t系数。"
+    },
+    {
+      "id": "10.5:M01:V05",
+      "parentId": "M01",
+      "slot": 5,
+      "params": {
+        "a": 5,
+        "b": 3
+      },
+      "skill": "fixed-exp-derivative",
+      "type": "number",
+      "stem": "F(t)=∫₀¹ e^{5tx}dx，求 F′(0)。",
+      "options": [],
+      "answer": "5/2",
+      "hints": [
+        "在固定区间内对被积函数关于t求导。",
+        "F′(0)=∫₀¹ ax dx。"
+      ],
+      "solution": [
+        "F′(t)=∫₀¹ ax e^{5tx}dx。",
+        "F′(0)=a∫₀¹x dx=5,2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "5",
+          "why": "漏掉积分区间平均因子。"
+        },
+        {
+          "wrong": "5/3",
+          "why": "把∫x dx误算为1/3。"
+        }
+      ],
+      "pet": "先确认端点是否依赖参数，再对积分号内外分别求导。",
+      "check": "独立复算：级数 e^{atx}=1+atx+O(t²)，取t系数。"
+    },
+    {
+      "id": "10.5:M01:V06",
+      "parentId": "M01",
+      "slot": 6,
+      "params": {
+        "a": 6,
+        "b": 1
+      },
+      "skill": "fixed-exp-derivative",
+      "type": "number",
+      "stem": "F(t)=∫₀¹ e^{6tx}dx，求 F′(0)。",
+      "options": [],
+      "answer": "3",
+      "hints": [
+        "在固定区间内对被积函数关于t求导。",
+        "F′(0)=∫₀¹ ax dx。"
+      ],
+      "solution": [
+        "F′(t)=∫₀¹ ax e^{6tx}dx。",
+        "F′(0)=a∫₀¹x dx=3,1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "6",
+          "why": "漏掉积分区间平均因子。"
+        },
+        {
+          "wrong": "2",
+          "why": "把∫x dx误算为1/3。"
+        }
+      ],
+      "pet": "先确认端点是否依赖参数，再对积分号内外分别求导。",
+      "check": "独立复算：级数 e^{atx}=1+atx+O(t²)，取t系数。"
+    },
+    {
+      "id": "10.5:M02:V01",
+      "parentId": "M02",
+      "slot": 1,
+      "params": {
+        "a": 1,
+        "b": 2
+      },
+      "skill": "moving-upper-bound",
+      "type": "number",
+      "stem": "F(t)=∫₀ᵗ(x+1t)dx，求 F′(2)。",
+      "options": [],
+      "answer": "6",
+      "hints": [
+        "变上限贡献 integrand(t,t)。",
+        "还要对被积函数显含t的部分积分求导。"
+      ],
+      "solution": [
+        "F(t)=t²/2+1t²。",
+        "F′(t)=(1+21)t，代入得6。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "4",
+          "why": "漏掉积分号下对t求导项。"
+        },
+        {
+          "wrong": "7",
+          "why": "端点项系数重复计入。"
+        }
+      ],
+      "pet": "先确认端点是否依赖参数，再对积分号内外分别求导。",
+      "check": "独立复算：先直接积分得F(t)=(1/2+a)t²，再求导。"
+    },
+    {
+      "id": "10.5:M02:V02",
+      "parentId": "M02",
+      "slot": 2,
+      "params": {
+        "a": 2,
+        "b": 3
+      },
+      "skill": "moving-upper-bound",
+      "type": "number",
+      "stem": "F(t)=∫₀ᵗ(x+2t)dx，求 F′(3)。",
+      "options": [],
+      "answer": "15",
+      "hints": [
+        "变上限贡献 integrand(t,t)。",
+        "还要对被积函数显含t的部分积分求导。"
+      ],
+      "solution": [
+        "F(t)=t²/2+2t²。",
+        "F′(t)=(1+22)t，代入得15。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "9",
+          "why": "漏掉积分号下对t求导项。"
+        },
+        {
+          "wrong": "13",
+          "why": "端点项系数重复计入。"
+        }
+      ],
+      "pet": "先确认端点是否依赖参数，再对积分号内外分别求导。",
+      "check": "独立复算：先直接积分得F(t)=(1/2+a)t²，再求导。"
+    },
+    {
+      "id": "10.5:M02:V03",
+      "parentId": "M02",
+      "slot": 3,
+      "params": {
+        "a": 3,
+        "b": 1
+      },
+      "skill": "moving-upper-bound",
+      "type": "number",
+      "stem": "F(t)=∫₀ᵗ(x+3t)dx，求 F′(1)。",
+      "options": [],
+      "answer": "7",
+      "hints": [
+        "变上限贡献 integrand(t,t)。",
+        "还要对被积函数显含t的部分积分求导。"
+      ],
+      "solution": [
+        "F(t)=t²/2+3t²。",
+        "F′(t)=(1+23)t，代入得7。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "4",
+          "why": "漏掉积分号下对t求导项。"
+        },
+        {
+          "wrong": "6",
+          "why": "端点项系数重复计入。"
+        }
+      ],
+      "pet": "先确认端点是否依赖参数，再对积分号内外分别求导。",
+      "check": "独立复算：先直接积分得F(t)=(1/2+a)t²，再求导。"
+    },
+    {
+      "id": "10.5:M02:V04",
+      "parentId": "M02",
+      "slot": 4,
+      "params": {
+        "a": 4,
+        "b": 2
+      },
+      "skill": "moving-upper-bound",
+      "type": "number",
+      "stem": "F(t)=∫₀ᵗ(x+4t)dx，求 F′(2)。",
+      "options": [],
+      "answer": "18",
+      "hints": [
+        "变上限贡献 integrand(t,t)。",
+        "还要对被积函数显含t的部分积分求导。"
+      ],
+      "solution": [
+        "F(t)=t²/2+4t²。",
+        "F′(t)=(1+24)t，代入得18。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "10",
+          "why": "漏掉积分号下对t求导项。"
+        },
+        {
+          "wrong": "13",
+          "why": "端点项系数重复计入。"
+        }
+      ],
+      "pet": "先确认端点是否依赖参数，再对积分号内外分别求导。",
+      "check": "独立复算：先直接积分得F(t)=(1/2+a)t²，再求导。"
+    },
+    {
+      "id": "10.5:M02:V05",
+      "parentId": "M02",
+      "slot": 5,
+      "params": {
+        "a": 5,
+        "b": 3
+      },
+      "skill": "moving-upper-bound",
+      "type": "number",
+      "stem": "F(t)=∫₀ᵗ(x+5t)dx，求 F′(3)。",
+      "options": [],
+      "answer": "33",
+      "hints": [
+        "变上限贡献 integrand(t,t)。",
+        "还要对被积函数显含t的部分积分求导。"
+      ],
+      "solution": [
+        "F(t)=t²/2+5t²。",
+        "F′(t)=(1+25)t，代入得33。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "18",
+          "why": "漏掉积分号下对t求导项。"
+        },
+        {
+          "wrong": "22",
+          "why": "端点项系数重复计入。"
+        }
+      ],
+      "pet": "先确认端点是否依赖参数，再对积分号内外分别求导。",
+      "check": "独立复算：先直接积分得F(t)=(1/2+a)t²，再求导。"
+    },
+    {
+      "id": "10.5:M02:V06",
+      "parentId": "M02",
+      "slot": 6,
+      "params": {
+        "a": 6,
+        "b": 1
+      },
+      "skill": "moving-upper-bound",
+      "type": "number",
+      "stem": "F(t)=∫₀ᵗ(x+6t)dx，求 F′(1)。",
+      "options": [],
+      "answer": "13",
+      "hints": [
+        "变上限贡献 integrand(t,t)。",
+        "还要对被积函数显含t的部分积分求导。"
+      ],
+      "solution": [
+        "F(t)=t²/2+6t²。",
+        "F′(t)=(1+26)t，代入得13。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "7",
+          "why": "漏掉积分号下对t求导项。"
+        },
+        {
+          "wrong": "9",
+          "why": "端点项系数重复计入。"
+        }
+      ],
+      "pet": "先确认端点是否依赖参数，再对积分号内外分别求导。",
+      "check": "独立复算：先直接积分得F(t)=(1/2+a)t²，再求导。"
+    },
+    {
+      "id": "10.5:M03:V01",
+      "parentId": "M03",
+      "slot": 1,
+      "params": {
+        "a": 1,
+        "b": 2
+      },
+      "skill": "leibniz-bounds",
+      "type": "number",
+      "stem": "F(t)=∫_{1t}^{2t}(x+t)dx，求 F′(1)。",
+      "options": [],
+      "answer": "5/2",
+      "hints": [
+        "用莱布尼茨公式处理上下限及被积函数。",
+        "上端项减下端项，再加∫∂f/∂t。"
+      ],
+      "solution": [
+        "F(t)=∫_{at}^{bt}(x+t)dx。",
+        "F(t)=((b²−a²)/2+(b−a))t²，故F′(1)=5,2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "3/2",
+          "why": "漏掉被积函数显含t的贡献。"
+        },
+        {
+          "wrong": "1",
+          "why": "只保留上下限速度差。"
+        }
+      ],
+      "pet": "先确认端点是否依赖参数，再对积分号内外分别求导。",
+      "check": "独立复算：先对x积分，再对t求导。"
+    },
+    {
+      "id": "10.5:M03:V02",
+      "parentId": "M03",
+      "slot": 2,
+      "params": {
+        "a": 2,
+        "b": 3
+      },
+      "skill": "leibniz-bounds",
+      "type": "number",
+      "stem": "F(t)=∫_{2t}^{3t}(x+t)dx，求 F′(1)。",
+      "options": [],
+      "answer": "7/2",
+      "hints": [
+        "用莱布尼茨公式处理上下限及被积函数。",
+        "上端项减下端项，再加∫∂f/∂t。"
+      ],
+      "solution": [
+        "F(t)=∫_{at}^{bt}(x+t)dx。",
+        "F(t)=((b²−a²)/2+(b−a))t²，故F′(1)=7,2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "5/2",
+          "why": "漏掉被积函数显含t的贡献。"
+        },
+        {
+          "wrong": "1",
+          "why": "只保留上下限速度差。"
+        }
+      ],
+      "pet": "先确认端点是否依赖参数，再对积分号内外分别求导。",
+      "check": "独立复算：先对x积分，再对t求导。"
+    },
+    {
+      "id": "10.5:M03:V03",
+      "parentId": "M03",
+      "slot": 3,
+      "params": {
+        "a": 3,
+        "b": 1
+      },
+      "skill": "leibniz-bounds",
+      "type": "number",
+      "stem": "F(t)=∫_{3t}^{1t}(x+t)dx，求 F′(1)。",
+      "options": [],
+      "answer": "-6",
+      "hints": [
+        "用莱布尼茨公式处理上下限及被积函数。",
+        "上端项减下端项，再加∫∂f/∂t。"
+      ],
+      "solution": [
+        "F(t)=∫_{at}^{bt}(x+t)dx。",
+        "F(t)=((b²−a²)/2+(b−a))t²，故F′(1)=-6,1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-4",
+          "why": "漏掉被积函数显含t的贡献。"
+        },
+        {
+          "wrong": "-2",
+          "why": "只保留上下限速度差。"
+        }
+      ],
+      "pet": "先确认端点是否依赖参数，再对积分号内外分别求导。",
+      "check": "独立复算：先对x积分，再对t求导。"
+    },
+    {
+      "id": "10.5:M03:V04",
+      "parentId": "M03",
+      "slot": 4,
+      "params": {
+        "a": 4,
+        "b": 2
+      },
+      "skill": "leibniz-bounds",
+      "type": "number",
+      "stem": "F(t)=∫_{4t}^{2t}(x+t)dx，求 F′(1)。",
+      "options": [],
+      "answer": "-8",
+      "hints": [
+        "用莱布尼茨公式处理上下限及被积函数。",
+        "上端项减下端项，再加∫∂f/∂t。"
+      ],
+      "solution": [
+        "F(t)=∫_{at}^{bt}(x+t)dx。",
+        "F(t)=((b²−a²)/2+(b−a))t²，故F′(1)=-8,1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-6",
+          "why": "漏掉被积函数显含t的贡献。"
+        },
+        {
+          "wrong": "-2",
+          "why": "只保留上下限速度差。"
+        }
+      ],
+      "pet": "先确认端点是否依赖参数，再对积分号内外分别求导。",
+      "check": "独立复算：先对x积分，再对t求导。"
+    },
+    {
+      "id": "10.5:M03:V05",
+      "parentId": "M03",
+      "slot": 5,
+      "params": {
+        "a": 5,
+        "b": 3
+      },
+      "skill": "leibniz-bounds",
+      "type": "number",
+      "stem": "F(t)=∫_{5t}^{3t}(x+t)dx，求 F′(1)。",
+      "options": [],
+      "answer": "-10",
+      "hints": [
+        "用莱布尼茨公式处理上下限及被积函数。",
+        "上端项减下端项，再加∫∂f/∂t。"
+      ],
+      "solution": [
+        "F(t)=∫_{at}^{bt}(x+t)dx。",
+        "F(t)=((b²−a²)/2+(b−a))t²，故F′(1)=-10,1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-8",
+          "why": "漏掉被积函数显含t的贡献。"
+        },
+        {
+          "wrong": "-2",
+          "why": "只保留上下限速度差。"
+        }
+      ],
+      "pet": "先确认端点是否依赖参数，再对积分号内外分别求导。",
+      "check": "独立复算：先对x积分，再对t求导。"
+    },
+    {
+      "id": "10.5:M03:V06",
+      "parentId": "M03",
+      "slot": 6,
+      "params": {
+        "a": 6,
+        "b": 1
+      },
+      "skill": "leibniz-bounds",
+      "type": "number",
+      "stem": "F(t)=∫_{6t}^{1t}(x+t)dx，求 F′(1)。",
+      "options": [],
+      "answer": "-45/2",
+      "hints": [
+        "用莱布尼茨公式处理上下限及被积函数。",
+        "上端项减下端项，再加∫∂f/∂t。"
+      ],
+      "solution": [
+        "F(t)=∫_{at}^{bt}(x+t)dx。",
+        "F(t)=((b²−a²)/2+(b−a))t²，故F′(1)=-45,2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-35/2",
+          "why": "漏掉被积函数显含t的贡献。"
+        },
+        {
+          "wrong": "-5",
+          "why": "只保留上下限速度差。"
+        }
+      ],
+      "pet": "先确认端点是否依赖参数，再对积分号内外分别求导。",
+      "check": "独立复算：先对x积分，再对t求导。"
+    },
+    {
+      "id": "10.5:M04:V01",
+      "parentId": "M04",
+      "slot": 1,
+      "params": {
+        "a": 1,
+        "b": 2
+      },
+      "skill": "parameter-sine",
+      "type": "number",
+      "stem": "F(t)=∫₀^{π/2} sin(1tx)dx，求 F′(0)/(π²/8)。",
+      "options": [],
+      "answer": "1",
+      "hints": [
+        "积分号下导数为 ax cos(atx)。",
+        "在t=0时cos项为1。"
+      ],
+      "solution": [
+        "F′(0)=∫₀^{π/2}ax dx。",
+        "F′(0)=aπ²/8，故所求为1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "2",
+          "why": "把积分结果多乘2。"
+        },
+        {
+          "wrong": "1/2",
+          "why": "把积分区间长度漏作π/2。"
+        }
+      ],
+      "pet": "先确认端点是否依赖参数，再对积分号内外分别求导。",
+      "check": "独立复算：导数积分为a∫₀^{π/2}x dx=aπ²/8。"
+    },
+    {
+      "id": "10.5:M04:V02",
+      "parentId": "M04",
+      "slot": 2,
+      "params": {
+        "a": 2,
+        "b": 3
+      },
+      "skill": "parameter-sine",
+      "type": "number",
+      "stem": "F(t)=∫₀^{π/2} sin(2tx)dx，求 F′(0)/(π²/8)。",
+      "options": [],
+      "answer": "2",
+      "hints": [
+        "积分号下导数为 ax cos(atx)。",
+        "在t=0时cos项为1。"
+      ],
+      "solution": [
+        "F′(0)=∫₀^{π/2}ax dx。",
+        "F′(0)=aπ²/8，故所求为2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "4",
+          "why": "把积分结果多乘2。"
+        },
+        {
+          "wrong": "1",
+          "why": "把积分区间长度漏作π/2。"
+        }
+      ],
+      "pet": "先确认端点是否依赖参数，再对积分号内外分别求导。",
+      "check": "独立复算：导数积分为a∫₀^{π/2}x dx=aπ²/8。"
+    },
+    {
+      "id": "10.5:M04:V03",
+      "parentId": "M04",
+      "slot": 3,
+      "params": {
+        "a": 3,
+        "b": 1
+      },
+      "skill": "parameter-sine",
+      "type": "number",
+      "stem": "F(t)=∫₀^{π/2} sin(3tx)dx，求 F′(0)/(π²/8)。",
+      "options": [],
+      "answer": "3",
+      "hints": [
+        "积分号下导数为 ax cos(atx)。",
+        "在t=0时cos项为1。"
+      ],
+      "solution": [
+        "F′(0)=∫₀^{π/2}ax dx。",
+        "F′(0)=aπ²/8，故所求为3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "6",
+          "why": "把积分结果多乘2。"
+        },
+        {
+          "wrong": "3/2",
+          "why": "把积分区间长度漏作π/2。"
+        }
+      ],
+      "pet": "先确认端点是否依赖参数，再对积分号内外分别求导。",
+      "check": "独立复算：导数积分为a∫₀^{π/2}x dx=aπ²/8。"
+    },
+    {
+      "id": "10.5:M04:V04",
+      "parentId": "M04",
+      "slot": 4,
+      "params": {
+        "a": 4,
+        "b": 2
+      },
+      "skill": "parameter-sine",
+      "type": "number",
+      "stem": "F(t)=∫₀^{π/2} sin(4tx)dx，求 F′(0)/(π²/8)。",
+      "options": [],
+      "answer": "4",
+      "hints": [
+        "积分号下导数为 ax cos(atx)。",
+        "在t=0时cos项为1。"
+      ],
+      "solution": [
+        "F′(0)=∫₀^{π/2}ax dx。",
+        "F′(0)=aπ²/8，故所求为4。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "8",
+          "why": "把积分结果多乘2。"
+        },
+        {
+          "wrong": "2",
+          "why": "把积分区间长度漏作π/2。"
+        }
+      ],
+      "pet": "先确认端点是否依赖参数，再对积分号内外分别求导。",
+      "check": "独立复算：导数积分为a∫₀^{π/2}x dx=aπ²/8。"
+    },
+    {
+      "id": "10.5:M04:V05",
+      "parentId": "M04",
+      "slot": 5,
+      "params": {
+        "a": 5,
+        "b": 3
+      },
+      "skill": "parameter-sine",
+      "type": "number",
+      "stem": "F(t)=∫₀^{π/2} sin(5tx)dx，求 F′(0)/(π²/8)。",
+      "options": [],
+      "answer": "5",
+      "hints": [
+        "积分号下导数为 ax cos(atx)。",
+        "在t=0时cos项为1。"
+      ],
+      "solution": [
+        "F′(0)=∫₀^{π/2}ax dx。",
+        "F′(0)=aπ²/8，故所求为5。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "10",
+          "why": "把积分结果多乘2。"
+        },
+        {
+          "wrong": "5/2",
+          "why": "把积分区间长度漏作π/2。"
+        }
+      ],
+      "pet": "先确认端点是否依赖参数，再对积分号内外分别求导。",
+      "check": "独立复算：导数积分为a∫₀^{π/2}x dx=aπ²/8。"
+    },
+    {
+      "id": "10.5:M04:V06",
+      "parentId": "M04",
+      "slot": 6,
+      "params": {
+        "a": 6,
+        "b": 1
+      },
+      "skill": "parameter-sine",
+      "type": "number",
+      "stem": "F(t)=∫₀^{π/2} sin(6tx)dx，求 F′(0)/(π²/8)。",
+      "options": [],
+      "answer": "6",
+      "hints": [
+        "积分号下导数为 ax cos(atx)。",
+        "在t=0时cos项为1。"
+      ],
+      "solution": [
+        "F′(0)=∫₀^{π/2}ax dx。",
+        "F′(0)=aπ²/8，故所求为6。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "12",
+          "why": "把积分结果多乘2。"
+        },
+        {
+          "wrong": "3",
+          "why": "把积分区间长度漏作π/2。"
+        }
+      ],
+      "pet": "先确认端点是否依赖参数，再对积分号内外分别求导。",
+      "check": "独立复算：导数积分为a∫₀^{π/2}x dx=aπ²/8。"
+    },
+    {
+      "id": "10.5:M05:V01",
+      "parentId": "M05",
+      "slot": 1,
+      "params": {
+        "a": 1,
+        "b": 2
+      },
+      "skill": "integral-swap",
+      "type": "number",
+      "stem": "I=∫₀¹dx∫₀ˣ y^{1}dy，交换积分次序后求I。",
+      "options": [],
+      "answer": "1/6",
+      "hints": [
+        "区域为0≤y≤x≤1。",
+        "交换后0≤y≤1，y≤x≤1。"
+      ],
+      "solution": [
+        "I=∫₀¹dy∫ᵧ¹x⁰yᵃ dx。",
+        "I=∫₀¹yᵃ(1−y)dy=1/((a+1)(a+2))。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/2",
+          "why": "漏掉x积分的下限贡献。"
+        },
+        {
+          "wrong": "1/3",
+          "why": "错误地把幂次相加。"
+        }
+      ],
+      "pet": "先确认端点是否依赖参数，再对积分号内外分别求导。",
+      "check": "独立复算：先按原次序积分，∫₀¹x^{a+1}/(a+1)dx。"
+    },
+    {
+      "id": "10.5:M05:V02",
+      "parentId": "M05",
+      "slot": 2,
+      "params": {
+        "a": 2,
+        "b": 3
+      },
+      "skill": "integral-swap",
+      "type": "number",
+      "stem": "I=∫₀¹dx∫₀ˣ y^{2}dy，交换积分次序后求I。",
+      "options": [],
+      "answer": "1/12",
+      "hints": [
+        "区域为0≤y≤x≤1。",
+        "交换后0≤y≤1，y≤x≤1。"
+      ],
+      "solution": [
+        "I=∫₀¹dy∫ᵧ¹x⁰yᵃ dx。",
+        "I=∫₀¹yᵃ(1−y)dy=1/((a+1)(a+2))。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/3",
+          "why": "漏掉x积分的下限贡献。"
+        },
+        {
+          "wrong": "1/4",
+          "why": "错误地把幂次相加。"
+        }
+      ],
+      "pet": "先确认端点是否依赖参数，再对积分号内外分别求导。",
+      "check": "独立复算：先按原次序积分，∫₀¹x^{a+1}/(a+1)dx。"
+    },
+    {
+      "id": "10.5:M05:V03",
+      "parentId": "M05",
+      "slot": 3,
+      "params": {
+        "a": 3,
+        "b": 1
+      },
+      "skill": "integral-swap",
+      "type": "number",
+      "stem": "I=∫₀¹dx∫₀ˣ y^{3}dy，交换积分次序后求I。",
+      "options": [],
+      "answer": "1/20",
+      "hints": [
+        "区域为0≤y≤x≤1。",
+        "交换后0≤y≤1，y≤x≤1。"
+      ],
+      "solution": [
+        "I=∫₀¹dy∫ᵧ¹x⁰yᵃ dx。",
+        "I=∫₀¹yᵃ(1−y)dy=1/((a+1)(a+2))。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/4",
+          "why": "漏掉x积分的下限贡献。"
+        },
+        {
+          "wrong": "1/5",
+          "why": "错误地把幂次相加。"
+        }
+      ],
+      "pet": "先确认端点是否依赖参数，再对积分号内外分别求导。",
+      "check": "独立复算：先按原次序积分，∫₀¹x^{a+1}/(a+1)dx。"
+    },
+    {
+      "id": "10.5:M05:V04",
+      "parentId": "M05",
+      "slot": 4,
+      "params": {
+        "a": 4,
+        "b": 2
+      },
+      "skill": "integral-swap",
+      "type": "number",
+      "stem": "I=∫₀¹dx∫₀ˣ y^{4}dy，交换积分次序后求I。",
+      "options": [],
+      "answer": "1/30",
+      "hints": [
+        "区域为0≤y≤x≤1。",
+        "交换后0≤y≤1，y≤x≤1。"
+      ],
+      "solution": [
+        "I=∫₀¹dy∫ᵧ¹x⁰yᵃ dx。",
+        "I=∫₀¹yᵃ(1−y)dy=1/((a+1)(a+2))。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/5",
+          "why": "漏掉x积分的下限贡献。"
+        },
+        {
+          "wrong": "1/6",
+          "why": "错误地把幂次相加。"
+        }
+      ],
+      "pet": "先确认端点是否依赖参数，再对积分号内外分别求导。",
+      "check": "独立复算：先按原次序积分，∫₀¹x^{a+1}/(a+1)dx。"
+    },
+    {
+      "id": "10.5:M05:V05",
+      "parentId": "M05",
+      "slot": 5,
+      "params": {
+        "a": 5,
+        "b": 3
+      },
+      "skill": "integral-swap",
+      "type": "number",
+      "stem": "I=∫₀¹dx∫₀ˣ y^{5}dy，交换积分次序后求I。",
+      "options": [],
+      "answer": "1/42",
+      "hints": [
+        "区域为0≤y≤x≤1。",
+        "交换后0≤y≤1，y≤x≤1。"
+      ],
+      "solution": [
+        "I=∫₀¹dy∫ᵧ¹x⁰yᵃ dx。",
+        "I=∫₀¹yᵃ(1−y)dy=1/((a+1)(a+2))。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/6",
+          "why": "漏掉x积分的下限贡献。"
+        },
+        {
+          "wrong": "1/7",
+          "why": "错误地把幂次相加。"
+        }
+      ],
+      "pet": "先确认端点是否依赖参数，再对积分号内外分别求导。",
+      "check": "独立复算：先按原次序积分，∫₀¹x^{a+1}/(a+1)dx。"
+    },
+    {
+      "id": "10.5:M05:V06",
+      "parentId": "M05",
+      "slot": 6,
+      "params": {
+        "a": 6,
+        "b": 1
+      },
+      "skill": "integral-swap",
+      "type": "number",
+      "stem": "I=∫₀¹dx∫₀ˣ y^{6}dy，交换积分次序后求I。",
+      "options": [],
+      "answer": "1/56",
+      "hints": [
+        "区域为0≤y≤x≤1。",
+        "交换后0≤y≤1，y≤x≤1。"
+      ],
+      "solution": [
+        "I=∫₀¹dy∫ᵧ¹x⁰yᵃ dx。",
+        "I=∫₀¹yᵃ(1−y)dy=1/((a+1)(a+2))。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/7",
+          "why": "漏掉x积分的下限贡献。"
+        },
+        {
+          "wrong": "1/8",
+          "why": "错误地把幂次相加。"
+        }
+      ],
+      "pet": "先确认端点是否依赖参数，再对积分号内外分别求导。",
+      "check": "独立复算：先按原次序积分，∫₀¹x^{a+1}/(a+1)dx。"
+    },
+    {
+      "id": "10.5:M06:V01",
+      "parentId": "M06",
+      "slot": 1,
+      "params": {
+        "a": 1,
+        "b": 2
+      },
+      "skill": "second-derivative",
+      "type": "number",
+      "stem": "F(t)=∫₀¹ e^{1tx}dx，求 F″(0)。",
+      "options": [],
+      "answer": "1/3",
+      "hints": [
+        "二阶导数被积函数为a²x²e^{atx}。",
+        "在t=0积分a²x²。"
+      ],
+      "solution": [
+        "F″(0)=a²∫₀¹x²dx。",
+        "F″(0)=1/3=1,3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/2",
+          "why": "把平方矩误算为二次幂积分值1/2。"
+        },
+        {
+          "wrong": "1/4",
+          "why": "把正确结果误减半。"
+        }
+      ],
+      "pet": "先确认端点是否依赖参数，再对积分号内外分别求导。",
+      "check": "独立复算：e^{atx}的t²系数为a²x²/2，二阶导取两倍后积分a²/3。"
+    },
+    {
+      "id": "10.5:M06:V02",
+      "parentId": "M06",
+      "slot": 2,
+      "params": {
+        "a": 2,
+        "b": 3
+      },
+      "skill": "second-derivative",
+      "type": "number",
+      "stem": "F(t)=∫₀¹ e^{2tx}dx，求 F″(0)。",
+      "options": [],
+      "answer": "4/3",
+      "hints": [
+        "二阶导数被积函数为a²x²e^{atx}。",
+        "在t=0积分a²x²。"
+      ],
+      "solution": [
+        "F″(0)=a²∫₀¹x²dx。",
+        "F″(0)=4/3=4,3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "2",
+          "why": "把平方矩误算为二次幂积分值1/2。"
+        },
+        {
+          "wrong": "1",
+          "why": "把正确结果误减半。"
+        }
+      ],
+      "pet": "先确认端点是否依赖参数，再对积分号内外分别求导。",
+      "check": "独立复算：e^{atx}的t²系数为a²x²/2，二阶导取两倍后积分a²/3。"
+    },
+    {
+      "id": "10.5:M06:V03",
+      "parentId": "M06",
+      "slot": 3,
+      "params": {
+        "a": 3,
+        "b": 1
+      },
+      "skill": "second-derivative",
+      "type": "number",
+      "stem": "F(t)=∫₀¹ e^{3tx}dx，求 F″(0)。",
+      "options": [],
+      "answer": "3",
+      "hints": [
+        "二阶导数被积函数为a²x²e^{atx}。",
+        "在t=0积分a²x²。"
+      ],
+      "solution": [
+        "F″(0)=a²∫₀¹x²dx。",
+        "F″(0)=9/3=3,1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "9/2",
+          "why": "把平方矩误算为二次幂积分值1/2。"
+        },
+        {
+          "wrong": "9/4",
+          "why": "把正确结果误减半。"
+        }
+      ],
+      "pet": "先确认端点是否依赖参数，再对积分号内外分别求导。",
+      "check": "独立复算：e^{atx}的t²系数为a²x²/2，二阶导取两倍后积分a²/3。"
+    },
+    {
+      "id": "10.5:M06:V04",
+      "parentId": "M06",
+      "slot": 4,
+      "params": {
+        "a": 4,
+        "b": 2
+      },
+      "skill": "second-derivative",
+      "type": "number",
+      "stem": "F(t)=∫₀¹ e^{4tx}dx，求 F″(0)。",
+      "options": [],
+      "answer": "16/3",
+      "hints": [
+        "二阶导数被积函数为a²x²e^{atx}。",
+        "在t=0积分a²x²。"
+      ],
+      "solution": [
+        "F″(0)=a²∫₀¹x²dx。",
+        "F″(0)=16/3=16,3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "8",
+          "why": "把平方矩误算为二次幂积分值1/2。"
+        },
+        {
+          "wrong": "4",
+          "why": "把正确结果误减半。"
+        }
+      ],
+      "pet": "先确认端点是否依赖参数，再对积分号内外分别求导。",
+      "check": "独立复算：e^{atx}的t²系数为a²x²/2，二阶导取两倍后积分a²/3。"
+    },
+    {
+      "id": "10.5:M06:V05",
+      "parentId": "M06",
+      "slot": 5,
+      "params": {
+        "a": 5,
+        "b": 3
+      },
+      "skill": "second-derivative",
+      "type": "number",
+      "stem": "F(t)=∫₀¹ e^{5tx}dx，求 F″(0)。",
+      "options": [],
+      "answer": "25/3",
+      "hints": [
+        "二阶导数被积函数为a²x²e^{atx}。",
+        "在t=0积分a²x²。"
+      ],
+      "solution": [
+        "F″(0)=a²∫₀¹x²dx。",
+        "F″(0)=25/3=25,3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "25/2",
+          "why": "把平方矩误算为二次幂积分值1/2。"
+        },
+        {
+          "wrong": "25/4",
+          "why": "把正确结果误减半。"
+        }
+      ],
+      "pet": "先确认端点是否依赖参数，再对积分号内外分别求导。",
+      "check": "独立复算：e^{atx}的t²系数为a²x²/2，二阶导取两倍后积分a²/3。"
+    },
+    {
+      "id": "10.5:M06:V06",
+      "parentId": "M06",
+      "slot": 6,
+      "params": {
+        "a": 6,
+        "b": 1
+      },
+      "skill": "second-derivative",
+      "type": "number",
+      "stem": "F(t)=∫₀¹ e^{6tx}dx，求 F″(0)。",
+      "options": [],
+      "answer": "12",
+      "hints": [
+        "二阶导数被积函数为a²x²e^{atx}。",
+        "在t=0积分a²x²。"
+      ],
+      "solution": [
+        "F″(0)=a²∫₀¹x²dx。",
+        "F″(0)=36/3=12,1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "18",
+          "why": "把平方矩误算为二次幂积分值1/2。"
+        },
+        {
+          "wrong": "9",
+          "why": "把正确结果误减半。"
+        }
+      ],
+      "pet": "先确认端点是否依赖参数，再对积分号内外分别求导。",
+      "check": "独立复算：e^{atx}的t²系数为a²x²/2，二阶导取两倍后积分a²/3。"
+    }
+  ]
+}

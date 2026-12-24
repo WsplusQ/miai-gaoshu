@@ -1,0 +1,1339 @@
+{
+  "sectionId": "7.4",
+  "methods": [
+    {
+      "id": "M01",
+      "skill": "linear-constant-coefficient-integration-constant",
+      "source": "用积分因子求一阶线性方程通解并确定积分常数。",
+      "boundary": "k>0，a>0，b≠0。"
+    },
+    {
+      "id": "M02",
+      "skill": "linear-power-integrating-factor-ivp",
+      "source": "用幂函数积分因子求解并代入初值。",
+      "boundary": "x>0，α 为正整数，n≥0，α+n+1≠0。"
+    },
+    {
+      "id": "M03",
+      "skill": "linear-variation-resonant-exponential",
+      "source": "用常数变易法处理与齐次解共振的右端项。",
+      "boundary": "k>0，a>0。"
+    },
+    {
+      "id": "M04",
+      "skill": "linear-shifted-power-integrating-factor",
+      "source": "平移分母后用幂函数积分因子求特解。",
+      "boundary": "x>−p，p>0，α 为正整数，n≥0。"
+    },
+    {
+      "id": "M05",
+      "skill": "bernoulli-order-two-reciprocal",
+      "source": "用 v=1/y 将二阶伯努利方程化为一阶线性方程。",
+      "boundary": "x>0，y(1)>0，m−α+1≠0。"
+    },
+    {
+      "id": "M06",
+      "skill": "bernoulli-order-three-inverse-square",
+      "source": "用 v=y^(−2) 将三阶伯努利方程化为一阶线性方程。",
+      "boundary": "x>0，y(1)>0，m−2α+1≠0。"
+    }
+  ],
+  "variants": [
+    {
+      "id": "7.4:M01:V01",
+      "parentId": "M01",
+      "slot": 1,
+      "params": {
+        "k": 1,
+        "a": 2,
+        "b": 3,
+        "u": 5
+      },
+      "skill": "linear-constant-coefficient-integration-constant",
+      "type": "number",
+      "stem": "一阶线性方程 y′+(1)y=(2)x+(3) 的通解可写为 y=(2)x+(1)+C e^(−1x)。若 y(0)=5，求 C。",
+      "options": [],
+      "answer": "4",
+      "hints": [
+        "积分因子为 e^(kx)，方程两端乘以它后成为 (e^(kx)y)′=e^(kx)(ax+b)。",
+        "直接令 x=0，也可由通解式得到 C=u−b/k+a/k²。"
+      ],
+      "solution": [
+        "y(0)=b/k−a/k²+C=u。",
+        "C=u−b/k+a/k²=4。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "2",
+          "why": "确定 C 时漏掉特解中的 −a/k² 项。"
+        },
+        {
+          "wrong": "10",
+          "why": "把 b/k 的符号写反。"
+        }
+      ],
+      "pet": "一阶线性方程先标准化，再写积分因子；定常数时逐项对齐通解。",
+      "check": "独立验算：u−b/k+a/k²=4。"
+    },
+    {
+      "id": "7.4:M01:V02",
+      "parentId": "M01",
+      "slot": 2,
+      "params": {
+        "k": 2,
+        "a": 1,
+        "b": 4,
+        "u": 3
+      },
+      "skill": "linear-constant-coefficient-integration-constant",
+      "type": "number",
+      "stem": "一阶线性方程 y′+(2)y=(1)x+(4) 的通解可写为 y=(1/2)x+(7/4)+C e^(−2x)。若 y(0)=3，求 C。",
+      "options": [],
+      "answer": "5/4",
+      "hints": [
+        "积分因子为 e^(kx)，方程两端乘以它后成为 (e^(kx)y)′=e^(kx)(ax+b)。",
+        "直接令 x=0，也可由通解式得到 C=u−b/k+a/k²。"
+      ],
+      "solution": [
+        "y(0)=b/k−a/k²+C=u。",
+        "C=u−b/k+a/k²=5/4。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1",
+          "why": "确定 C 时漏掉特解中的 −a/k² 项。"
+        },
+        {
+          "wrong": "21/4",
+          "why": "把 b/k 的符号写反。"
+        }
+      ],
+      "pet": "一阶线性方程先标准化，再写积分因子；定常数时逐项对齐通解。",
+      "check": "独立验算：u−b/k+a/k²=5/4。"
+    },
+    {
+      "id": "7.4:M01:V03",
+      "parentId": "M01",
+      "slot": 3,
+      "params": {
+        "k": "1/2",
+        "a": 3,
+        "b": 1,
+        "u": 2
+      },
+      "skill": "linear-constant-coefficient-integration-constant",
+      "type": "number",
+      "stem": "一阶线性方程 y′+(1/2)y=(3)x+(1) 的通解可写为 y=(6)x+(-10)+C e^(−1/2x)。若 y(0)=2，求 C。",
+      "options": [],
+      "answer": "12",
+      "hints": [
+        "积分因子为 e^(kx)，方程两端乘以它后成为 (e^(kx)y)′=e^(kx)(ax+b)。",
+        "直接令 x=0，也可由通解式得到 C=u−b/k+a/k²。"
+      ],
+      "solution": [
+        "y(0)=b/k−a/k²+C=u。",
+        "C=u−b/k+a/k²=12。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "0",
+          "why": "确定 C 时漏掉特解中的 −a/k² 项。"
+        },
+        {
+          "wrong": "16",
+          "why": "把 b/k 的符号写反。"
+        }
+      ],
+      "pet": "一阶线性方程先标准化，再写积分因子；定常数时逐项对齐通解。",
+      "check": "独立验算：u−b/k+a/k²=12。"
+    },
+    {
+      "id": "7.4:M01:V04",
+      "parentId": "M01",
+      "slot": 4,
+      "params": {
+        "k": 3,
+        "a": 2,
+        "b": -1,
+        "u": 4
+      },
+      "skill": "linear-constant-coefficient-integration-constant",
+      "type": "number",
+      "stem": "一阶线性方程 y′+(3)y=(2)x+(-1) 的通解可写为 y=(2/3)x+(-5/9)+C e^(−3x)。若 y(0)=4，求 C。",
+      "options": [],
+      "answer": "41/9",
+      "hints": [
+        "积分因子为 e^(kx)，方程两端乘以它后成为 (e^(kx)y)′=e^(kx)(ax+b)。",
+        "直接令 x=0，也可由通解式得到 C=u−b/k+a/k²。"
+      ],
+      "solution": [
+        "y(0)=b/k−a/k²+C=u。",
+        "C=u−b/k+a/k²=41/9。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "13/3",
+          "why": "确定 C 时漏掉特解中的 −a/k² 项。"
+        },
+        {
+          "wrong": "35/9",
+          "why": "把 b/k 的符号写反。"
+        }
+      ],
+      "pet": "一阶线性方程先标准化，再写积分因子；定常数时逐项对齐通解。",
+      "check": "独立验算：u−b/k+a/k²=41/9。"
+    },
+    {
+      "id": "7.4:M01:V05",
+      "parentId": "M01",
+      "slot": 5,
+      "params": {
+        "k": "3/2",
+        "a": 1,
+        "b": 2,
+        "u": 1
+      },
+      "skill": "linear-constant-coefficient-integration-constant",
+      "type": "number",
+      "stem": "一阶线性方程 y′+(3/2)y=(1)x+(2) 的通解可写为 y=(2/3)x+(8/9)+C e^(−3/2x)。若 y(0)=1，求 C。",
+      "options": [],
+      "answer": "1/9",
+      "hints": [
+        "积分因子为 e^(kx)，方程两端乘以它后成为 (e^(kx)y)′=e^(kx)(ax+b)。",
+        "直接令 x=0，也可由通解式得到 C=u−b/k+a/k²。"
+      ],
+      "solution": [
+        "y(0)=b/k−a/k²+C=u。",
+        "C=u−b/k+a/k²=1/9。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-1/3",
+          "why": "确定 C 时漏掉特解中的 −a/k² 项。"
+        },
+        {
+          "wrong": "25/9",
+          "why": "把 b/k 的符号写反。"
+        }
+      ],
+      "pet": "一阶线性方程先标准化，再写积分因子；定常数时逐项对齐通解。",
+      "check": "独立验算：u−b/k+a/k²=1/9。"
+    },
+    {
+      "id": "7.4:M01:V06",
+      "parentId": "M01",
+      "slot": 6,
+      "params": {
+        "k": 2,
+        "a": 3,
+        "b": 1,
+        "u": 6
+      },
+      "skill": "linear-constant-coefficient-integration-constant",
+      "type": "number",
+      "stem": "一阶线性方程 y′+(2)y=(3)x+(1) 的通解可写为 y=(3/2)x+(-1/4)+C e^(−2x)。若 y(0)=6，求 C。",
+      "options": [],
+      "answer": "25/4",
+      "hints": [
+        "积分因子为 e^(kx)，方程两端乘以它后成为 (e^(kx)y)′=e^(kx)(ax+b)。",
+        "直接令 x=0，也可由通解式得到 C=u−b/k+a/k²。"
+      ],
+      "solution": [
+        "y(0)=b/k−a/k²+C=u。",
+        "C=u−b/k+a/k²=25/4。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "11/2",
+          "why": "确定 C 时漏掉特解中的 −a/k² 项。"
+        },
+        {
+          "wrong": "29/4",
+          "why": "把 b/k 的符号写反。"
+        }
+      ],
+      "pet": "一阶线性方程先标准化，再写积分因子；定常数时逐项对齐通解。",
+      "check": "独立验算：u−b/k+a/k²=25/4。"
+    },
+    {
+      "id": "7.4:M02:V01",
+      "parentId": "M02",
+      "slot": 1,
+      "params": {
+        "alpha": 1,
+        "n": 0,
+        "b": 2,
+        "u": 1
+      },
+      "skill": "linear-power-integrating-factor-ivp",
+      "type": "number",
+      "stem": "在 x>0 上，方程 y′+(1)/x·y=(2)x^0 满足 y(1)=1，求 y(2)。",
+      "options": [],
+      "answer": "2",
+      "hints": [
+        "积分因子为 μ=x^α，乘以方程得 (x^αy)′=b x^(α+n)。",
+        "积分并用 y(1)=u 定常数，最后除以 2^α。"
+      ],
+      "solution": [
+        "x^αy=b/(α+n+1)x^(α+n+1)+C。",
+        "由初值定 C 后得到 y(2)=2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "4",
+          "why": "求到 x^αy 后忘记除以积分因子 2^α。"
+        },
+        {
+          "wrong": "8",
+          "why": "把 2^(−α) 误写成 2^α。"
+        }
+      ],
+      "pet": "积分因子法最后一定要除以 μ(x)，初值点也要乘上同一个 μ。",
+      "check": "独立验算：y(2)=2^(−α)[u−b/(α+n+1)+b·2^(α+n+1)/(α+n+1)]=2。"
+    },
+    {
+      "id": "7.4:M02:V02",
+      "parentId": "M02",
+      "slot": 2,
+      "params": {
+        "alpha": 2,
+        "n": 1,
+        "b": 3,
+        "u": 2
+      },
+      "skill": "linear-power-integrating-factor-ivp",
+      "type": "number",
+      "stem": "在 x>0 上，方程 y′+(2)/x·y=(3)x^1 满足 y(1)=2，求 y(2)。",
+      "options": [],
+      "answer": "53/16",
+      "hints": [
+        "积分因子为 μ=x^α，乘以方程得 (x^αy)′=b x^(α+n)。",
+        "积分并用 y(1)=u 定常数，最后除以 2^α。"
+      ],
+      "solution": [
+        "x^αy=b/(α+n+1)x^(α+n+1)+C。",
+        "由初值定 C 后得到 y(2)=53/16。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "53/4",
+          "why": "求到 x^αy 后忘记除以积分因子 2^α。"
+        },
+        {
+          "wrong": "53",
+          "why": "把 2^(−α) 误写成 2^α。"
+        }
+      ],
+      "pet": "积分因子法最后一定要除以 μ(x)，初值点也要乘上同一个 μ。",
+      "check": "独立验算：y(2)=2^(−α)[u−b/(α+n+1)+b·2^(α+n+1)/(α+n+1)]=53/16。"
+    },
+    {
+      "id": "7.4:M02:V03",
+      "parentId": "M02",
+      "slot": 3,
+      "params": {
+        "alpha": 1,
+        "n": 2,
+        "b": "1/2",
+        "u": 3
+      },
+      "skill": "linear-power-integrating-factor-ivp",
+      "type": "number",
+      "stem": "在 x>0 上，方程 y′+(1)/x·y=(1/2)x^2 满足 y(1)=3，求 y(2)。",
+      "options": [],
+      "answer": "39/16",
+      "hints": [
+        "积分因子为 μ=x^α，乘以方程得 (x^αy)′=b x^(α+n)。",
+        "积分并用 y(1)=u 定常数，最后除以 2^α。"
+      ],
+      "solution": [
+        "x^αy=b/(α+n+1)x^(α+n+1)+C。",
+        "由初值定 C 后得到 y(2)=39/16。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "39/8",
+          "why": "求到 x^αy 后忘记除以积分因子 2^α。"
+        },
+        {
+          "wrong": "39/4",
+          "why": "把 2^(−α) 误写成 2^α。"
+        }
+      ],
+      "pet": "积分因子法最后一定要除以 μ(x)，初值点也要乘上同一个 μ。",
+      "check": "独立验算：y(2)=2^(−α)[u−b/(α+n+1)+b·2^(α+n+1)/(α+n+1)]=39/16。"
+    },
+    {
+      "id": "7.4:M02:V04",
+      "parentId": "M02",
+      "slot": 4,
+      "params": {
+        "alpha": 3,
+        "n": 0,
+        "b": 1,
+        "u": 2
+      },
+      "skill": "linear-power-integrating-factor-ivp",
+      "type": "number",
+      "stem": "在 x>0 上，方程 y′+(3)/x·y=(1)x^0 满足 y(1)=2，求 y(2)。",
+      "options": [],
+      "answer": "23/32",
+      "hints": [
+        "积分因子为 μ=x^α，乘以方程得 (x^αy)′=b x^(α+n)。",
+        "积分并用 y(1)=u 定常数，最后除以 2^α。"
+      ],
+      "solution": [
+        "x^αy=b/(α+n+1)x^(α+n+1)+C。",
+        "由初值定 C 后得到 y(2)=23/32。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "23/4",
+          "why": "求到 x^αy 后忘记除以积分因子 2^α。"
+        },
+        {
+          "wrong": "46",
+          "why": "把 2^(−α) 误写成 2^α。"
+        }
+      ],
+      "pet": "积分因子法最后一定要除以 μ(x)，初值点也要乘上同一个 μ。",
+      "check": "独立验算：y(2)=2^(−α)[u−b/(α+n+1)+b·2^(α+n+1)/(α+n+1)]=23/32。"
+    },
+    {
+      "id": "7.4:M02:V05",
+      "parentId": "M02",
+      "slot": 5,
+      "params": {
+        "alpha": 2,
+        "n": 2,
+        "b": 1,
+        "u": 1
+      },
+      "skill": "linear-power-integrating-factor-ivp",
+      "type": "number",
+      "stem": "在 x>0 上，方程 y′+(2)/x·y=(1)x^2 满足 y(1)=1，求 y(2)。",
+      "options": [],
+      "answer": "9/5",
+      "hints": [
+        "积分因子为 μ=x^α，乘以方程得 (x^αy)′=b x^(α+n)。",
+        "积分并用 y(1)=u 定常数，最后除以 2^α。"
+      ],
+      "solution": [
+        "x^αy=b/(α+n+1)x^(α+n+1)+C。",
+        "由初值定 C 后得到 y(2)=9/5。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "36/5",
+          "why": "求到 x^αy 后忘记除以积分因子 2^α。"
+        },
+        {
+          "wrong": "144/5",
+          "why": "把 2^(−α) 误写成 2^α。"
+        }
+      ],
+      "pet": "积分因子法最后一定要除以 μ(x)，初值点也要乘上同一个 μ。",
+      "check": "独立验算：y(2)=2^(−α)[u−b/(α+n+1)+b·2^(α+n+1)/(α+n+1)]=9/5。"
+    },
+    {
+      "id": "7.4:M02:V06",
+      "parentId": "M02",
+      "slot": 6,
+      "params": {
+        "alpha": 4,
+        "n": 1,
+        "b": "3/2",
+        "u": 3
+      },
+      "skill": "linear-power-integrating-factor-ivp",
+      "type": "number",
+      "stem": "在 x>0 上，方程 y′+(4)/x·y=(3/2)x^1 满足 y(1)=3，求 y(2)。",
+      "options": [],
+      "answer": "75/64",
+      "hints": [
+        "积分因子为 μ=x^α，乘以方程得 (x^αy)′=b x^(α+n)。",
+        "积分并用 y(1)=u 定常数，最后除以 2^α。"
+      ],
+      "solution": [
+        "x^αy=b/(α+n+1)x^(α+n+1)+C。",
+        "由初值定 C 后得到 y(2)=75/64。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "75/4",
+          "why": "求到 x^αy 后忘记除以积分因子 2^α。"
+        },
+        {
+          "wrong": "300",
+          "why": "把 2^(−α) 误写成 2^α。"
+        }
+      ],
+      "pet": "积分因子法最后一定要除以 μ(x)，初值点也要乘上同一个 μ。",
+      "check": "独立验算：y(2)=2^(−α)[u−b/(α+n+1)+b·2^(α+n+1)/(α+n+1)]=75/64。"
+    },
+    {
+      "id": "7.4:M03:V01",
+      "parentId": "M03",
+      "slot": 1,
+      "params": {
+        "k": 1,
+        "a": 2,
+        "u": 3
+      },
+      "skill": "linear-variation-resonant-exponential",
+      "type": "number",
+      "stem": "方程 y′+(1)y=(2)x e^(−1x) 满足 y(0)=3。求 e^(1)·y(1)。",
+      "options": [],
+      "answer": "4",
+      "hints": [
+        "对应齐次解为 e^(−kx)，令 y=e^(−kx)v。",
+        "代入得 v′=ax，所以 v=ax²/2+C，且 v(0)=u。"
+      ],
+      "solution": [
+        "y=e^(−kx)(ax²/2+u)。",
+        "e^k y(1)=a/2+u=4。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "5",
+          "why": "积分 ax 时漏掉分母 2。"
+        },
+        {
+          "wrong": "2",
+          "why": "把变易后的积分常数项符号写错。"
+        }
+      ],
+      "pet": "常数变易法要把齐次解乘进待定函数，再对化简后的右端积分。",
+      "check": "独立验算：e^k y(1)=a/2+u=4。"
+    },
+    {
+      "id": "7.4:M03:V02",
+      "parentId": "M03",
+      "slot": 2,
+      "params": {
+        "k": 2,
+        "a": 1,
+        "u": 4
+      },
+      "skill": "linear-variation-resonant-exponential",
+      "type": "number",
+      "stem": "方程 y′+(2)y=(1)x e^(−2x) 满足 y(0)=4。求 e^(2)·y(1)。",
+      "options": [],
+      "answer": "9/2",
+      "hints": [
+        "对应齐次解为 e^(−kx)，令 y=e^(−kx)v。",
+        "代入得 v′=ax，所以 v=ax²/2+C，且 v(0)=u。"
+      ],
+      "solution": [
+        "y=e^(−kx)(ax²/2+u)。",
+        "e^k y(1)=a/2+u=9/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "5",
+          "why": "积分 ax 时漏掉分母 2。"
+        },
+        {
+          "wrong": "7/2",
+          "why": "把变易后的积分常数项符号写错。"
+        }
+      ],
+      "pet": "常数变易法要把齐次解乘进待定函数，再对化简后的右端积分。",
+      "check": "独立验算：e^k y(1)=a/2+u=9/2。"
+    },
+    {
+      "id": "7.4:M03:V03",
+      "parentId": "M03",
+      "slot": 3,
+      "params": {
+        "k": "1/2",
+        "a": 3,
+        "u": 1
+      },
+      "skill": "linear-variation-resonant-exponential",
+      "type": "number",
+      "stem": "方程 y′+(1/2)y=(3)x e^(−1/2x) 满足 y(0)=1。求 e^(1/2)·y(1)。",
+      "options": [],
+      "answer": "5/2",
+      "hints": [
+        "对应齐次解为 e^(−kx)，令 y=e^(−kx)v。",
+        "代入得 v′=ax，所以 v=ax²/2+C，且 v(0)=u。"
+      ],
+      "solution": [
+        "y=e^(−kx)(ax²/2+u)。",
+        "e^k y(1)=a/2+u=5/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "4",
+          "why": "积分 ax 时漏掉分母 2。"
+        },
+        {
+          "wrong": "-1/2",
+          "why": "把变易后的积分常数项符号写错。"
+        }
+      ],
+      "pet": "常数变易法要把齐次解乘进待定函数，再对化简后的右端积分。",
+      "check": "独立验算：e^k y(1)=a/2+u=5/2。"
+    },
+    {
+      "id": "7.4:M03:V04",
+      "parentId": "M03",
+      "slot": 4,
+      "params": {
+        "k": 3,
+        "a": 2,
+        "u": 5
+      },
+      "skill": "linear-variation-resonant-exponential",
+      "type": "number",
+      "stem": "方程 y′+(3)y=(2)x e^(−3x) 满足 y(0)=5。求 e^(3)·y(1)。",
+      "options": [],
+      "answer": "6",
+      "hints": [
+        "对应齐次解为 e^(−kx)，令 y=e^(−kx)v。",
+        "代入得 v′=ax，所以 v=ax²/2+C，且 v(0)=u。"
+      ],
+      "solution": [
+        "y=e^(−kx)(ax²/2+u)。",
+        "e^k y(1)=a/2+u=6。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "7",
+          "why": "积分 ax 时漏掉分母 2。"
+        },
+        {
+          "wrong": "4",
+          "why": "把变易后的积分常数项符号写错。"
+        }
+      ],
+      "pet": "常数变易法要把齐次解乘进待定函数，再对化简后的右端积分。",
+      "check": "独立验算：e^k y(1)=a/2+u=6。"
+    },
+    {
+      "id": "7.4:M03:V05",
+      "parentId": "M03",
+      "slot": 5,
+      "params": {
+        "k": "3/2",
+        "a": 1,
+        "u": 2
+      },
+      "skill": "linear-variation-resonant-exponential",
+      "type": "number",
+      "stem": "方程 y′+(3/2)y=(1)x e^(−3/2x) 满足 y(0)=2。求 e^(3/2)·y(1)。",
+      "options": [],
+      "answer": "5/2",
+      "hints": [
+        "对应齐次解为 e^(−kx)，令 y=e^(−kx)v。",
+        "代入得 v′=ax，所以 v=ax²/2+C，且 v(0)=u。"
+      ],
+      "solution": [
+        "y=e^(−kx)(ax²/2+u)。",
+        "e^k y(1)=a/2+u=5/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "3",
+          "why": "积分 ax 时漏掉分母 2。"
+        },
+        {
+          "wrong": "3/2",
+          "why": "把变易后的积分常数项符号写错。"
+        }
+      ],
+      "pet": "常数变易法要把齐次解乘进待定函数，再对化简后的右端积分。",
+      "check": "独立验算：e^k y(1)=a/2+u=5/2。"
+    },
+    {
+      "id": "7.4:M03:V06",
+      "parentId": "M03",
+      "slot": 6,
+      "params": {
+        "k": 2,
+        "a": 3,
+        "u": 1
+      },
+      "skill": "linear-variation-resonant-exponential",
+      "type": "number",
+      "stem": "方程 y′+(2)y=(3)x e^(−2x) 满足 y(0)=1。求 e^(2)·y(1)。",
+      "options": [],
+      "answer": "5/2",
+      "hints": [
+        "对应齐次解为 e^(−kx)，令 y=e^(−kx)v。",
+        "代入得 v′=ax，所以 v=ax²/2+C，且 v(0)=u。"
+      ],
+      "solution": [
+        "y=e^(−kx)(ax²/2+u)。",
+        "e^k y(1)=a/2+u=5/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "4",
+          "why": "积分 ax 时漏掉分母 2。"
+        },
+        {
+          "wrong": "-1/2",
+          "why": "把变易后的积分常数项符号写错。"
+        }
+      ],
+      "pet": "常数变易法要把齐次解乘进待定函数，再对化简后的右端积分。",
+      "check": "独立验算：e^k y(1)=a/2+u=5/2。"
+    },
+    {
+      "id": "7.4:M04:V01",
+      "parentId": "M04",
+      "slot": 1,
+      "params": {
+        "alpha": 1,
+        "n": 0,
+        "p": 1,
+        "b": 2,
+        "u": 1
+      },
+      "skill": "linear-shifted-power-integrating-factor",
+      "type": "number",
+      "stem": "在 x>−1 上，方程 y′+(1)/(x+(1))·y=(2)(x+(1))^0 满足 y(0)=1，求 y(1)。",
+      "options": [],
+      "answer": "2",
+      "hints": [
+        "积分因子为 (x+p)^α，乘以方程得 [(x+p)^αy]′=b(x+p)^(α+n)。",
+        "在 x=0 处用 p^αu 定常数，再计算 x=1 并除以 (1+p)^α。"
+      ],
+      "solution": [
+        "(x+p)^αy=b/(α+n+1)(x+p)^(α+n+1)+C。",
+        "代入初值并取 x=1，得 y(1)=2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1",
+          "why": "定常数后仍停留在初始点 x=0，没有计算 x=1。"
+        },
+        {
+          "wrong": "4",
+          "why": "得到 (1+p)^αy(1) 后忘记除以积分因子。"
+        }
+      ],
+      "pet": "分母含 x+p 时，积分因子和初值中的 x 都要先加上 p。",
+      "check": "独立验算：y(1)=[(1+p)^(−α)](C+b(1+p)^(α+n+1)/(α+n+1))=2。"
+    },
+    {
+      "id": "7.4:M04:V02",
+      "parentId": "M04",
+      "slot": 2,
+      "params": {
+        "alpha": 2,
+        "n": 1,
+        "p": 1,
+        "b": 3,
+        "u": 2
+      },
+      "skill": "linear-shifted-power-integrating-factor",
+      "type": "number",
+      "stem": "在 x>−1 上，方程 y′+(2)/(x+(1))·y=(3)(x+(1))^1 满足 y(0)=2，求 y(1)。",
+      "options": [],
+      "answer": "53/16",
+      "hints": [
+        "积分因子为 (x+p)^α，乘以方程得 [(x+p)^αy]′=b(x+p)^(α+n)。",
+        "在 x=0 处用 p^αu 定常数，再计算 x=1 并除以 (1+p)^α。"
+      ],
+      "solution": [
+        "(x+p)^αy=b/(α+n+1)(x+p)^(α+n+1)+C。",
+        "代入初值并取 x=1，得 y(1)=53/16。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "2",
+          "why": "定常数后仍停留在初始点 x=0，没有计算 x=1。"
+        },
+        {
+          "wrong": "53/4",
+          "why": "得到 (1+p)^αy(1) 后忘记除以积分因子。"
+        }
+      ],
+      "pet": "分母含 x+p 时，积分因子和初值中的 x 都要先加上 p。",
+      "check": "独立验算：y(1)=[(1+p)^(−α)](C+b(1+p)^(α+n+1)/(α+n+1))=53/16。"
+    },
+    {
+      "id": "7.4:M04:V03",
+      "parentId": "M04",
+      "slot": 3,
+      "params": {
+        "alpha": 1,
+        "n": 2,
+        "p": 2,
+        "b": "1/2",
+        "u": 3
+      },
+      "skill": "linear-shifted-power-integrating-factor",
+      "type": "number",
+      "stem": "在 x>−2 上，方程 y′+(1)/(x+(2))·y=(1/2)(x+(2))^2 满足 y(0)=3，求 y(1)。",
+      "options": [],
+      "answer": "113/24",
+      "hints": [
+        "积分因子为 (x+p)^α，乘以方程得 [(x+p)^αy]′=b(x+p)^(α+n)。",
+        "在 x=0 处用 p^αu 定常数，再计算 x=1 并除以 (1+p)^α。"
+      ],
+      "solution": [
+        "(x+p)^αy=b/(α+n+1)(x+p)^(α+n+1)+C。",
+        "代入初值并取 x=1，得 y(1)=113/24。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "3",
+          "why": "定常数后仍停留在初始点 x=0，没有计算 x=1。"
+        },
+        {
+          "wrong": "113/8",
+          "why": "得到 (1+p)^αy(1) 后忘记除以积分因子。"
+        }
+      ],
+      "pet": "分母含 x+p 时，积分因子和初值中的 x 都要先加上 p。",
+      "check": "独立验算：y(1)=[(1+p)^(−α)](C+b(1+p)^(α+n+1)/(α+n+1))=113/24。"
+    },
+    {
+      "id": "7.4:M04:V04",
+      "parentId": "M04",
+      "slot": 4,
+      "params": {
+        "alpha": 3,
+        "n": 0,
+        "p": 1,
+        "b": 1,
+        "u": 2
+      },
+      "skill": "linear-shifted-power-integrating-factor",
+      "type": "number",
+      "stem": "在 x>−1 上，方程 y′+(3)/(x+(1))·y=(1)(x+(1))^0 满足 y(0)=2，求 y(1)。",
+      "options": [],
+      "answer": "23/32",
+      "hints": [
+        "积分因子为 (x+p)^α，乘以方程得 [(x+p)^αy]′=b(x+p)^(α+n)。",
+        "在 x=0 处用 p^αu 定常数，再计算 x=1 并除以 (1+p)^α。"
+      ],
+      "solution": [
+        "(x+p)^αy=b/(α+n+1)(x+p)^(α+n+1)+C。",
+        "代入初值并取 x=1，得 y(1)=23/32。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "2",
+          "why": "定常数后仍停留在初始点 x=0，没有计算 x=1。"
+        },
+        {
+          "wrong": "23/4",
+          "why": "得到 (1+p)^αy(1) 后忘记除以积分因子。"
+        }
+      ],
+      "pet": "分母含 x+p 时，积分因子和初值中的 x 都要先加上 p。",
+      "check": "独立验算：y(1)=[(1+p)^(−α)](C+b(1+p)^(α+n+1)/(α+n+1))=23/32。"
+    },
+    {
+      "id": "7.4:M04:V05",
+      "parentId": "M04",
+      "slot": 5,
+      "params": {
+        "alpha": 2,
+        "n": 2,
+        "p": 2,
+        "b": 1,
+        "u": 1
+      },
+      "skill": "linear-shifted-power-integrating-factor",
+      "type": "number",
+      "stem": "在 x>−2 上，方程 y′+(2)/(x+(2))·y=(1)(x+(2))^2 满足 y(0)=1，求 y(1)。",
+      "options": [],
+      "answer": "77/15",
+      "hints": [
+        "积分因子为 (x+p)^α，乘以方程得 [(x+p)^αy]′=b(x+p)^(α+n)。",
+        "在 x=0 处用 p^αu 定常数，再计算 x=1 并除以 (1+p)^α。"
+      ],
+      "solution": [
+        "(x+p)^αy=b/(α+n+1)(x+p)^(α+n+1)+C。",
+        "代入初值并取 x=1，得 y(1)=77/15。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1",
+          "why": "定常数后仍停留在初始点 x=0，没有计算 x=1。"
+        },
+        {
+          "wrong": "231/5",
+          "why": "得到 (1+p)^αy(1) 后忘记除以积分因子。"
+        }
+      ],
+      "pet": "分母含 x+p 时，积分因子和初值中的 x 都要先加上 p。",
+      "check": "独立验算：y(1)=[(1+p)^(−α)](C+b(1+p)^(α+n+1)/(α+n+1))=77/15。"
+    },
+    {
+      "id": "7.4:M04:V06",
+      "parentId": "M04",
+      "slot": 6,
+      "params": {
+        "alpha": 4,
+        "n": 1,
+        "p": 1,
+        "b": "3/2",
+        "u": 3
+      },
+      "skill": "linear-shifted-power-integrating-factor",
+      "type": "number",
+      "stem": "在 x>−1 上，方程 y′+(4)/(x+(1))·y=(3/2)(x+(1))^1 满足 y(0)=3，求 y(1)。",
+      "options": [],
+      "answer": "75/64",
+      "hints": [
+        "积分因子为 (x+p)^α，乘以方程得 [(x+p)^αy]′=b(x+p)^(α+n)。",
+        "在 x=0 处用 p^αu 定常数，再计算 x=1 并除以 (1+p)^α。"
+      ],
+      "solution": [
+        "(x+p)^αy=b/(α+n+1)(x+p)^(α+n+1)+C。",
+        "代入初值并取 x=1，得 y(1)=75/64。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "3",
+          "why": "定常数后仍停留在初始点 x=0，没有计算 x=1。"
+        },
+        {
+          "wrong": "75/4",
+          "why": "得到 (1+p)^αy(1) 后忘记除以积分因子。"
+        }
+      ],
+      "pet": "分母含 x+p 时，积分因子和初值中的 x 都要先加上 p。",
+      "check": "独立验算：y(1)=[(1+p)^(−α)](C+b(1+p)^(α+n+1)/(α+n+1))=75/64。"
+    },
+    {
+      "id": "7.4:M05:V01",
+      "parentId": "M05",
+      "slot": 1,
+      "params": {
+        "alpha": 1,
+        "m": 1,
+        "b": "1/2",
+        "u": 1
+      },
+      "skill": "bernoulli-order-two-reciprocal",
+      "type": "number",
+      "stem": "在 x>0 上，伯努利方程 y′+(1)/x·y=(1/2)x^1y² 满足 y(1)=1，求 1/y(2)。",
+      "options": [],
+      "answer": "1",
+      "hints": [
+        "令 v=1/y，则 v′−αv/x=−b x^m。",
+        "积分因子为 x^(−α)，积分并用 v(1)=1/u 定常数。"
+      ],
+      "solution": [
+        "x^(−α)v=−b/(m−α+1)x^(m−α+1)+C。",
+        "由初值求得 v(2)=1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/2",
+          "why": "求出 x^(−α)v 后忘记乘回 2^α。"
+        },
+        {
+          "wrong": "5",
+          "why": "计算 1−2^(m−α+1) 时把减号写成加号。"
+        }
+      ],
+      "pet": "伯努利方程先按 n 选 v=y^(1−n)，化线性后再写积分因子。",
+      "check": "独立验算：v(2)=2^α[1/u+b(1−2^d)/(m−α+1)]，d=m−α+1，故 v(2)=1。"
+    },
+    {
+      "id": "7.4:M05:V02",
+      "parentId": "M05",
+      "slot": 2,
+      "params": {
+        "alpha": 2,
+        "m": 0,
+        "b": 1,
+        "u": 1
+      },
+      "skill": "bernoulli-order-two-reciprocal",
+      "type": "number",
+      "stem": "在 x>0 上，伯努利方程 y′+(2)/x·y=(1)x^0y² 满足 y(1)=1，求 1/y(2)。",
+      "options": [],
+      "answer": "2",
+      "hints": [
+        "令 v=1/y，则 v′−αv/x=−b x^m。",
+        "积分因子为 x^(−α)，积分并用 v(1)=1/u 定常数。"
+      ],
+      "solution": [
+        "x^(−α)v=−b/(m−α+1)x^(m−α+1)+C。",
+        "由初值求得 v(2)=2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/2",
+          "why": "求出 x^(−α)v 后忘记乘回 2^α。"
+        },
+        {
+          "wrong": "-2",
+          "why": "计算 1−2^(m−α+1) 时把减号写成加号。"
+        }
+      ],
+      "pet": "伯努利方程先按 n 选 v=y^(1−n)，化线性后再写积分因子。",
+      "check": "独立验算：v(2)=2^α[1/u+b(1−2^d)/(m−α+1)]，d=m−α+1，故 v(2)=2。"
+    },
+    {
+      "id": "7.4:M05:V03",
+      "parentId": "M05",
+      "slot": 3,
+      "params": {
+        "alpha": 1,
+        "m": 2,
+        "b": "1/16",
+        "u": 4
+      },
+      "skill": "bernoulli-order-two-reciprocal",
+      "type": "number",
+      "stem": "在 x>0 上，伯努利方程 y′+(1)/x·y=(1/16)x^2y² 满足 y(1)=4，求 1/y(2)。",
+      "options": [],
+      "answer": "5/16",
+      "hints": [
+        "令 v=1/y，则 v′−αv/x=−b x^m。",
+        "积分因子为 x^(−α)，积分并用 v(1)=1/u 定常数。"
+      ],
+      "solution": [
+        "x^(−α)v=−b/(m−α+1)x^(m−α+1)+C。",
+        "由初值求得 v(2)=5/16。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "5/32",
+          "why": "求出 x^(−α)v 后忘记乘回 2^α。"
+        },
+        {
+          "wrong": "13/16",
+          "why": "计算 1−2^(m−α+1) 时把减号写成加号。"
+        }
+      ],
+      "pet": "伯努利方程先按 n 选 v=y^(1−n)，化线性后再写积分因子。",
+      "check": "独立验算：v(2)=2^α[1/u+b(1−2^d)/(m−α+1)]，d=m−α+1，故 v(2)=5/16。"
+    },
+    {
+      "id": "7.4:M05:V04",
+      "parentId": "M05",
+      "slot": 4,
+      "params": {
+        "alpha": 3,
+        "m": 1,
+        "b": 1,
+        "u": 1
+      },
+      "skill": "bernoulli-order-two-reciprocal",
+      "type": "number",
+      "stem": "在 x>0 上，伯努利方程 y′+(3)/x·y=(1)x^1y² 满足 y(1)=1，求 1/y(2)。",
+      "options": [],
+      "answer": "4",
+      "hints": [
+        "令 v=1/y，则 v′−αv/x=−b x^m。",
+        "积分因子为 x^(−α)，积分并用 v(1)=1/u 定常数。"
+      ],
+      "solution": [
+        "x^(−α)v=−b/(m−α+1)x^(m−α+1)+C。",
+        "由初值求得 v(2)=4。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/2",
+          "why": "求出 x^(−α)v 后忘记乘回 2^α。"
+        },
+        {
+          "wrong": "-4",
+          "why": "计算 1−2^(m−α+1) 时把减号写成加号。"
+        }
+      ],
+      "pet": "伯努利方程先按 n 选 v=y^(1−n)，化线性后再写积分因子。",
+      "check": "独立验算：v(2)=2^α[1/u+b(1−2^d)/(m−α+1)]，d=m−α+1，故 v(2)=4。"
+    },
+    {
+      "id": "7.4:M05:V05",
+      "parentId": "M05",
+      "slot": 5,
+      "params": {
+        "alpha": 2,
+        "m": 3,
+        "b": "1/8",
+        "u": 2
+      },
+      "skill": "bernoulli-order-two-reciprocal",
+      "type": "number",
+      "stem": "在 x>0 上，伯努利方程 y′+(2)/x·y=(1/8)x^3y² 满足 y(1)=2，求 1/y(2)。",
+      "options": [],
+      "answer": "5/4",
+      "hints": [
+        "令 v=1/y，则 v′−αv/x=−b x^m。",
+        "积分因子为 x^(−α)，积分并用 v(1)=1/u 定常数。"
+      ],
+      "solution": [
+        "x^(−α)v=−b/(m−α+1)x^(m−α+1)+C。",
+        "由初值求得 v(2)=5/4。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "5/16",
+          "why": "求出 x^(−α)v 后忘记乘回 2^α。"
+        },
+        {
+          "wrong": "13/4",
+          "why": "计算 1−2^(m−α+1) 时把减号写成加号。"
+        }
+      ],
+      "pet": "伯努利方程先按 n 选 v=y^(1−n)，化线性后再写积分因子。",
+      "check": "独立验算：v(2)=2^α[1/u+b(1−2^d)/(m−α+1)]，d=m−α+1，故 v(2)=5/4。"
+    },
+    {
+      "id": "7.4:M05:V06",
+      "parentId": "M05",
+      "slot": 6,
+      "params": {
+        "alpha": 4,
+        "m": 0,
+        "b": 2,
+        "u": 1
+      },
+      "skill": "bernoulli-order-two-reciprocal",
+      "type": "number",
+      "stem": "在 x>0 上，伯努利方程 y′+(4)/x·y=(2)x^0y² 满足 y(1)=1，求 1/y(2)。",
+      "options": [],
+      "answer": "20/3",
+      "hints": [
+        "令 v=1/y，则 v′−αv/x=−b x^m。",
+        "积分因子为 x^(−α)，积分并用 v(1)=1/u 定常数。"
+      ],
+      "solution": [
+        "x^(−α)v=−b/(m−α+1)x^(m−α+1)+C。",
+        "由初值求得 v(2)=20/3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "5/12",
+          "why": "求出 x^(−α)v 后忘记乘回 2^α。"
+        },
+        {
+          "wrong": "4",
+          "why": "计算 1−2^(m−α+1) 时把减号写成加号。"
+        }
+      ],
+      "pet": "伯努利方程先按 n 选 v=y^(1−n)，化线性后再写积分因子。",
+      "check": "独立验算：v(2)=2^α[1/u+b(1−2^d)/(m−α+1)]，d=m−α+1，故 v(2)=20/3。"
+    },
+    {
+      "id": "7.4:M06:V01",
+      "parentId": "M06",
+      "slot": 1,
+      "params": {
+        "alpha": 1,
+        "m": 2,
+        "b": "1/4",
+        "u": 1
+      },
+      "skill": "bernoulli-order-three-inverse-square",
+      "type": "number",
+      "stem": "在 x>0 上，伯努利方程 y′+(1)/x·y=(1/4)x^2y³ 满足 y(1)=1，求 1/y(2)²。",
+      "options": [],
+      "answer": "2",
+      "hints": [
+        "令 v=y^(−2)，则 v′−2αv/x=−2b x^m。",
+        "积分因子为 x^(−2α)，积分并用 v(1)=1/u² 定常数。"
+      ],
+      "solution": [
+        "x^(−2α)v=−2b/(m−2α+1)x^(m−2α+1)+C。",
+        "由初值求得 v(2)=2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1",
+          "why": "把积分因子指数 −2α 误写成 −α。"
+        },
+        {
+          "wrong": "3",
+          "why": "化线性时漏掉右端的系数 2。"
+        }
+      ],
+      "pet": "n=3 时换元指数是 1−n=−2，化线性后右端还要乘 2。",
+      "check": "独立验算：v(2)=2^(2α)[1/u²+2b(1−2^d)/(m−2α+1)]，d=m−2α+1，故 v(2)=2。"
+    },
+    {
+      "id": "7.4:M06:V02",
+      "parentId": "M06",
+      "slot": 2,
+      "params": {
+        "alpha": 2,
+        "m": 0,
+        "b": 1,
+        "u": 1
+      },
+      "skill": "bernoulli-order-three-inverse-square",
+      "type": "number",
+      "stem": "在 x>0 上，伯努利方程 y′+(2)/x·y=(1)x^0y³ 满足 y(1)=1，求 1/y(2)²。",
+      "options": [],
+      "answer": "20/3",
+      "hints": [
+        "令 v=y^(−2)，则 v′−2αv/x=−2b x^m。",
+        "积分因子为 x^(−2α)，积分并用 v(1)=1/u² 定常数。"
+      ],
+      "solution": [
+        "x^(−2α)v=−2b/(m−2α+1)x^(m−2α+1)+C。",
+        "由初值求得 v(2)=20/3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "5/3",
+          "why": "把积分因子指数 −2α 误写成 −α。"
+        },
+        {
+          "wrong": "34/3",
+          "why": "化线性时漏掉右端的系数 2。"
+        }
+      ],
+      "pet": "n=3 时换元指数是 1−n=−2，化线性后右端还要乘 2。",
+      "check": "独立验算：v(2)=2^(2α)[1/u²+2b(1−2^d)/(m−2α+1)]，d=m−2α+1，故 v(2)=20/3。"
+    },
+    {
+      "id": "7.4:M06:V03",
+      "parentId": "M06",
+      "slot": 3,
+      "params": {
+        "alpha": 1,
+        "m": 3,
+        "b": "1/32",
+        "u": 2
+      },
+      "skill": "bernoulli-order-three-inverse-square",
+      "type": "number",
+      "stem": "在 x>0 上，伯努利方程 y′+(1)/x·y=(1/32)x^3y³ 满足 y(1)=2，求 1/y(2)²。",
+      "options": [],
+      "answer": "5/8",
+      "hints": [
+        "令 v=y^(−2)，则 v′−2αv/x=−2b x^m。",
+        "积分因子为 x^(−2α)，积分并用 v(1)=1/u² 定常数。"
+      ],
+      "solution": [
+        "x^(−2α)v=−2b/(m−2α+1)x^(m−2α+1)+C。",
+        "由初值求得 v(2)=5/8。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "5/16",
+          "why": "把积分因子指数 −2α 误写成 −α。"
+        },
+        {
+          "wrong": "13/16",
+          "why": "化线性时漏掉右端的系数 2。"
+        }
+      ],
+      "pet": "n=3 时换元指数是 1−n=−2，化线性后右端还要乘 2。",
+      "check": "独立验算：v(2)=2^(2α)[1/u²+2b(1−2^d)/(m−2α+1)]，d=m−2α+1，故 v(2)=5/8。"
+    },
+    {
+      "id": "7.4:M06:V04",
+      "parentId": "M06",
+      "slot": 4,
+      "params": {
+        "alpha": 3,
+        "m": 1,
+        "b": 1,
+        "u": 1
+      },
+      "skill": "bernoulli-order-three-inverse-square",
+      "type": "number",
+      "stem": "在 x>0 上，伯努利方程 y′+(3)/x·y=(1)x^1y³ 满足 y(1)=1，求 1/y(2)²。",
+      "options": [],
+      "answer": "34",
+      "hints": [
+        "令 v=y^(−2)，则 v′−2αv/x=−2b x^m。",
+        "积分因子为 x^(−2α)，积分并用 v(1)=1/u² 定常数。"
+      ],
+      "solution": [
+        "x^(−2α)v=−2b/(m−2α+1)x^(m−2α+1)+C。",
+        "由初值求得 v(2)=34。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "17/4",
+          "why": "把积分因子指数 −2α 误写成 −α。"
+        },
+        {
+          "wrong": "49",
+          "why": "化线性时漏掉右端的系数 2。"
+        }
+      ],
+      "pet": "n=3 时换元指数是 1−n=−2，化线性后右端还要乘 2。",
+      "check": "独立验算：v(2)=2^(2α)[1/u²+2b(1−2^d)/(m−2α+1)]，d=m−2α+1，故 v(2)=34。"
+    },
+    {
+      "id": "7.4:M06:V05",
+      "parentId": "M06",
+      "slot": 5,
+      "params": {
+        "alpha": 2,
+        "m": 4,
+        "b": "1/16",
+        "u": 2
+      },
+      "skill": "bernoulli-order-three-inverse-square",
+      "type": "number",
+      "stem": "在 x>0 上，伯努利方程 y′+(2)/x·y=(1/16)x^4y³ 满足 y(1)=2，求 1/y(2)²。",
+      "options": [],
+      "answer": "2",
+      "hints": [
+        "令 v=y^(−2)，则 v′−2αv/x=−2b x^m。",
+        "积分因子为 x^(−2α)，积分并用 v(1)=1/u² 定常数。"
+      ],
+      "solution": [
+        "x^(−2α)v=−2b/(m−2α+1)x^(m−2α+1)+C。",
+        "由初值求得 v(2)=2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/2",
+          "why": "把积分因子指数 −2α 误写成 −α。"
+        },
+        {
+          "wrong": "3",
+          "why": "化线性时漏掉右端的系数 2。"
+        }
+      ],
+      "pet": "n=3 时换元指数是 1−n=−2，化线性后右端还要乘 2。",
+      "check": "独立验算：v(2)=2^(2α)[1/u²+2b(1−2^d)/(m−2α+1)]，d=m−2α+1，故 v(2)=2。"
+    },
+    {
+      "id": "7.4:M06:V06",
+      "parentId": "M06",
+      "slot": 6,
+      "params": {
+        "alpha": 4,
+        "m": 0,
+        "b": 2,
+        "u": 1
+      },
+      "skill": "bernoulli-order-three-inverse-square",
+      "type": "number",
+      "stem": "在 x>0 上，伯努利方程 y′+(4)/x·y=(2)x^0y³ 满足 y(1)=1，求 1/y(2)²。",
+      "options": [],
+      "answer": "776/7",
+      "hints": [
+        "令 v=y^(−2)，则 v′−2αv/x=−2b x^m。",
+        "积分因子为 x^(−2α)，积分并用 v(1)=1/u² 定常数。"
+      ],
+      "solution": [
+        "x^(−2α)v=−2b/(m−2α+1)x^(m−2α+1)+C。",
+        "由初值求得 v(2)=776/7。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "97/14",
+          "why": "把积分因子指数 −2α 误写成 −α。"
+        },
+        {
+          "wrong": "1284/7",
+          "why": "化线性时漏掉右端的系数 2。"
+        }
+      ],
+      "pet": "n=3 时换元指数是 1−n=−2，化线性后右端还要乘 2。",
+      "check": "独立验算：v(2)=2^(2α)[1/u²+2b(1−2^d)/(m−2α+1)]，d=m−2α+1，故 v(2)=776/7。"
+    }
+  ]
+}

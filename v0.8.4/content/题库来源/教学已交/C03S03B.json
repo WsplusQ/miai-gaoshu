@@ -1,0 +1,351 @@
+{
+  "sectionId": "3.3",
+  "questions": [
+    {
+      "id": "N10",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "taylor-log-double-arg",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "函数 ln(1+2x) 的麦克劳林展开式中，x² 的系数是多少？",
+      "options": [],
+      "answer": "-2",
+      "hints": [
+        "套用 ln(1+t)=t−t²/2+t³/3−…，令 t=2x。",
+        "x² 项来自 −(2x)²/2=−4x²/2=−2x²。"
+      ],
+      "solution": [
+        "ln(1+t)=t−t²/2+t³/3−…。",
+        "代入 t=2x：ln(1+2x)=2x−(4x²)/2+(8x³)/3−…=2x−2x²+(8/3)x³−…。",
+        "所以 x² 的系数是 −2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-1/2",
+          "why": "没有代入系数 2；t=2x 时 t²/2=4x²/2=2x²，系数 −2。"
+        },
+        {
+          "wrong": "2",
+          "why": "漏掉 ln(1+t) 中 t² 项的负号；系数应为 −2。"
+        }
+      ],
+      "pet": "ln(1+2x) 代 t=2x：−(2x)²/2=−2x²，x² 系数 −2。",
+      "check": "独立验证：f=ln(1+2x)，f′=2/(1+2x)，f′(0)=2；f″=−4/(1+2x)²，f″(0)=−4；系数 f″(0)/2!=−4/2=−2，吻合。",
+      "source": {
+        "type": "original",
+        "ref": "《高等数学》第八版上册 §3.3 常用麦克劳林展开式（PDF p.151–156 / 书页134–139）；原创题",
+        "solutionRef": "依据教材 ln(1+x) 展开独立推导并用二阶导复核",
+        "solutionMode": "原创：ln(1+2x) 二次系数并导数复核",
+        "verified": true
+      }
+    },
+    {
+      "id": "N11",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "taylor-cos-fourth-coeff",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "cos x 的四阶麦克劳林多项式中，x⁴ 的系数是多少？",
+      "options": [],
+      "answer": "1/24",
+      "hints": [
+        "cos x 的麦克劳林展开：1−x²/2!+x⁴/4!−…。",
+        "4!=24，x⁴ 项为 +x⁴/24，系数 1/24。"
+      ],
+      "solution": [
+        "cos x=1−x²/2!+x⁴/4!−…。",
+        "4!=24，所以 x⁴ 项系数为 1/24。",
+        "因此答案是 1/24。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "-1/24",
+          "why": "符号错；cos 的展开符号为 +,−,+,−，x⁴ 项为正。"
+        },
+        {
+          "wrong": "1/12",
+          "why": "把 4! 算成 12；4!=24，系数 1/24。"
+        }
+      ],
+      "pet": "cosx=1−x²/2+x⁴/24−…，x⁴ 系数 1/4!=1/24（正号）。",
+      "check": "独立验证：f=cosx，f^{(4)}=cosx，f^{(4)}(0)=1；系数=1/4!=1/24，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版上册 §3.3 常用麦克劳林展开式 cos x（PDF p.151–156 / 书页134–139）",
+        "solutionRef": "教材 cos x 麦克劳林公式",
+        "solutionMode": "依据教材公式独立改写并四阶导复核",
+        "verified": true
+      }
+    },
+    {
+      "id": "N12",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "taylor-x-cos-coeff",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "函数 x cos x 的麦克劳林展开式中，x³ 的系数是多少？",
+      "options": [],
+      "answer": "-1/2",
+      "hints": [
+        "先写 cos x=1−x²/2+x⁴/24−…，再整体乘 x。",
+        "x cosx=x−x³/2+x⁵/24−…，看 x³ 项。"
+      ],
+      "solution": [
+        "cos x=1−x²/2+x⁴/24−…。",
+        "乘以 x：x cos x=x−x³/2+x⁵/24−…。",
+        "所以 x³ 的系数为 −1/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/2",
+          "why": "符号错；cos 展开 x² 项系数是 −1/2，乘 x 后 x³ 系数仍为负。"
+        },
+        {
+          "wrong": "-1",
+          "why": "忘记 cos 的 x² 项除以 2；应为 −1/2。"
+        }
+      ],
+      "pet": "先展开 cosx=1−x²/2+…，乘 x 得 x−x³/2+…，x³ 系数 −1/2。",
+      "check": "独立验证：f=xcosx，f′=cosx−xsinx，f″=−2sinx−xcosx，f'''=−3cosx+xsinx；f'''(0)=−3，系数=−3/6=−1/2，吻合。",
+      "source": {
+        "type": "original",
+        "ref": "《高等数学》第八版上册 §3.3 泰勒展开式乘法（PDF p.151–156 / 书页134–139）；原创题",
+        "solutionRef": "依据教材 cos x 展开与乘积独立推导",
+        "solutionMode": "原创：x cosx 三次项系数并用三阶导复核",
+        "verified": true
+      }
+    },
+    {
+      "id": "N13",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "taylor-one-minus-cos-square",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "求极限 lim_{x→0} (1−cos x)²/x⁴。",
+      "options": [],
+      "answer": "1/4",
+      "hints": [
+        "用泰勒：1−cos x=x²/2+o(x²)（或 1−cosx~x²/2）。",
+        "平方得 (1−cosx)²~x⁴/4；除以 x⁴。"
+      ],
+      "solution": [
+        "cos x=1−x²/2+o(x²)，所以 1−cos x=x²/2+o(x²)。",
+        "(1−cosx)²=(x²/2+o(x²))²=x⁴/4+o(x⁴)。",
+        "原式=[x⁴/4+o(x⁴)]/x⁴→1/4。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/2",
+          "why": "忘记平方，把 1−cosx~x²/2 直接当极限；平方后系数 (1/2)²=1/4。"
+        },
+        {
+          "wrong": "1",
+          "why": "漏掉 1/2 因子；正确为 (1/2)²=1/4。"
+        }
+      ],
+      "pet": "1−cosx~x²/2，平方得 x⁴/4，除以 x⁴ 极限 1/4。",
+      "check": "独立验证：取 x=0.1，1−cos0.1≈0.0049958，平方≈2.496e−5，除以 1e−4≈0.2496≈1/4，吻合。",
+      "source": {
+        "type": "original",
+        "ref": "《高等数学》第八版上册 §3.3 用泰勒公式求极限（PDF p.151–156 / 书页134–139）；原创题",
+        "solutionRef": "依据教材 cos x 展开独立推导并数值验证",
+        "solutionMode": "原创：余弦差平方四阶极限并数值复核",
+        "verified": true
+      }
+    },
+    {
+      "id": "N14",
+      "category": "综合应用",
+      "level": "L2",
+      "skill": "taylor-exp-x-squared",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "函数 e^{x²} 的麦克劳林展开式中，x⁴ 的系数是多少？",
+      "options": [],
+      "answer": "1/2",
+      "hints": [
+        "套用 e^t=1+t+t²/2!+…，令 t=x²。",
+        "e^{x²}=1+x²+(x²)²/2+…=1+x²+x⁴/2+…。"
+      ],
+      "solution": [
+        "e^t=1+t+t²/2+o(t²)，令 t=x²。",
+        "e^{x²}=1+x²+x⁴/2+o(x⁴)。",
+        "所以 x⁴ 的系数是 1/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/24",
+          "why": "把 x⁴ 当成 t 的四次项去用 e^t 的 1/4!；t=x²，x⁴ 对应 t²/2!=1/2。"
+        },
+        {
+          "wrong": "1",
+          "why": "漏了 t² 前的 1/2!；应为 1/2。"
+        }
+      ],
+      "pet": "t=x² 代入 e^t：x⁴ 对应 t²/2!=x⁴/2，系数 1/2。",
+      "check": "独立验证：f=e^{x²}，f'=2x e^{x²}，f''=(2+4x²)e^{x²}，f''(0)=2；f^{(4)}(0)=12；系数 f^{(4)}(0)/4!=12/24=1/2，吻合。",
+      "source": {
+        "type": "original",
+        "ref": "《高等数学》第八版上册 §3.3 复合函数麦克劳林展开（PDF p.151–156 / 书页134–139）；原创题",
+        "solutionRef": "依据教材 e^x 展开与变量替换独立推导并用四阶导复核",
+        "solutionMode": "原创：e^{x²} 四次项系数并导数复核",
+        "verified": true
+      }
+    },
+    {
+      "id": "N15",
+      "category": "易错辨析",
+      "level": "L2",
+      "skill": "taylor-product-order-error",
+      "requires": [
+        "N01"
+      ],
+      "type": "choice",
+      "stem": "小苏求 lim_{x→0}(e^x sin x−x(1+x))/x³ 时，只取 e^x≈1+x、sin x≈x，乘得 x+x²，代回分子得 0，于是答 0。错在哪里？",
+      "options": [
+        {
+          "text": "乘积展开到二阶不够；e^x sin x=x+x²+x³/3+o(x³)，分子主项是 x³/3，极限应为 1/3",
+          "why": "对：分母 x³，乘积要展开到三阶；e^x sinx=(1+x+x²/2)(x−x³/6)+o(x³)=x+x²+x³/3+o(x³)，减去 x+x² 后为 x³/3，极限 1/3。"
+        },
+        {
+          "text": "没有错，极限就是 0",
+          "why": "错：漏掉三阶主项 x³/3，分子不是 0；正确极限 1/3。"
+        },
+        {
+          "text": "只需把 e^x 展开到二阶、sin x 仍取 x，得极限 1/2",
+          "why": "错：sin x 也要展开到 x³ 项 −x³/6，否则乘积三阶系数会错成 1/2；正确三阶系数 1/2−1/6=1/3。"
+        },
+        {
+          "text": "泰勒公式不能用于乘积，只能用洛必达",
+          "why": "错：泰勒展开可以逐项相乘；本题用泰勒最快，洛必达多次也可但较繁。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "分母是 x³，所以 e^x sinx 必须展开到 x³ 项，不能只到 x²。",
+        "展开到三阶：e^x=1+x+x²/2+…，sinx=x−x³/6+…，相乘取到 x³。"
+      ],
+      "solution": [
+        "e^x=1+x+x²/2+o(x²)，sin x=x−x³/6+o(x³)。",
+        "e^x sin x=x+x²+(1/2−1/6)x³+o(x³)=x+x²+x³/3+o(x³)。",
+        "分子 =x³/3+o(x³)，除以 x³ 极限 1/3。",
+        "小苏只展到二阶，漏掉三阶主项；故选第一项。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "0",
+          "why": "乘积阶数不足，三阶项未算；正确 1/3。"
+        },
+        {
+          "wrong": "1/2",
+          "why": "只展 e^x 没展 sinx 的 −x³/6，导致系数 1/2；正确 1/2−1/6=1/3。"
+        }
+      ],
+      "pet": "分母 x³ ⇒ 两个因子都要照顾到三阶：e^x sinx 的三阶系数 1/2−1/6=1/3。",
+      "check": "独立验算：e^x sinx 直接乘展开到 x³ 系数 1/2−1/6=1/3，与泰勒结果一致；也可多次洛必达复核。",
+      "source": {
+        "type": "original",
+        "ref": "《高等数学》第八版上册 §3.3 用泰勒公式求极限与乘积展开（PDF p.151–156 / 书页134–139）；原创题，衔接本节已有 (e^x sinx−x(1+x))/x³",
+        "solutionRef": "依据教材麦克劳林展开逐项相乘独立推导",
+        "solutionMode": "原创：乘积展开阶数不足错因诊断并三阶系数复核",
+        "verified": true
+      }
+    },
+    {
+      "id": "N16",
+      "category": "综合应用",
+      "level": "L2",
+      "skill": "taylor-exp-cos-mixed",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "求极限 lim_{x→0}(e^x−cos x−x)/x²。",
+      "options": [],
+      "answer": "1",
+      "hints": [
+        "展开到二阶：e^x=1+x+x²/2+o(x²)，cos x=1−x²/2+o(x²)。",
+        "代入分子：1+x+x²/2−(1−x²/2)−x=x²+o(x²)。"
+      ],
+      "solution": [
+        "e^x=1+x+x²/2+o(x²)，cos x=1−x²/2+o(x²)。",
+        "分子=1+x+x²/2−(1−x²/2)−x+o(x²)=x²+o(x²)。",
+        "原式=[x²+o(x²)]/x²→1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/2",
+          "why": "只展了 e^x 的二阶项，漏掉 −cosx 贡献的 +x²/2；两项相加为 x²，极限 1。"
+        },
+        {
+          "wrong": "0",
+          "why": "误以为分子只剩高阶；主项为 x²，除以 x² 得 1。"
+        }
+      ],
+      "pet": "e^x 和 cosx 都展到二阶：e^x 给 +x²/2，−cosx 给 +x²/2，合起来 x²，极限 1。",
+      "check": "独立验证：两次洛必达：(e^x+sinx−1)/(2x)→(e^x+cosx)/2→(1+1)/2=1，吻合。",
+      "source": {
+        "type": "original",
+        "ref": "《高等数学》第八版上册 §3.3 用泰勒公式求极限（PDF p.151–156 / 书页134–139）；原创题",
+        "solutionRef": "依据教材 e^x 与 cos x 展开独立推导并用洛必达复核",
+        "solutionMode": "原创：指数余弦混合二阶极限并洛必达验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N17",
+      "category": "综合应用",
+      "level": "L2",
+      "skill": "taylor-log-minus-sin",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "求极限 lim_{x→0}(ln(1+x)−sin x)/x²。",
+      "options": [],
+      "answer": "-1/2",
+      "hints": [
+        "分母 x²，两项都展开到二阶：ln(1+x)=x−x²/2+o(x²)，sinx=x+o(x²)。",
+        "相减得 −x²/2+o(x²)，除以 x²。"
+      ],
+      "solution": [
+        "ln(1+x)=x−x²/2+o(x²)，sin x=x+o(x²)。",
+        "分子 ln(1+x)−sinx=(x−x²/2)−x+o(x²)=−x²/2+o(x²)。",
+        "原式=[−x²/2+o(x²)]/x²→−1/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/2",
+          "why": "符号错；ln(1+x) 的二次项是 −x²/2，减去 sinx 不再改二次项，极限 −1/2。"
+        },
+        {
+          "wrong": "0",
+          "why": "只取一阶 x−x=0，漏掉 ln 的二次项；分母 x² 必须展到二阶。"
+        }
+      ],
+      "pet": "分母 x²：ln(1+x)=x−x²/2+o(x²)，sinx=x+o(x²)，差为−x²/2，极限 −1/2。",
+      "check": "独立验证：两次洛必达，第一次 [1/(1+x)−cosx]/2x→[−1/(1+x)²+sinx]/2，在0=(−1+0)/2=−1/2，吻合。",
+      "source": {
+        "type": "original",
+        "ref": "《高等数学》第八版上册 §3.3 用泰勒公式求极限（PDF p.151–156 / 书页134–139）；原创题",
+        "solutionRef": "依据教材 ln(1+x) 与 sin x 展开独立推导并洛必达复核",
+        "solutionMode": "原创：对数减正弦二阶极限并求导验证",
+        "verified": true
+      }
+    }
+  ]
+}

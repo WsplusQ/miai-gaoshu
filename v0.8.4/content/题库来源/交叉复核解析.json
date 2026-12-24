@@ -1,0 +1,485 @@
+{
+  "version": "68fda71feea611a32ddf59d9cc6ac1f2a83ed0915ce0bd2322fc9f96850cf454",
+  "cases": [
+    {
+      "key": "C01S04/1.4:M06:V01",
+      "review": {
+        "key": "C01S04/1.4:M06:V01",
+        "answer": 0,
+        "verdict": "ok",
+        "derivation": "x³/x=x²→0，x→0⁺。",
+        "risk": ""
+      }
+    },
+    {
+      "key": "C01S04/1.4:M06:V02",
+      "review": {
+        "key": "C01S04/1.4:M06:V02",
+        "answer": 1,
+        "verdict": "ok",
+        "derivation": "x⁵/x²=x³→0。",
+        "risk": ""
+      }
+    },
+    {
+      "key": "C01S04/1.4:M06:V03",
+      "review": {
+        "key": "C01S04/1.4:M06:V03",
+        "answer": 2,
+        "verdict": "ok",
+        "derivation": "x²/x²=1（x>0）。",
+        "risk": ""
+      }
+    },
+    {
+      "key": "C01S04/1.4:M06:V04",
+      "review": {
+        "key": "C01S04/1.4:M06:V04",
+        "answer": 3,
+        "verdict": "ok",
+        "derivation": "x/x³=1/x²→+∞（x→0⁺）。",
+        "risk": ""
+      }
+    },
+    {
+      "key": "C01S04/1.4:M06:V05",
+      "review": {
+        "key": "C01S04/1.4:M06:V05",
+        "answer": 1,
+        "verdict": "ok",
+        "derivation": "x⁻¹/x⁻³=x²→0。",
+        "risk": ""
+      }
+    },
+    {
+      "key": "C01S04/1.4:M06:V06",
+      "review": {
+        "key": "C01S04/1.4:M06:V06",
+        "answer": 2,
+        "verdict": "ok",
+        "derivation": "x⁻²/x=x⁻³→+∞（x→0⁺）。",
+        "risk": ""
+      }
+    },
+    {
+      "key": "C02S02/2.2:M06:V01",
+      "review": {
+        "key": "C02S02/2.2:M06:V01",
+        "answer": 0,
+        "verdict": "ok",
+        "derivation": "令N=ln(2x²+3)、D=x+2；N′(0)=0，N(0)=ln3，D(0)=2、D′=1，商法则得−ln3/4。",
+        "risk": "按题面理解为整个对数作分子。"
+      }
+    },
+    {
+      "key": "C02S02/2.2:M06:V02",
+      "review": {
+        "key": "C02S02/2.2:M06:V02",
+        "answer": 1,
+        "verdict": "ok",
+        "derivation": "N′(0)=0，N(0)=ln2，D(0)=1、D′=−3，故y′(0)=3ln2。",
+        "risk": "按题面理解为整个对数作分子。"
+      }
+    },
+    {
+      "key": "C02S02/2.2:M06:V03",
+      "review": {
+        "key": "C02S02/2.2:M06:V03",
+        "answer": 2,
+        "verdict": "ok",
+        "derivation": "N′(0)=0，N(0)=ln4，D(0)=−1、D′=2，故y′(0)=−2ln4。",
+        "risk": "按题面理解为整个对数作分子。"
+      }
+    },
+    {
+      "key": "C02S02/2.2:M06:V04",
+      "review": {
+        "key": "C02S02/2.2:M06:V04",
+        "answer": 3,
+        "verdict": "ok",
+        "derivation": "N′(0)=0，N(0)=ln6，D(0)=3、D′=−2，故y′(0)=2ln6/9。",
+        "risk": "按题面理解为整个对数作分子。"
+      }
+    },
+    {
+      "key": "C02S02/2.2:M06:V05",
+      "review": {
+        "key": "C02S02/2.2:M06:V05",
+        "answer": 1,
+        "verdict": "ok",
+        "derivation": "N′(0)=0，N(0)=ln5，D(0)=−2、D′=3，故y′(0)=−3ln5/4。",
+        "risk": "按题面理解为整个对数作分子。"
+      }
+    },
+    {
+      "key": "C02S02/2.2:M06:V06",
+      "review": {
+        "key": "C02S02/2.2:M06:V06",
+        "answer": 2,
+        "verdict": "ok",
+        "derivation": "N′(0)=0，N(0)=ln2，D(0)=4、D′=−1，故y′(0)=ln2/16。",
+        "risk": "按题面理解为整个对数作分子。"
+      }
+    },
+    {
+      "key": "C04S03/4.3:M03:V01",
+      "review": {
+        "key": "C04S03/4.3:M03:V01",
+        "answer": "1",
+        "verdict": "ok",
+        "derivation": "dv=2x dx，v(0)=0得v=x²，uv首项系数A=1。",
+        "risk": "题目询问分部积分首项系数；按指定的u、dv和v(0)=0计算。"
+      }
+    },
+    {
+      "key": "C04S03/4.3:M03:V02",
+      "review": {
+        "key": "C04S03/4.3:M03:V02",
+        "answer": "-1/2",
+        "verdict": "ok",
+        "derivation": "dv=−x dx，v=−x²/2，故A=−1/2。",
+        "risk": "题目询问分部积分首项系数；按指定的u、dv和v(0)=0计算。"
+      }
+    },
+    {
+      "key": "C04S03/4.3:M03:V03",
+      "review": {
+        "key": "C04S03/4.3:M03:V03",
+        "answer": "3/2",
+        "verdict": "ok",
+        "derivation": "dv=3x dx，v=3x²/2，故A=3/2。",
+        "risk": "题目询问分部积分首项系数；按指定的u、dv和v(0)=0计算。"
+      }
+    },
+    {
+      "key": "C04S03/4.3:M03:V04",
+      "review": {
+        "key": "C04S03/4.3:M03:V04",
+        "answer": "1/4",
+        "verdict": "ok",
+        "derivation": "dv=(1/2)x dx，v=x²/4，故A=1/4。",
+        "risk": "题目询问分部积分首项系数；按指定的u、dv和v(0)=0计算。"
+      }
+    },
+    {
+      "key": "C04S03/4.3:M03:V05",
+      "review": {
+        "key": "C04S03/4.3:M03:V05",
+        "answer": "-1",
+        "verdict": "ok",
+        "derivation": "dv=−2x dx，v=−x²，故A=−1。",
+        "risk": "题目询问分部积分首项系数；按指定的u、dv和v(0)=0计算。"
+      }
+    },
+    {
+      "key": "C04S03/4.3:M03:V06",
+      "review": {
+        "key": "C04S03/4.3:M03:V06",
+        "answer": "2",
+        "verdict": "ok",
+        "derivation": "dv=4x dx，v=2x²，故A=2。",
+        "risk": "题目询问分部积分首项系数；按指定的u、dv和v(0)=0计算。"
+      }
+    },
+    {
+      "key": "C04S03/4.3:M04:V01",
+      "review": {
+        "key": "C04S03/4.3:M04:V01",
+        "answer": "1",
+        "verdict": "ok",
+        "derivation": "dv=2x dx，v=x²，uv首项系数A=1。",
+        "risk": "题目询问分部积分首项系数；按指定的u、dv和v(0)=0计算。"
+      }
+    },
+    {
+      "key": "C04S03/4.3:M04:V02",
+      "review": {
+        "key": "C04S03/4.3:M04:V02",
+        "answer": "-1/2",
+        "verdict": "ok",
+        "derivation": "dv=−x dx，v=−x²/2，故A=−1/2。",
+        "risk": "题目询问分部积分首项系数；按指定的u、dv和v(0)=0计算。"
+      }
+    },
+    {
+      "key": "C04S03/4.3:M04:V03",
+      "review": {
+        "key": "C04S03/4.3:M04:V03",
+        "answer": "3/2",
+        "verdict": "ok",
+        "derivation": "dv=3x dx，v=3x²/2，故A=3/2。",
+        "risk": "题目询问分部积分首项系数；按指定的u、dv和v(0)=0计算。"
+      }
+    },
+    {
+      "key": "C04S03/4.3:M04:V04",
+      "review": {
+        "key": "C04S03/4.3:M04:V04",
+        "answer": "1/4",
+        "verdict": "ok",
+        "derivation": "dv=(1/2)x dx，v=x²/4，故A=1/4。",
+        "risk": "题目询问分部积分首项系数；按指定的u、dv和v(0)=0计算。"
+      }
+    },
+    {
+      "key": "C04S03/4.3:M04:V05",
+      "review": {
+        "key": "C04S03/4.3:M04:V05",
+        "answer": "-1",
+        "verdict": "ok",
+        "derivation": "dv=−2x dx，v=−x²，故A=−1。",
+        "risk": "题目询问分部积分首项系数；按指定的u、dv和v(0)=0计算。"
+      }
+    },
+    {
+      "key": "C04S03/4.3:M04:V06",
+      "review": {
+        "key": "C04S03/4.3:M04:V06",
+        "answer": "2",
+        "verdict": "ok",
+        "derivation": "dv=4x dx，v=2x²，故A=2。",
+        "risk": "题目询问分部积分首项系数；按指定的u、dv和v(0)=0计算。"
+      }
+    },
+    {
+      "key": "C04S03/4.3:M06:V01",
+      "review": {
+        "key": "C04S03/4.3:M06:V01",
+        "answer": "-2",
+        "verdict": "ok",
+        "derivation": "两次分部积分的递推系数K=−n(n−1)/a²；n=2、a=1，得−2。",
+        "risk": ""
+      }
+    },
+    {
+      "key": "C04S03/4.3:M06:V02",
+      "review": {
+        "key": "C04S03/4.3:M06:V02",
+        "answer": "-3/2",
+        "verdict": "ok",
+        "derivation": "K=−n(n−1)/a²；n=3、a=2，得−3/2。",
+        "risk": ""
+      }
+    },
+    {
+      "key": "C04S03/4.3:M06:V03",
+      "review": {
+        "key": "C04S03/4.3:M06:V03",
+        "answer": "-12",
+        "verdict": "ok",
+        "derivation": "K=−n(n−1)/a²；n=4、a=−1，得−12。",
+        "risk": ""
+      }
+    },
+    {
+      "key": "C04S03/4.3:M06:V04",
+      "review": {
+        "key": "C04S03/4.3:M06:V04",
+        "answer": "-120",
+        "verdict": "ok",
+        "derivation": "K=−n(n−1)/a²；n=6、a=1/2，得−120。",
+        "risk": ""
+      }
+    },
+    {
+      "key": "C04S03/4.3:M06:V05",
+      "review": {
+        "key": "C04S03/4.3:M06:V05",
+        "answer": "-1/2",
+        "verdict": "ok",
+        "derivation": "K=−n(n−1)/a²；n=2、a=−2，得−1/2。",
+        "risk": ""
+      }
+    },
+    {
+      "key": "C04S03/4.3:M06:V06",
+      "review": {
+        "key": "C04S03/4.3:M06:V06",
+        "answer": "-56/3",
+        "verdict": "ok",
+        "derivation": "K=−n(n−1)/a²；n=7、a=3/2，得−56/3。",
+        "risk": ""
+      }
+    },
+    {
+      "key": "C09S02/9.2:M04:V01",
+      "review": {
+        "key": "C09S02/9.2:M04:V01",
+        "answer": "3",
+        "verdict": "ok",
+        "derivation": "z_xy=2a e^(ax+2y)，原点处2a=6，故a=3。",
+        "risk": ""
+      }
+    },
+    {
+      "key": "C09S02/9.2:M04:V02",
+      "review": {
+        "key": "C09S02/9.2:M04:V02",
+        "answer": "-4",
+        "verdict": "ok",
+        "derivation": "原点处2a=−8，故a=−4。",
+        "risk": ""
+      }
+    },
+    {
+      "key": "C09S02/9.2:M04:V03",
+      "review": {
+        "key": "C09S02/9.2:M04:V03",
+        "answer": "-5",
+        "verdict": "ok",
+        "derivation": "原点处2a=−10，故a=−5。",
+        "risk": ""
+      }
+    },
+    {
+      "key": "C09S02/9.2:M04:V04",
+      "review": {
+        "key": "C09S02/9.2:M04:V04",
+        "answer": "1/2",
+        "verdict": "ok",
+        "derivation": "原点处2a=1，故a=1/2。",
+        "risk": ""
+      }
+    },
+    {
+      "key": "C09S02/9.2:M04:V05",
+      "review": {
+        "key": "C09S02/9.2:M04:V05",
+        "answer": "-3",
+        "verdict": "ok",
+        "derivation": "原点处2a=−6，故a=−3。",
+        "risk": ""
+      }
+    },
+    {
+      "key": "C09S02/9.2:M04:V06",
+      "review": {
+        "key": "C09S02/9.2:M04:V06",
+        "answer": "-2",
+        "verdict": "ok",
+        "derivation": "原点处2a=−4，故a=−2。",
+        "risk": ""
+      }
+    },
+    {
+      "key": "C11S02/11.2:M01:V01",
+      "review": {
+        "key": "C11S02/11.2:M01:V01",
+        "answer": "9",
+        "verdict": "ok",
+        "derivation": "2ax dx+2by dy=d(ax²+by²)，端点代入得1·1²+2·2²=9。",
+        "risk": "微分形式为全微分，积分与路径无关。"
+      }
+    },
+    {
+      "key": "C11S02/11.2:M01:V02",
+      "review": {
+        "key": "C11S02/11.2:M01:V02",
+        "answer": "35",
+        "verdict": "ok",
+        "derivation": "全微分端点代入为a³+b³=2³+3³=35。",
+        "risk": "微分形式为全微分，积分与路径无关。"
+      }
+    },
+    {
+      "key": "C11S02/11.2:M01:V03",
+      "review": {
+        "key": "C11S02/11.2:M01:V03",
+        "answer": "28",
+        "verdict": "ok",
+        "derivation": "a³+b³=3³+1³=28。",
+        "risk": "微分形式为全微分，积分与路径无关。"
+      }
+    },
+    {
+      "key": "C11S02/11.2:M01:V04",
+      "review": {
+        "key": "C11S02/11.2:M01:V04",
+        "answer": "72",
+        "verdict": "ok",
+        "derivation": "a³+b³=4³+2³=72。",
+        "risk": "微分形式为全微分，积分与路径无关。"
+      }
+    },
+    {
+      "key": "C11S02/11.2:M01:V05",
+      "review": {
+        "key": "C11S02/11.2:M01:V05",
+        "answer": "152",
+        "verdict": "ok",
+        "derivation": "a³+b³=5³+3³=152。",
+        "risk": "微分形式为全微分，积分与路径无关。"
+      }
+    },
+    {
+      "key": "C11S02/11.2:M01:V06",
+      "review": {
+        "key": "C11S02/11.2:M01:V06",
+        "answer": "217",
+        "verdict": "ok",
+        "derivation": "a³+b³=6³+1³=217。",
+        "risk": "微分形式为全微分，积分与路径无关。"
+      }
+    },
+    {
+      "key": "C11S06/11.6:M04:V01",
+      "review": {
+        "key": "C11S06/11.6:M04:V01",
+        "answer": "1",
+        "verdict": "ok",
+        "derivation": "∇·F=3，半球体积为2πR³/3，通量=2πR³；除以2π得R³。R=1。",
+        "risk": ""
+      }
+    },
+    {
+      "key": "C11S06/11.6:M04:V02",
+      "review": {
+        "key": "C11S06/11.6:M04:V02",
+        "answer": "8",
+        "verdict": "ok",
+        "derivation": "由散度定理通量/(2π)=R³；R=2，得8。",
+        "risk": ""
+      }
+    },
+    {
+      "key": "C11S06/11.6:M04:V03",
+      "review": {
+        "key": "C11S06/11.6:M04:V03",
+        "answer": "27",
+        "verdict": "ok",
+        "derivation": "R=3，通量/(2π)=R³=27。",
+        "risk": ""
+      }
+    },
+    {
+      "key": "C11S06/11.6:M04:V04",
+      "review": {
+        "key": "C11S06/11.6:M04:V04",
+        "answer": "64",
+        "verdict": "ok",
+        "derivation": "R=4，通量/(2π)=R³=64。",
+        "risk": ""
+      }
+    },
+    {
+      "key": "C11S06/11.6:M04:V05",
+      "review": {
+        "key": "C11S06/11.6:M04:V05",
+        "answer": "125",
+        "verdict": "ok",
+        "derivation": "R=5，通量/(2π)=R³=125。",
+        "risk": ""
+      }
+    },
+    {
+      "key": "C11S06/11.6:M04:V06",
+      "review": {
+        "key": "C11S06/11.6:M04:V06",
+        "answer": "216",
+        "verdict": "ok",
+        "derivation": "R=6，通量/(2π)=R³=216。",
+        "risk": ""
+      }
+    }
+  ]
+}

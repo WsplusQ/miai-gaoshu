@@ -1,0 +1,471 @@
+{
+  "sectionId": "11.7",
+  "questions": [
+    {
+      "id": "N01",
+      "category": "概念辨析",
+      "level": "L1",
+      "skill": "stokes-statement",
+      "requires": [],
+      "type": "choice",
+      "stem": "设Σ为以空间闭曲线Γ为边界的曲面上侧（法向与Γ正向符合右手规则），斯托克斯公式是哪项？",
+      "options": [
+        {
+          "text": "∮Γ Pdx+Qdy+Rdz=∬Σ[(R_y−Q_z)dydz+(P_z−R_x)dzdx+(Q_x−P_y)dxdy]",
+          "why": "对：这是斯托克斯公式在坐标分量下的形式。"
+        },
+        {
+          "text": "∮Γ Pdx+Qdy+Rdz=∬Σ(P_x+Q_y+R_z)dS",
+          "why": "错：那是把环流和散度混了。"
+        },
+        {
+          "text": "∮Γ Pdx+Qdy+Rdz=∭Ω(R_y−Q_z+P_z−R_x+Q_x−P_y)dV",
+          "why": "错：斯托克斯把曲线积分化为曲面积分，不是三重积分。"
+        },
+        {
+          "text": "∮Γ Pdx+Qdy+Rdz=0总成立",
+          "why": "错：一般不为0，只有保守场环绕闭路径才为0。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "斯托克斯：线积分→旋度曲面积分。",
+        "三项分别是R_y−Q_z、P_z−R_x、Q_x−P_y。"
+      ],
+      "solution": [
+        "斯托克斯公式为第一项所示形式。",
+        "它把沿Γ的环流量化为旋度在Σ上的通量。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "散度形式",
+          "why": "高斯用散度，斯托克斯用旋度。"
+        },
+        {
+          "wrong": "三重积分",
+          "why": "右侧是曲面积分。"
+        }
+      ],
+      "pet": "斯托克斯：环流量=旋度通量。",
+      "check": "独立验证：F=(−y,x,0)单位圆环流2π，旋度z分量2，通量2π，第一项吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §11.7 斯托克斯公式（PDF p.237–244 / 书页230–237）",
+        "solutionRef": "教材斯托克斯公式",
+        "solutionMode": "依据教材公式独立辨析并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N02",
+      "category": "概念辨析",
+      "level": "L1",
+      "skill": "stokes-curl-definition",
+      "requires": [
+        "N01"
+      ],
+      "type": "choice",
+      "stem": "向量场F=(P,Q,R)的旋度curl F的坐标形式是哪项？",
+      "options": [
+        {
+          "text": "(R_y−Q_z, P_z−R_x, Q_x−P_y)",
+          "why": "对：旋度是∇×F，三个分量按对应规则。"
+        },
+        {
+          "text": "(P_x+Q_y+R_z,0,0)",
+          "why": "错：那是散度混入。"
+        },
+        {
+          "text": "(P_y−Q_x, R_z−P_x, Q_z−R_y)",
+          "why": "错：符号和偏导对应颠倒。"
+        },
+        {
+          "text": "(P,Q,R)",
+          "why": "错：旋度不是原向量场本身。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "用行列式∇×F。",
+        "第一分量对y求R减对z求Q。"
+      ],
+      "solution": [
+        "行列式展开得curl F=(R_y−Q_z, P_z−R_x, Q_x−P_y)。",
+        "第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "分量正负反",
+          "why": "注意第一分量是R_y−Q_z。"
+        },
+        {
+          "wrong": "写成散度",
+          "why": "旋度是向量不是标量。"
+        }
+      ],
+      "pet": "curl F=(R_y−Q_z, P_z−R_x, Q_x−P_y)。",
+      "check": "独立验证：F=(−y,x,0)的旋度为(0,0,2)，第一项给Q_x−P_y=1−(−1)=2，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §11.7 旋度（PDF p.237–244 / 书页230–237）",
+        "solutionRef": "教材旋度公式",
+        "solutionMode": "依据教材公式独立辨析并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N03",
+      "category": "基础题",
+      "level": "L1",
+      "skill": "stokes-circle-x-dy",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "设Γ为z=0平面上单位圆x²+y²=1，从z轴正向看为逆时针，若∮Γ x dy=kπ，求k。",
+      "options": [],
+      "answer": "1",
+      "hints": [
+        "F=(0,x,0)，旋度z分量1。",
+        "取Σ为单位圆盘，法向+k。"
+      ],
+      "solution": [
+        "由斯托克斯公式∮x dy=∬_Σ1dxdy。",
+        "圆盘面积π，所以k=1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "2",
+          "why": "把F=(0,x,0)旋度算成2；Q_x−P_y=1−0=1。"
+        },
+        {
+          "wrong": "0",
+          "why": "x dy不是全微分，沿单位圆积分为π。"
+        }
+      ],
+      "pet": "curl z=1，圆盘π，k=1。",
+      "check": "独立验证：参数化x=cosθ,y=sinθ，∫cos²θdθ=π，k=1，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §11.7 斯托克斯公式计算（PDF p.237–244 / 书页230–237）",
+        "solutionRef": "教材斯托克斯公式",
+        "solutionMode": "依据教材公式独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N04",
+      "category": "基础题",
+      "level": "L1",
+      "skill": "stokes-square-x-dy",
+      "requires": [
+        "N03"
+      ],
+      "type": "number",
+      "stem": "设Γ为z=0平面上正方形0≤x,y≤1的正向边界（从z轴正向看逆时针），求∮Γ x dy。",
+      "options": [],
+      "answer": "1",
+      "hints": [
+        "旋度z分量为1。",
+        "正方形面积1。"
+      ],
+      "solution": [
+        "∮x dy=∬_Σ1dxdy。",
+        "=1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/2",
+          "why": "这是单位正方形，不是三角形。"
+        },
+        {
+          "wrong": "0",
+          "why": "xdy沿正向边界积分为面积1。"
+        }
+      ],
+      "pet": "旋度1×面积1=1。",
+      "check": "独立验证：∬1=1，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §11.7 斯托克斯公式应用（PDF p.237–244 / 书页230–237）",
+        "solutionRef": "教材斯托克斯公式",
+        "solutionMode": "依据教材公式独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N05",
+      "category": "基础题",
+      "level": "L1",
+      "skill": "stokes-circle-rotation",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "设Γ为单位圆x²+y²=1,z=0，从z轴正向看逆时针，若∮Γ (−y dx+x dy)=kπ，求k。",
+      "options": [],
+      "answer": "2",
+      "hints": [
+        "P=−y,Q=x，旋度z分量Q_x−P_y。",
+        "=1−(−1)=2。"
+      ],
+      "solution": [
+        "由斯托克斯公式积分=∬_Σ2dxdy。",
+        "=2π，k=2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1",
+          "why": "漏−y中的负号；差为2。"
+        },
+        {
+          "wrong": "4",
+          "why": "面积算错；单位圆面积π。"
+        }
+      ],
+      "pet": "旋度2×圆盘π=2π，k=2。",
+      "check": "独立验证：参数化∫(sin²+cos²)dθ=2π，k=2，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §11.7 环流量（PDF p.237–244 / 书页230–237）",
+        "solutionRef": "教材斯托克斯公式",
+        "solutionMode": "依据教材公式独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N06",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "stokes-curl-point",
+      "requires": [
+        "N02"
+      ],
+      "type": "number",
+      "stem": "向量场F=(z²,x²,y²)在点(1,1,1)处旋度的x分量等于多少？",
+      "options": [],
+      "answer": "2",
+      "hints": [
+        "旋度x分量=R_y−Q_z。",
+        "R=y²，Q=x²。"
+      ],
+      "solution": [
+        "R_y=2y，Q_z=0。",
+        "在(1,1,1)得2−0=2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "0",
+          "why": "Q_z=0但R_y不为0；结果2。"
+        },
+        {
+          "wrong": "1",
+          "why": "漏求导；应为2y=2。"
+        }
+      ],
+      "pet": "R_y−Q_z=2y−0=2。",
+      "check": "独立验证：R=y²对y求导2y=2，Q=x²对z求导0，得2，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §11.7 旋度计算（PDF p.237–244 / 书页230–237）",
+        "solutionRef": "教材旋度公式",
+        "solutionMode": "依据教材公式独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N07",
+      "category": "概念辨析",
+      "level": "L2",
+      "skill": "stokes-gradient-curl-zero",
+      "requires": [
+        "N02"
+      ],
+      "type": "choice",
+      "stem": "若向量场F是某标量函数的梯度F=grad u（u有二阶连续偏导），则curl F等于什么？",
+      "options": [
+        {
+          "text": "零向量",
+          "why": "对：混合偏导相等，旋度各分量相消为0。"
+        },
+        {
+          "text": "u本身",
+          "why": "错：旋度不是函数值。"
+        },
+        {
+          "text": "常向量(1,1,1)",
+          "why": "错：一般梯度场旋度为0。"
+        },
+        {
+          "text": "无法确定",
+          "why": "错：二阶连续偏导保证混合偏导相等，必为0。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "梯度的旋度等于0。",
+        "F=(u_x,u_y,u_z)，套旋度公式。"
+      ],
+      "solution": [
+        "curl(grad u)各分量如u_zy−u_yz均为0。",
+        "所以为零向量，第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "u",
+          "why": "量纲/类型都不对。"
+        },
+        {
+          "wrong": "常向量",
+          "why": "不是(1,1,1)。"
+        }
+      ],
+      "pet": "梯度的旋度恒为零向量。",
+      "check": "独立验证：u=xyz，grad=(yz,xz,xy)，旋度三分量均为0，第一项吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §11.7 保守场与旋度（PDF p.237–244 / 书页230–237）",
+        "solutionRef": "教材旋度性质",
+        "solutionMode": "依据教材性质独立辨析并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N08",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "stokes-triangle-x-dy",
+      "requires": [
+        "N03"
+      ],
+      "type": "number",
+      "stem": "设Γ为z=0平面上三角形(0,0)→(1,0)→(0,1)→(0,0)的边界，求∮Γ x dy。",
+      "options": [],
+      "answer": "1/2",
+      "hints": [
+        "从z轴正向看为逆时针。",
+        "旋度z分量为1，面积1/2。"
+      ],
+      "solution": [
+        "由斯托克斯公式积分=三角形面积。",
+        "=1/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1",
+          "why": "把三角形当单位方形；面积1/2。"
+        },
+        {
+          "wrong": "−1/2",
+          "why": "方向为逆时针正向，结果正。"
+        }
+      ],
+      "pet": "xdy=面积1/2。",
+      "check": "独立验证：∫xdy=1/2，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §11.7 斯托克斯公式计算（PDF p.237–244 / 书页230–237）",
+        "solutionRef": "教材斯托克斯公式",
+        "solutionMode": "依据教材公式独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N09",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "stokes-circle-y-dx",
+      "requires": [
+        "N03"
+      ],
+      "type": "number",
+      "stem": "设Γ为单位圆x²+y²=1,z=0，从z轴正向看逆时针，若∮Γ y dx=kπ，求k。",
+      "options": [],
+      "answer": "-1",
+      "hints": [
+        "P=y,Q=0，旋度z分量=−1。",
+        "正向圆盘法向+k。"
+      ],
+      "solution": [
+        "由斯托克斯公式∮y dx=∬_Σ(−1)dxdy=−π。",
+        "k=−1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1",
+          "why": "漏P_y=1前负号；Q_x−P_y=−1。"
+        },
+        {
+          "wrong": "0",
+          "why": "y dx不是全微分，沿圆积分为−π。"
+        }
+      ],
+      "pet": "旋度z=−1，乘面积π得−π，k=−1。",
+      "check": "独立验证：参数化∫−sin²θ dθ=−π，k=−1，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §11.7 环流量方向（PDF p.237–244 / 书页230–237）",
+        "solutionRef": "教材斯托克斯公式",
+        "solutionMode": "依据教材公式独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N10",
+      "category": "概念辨析",
+      "level": "L1",
+      "skill": "stokes-right-hand-rule",
+      "requires": [
+        "N01"
+      ],
+      "type": "choice",
+      "stem": "使用斯托克斯公式时，曲面Σ所取法向与边界曲线Γ的走向应满足什么关系？",
+      "options": [
+        {
+          "text": "右手规则",
+          "why": "对：右手四指沿Γ正向弯曲时大拇指指向Σ法向。"
+        },
+        {
+          "text": "左手规则",
+          "why": "错：方向约定相反。"
+        },
+        {
+          "text": "两者方向无关",
+          "why": "错：斯托克斯公式有方向性。"
+        },
+        {
+          "text": "Γ可任意绕行两次",
+          "why": "错：边界曲线应为一次完整定向边界。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "右手四指沿边界方向，拇指指法向。",
+        "反向会差一个负号。"
+      ],
+      "solution": [
+        "斯托克斯公式中Σ的法向与Γ正向符合右手规则。",
+        "第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "左手",
+          "why": "方向反。"
+        },
+        {
+          "wrong": "无关",
+          "why": "换向积分变号。"
+        }
+      ],
+      "pet": "Σ法向与Γ正向按右手规则匹配。",
+      "check": "独立验证：圆盘法向+k，边界从z轴正向看逆时针，右手拇指+k，第一项吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §11.7 斯托克斯公式方向（PDF p.237–244 / 书页230–237）",
+        "solutionRef": "教材定向约定",
+        "solutionMode": "依据教材约定独立辨析并验证",
+        "verified": true
+      }
+    }
+  ]
+}

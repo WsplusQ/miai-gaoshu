@@ -1,0 +1,1303 @@
+{
+  "sectionId": "10.3",
+  "methods": [
+    {
+      "id": "M01",
+      "skill": "box-volume",
+      "source": "长方体体积与常数积分；独立参数族。",
+      "boundary": "有界区域；柱/球坐标必须包含对应 Jacobian。"
+    },
+    {
+      "id": "M02",
+      "skill": "box-moment",
+      "source": "长方体一阶矩；独立参数族。",
+      "boundary": "有界区域；柱/球坐标必须包含对应 Jacobian。"
+    },
+    {
+      "id": "M03",
+      "skill": "tetra-volume",
+      "source": "坐标四面体体积；独立参数族。",
+      "boundary": "有界区域；柱/球坐标必须包含对应 Jacobian。"
+    },
+    {
+      "id": "M04",
+      "skill": "cylinder-moment",
+      "source": "柱坐标径向矩；独立参数族。",
+      "boundary": "有界区域；柱/球坐标必须包含对应 Jacobian。"
+    },
+    {
+      "id": "M05",
+      "skill": "hemisphere-moment",
+      "source": "半球高度矩；独立参数族。",
+      "boundary": "有界区域；柱/球坐标必须包含对应 Jacobian。"
+    },
+    {
+      "id": "M06",
+      "skill": "ellipsoid-volume",
+      "source": "椭球体积；独立参数族。",
+      "boundary": "有界区域；柱/球坐标必须包含对应 Jacobian。"
+    }
+  ],
+  "variants": [
+    {
+      "id": "10.3:M01:V01",
+      "parentId": "M01",
+      "slot": 1,
+      "params": {
+        "a": 1,
+        "b": 2,
+        "c": 3
+      },
+      "skill": "box-volume",
+      "type": "number",
+      "stem": "Ω=[0,1]×[0,2]×[0,3]，求 ∭_Ω 1 dV。",
+      "options": [],
+      "answer": "6",
+      "hints": [
+        "常数积分等于常数乘体积。",
+        "长方体体积为三个边长之积。"
+      ],
+      "solution": [
+        "|Ω|=1×2×3。",
+        "积分=1×|Ω|=6。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "7",
+          "why": "计算体积后额外误加1。"
+        },
+        {
+          "wrong": "8",
+          "why": "计算体积后额外误加2。"
+        }
+      ],
+      "pet": "选直角、柱或球坐标时先确定区域和体积元。",
+      "check": "独立复算：常数乘长方体体积。"
+    },
+    {
+      "id": "10.3:M01:V02",
+      "parentId": "M01",
+      "slot": 2,
+      "params": {
+        "a": 2,
+        "b": 3,
+        "c": 4
+      },
+      "skill": "box-volume",
+      "type": "number",
+      "stem": "Ω=[0,2]×[0,3]×[0,4]，求 ∭_Ω 2 dV。",
+      "options": [],
+      "answer": "48",
+      "hints": [
+        "常数积分等于常数乘体积。",
+        "长方体体积为三个边长之积。"
+      ],
+      "solution": [
+        "|Ω|=2×3×4。",
+        "积分=2×|Ω|=48。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "49",
+          "why": "计算体积后额外误加1。"
+        },
+        {
+          "wrong": "50",
+          "why": "计算体积后额外误加2。"
+        }
+      ],
+      "pet": "选直角、柱或球坐标时先确定区域和体积元。",
+      "check": "独立复算：常数乘长方体体积。"
+    },
+    {
+      "id": "10.3:M01:V03",
+      "parentId": "M01",
+      "slot": 3,
+      "params": {
+        "a": 3,
+        "b": 1,
+        "c": 2
+      },
+      "skill": "box-volume",
+      "type": "number",
+      "stem": "Ω=[0,3]×[0,1]×[0,2]，求 ∭_Ω 3 dV。",
+      "options": [],
+      "answer": "18",
+      "hints": [
+        "常数积分等于常数乘体积。",
+        "长方体体积为三个边长之积。"
+      ],
+      "solution": [
+        "|Ω|=3×1×2。",
+        "积分=3×|Ω|=18。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "19",
+          "why": "计算体积后额外误加1。"
+        },
+        {
+          "wrong": "20",
+          "why": "计算体积后额外误加2。"
+        }
+      ],
+      "pet": "选直角、柱或球坐标时先确定区域和体积元。",
+      "check": "独立复算：常数乘长方体体积。"
+    },
+    {
+      "id": "10.3:M01:V04",
+      "parentId": "M01",
+      "slot": 4,
+      "params": {
+        "a": 4,
+        "b": 2,
+        "c": 3
+      },
+      "skill": "box-volume",
+      "type": "number",
+      "stem": "Ω=[0,4]×[0,2]×[0,3]，求 ∭_Ω 4 dV。",
+      "options": [],
+      "answer": "96",
+      "hints": [
+        "常数积分等于常数乘体积。",
+        "长方体体积为三个边长之积。"
+      ],
+      "solution": [
+        "|Ω|=4×2×3。",
+        "积分=4×|Ω|=96。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "97",
+          "why": "计算体积后额外误加1。"
+        },
+        {
+          "wrong": "98",
+          "why": "计算体积后额外误加2。"
+        }
+      ],
+      "pet": "选直角、柱或球坐标时先确定区域和体积元。",
+      "check": "独立复算：常数乘长方体体积。"
+    },
+    {
+      "id": "10.3:M01:V05",
+      "parentId": "M01",
+      "slot": 5,
+      "params": {
+        "a": 5,
+        "b": 3,
+        "c": 1
+      },
+      "skill": "box-volume",
+      "type": "number",
+      "stem": "Ω=[0,5]×[0,3]×[0,1]，求 ∭_Ω 5 dV。",
+      "options": [],
+      "answer": "75",
+      "hints": [
+        "常数积分等于常数乘体积。",
+        "长方体体积为三个边长之积。"
+      ],
+      "solution": [
+        "|Ω|=5×3×1。",
+        "积分=5×|Ω|=75。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "76",
+          "why": "计算体积后额外误加1。"
+        },
+        {
+          "wrong": "77",
+          "why": "计算体积后额外误加2。"
+        }
+      ],
+      "pet": "选直角、柱或球坐标时先确定区域和体积元。",
+      "check": "独立复算：常数乘长方体体积。"
+    },
+    {
+      "id": "10.3:M01:V06",
+      "parentId": "M01",
+      "slot": 6,
+      "params": {
+        "a": 6,
+        "b": 1,
+        "c": 2
+      },
+      "skill": "box-volume",
+      "type": "number",
+      "stem": "Ω=[0,6]×[0,1]×[0,2]，求 ∭_Ω 6 dV。",
+      "options": [],
+      "answer": "72",
+      "hints": [
+        "常数积分等于常数乘体积。",
+        "长方体体积为三个边长之积。"
+      ],
+      "solution": [
+        "|Ω|=6×1×2。",
+        "积分=6×|Ω|=72。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "73",
+          "why": "计算体积后额外误加1。"
+        },
+        {
+          "wrong": "74",
+          "why": "计算体积后额外误加2。"
+        }
+      ],
+      "pet": "选直角、柱或球坐标时先确定区域和体积元。",
+      "check": "独立复算：常数乘长方体体积。"
+    },
+    {
+      "id": "10.3:M02:V01",
+      "parentId": "M02",
+      "slot": 1,
+      "params": {
+        "a": 1,
+        "b": 2,
+        "c": 3
+      },
+      "skill": "box-moment",
+      "type": "number",
+      "stem": "Ω=[0,1]×[0,2]×[0,3]，求 ∭_Ω z dV。",
+      "options": [],
+      "answer": "9",
+      "hints": [
+        "对z积分时上下限为0和c。",
+        "x、y方向只贡献边长因子。"
+      ],
+      "solution": [
+        "∫₀ᵃdx∫₀ᵇdy∫₀ᶜz dz。",
+        "答案=9,1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "6",
+          "why": "把z积分误当成边长。"
+        },
+        {
+          "wrong": "9/2",
+          "why": "将平方积分因子误除以3。"
+        }
+      ],
+      "pet": "选直角、柱或球坐标时先确定区域和体积元。",
+      "check": "独立复算：体积为ab·c²/2。"
+    },
+    {
+      "id": "10.3:M02:V02",
+      "parentId": "M02",
+      "slot": 2,
+      "params": {
+        "a": 2,
+        "b": 3,
+        "c": 4
+      },
+      "skill": "box-moment",
+      "type": "number",
+      "stem": "Ω=[0,2]×[0,3]×[0,4]，求 ∭_Ω z dV。",
+      "options": [],
+      "answer": "48",
+      "hints": [
+        "对z积分时上下限为0和c。",
+        "x、y方向只贡献边长因子。"
+      ],
+      "solution": [
+        "∫₀ᵃdx∫₀ᵇdy∫₀ᶜz dz。",
+        "答案=48,1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "32",
+          "why": "把z积分误当成边长。"
+        },
+        {
+          "wrong": "24",
+          "why": "将平方积分因子误除以3。"
+        }
+      ],
+      "pet": "选直角、柱或球坐标时先确定区域和体积元。",
+      "check": "独立复算：体积为ab·c²/2。"
+    },
+    {
+      "id": "10.3:M02:V03",
+      "parentId": "M02",
+      "slot": 3,
+      "params": {
+        "a": 3,
+        "b": 1,
+        "c": 2
+      },
+      "skill": "box-moment",
+      "type": "number",
+      "stem": "Ω=[0,3]×[0,1]×[0,2]，求 ∭_Ω z dV。",
+      "options": [],
+      "answer": "6",
+      "hints": [
+        "对z积分时上下限为0和c。",
+        "x、y方向只贡献边长因子。"
+      ],
+      "solution": [
+        "∫₀ᵃdx∫₀ᵇdy∫₀ᶜz dz。",
+        "答案=6,1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "4",
+          "why": "把z积分误当成边长。"
+        },
+        {
+          "wrong": "3",
+          "why": "将平方积分因子误除以3。"
+        }
+      ],
+      "pet": "选直角、柱或球坐标时先确定区域和体积元。",
+      "check": "独立复算：体积为ab·c²/2。"
+    },
+    {
+      "id": "10.3:M02:V04",
+      "parentId": "M02",
+      "slot": 4,
+      "params": {
+        "a": 4,
+        "b": 2,
+        "c": 3
+      },
+      "skill": "box-moment",
+      "type": "number",
+      "stem": "Ω=[0,4]×[0,2]×[0,3]，求 ∭_Ω z dV。",
+      "options": [],
+      "answer": "36",
+      "hints": [
+        "对z积分时上下限为0和c。",
+        "x、y方向只贡献边长因子。"
+      ],
+      "solution": [
+        "∫₀ᵃdx∫₀ᵇdy∫₀ᶜz dz。",
+        "答案=36,1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "24",
+          "why": "把z积分误当成边长。"
+        },
+        {
+          "wrong": "18",
+          "why": "将平方积分因子误除以3。"
+        }
+      ],
+      "pet": "选直角、柱或球坐标时先确定区域和体积元。",
+      "check": "独立复算：体积为ab·c²/2。"
+    },
+    {
+      "id": "10.3:M02:V05",
+      "parentId": "M02",
+      "slot": 5,
+      "params": {
+        "a": 5,
+        "b": 3,
+        "c": 1
+      },
+      "skill": "box-moment",
+      "type": "number",
+      "stem": "Ω=[0,5]×[0,3]×[0,1]，求 ∭_Ω z dV。",
+      "options": [],
+      "answer": "15/2",
+      "hints": [
+        "对z积分时上下限为0和c。",
+        "x、y方向只贡献边长因子。"
+      ],
+      "solution": [
+        "∫₀ᵃdx∫₀ᵇdy∫₀ᶜz dz。",
+        "答案=15,2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "5",
+          "why": "把z积分误当成边长。"
+        },
+        {
+          "wrong": "15/4",
+          "why": "将平方积分因子误除以3。"
+        }
+      ],
+      "pet": "选直角、柱或球坐标时先确定区域和体积元。",
+      "check": "独立复算：体积为ab·c²/2。"
+    },
+    {
+      "id": "10.3:M02:V06",
+      "parentId": "M02",
+      "slot": 6,
+      "params": {
+        "a": 6,
+        "b": 1,
+        "c": 2
+      },
+      "skill": "box-moment",
+      "type": "number",
+      "stem": "Ω=[0,6]×[0,1]×[0,2]，求 ∭_Ω z dV。",
+      "options": [],
+      "answer": "12",
+      "hints": [
+        "对z积分时上下限为0和c。",
+        "x、y方向只贡献边长因子。"
+      ],
+      "solution": [
+        "∫₀ᵃdx∫₀ᵇdy∫₀ᶜz dz。",
+        "答案=12,1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "8",
+          "why": "把z积分误当成边长。"
+        },
+        {
+          "wrong": "6",
+          "why": "将平方积分因子误除以3。"
+        }
+      ],
+      "pet": "选直角、柱或球坐标时先确定区域和体积元。",
+      "check": "独立复算：体积为ab·c²/2。"
+    },
+    {
+      "id": "10.3:M03:V01",
+      "parentId": "M03",
+      "slot": 1,
+      "params": {
+        "a": 1,
+        "b": 2,
+        "c": 3
+      },
+      "skill": "tetra-volume",
+      "type": "number",
+      "stem": "由坐标面与平面 x/1+y/2+z/3=1 围成四面体，求体积。",
+      "options": [],
+      "answer": "1",
+      "hints": [
+        "截距为a、b、c的坐标四面体。",
+        "体积公式为截距乘积的六分之一。"
+      ],
+      "solution": [
+        "V=abc/6。",
+        "V=1×2×3/6=1,1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "2",
+          "why": "漏掉六分之一的一半。"
+        },
+        {
+          "wrong": "6",
+          "why": "把四面体体积误作长方体体积。"
+        }
+      ],
+      "pet": "选直角、柱或球坐标时先确定区域和体积元。",
+      "check": "独立复算：单位单纯形体积1/6，按坐标缩放乘abc。"
+    },
+    {
+      "id": "10.3:M03:V02",
+      "parentId": "M03",
+      "slot": 2,
+      "params": {
+        "a": 2,
+        "b": 3,
+        "c": 4
+      },
+      "skill": "tetra-volume",
+      "type": "number",
+      "stem": "由坐标面与平面 x/2+y/3+z/4=1 围成四面体，求体积。",
+      "options": [],
+      "answer": "4",
+      "hints": [
+        "截距为a、b、c的坐标四面体。",
+        "体积公式为截距乘积的六分之一。"
+      ],
+      "solution": [
+        "V=abc/6。",
+        "V=2×3×4/6=4,1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "8",
+          "why": "漏掉六分之一的一半。"
+        },
+        {
+          "wrong": "24",
+          "why": "把四面体体积误作长方体体积。"
+        }
+      ],
+      "pet": "选直角、柱或球坐标时先确定区域和体积元。",
+      "check": "独立复算：单位单纯形体积1/6，按坐标缩放乘abc。"
+    },
+    {
+      "id": "10.3:M03:V03",
+      "parentId": "M03",
+      "slot": 3,
+      "params": {
+        "a": 3,
+        "b": 1,
+        "c": 2
+      },
+      "skill": "tetra-volume",
+      "type": "number",
+      "stem": "由坐标面与平面 x/3+y/1+z/2=1 围成四面体，求体积。",
+      "options": [],
+      "answer": "1",
+      "hints": [
+        "截距为a、b、c的坐标四面体。",
+        "体积公式为截距乘积的六分之一。"
+      ],
+      "solution": [
+        "V=abc/6。",
+        "V=3×1×2/6=1,1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "2",
+          "why": "漏掉六分之一的一半。"
+        },
+        {
+          "wrong": "6",
+          "why": "把四面体体积误作长方体体积。"
+        }
+      ],
+      "pet": "选直角、柱或球坐标时先确定区域和体积元。",
+      "check": "独立复算：单位单纯形体积1/6，按坐标缩放乘abc。"
+    },
+    {
+      "id": "10.3:M03:V04",
+      "parentId": "M03",
+      "slot": 4,
+      "params": {
+        "a": 4,
+        "b": 2,
+        "c": 3
+      },
+      "skill": "tetra-volume",
+      "type": "number",
+      "stem": "由坐标面与平面 x/4+y/2+z/3=1 围成四面体，求体积。",
+      "options": [],
+      "answer": "4",
+      "hints": [
+        "截距为a、b、c的坐标四面体。",
+        "体积公式为截距乘积的六分之一。"
+      ],
+      "solution": [
+        "V=abc/6。",
+        "V=4×2×3/6=4,1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "8",
+          "why": "漏掉六分之一的一半。"
+        },
+        {
+          "wrong": "24",
+          "why": "把四面体体积误作长方体体积。"
+        }
+      ],
+      "pet": "选直角、柱或球坐标时先确定区域和体积元。",
+      "check": "独立复算：单位单纯形体积1/6，按坐标缩放乘abc。"
+    },
+    {
+      "id": "10.3:M03:V05",
+      "parentId": "M03",
+      "slot": 5,
+      "params": {
+        "a": 5,
+        "b": 3,
+        "c": 1
+      },
+      "skill": "tetra-volume",
+      "type": "number",
+      "stem": "由坐标面与平面 x/5+y/3+z/1=1 围成四面体，求体积。",
+      "options": [],
+      "answer": "5/2",
+      "hints": [
+        "截距为a、b、c的坐标四面体。",
+        "体积公式为截距乘积的六分之一。"
+      ],
+      "solution": [
+        "V=abc/6。",
+        "V=5×3×1/6=5,2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "5",
+          "why": "漏掉六分之一的一半。"
+        },
+        {
+          "wrong": "15",
+          "why": "把四面体体积误作长方体体积。"
+        }
+      ],
+      "pet": "选直角、柱或球坐标时先确定区域和体积元。",
+      "check": "独立复算：单位单纯形体积1/6，按坐标缩放乘abc。"
+    },
+    {
+      "id": "10.3:M03:V06",
+      "parentId": "M03",
+      "slot": 6,
+      "params": {
+        "a": 6,
+        "b": 1,
+        "c": 2
+      },
+      "skill": "tetra-volume",
+      "type": "number",
+      "stem": "由坐标面与平面 x/6+y/1+z/2=1 围成四面体，求体积。",
+      "options": [],
+      "answer": "2",
+      "hints": [
+        "截距为a、b、c的坐标四面体。",
+        "体积公式为截距乘积的六分之一。"
+      ],
+      "solution": [
+        "V=abc/6。",
+        "V=6×1×2/6=2,1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "4",
+          "why": "漏掉六分之一的一半。"
+        },
+        {
+          "wrong": "12",
+          "why": "把四面体体积误作长方体体积。"
+        }
+      ],
+      "pet": "选直角、柱或球坐标时先确定区域和体积元。",
+      "check": "独立复算：单位单纯形体积1/6，按坐标缩放乘abc。"
+    },
+    {
+      "id": "10.3:M04:V01",
+      "parentId": "M04",
+      "slot": 1,
+      "params": {
+        "a": 1,
+        "b": 2,
+        "c": 3
+      },
+      "skill": "cylinder-moment",
+      "type": "number",
+      "stem": "Ω为圆柱 x²+y²≤1²，0≤z≤2，求 ∭_Ω (x²+y²)dV=kπ，求 k。",
+      "options": [],
+      "answer": "1",
+      "hints": [
+        "柱坐标下被积函数为r²，体积元r dr dθ dz。",
+        "积分为2πb∫₀ᵃr³dr。"
+      ],
+      "solution": [
+        "I=2π·2∫₀ᵃr³dr。",
+        "k=1,1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "2/3",
+          "why": "漏掉 Jacobian r。"
+        },
+        {
+          "wrong": "1/2",
+          "why": "径向积分系数少一半。"
+        }
+      ],
+      "pet": "选直角、柱或球坐标时先确定区域和体积元。",
+      "check": "独立复算：径向矩为a⁴/4，再乘2πb。"
+    },
+    {
+      "id": "10.3:M04:V02",
+      "parentId": "M04",
+      "slot": 2,
+      "params": {
+        "a": 2,
+        "b": 3,
+        "c": 4
+      },
+      "skill": "cylinder-moment",
+      "type": "number",
+      "stem": "Ω为圆柱 x²+y²≤2²，0≤z≤3，求 ∭_Ω (x²+y²)dV=kπ，求 k。",
+      "options": [],
+      "answer": "24",
+      "hints": [
+        "柱坐标下被积函数为r²，体积元r dr dθ dz。",
+        "积分为2πb∫₀ᵃr³dr。"
+      ],
+      "solution": [
+        "I=2π·3∫₀ᵃr³dr。",
+        "k=24,1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "8",
+          "why": "漏掉 Jacobian r。"
+        },
+        {
+          "wrong": "12",
+          "why": "径向积分系数少一半。"
+        }
+      ],
+      "pet": "选直角、柱或球坐标时先确定区域和体积元。",
+      "check": "独立复算：径向矩为a⁴/4，再乘2πb。"
+    },
+    {
+      "id": "10.3:M04:V03",
+      "parentId": "M04",
+      "slot": 3,
+      "params": {
+        "a": 3,
+        "b": 1,
+        "c": 2
+      },
+      "skill": "cylinder-moment",
+      "type": "number",
+      "stem": "Ω为圆柱 x²+y²≤3²，0≤z≤1，求 ∭_Ω (x²+y²)dV=kπ，求 k。",
+      "options": [],
+      "answer": "81/2",
+      "hints": [
+        "柱坐标下被积函数为r²，体积元r dr dθ dz。",
+        "积分为2πb∫₀ᵃr³dr。"
+      ],
+      "solution": [
+        "I=2π·1∫₀ᵃr³dr。",
+        "k=81,2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "9",
+          "why": "漏掉 Jacobian r。"
+        },
+        {
+          "wrong": "81/4",
+          "why": "径向积分系数少一半。"
+        }
+      ],
+      "pet": "选直角、柱或球坐标时先确定区域和体积元。",
+      "check": "独立复算：径向矩为a⁴/4，再乘2πb。"
+    },
+    {
+      "id": "10.3:M04:V04",
+      "parentId": "M04",
+      "slot": 4,
+      "params": {
+        "a": 4,
+        "b": 2,
+        "c": 3
+      },
+      "skill": "cylinder-moment",
+      "type": "number",
+      "stem": "Ω为圆柱 x²+y²≤4²，0≤z≤2，求 ∭_Ω (x²+y²)dV=kπ，求 k。",
+      "options": [],
+      "answer": "256",
+      "hints": [
+        "柱坐标下被积函数为r²，体积元r dr dθ dz。",
+        "积分为2πb∫₀ᵃr³dr。"
+      ],
+      "solution": [
+        "I=2π·2∫₀ᵃr³dr。",
+        "k=256,1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "128/3",
+          "why": "漏掉 Jacobian r。"
+        },
+        {
+          "wrong": "128",
+          "why": "径向积分系数少一半。"
+        }
+      ],
+      "pet": "选直角、柱或球坐标时先确定区域和体积元。",
+      "check": "独立复算：径向矩为a⁴/4，再乘2πb。"
+    },
+    {
+      "id": "10.3:M04:V05",
+      "parentId": "M04",
+      "slot": 5,
+      "params": {
+        "a": 5,
+        "b": 3,
+        "c": 1
+      },
+      "skill": "cylinder-moment",
+      "type": "number",
+      "stem": "Ω为圆柱 x²+y²≤5²，0≤z≤3，求 ∭_Ω (x²+y²)dV=kπ，求 k。",
+      "options": [],
+      "answer": "1875/2",
+      "hints": [
+        "柱坐标下被积函数为r²，体积元r dr dθ dz。",
+        "积分为2πb∫₀ᵃr³dr。"
+      ],
+      "solution": [
+        "I=2π·3∫₀ᵃr³dr。",
+        "k=1875,2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "125",
+          "why": "漏掉 Jacobian r。"
+        },
+        {
+          "wrong": "1875/4",
+          "why": "径向积分系数少一半。"
+        }
+      ],
+      "pet": "选直角、柱或球坐标时先确定区域和体积元。",
+      "check": "独立复算：径向矩为a⁴/4，再乘2πb。"
+    },
+    {
+      "id": "10.3:M04:V06",
+      "parentId": "M04",
+      "slot": 6,
+      "params": {
+        "a": 6,
+        "b": 1,
+        "c": 2
+      },
+      "skill": "cylinder-moment",
+      "type": "number",
+      "stem": "Ω为圆柱 x²+y²≤6²，0≤z≤1，求 ∭_Ω (x²+y²)dV=kπ，求 k。",
+      "options": [],
+      "answer": "648",
+      "hints": [
+        "柱坐标下被积函数为r²，体积元r dr dθ dz。",
+        "积分为2πb∫₀ᵃr³dr。"
+      ],
+      "solution": [
+        "I=2π·1∫₀ᵃr³dr。",
+        "k=648,1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "72",
+          "why": "漏掉 Jacobian r。"
+        },
+        {
+          "wrong": "324",
+          "why": "径向积分系数少一半。"
+        }
+      ],
+      "pet": "选直角、柱或球坐标时先确定区域和体积元。",
+      "check": "独立复算：径向矩为a⁴/4，再乘2πb。"
+    },
+    {
+      "id": "10.3:M05:V01",
+      "parentId": "M05",
+      "slot": 1,
+      "params": {
+        "a": 1,
+        "b": 2,
+        "c": 3
+      },
+      "skill": "hemisphere-moment",
+      "type": "number",
+      "stem": "上半球 x²+y²+z²≤1²（z≥0），求 ∭_Ω z dV=kπ，求 k。",
+      "options": [],
+      "answer": "1/4",
+      "hints": [
+        "柱坐标中0≤r≤a，0≤z≤√(a²−r²)。",
+        "对z积分后再积r。"
+      ],
+      "solution": [
+        "I=2π∫₀ᵃr·(a²−r²)/2 dr。",
+        "I=πa⁴/4，故k=1,4。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/3",
+          "why": "遗漏高度积分的二次幂。"
+        },
+        {
+          "wrong": "1/2",
+          "why": "把半球一阶矩多乘2。"
+        }
+      ],
+      "pet": "选直角、柱或球坐标时先确定区域和体积元。",
+      "check": "独立复算：半球质量为2π∫₀ᵃz·(横截面积) dz=πa⁴/4。"
+    },
+    {
+      "id": "10.3:M05:V02",
+      "parentId": "M05",
+      "slot": 2,
+      "params": {
+        "a": 2,
+        "b": 3,
+        "c": 4
+      },
+      "skill": "hemisphere-moment",
+      "type": "number",
+      "stem": "上半球 x²+y²+z²≤2²（z≥0），求 ∭_Ω z dV=kπ，求 k。",
+      "options": [],
+      "answer": "4",
+      "hints": [
+        "柱坐标中0≤r≤a，0≤z≤√(a²−r²)。",
+        "对z积分后再积r。"
+      ],
+      "solution": [
+        "I=2π∫₀ᵃr·(a²−r²)/2 dr。",
+        "I=πa⁴/4，故k=4,1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "8/3",
+          "why": "遗漏高度积分的二次幂。"
+        },
+        {
+          "wrong": "8",
+          "why": "把半球一阶矩多乘2。"
+        }
+      ],
+      "pet": "选直角、柱或球坐标时先确定区域和体积元。",
+      "check": "独立复算：半球质量为2π∫₀ᵃz·(横截面积) dz=πa⁴/4。"
+    },
+    {
+      "id": "10.3:M05:V03",
+      "parentId": "M05",
+      "slot": 3,
+      "params": {
+        "a": 3,
+        "b": 1,
+        "c": 2
+      },
+      "skill": "hemisphere-moment",
+      "type": "number",
+      "stem": "上半球 x²+y²+z²≤3²（z≥0），求 ∭_Ω z dV=kπ，求 k。",
+      "options": [],
+      "answer": "81/4",
+      "hints": [
+        "柱坐标中0≤r≤a，0≤z≤√(a²−r²)。",
+        "对z积分后再积r。"
+      ],
+      "solution": [
+        "I=2π∫₀ᵃr·(a²−r²)/2 dr。",
+        "I=πa⁴/4，故k=81,4。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "9",
+          "why": "遗漏高度积分的二次幂。"
+        },
+        {
+          "wrong": "81/2",
+          "why": "把半球一阶矩多乘2。"
+        }
+      ],
+      "pet": "选直角、柱或球坐标时先确定区域和体积元。",
+      "check": "独立复算：半球质量为2π∫₀ᵃz·(横截面积) dz=πa⁴/4。"
+    },
+    {
+      "id": "10.3:M05:V04",
+      "parentId": "M05",
+      "slot": 4,
+      "params": {
+        "a": 4,
+        "b": 2,
+        "c": 3
+      },
+      "skill": "hemisphere-moment",
+      "type": "number",
+      "stem": "上半球 x²+y²+z²≤4²（z≥0），求 ∭_Ω z dV=kπ，求 k。",
+      "options": [],
+      "answer": "64",
+      "hints": [
+        "柱坐标中0≤r≤a，0≤z≤√(a²−r²)。",
+        "对z积分后再积r。"
+      ],
+      "solution": [
+        "I=2π∫₀ᵃr·(a²−r²)/2 dr。",
+        "I=πa⁴/4，故k=64,1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "64/3",
+          "why": "遗漏高度积分的二次幂。"
+        },
+        {
+          "wrong": "128",
+          "why": "把半球一阶矩多乘2。"
+        }
+      ],
+      "pet": "选直角、柱或球坐标时先确定区域和体积元。",
+      "check": "独立复算：半球质量为2π∫₀ᵃz·(横截面积) dz=πa⁴/4。"
+    },
+    {
+      "id": "10.3:M05:V05",
+      "parentId": "M05",
+      "slot": 5,
+      "params": {
+        "a": 5,
+        "b": 3,
+        "c": 1
+      },
+      "skill": "hemisphere-moment",
+      "type": "number",
+      "stem": "上半球 x²+y²+z²≤5²（z≥0），求 ∭_Ω z dV=kπ，求 k。",
+      "options": [],
+      "answer": "625/4",
+      "hints": [
+        "柱坐标中0≤r≤a，0≤z≤√(a²−r²)。",
+        "对z积分后再积r。"
+      ],
+      "solution": [
+        "I=2π∫₀ᵃr·(a²−r²)/2 dr。",
+        "I=πa⁴/4，故k=625,4。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "125/3",
+          "why": "遗漏高度积分的二次幂。"
+        },
+        {
+          "wrong": "625/2",
+          "why": "把半球一阶矩多乘2。"
+        }
+      ],
+      "pet": "选直角、柱或球坐标时先确定区域和体积元。",
+      "check": "独立复算：半球质量为2π∫₀ᵃz·(横截面积) dz=πa⁴/4。"
+    },
+    {
+      "id": "10.3:M05:V06",
+      "parentId": "M05",
+      "slot": 6,
+      "params": {
+        "a": 6,
+        "b": 1,
+        "c": 2
+      },
+      "skill": "hemisphere-moment",
+      "type": "number",
+      "stem": "上半球 x²+y²+z²≤6²（z≥0），求 ∭_Ω z dV=kπ，求 k。",
+      "options": [],
+      "answer": "324",
+      "hints": [
+        "柱坐标中0≤r≤a，0≤z≤√(a²−r²)。",
+        "对z积分后再积r。"
+      ],
+      "solution": [
+        "I=2π∫₀ᵃr·(a²−r²)/2 dr。",
+        "I=πa⁴/4，故k=324,1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "72",
+          "why": "遗漏高度积分的二次幂。"
+        },
+        {
+          "wrong": "648",
+          "why": "把半球一阶矩多乘2。"
+        }
+      ],
+      "pet": "选直角、柱或球坐标时先确定区域和体积元。",
+      "check": "独立复算：半球质量为2π∫₀ᵃz·(横截面积) dz=πa⁴/4。"
+    },
+    {
+      "id": "10.3:M06:V01",
+      "parentId": "M06",
+      "slot": 1,
+      "params": {
+        "a": 1,
+        "b": 2,
+        "c": 3
+      },
+      "skill": "ellipsoid-volume",
+      "type": "number",
+      "stem": "椭球 x²/1+y²/4+z²/9≤1 的体积为 V=kπ，求 k。",
+      "options": [],
+      "answer": "8",
+      "hints": [
+        "由单位球作线性伸缩，Jacobian为abc。",
+        "单位球体积为4π/3。"
+      ],
+      "solution": [
+        "V=abc·4π/3。",
+        "k=4abc/3=8,1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "4",
+          "why": "把球体积系数误减半。"
+        },
+        {
+          "wrong": "6",
+          "why": "把椭球误作长方体。"
+        }
+      ],
+      "pet": "选直角、柱或球坐标时先确定区域和体积元。",
+      "check": "独立复算：单位球体积乘伸缩Jacobian abc。"
+    },
+    {
+      "id": "10.3:M06:V02",
+      "parentId": "M06",
+      "slot": 2,
+      "params": {
+        "a": 2,
+        "b": 3,
+        "c": 4
+      },
+      "skill": "ellipsoid-volume",
+      "type": "number",
+      "stem": "椭球 x²/4+y²/9+z²/16≤1 的体积为 V=kπ，求 k。",
+      "options": [],
+      "answer": "32",
+      "hints": [
+        "由单位球作线性伸缩，Jacobian为abc。",
+        "单位球体积为4π/3。"
+      ],
+      "solution": [
+        "V=abc·4π/3。",
+        "k=4abc/3=32,1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "16",
+          "why": "把球体积系数误减半。"
+        },
+        {
+          "wrong": "24",
+          "why": "把椭球误作长方体。"
+        }
+      ],
+      "pet": "选直角、柱或球坐标时先确定区域和体积元。",
+      "check": "独立复算：单位球体积乘伸缩Jacobian abc。"
+    },
+    {
+      "id": "10.3:M06:V03",
+      "parentId": "M06",
+      "slot": 3,
+      "params": {
+        "a": 3,
+        "b": 1,
+        "c": 2
+      },
+      "skill": "ellipsoid-volume",
+      "type": "number",
+      "stem": "椭球 x²/9+y²/1+z²/4≤1 的体积为 V=kπ，求 k。",
+      "options": [],
+      "answer": "8",
+      "hints": [
+        "由单位球作线性伸缩，Jacobian为abc。",
+        "单位球体积为4π/3。"
+      ],
+      "solution": [
+        "V=abc·4π/3。",
+        "k=4abc/3=8,1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "4",
+          "why": "把球体积系数误减半。"
+        },
+        {
+          "wrong": "6",
+          "why": "把椭球误作长方体。"
+        }
+      ],
+      "pet": "选直角、柱或球坐标时先确定区域和体积元。",
+      "check": "独立复算：单位球体积乘伸缩Jacobian abc。"
+    },
+    {
+      "id": "10.3:M06:V04",
+      "parentId": "M06",
+      "slot": 4,
+      "params": {
+        "a": 4,
+        "b": 2,
+        "c": 3
+      },
+      "skill": "ellipsoid-volume",
+      "type": "number",
+      "stem": "椭球 x²/16+y²/4+z²/9≤1 的体积为 V=kπ，求 k。",
+      "options": [],
+      "answer": "32",
+      "hints": [
+        "由单位球作线性伸缩，Jacobian为abc。",
+        "单位球体积为4π/3。"
+      ],
+      "solution": [
+        "V=abc·4π/3。",
+        "k=4abc/3=32,1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "16",
+          "why": "把球体积系数误减半。"
+        },
+        {
+          "wrong": "24",
+          "why": "把椭球误作长方体。"
+        }
+      ],
+      "pet": "选直角、柱或球坐标时先确定区域和体积元。",
+      "check": "独立复算：单位球体积乘伸缩Jacobian abc。"
+    },
+    {
+      "id": "10.3:M06:V05",
+      "parentId": "M06",
+      "slot": 5,
+      "params": {
+        "a": 5,
+        "b": 3,
+        "c": 1
+      },
+      "skill": "ellipsoid-volume",
+      "type": "number",
+      "stem": "椭球 x²/25+y²/9+z²/1≤1 的体积为 V=kπ，求 k。",
+      "options": [],
+      "answer": "20",
+      "hints": [
+        "由单位球作线性伸缩，Jacobian为abc。",
+        "单位球体积为4π/3。"
+      ],
+      "solution": [
+        "V=abc·4π/3。",
+        "k=4abc/3=20,1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "10",
+          "why": "把球体积系数误减半。"
+        },
+        {
+          "wrong": "15",
+          "why": "把椭球误作长方体。"
+        }
+      ],
+      "pet": "选直角、柱或球坐标时先确定区域和体积元。",
+      "check": "独立复算：单位球体积乘伸缩Jacobian abc。"
+    },
+    {
+      "id": "10.3:M06:V06",
+      "parentId": "M06",
+      "slot": 6,
+      "params": {
+        "a": 6,
+        "b": 1,
+        "c": 2
+      },
+      "skill": "ellipsoid-volume",
+      "type": "number",
+      "stem": "椭球 x²/36+y²/1+z²/4≤1 的体积为 V=kπ，求 k。",
+      "options": [],
+      "answer": "16",
+      "hints": [
+        "由单位球作线性伸缩，Jacobian为abc。",
+        "单位球体积为4π/3。"
+      ],
+      "solution": [
+        "V=abc·4π/3。",
+        "k=4abc/3=16,1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "8",
+          "why": "把球体积系数误减半。"
+        },
+        {
+          "wrong": "12",
+          "why": "把椭球误作长方体。"
+        }
+      ],
+      "pet": "选直角、柱或球坐标时先确定区域和体积元。",
+      "check": "独立复算：单位球体积乘伸缩Jacobian abc。"
+    }
+  ]
+}

@@ -1,0 +1,1327 @@
+{
+  "sectionId": "7.5",
+  "methods": [
+    {
+      "id": "M01",
+      "skill": "reducible-third-order-repeat-integration",
+      "source": "对 y‴=ax+b 逐次积分并用三个初值定常数。",
+      "boundary": "a>0，b≠0。"
+    },
+    {
+      "id": "M02",
+      "skill": "reducible-fourth-order-repeat-integration",
+      "source": "对 y⁗=ax² 逐次积分并用四个初值定常数。",
+      "boundary": "a>0。"
+    },
+    {
+      "id": "M03",
+      "skill": "reducible-missing-y-linear-ivp",
+      "source": "令 p=y′ 将缺 y 方程化为一阶线性方程并积分。",
+      "boundary": "x>0，β≥0 且 β≠2，u>0，v>0。"
+    },
+    {
+      "id": "M04",
+      "skill": "reducible-missing-y-separable-velocity",
+      "source": "令 p=y′ 分离变量求指定点的导数。",
+      "boundary": "a>0，v>0，av<1。"
+    },
+    {
+      "id": "M05",
+      "skill": "reducible-missing-x-power-velocity",
+      "source": "令 p=y′ 并以 y 为自变量，求得 p 与 y 的比例关系。",
+      "boundary": "u>0，v>0，a 为非零整数。"
+    },
+    {
+      "id": "M06",
+      "skill": "reducible-missing-x-energy-square",
+      "source": "令 p=y′，以 p dp/dy 代替 y″并积分能量关系。",
+      "boundary": "a>0，u>0，v>0。"
+    }
+  ],
+  "variants": [
+    {
+      "id": "7.5:M01:V01",
+      "parentId": "M01",
+      "slot": 1,
+      "params": {
+        "a": 2,
+        "b": 3,
+        "u": 1,
+        "v": 2,
+        "w": 4
+      },
+      "skill": "reducible-third-order-repeat-integration",
+      "type": "number",
+      "stem": "方程 y‴=(2)x+(3) 满足 y(0)=1、y′(0)=2、y″(0)=4，求 y(1)。",
+      "options": [],
+      "answer": "67/12",
+      "hints": [
+        "第一次积分得 y″=ax²/2+bx+w。",
+        "继续积分两次，并用 y′(0)=v、y(0)=u 定常数。"
+      ],
+      "solution": [
+        "y=ax⁴/24+bx³/6+wx²/2+vx+u。",
+        "y(1)=u+v+w/2+a/24+b/6=67/12。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "17/3",
+          "why": "三次积分后的 x⁴ 项系数误写成 1/12。"
+        },
+        {
+          "wrong": "73/12",
+          "why": "三次积分后的 x³ 项系数误写成 1/3。"
+        }
+      ],
+      "pet": "y⁽ⁿ⁾=f(x) 型每积分一次就多一个任意常数，初值要逐次确定。",
+      "check": "独立验算：y(1)=u+v+w/2+a/24+b/6=67/12。"
+    },
+    {
+      "id": "7.5:M01:V02",
+      "parentId": "M01",
+      "slot": 2,
+      "params": {
+        "a": 1,
+        "b": -2,
+        "u": 3,
+        "v": 1,
+        "w": 2
+      },
+      "skill": "reducible-third-order-repeat-integration",
+      "type": "number",
+      "stem": "方程 y‴=(1)x+(-2) 满足 y(0)=3、y′(0)=1、y″(0)=2，求 y(1)。",
+      "options": [],
+      "answer": "113/24",
+      "hints": [
+        "第一次积分得 y″=ax²/2+bx+w。",
+        "继续积分两次，并用 y′(0)=v、y(0)=u 定常数。"
+      ],
+      "solution": [
+        "y=ax⁴/24+bx³/6+wx²/2+vx+u。",
+        "y(1)=u+v+w/2+a/24+b/6=113/24。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "19/4",
+          "why": "三次积分后的 x⁴ 项系数误写成 1/12。"
+        },
+        {
+          "wrong": "35/8",
+          "why": "三次积分后的 x³ 项系数误写成 1/3。"
+        }
+      ],
+      "pet": "y⁽ⁿ⁾=f(x) 型每积分一次就多一个任意常数，初值要逐次确定。",
+      "check": "独立验算：y(1)=u+v+w/2+a/24+b/6=113/24。"
+    },
+    {
+      "id": "7.5:M01:V03",
+      "parentId": "M01",
+      "slot": 3,
+      "params": {
+        "a": "1/2",
+        "b": 1,
+        "u": 2,
+        "v": 3,
+        "w": 1
+      },
+      "skill": "reducible-third-order-repeat-integration",
+      "type": "number",
+      "stem": "方程 y‴=(1/2)x+(1) 满足 y(0)=2、y′(0)=3、y″(0)=1，求 y(1)。",
+      "options": [],
+      "answer": "91/16",
+      "hints": [
+        "第一次积分得 y″=ax²/2+bx+w。",
+        "继续积分两次，并用 y′(0)=v、y(0)=u 定常数。"
+      ],
+      "solution": [
+        "y=ax⁴/24+bx³/6+wx²/2+vx+u。",
+        "y(1)=u+v+w/2+a/24+b/6=91/16。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "137/24",
+          "why": "三次积分后的 x⁴ 项系数误写成 1/12。"
+        },
+        {
+          "wrong": "281/48",
+          "why": "三次积分后的 x³ 项系数误写成 1/3。"
+        }
+      ],
+      "pet": "y⁽ⁿ⁾=f(x) 型每积分一次就多一个任意常数，初值要逐次确定。",
+      "check": "独立验算：y(1)=u+v+w/2+a/24+b/6=91/16。"
+    },
+    {
+      "id": "7.5:M01:V04",
+      "parentId": "M01",
+      "slot": 4,
+      "params": {
+        "a": 3,
+        "b": 2,
+        "u": 1,
+        "v": 4,
+        "w": 3
+      },
+      "skill": "reducible-third-order-repeat-integration",
+      "type": "number",
+      "stem": "方程 y‴=(3)x+(2) 满足 y(0)=1、y′(0)=4、y″(0)=3，求 y(1)。",
+      "options": [],
+      "answer": "167/24",
+      "hints": [
+        "第一次积分得 y″=ax²/2+bx+w。",
+        "继续积分两次，并用 y′(0)=v、y(0)=u 定常数。"
+      ],
+      "solution": [
+        "y=ax⁴/24+bx³/6+wx²/2+vx+u。",
+        "y(1)=u+v+w/2+a/24+b/6=167/24。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "85/12",
+          "why": "三次积分后的 x⁴ 项系数误写成 1/12。"
+        },
+        {
+          "wrong": "175/24",
+          "why": "三次积分后的 x³ 项系数误写成 1/3。"
+        }
+      ],
+      "pet": "y⁽ⁿ⁾=f(x) 型每积分一次就多一个任意常数，初值要逐次确定。",
+      "check": "独立验算：y(1)=u+v+w/2+a/24+b/6=167/24。"
+    },
+    {
+      "id": "7.5:M01:V05",
+      "parentId": "M01",
+      "slot": 5,
+      "params": {
+        "a": "3/2",
+        "b": -1,
+        "u": 2,
+        "v": 1,
+        "w": 5
+      },
+      "skill": "reducible-third-order-repeat-integration",
+      "type": "number",
+      "stem": "方程 y‴=(3/2)x+(-1) 满足 y(0)=2、y′(0)=1、y″(0)=5，求 y(1)。",
+      "options": [],
+      "answer": "259/48",
+      "hints": [
+        "第一次积分得 y″=ax²/2+bx+w。",
+        "继续积分两次，并用 y′(0)=v、y(0)=u 定常数。"
+      ],
+      "solution": [
+        "y=ax⁴/24+bx³/6+wx²/2+vx+u。",
+        "y(1)=u+v+w/2+a/24+b/6=259/48。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "131/24",
+          "why": "三次积分后的 x⁴ 项系数误写成 1/12。"
+        },
+        {
+          "wrong": "251/48",
+          "why": "三次积分后的 x³ 项系数误写成 1/3。"
+        }
+      ],
+      "pet": "y⁽ⁿ⁾=f(x) 型每积分一次就多一个任意常数，初值要逐次确定。",
+      "check": "独立验算：y(1)=u+v+w/2+a/24+b/6=259/48。"
+    },
+    {
+      "id": "7.5:M01:V06",
+      "parentId": "M01",
+      "slot": 6,
+      "params": {
+        "a": 4,
+        "b": 2,
+        "u": 3,
+        "v": 2,
+        "w": 1
+      },
+      "skill": "reducible-third-order-repeat-integration",
+      "type": "number",
+      "stem": "方程 y‴=(4)x+(2) 满足 y(0)=3、y′(0)=2、y″(0)=1，求 y(1)。",
+      "options": [],
+      "answer": "6",
+      "hints": [
+        "第一次积分得 y″=ax²/2+bx+w。",
+        "继续积分两次，并用 y′(0)=v、y(0)=u 定常数。"
+      ],
+      "solution": [
+        "y=ax⁴/24+bx³/6+wx²/2+vx+u。",
+        "y(1)=u+v+w/2+a/24+b/6=6。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "37/6",
+          "why": "三次积分后的 x⁴ 项系数误写成 1/12。"
+        },
+        {
+          "wrong": "19/3",
+          "why": "三次积分后的 x³ 项系数误写成 1/3。"
+        }
+      ],
+      "pet": "y⁽ⁿ⁾=f(x) 型每积分一次就多一个任意常数，初值要逐次确定。",
+      "check": "独立验算：y(1)=u+v+w/2+a/24+b/6=6。"
+    },
+    {
+      "id": "7.5:M02:V01",
+      "parentId": "M02",
+      "slot": 1,
+      "params": {
+        "a": 2,
+        "u": 1,
+        "v": 2,
+        "w": 3,
+        "r": 4
+      },
+      "skill": "reducible-fourth-order-repeat-integration",
+      "type": "number",
+      "stem": "方程 d⁴y/dx⁴=(2)x² 满足 y(0)=1、y′(0)=2、y″(0)=3、y‴(0)=4，求 y(1)。",
+      "options": [],
+      "answer": "931/180",
+      "hints": [
+        "逐次积分得 y‴=ax³/3+r，y″=ax⁴/12+rx+w。",
+        "再积分两次，并用 y′(0)=v、y(0)=u 定常数。"
+      ],
+      "solution": [
+        "y=ax⁶/360+rx³/6+wx²/2+vx+u。",
+        "y(1)=u+v+w/2+r/6+a/360=931/180。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "311/60",
+          "why": "四次积分后的 x⁶ 项系数误写成 1/120。"
+        },
+        {
+          "wrong": "1051/180",
+          "why": "y‴ 的初值 r 对应项漏掉分母 2，误写成 r/3。"
+        }
+      ],
+      "pet": "高阶方程逐次积分时，幂次与分母要按 3、4、5、6 的顺序对应。",
+      "check": "独立验算：y(1)=u+v+w/2+r/6+a/360=931/180。"
+    },
+    {
+      "id": "7.5:M02:V02",
+      "parentId": "M02",
+      "slot": 2,
+      "params": {
+        "a": 1,
+        "u": 3,
+        "v": 1,
+        "w": 2,
+        "r": 5
+      },
+      "skill": "reducible-fourth-order-repeat-integration",
+      "type": "number",
+      "stem": "方程 d⁴y/dx⁴=(1)x² 满足 y(0)=3、y′(0)=1、y″(0)=2、y‴(0)=5，求 y(1)。",
+      "options": [],
+      "answer": "2101/360",
+      "hints": [
+        "逐次积分得 y‴=ax³/3+r，y″=ax⁴/12+rx+w。",
+        "再积分两次，并用 y′(0)=v、y(0)=u 定常数。"
+      ],
+      "solution": [
+        "y=ax⁶/360+rx³/6+wx²/2+vx+u。",
+        "y(1)=u+v+w/2+r/6+a/360=2101/360。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "701/120",
+          "why": "四次积分后的 x⁶ 项系数误写成 1/120。"
+        },
+        {
+          "wrong": "2401/360",
+          "why": "y‴ 的初值 r 对应项漏掉分母 2，误写成 r/3。"
+        }
+      ],
+      "pet": "高阶方程逐次积分时，幂次与分母要按 3、4、5、6 的顺序对应。",
+      "check": "独立验算：y(1)=u+v+w/2+r/6+a/360=2101/360。"
+    },
+    {
+      "id": "7.5:M02:V03",
+      "parentId": "M02",
+      "slot": 3,
+      "params": {
+        "a": "1/2",
+        "u": 2,
+        "v": 3,
+        "w": 1,
+        "r": 2
+      },
+      "skill": "reducible-fourth-order-repeat-integration",
+      "type": "number",
+      "stem": "方程 d⁴y/dx⁴=(1/2)x² 满足 y(0)=2、y′(0)=3、y″(0)=1、y‴(0)=2，求 y(1)。",
+      "options": [],
+      "answer": "4201/720",
+      "hints": [
+        "逐次积分得 y‴=ax³/3+r，y″=ax⁴/12+rx+w。",
+        "再积分两次，并用 y′(0)=v、y(0)=u 定常数。"
+      ],
+      "solution": [
+        "y=ax⁶/360+rx³/6+wx²/2+vx+u。",
+        "y(1)=u+v+w/2+r/6+a/360=4201/720。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "467/80",
+          "why": "四次积分后的 x⁶ 项系数误写成 1/120。"
+        },
+        {
+          "wrong": "4441/720",
+          "why": "y‴ 的初值 r 对应项漏掉分母 2，误写成 r/3。"
+        }
+      ],
+      "pet": "高阶方程逐次积分时，幂次与分母要按 3、4、5、6 的顺序对应。",
+      "check": "独立验算：y(1)=u+v+w/2+r/6+a/360=4201/720。"
+    },
+    {
+      "id": "7.5:M02:V04",
+      "parentId": "M02",
+      "slot": 4,
+      "params": {
+        "a": 3,
+        "u": 1,
+        "v": 4,
+        "w": 3,
+        "r": 1
+      },
+      "skill": "reducible-fourth-order-repeat-integration",
+      "type": "number",
+      "stem": "方程 d⁴y/dx⁴=(3)x² 满足 y(0)=1、y′(0)=4、y″(0)=3、y‴(0)=1，求 y(1)。",
+      "options": [],
+      "answer": "267/40",
+      "hints": [
+        "逐次积分得 y‴=ax³/3+r，y″=ax⁴/12+rx+w。",
+        "再积分两次，并用 y′(0)=v、y(0)=u 定常数。"
+      ],
+      "solution": [
+        "y=ax⁶/360+rx³/6+wx²/2+vx+u。",
+        "y(1)=u+v+w/2+r/6+a/360=267/40。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "803/120",
+          "why": "四次积分后的 x⁶ 项系数误写成 1/120。"
+        },
+        {
+          "wrong": "821/120",
+          "why": "y‴ 的初值 r 对应项漏掉分母 2，误写成 r/3。"
+        }
+      ],
+      "pet": "高阶方程逐次积分时，幂次与分母要按 3、4、5、6 的顺序对应。",
+      "check": "独立验算：y(1)=u+v+w/2+r/6+a/360=267/40。"
+    },
+    {
+      "id": "7.5:M02:V05",
+      "parentId": "M02",
+      "slot": 5,
+      "params": {
+        "a": "3/2",
+        "u": 2,
+        "v": 1,
+        "w": 5,
+        "r": 3
+      },
+      "skill": "reducible-fourth-order-repeat-integration",
+      "type": "number",
+      "stem": "方程 d⁴y/dx⁴=(3/2)x² 满足 y(0)=2、y′(0)=1、y″(0)=5、y‴(0)=3，求 y(1)。",
+      "options": [],
+      "answer": "1441/240",
+      "hints": [
+        "逐次积分得 y‴=ax³/3+r，y″=ax⁴/12+rx+w。",
+        "再积分两次，并用 y′(0)=v、y(0)=u 定常数。"
+      ],
+      "solution": [
+        "y=ax⁶/360+rx³/6+wx²/2+vx+u。",
+        "y(1)=u+v+w/2+r/6+a/360=1441/240。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "481/80",
+          "why": "四次积分后的 x⁶ 项系数误写成 1/120。"
+        },
+        {
+          "wrong": "1561/240",
+          "why": "y‴ 的初值 r 对应项漏掉分母 2，误写成 r/3。"
+        }
+      ],
+      "pet": "高阶方程逐次积分时，幂次与分母要按 3、4、5、6 的顺序对应。",
+      "check": "独立验算：y(1)=u+v+w/2+r/6+a/360=1441/240。"
+    },
+    {
+      "id": "7.5:M02:V06",
+      "parentId": "M02",
+      "slot": 6,
+      "params": {
+        "a": 4,
+        "u": 3,
+        "v": 2,
+        "w": 1,
+        "r": 4
+      },
+      "skill": "reducible-fourth-order-repeat-integration",
+      "type": "number",
+      "stem": "方程 d⁴y/dx⁴=(4)x² 满足 y(0)=3、y′(0)=2、y″(0)=1、y‴(0)=4，求 y(1)。",
+      "options": [],
+      "answer": "278/45",
+      "hints": [
+        "逐次积分得 y‴=ax³/3+r，y″=ax⁴/12+rx+w。",
+        "再积分两次，并用 y′(0)=v、y(0)=u 定常数。"
+      ],
+      "solution": [
+        "y=ax⁶/360+rx³/6+wx²/2+vx+u。",
+        "y(1)=u+v+w/2+r/6+a/360=278/45。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "31/5",
+          "why": "四次积分后的 x⁶ 项系数误写成 1/120。"
+        },
+        {
+          "wrong": "308/45",
+          "why": "y‴ 的初值 r 对应项漏掉分母 2，误写成 r/3。"
+        }
+      ],
+      "pet": "高阶方程逐次积分时，幂次与分母要按 3、4、5、6 的顺序对应。",
+      "check": "独立验算：y(1)=u+v+w/2+r/6+a/360=278/45。"
+    },
+    {
+      "id": "7.5:M03:V01",
+      "parentId": "M03",
+      "slot": 1,
+      "params": {
+        "beta": 1,
+        "a": 1,
+        "u": 1,
+        "v": 1
+      },
+      "skill": "reducible-missing-y-linear-ivp",
+      "type": "number",
+      "stem": "方程 y″−(1)/x·y′=(1)x 满足 y(1)=1、y′(1)=1，求 y(2)。",
+      "options": [],
+      "answer": "10/3",
+      "hints": [
+        "令 p=y′，得 p′−βp/x=ax，积分因子为 x^(−β)。",
+        "先求 p(x)，再从 1 积分到 2 得到 y(2)。"
+      ],
+      "solution": [
+        "p(x)=x^β[v+a(2−β)^(−1)(x^(2−β)−1)]。",
+        "y(2)=u+vA+a/(2−β)(7/3−A)，其中 A=(2^(β+1)−1)/(β+1)，结果为 10/3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "5/2",
+          "why": "只积分了齐次部分 v x^β，漏掉非齐次响应。"
+        },
+        {
+          "wrong": "19/3",
+          "why": "非齐次响应中的 x^(2−β)−1 符号写反。"
+        }
+      ],
+      "pet": "缺 y 方程先令 p=y′，求出 p 后还要再积分一次才能回到 y。",
+      "check": "独立验算：y(2)=u+vA+a/(2−β)(7/3−A)=10/3。"
+    },
+    {
+      "id": "7.5:M03:V02",
+      "parentId": "M03",
+      "slot": 2,
+      "params": {
+        "beta": 3,
+        "a": 1,
+        "u": 2,
+        "v": 1
+      },
+      "skill": "reducible-missing-y-linear-ivp",
+      "type": "number",
+      "stem": "方程 y″−(3)/x·y′=(1)x 满足 y(1)=2、y′(1)=1，求 y(2)。",
+      "options": [],
+      "answer": "43/6",
+      "hints": [
+        "令 p=y′，得 p′−βp/x=ax，积分因子为 x^(−β)。",
+        "先求 p(x)，再从 1 积分到 2 得到 y(2)。"
+      ],
+      "solution": [
+        "p(x)=x^β[v+a(2−β)^(−1)(x^(2−β)−1)]。",
+        "y(2)=u+vA+a/(2−β)(7/3−A)，其中 A=(2^(β+1)−1)/(β+1)，结果为 43/6。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "23/4",
+          "why": "只积分了齐次部分 v x^β，漏掉非齐次响应。"
+        },
+        {
+          "wrong": "-1/3",
+          "why": "非齐次响应中的 x^(2−β)−1 符号写反。"
+        }
+      ],
+      "pet": "缺 y 方程先令 p=y′，求出 p 后还要再积分一次才能回到 y。",
+      "check": "独立验算：y(2)=u+vA+a/(2−β)(7/3−A)=43/6。"
+    },
+    {
+      "id": "7.5:M03:V03",
+      "parentId": "M03",
+      "slot": 3,
+      "params": {
+        "beta": 4,
+        "a": "1/2",
+        "u": 1,
+        "v": 2
+      },
+      "skill": "reducible-missing-y-linear-ivp",
+      "type": "number",
+      "stem": "方程 y″−(4)/x·y′=(1/2)x 满足 y(1)=1、y′(1)=2，求 y(2)。",
+      "options": [],
+      "answer": "431/30",
+      "hints": [
+        "令 p=y′，得 p′−βp/x=ax，积分因子为 x^(−β)。",
+        "先求 p(x)，再从 1 积分到 2 得到 y(2)。"
+      ],
+      "solution": [
+        "p(x)=x^β[v+a(2−β)^(−1)(x^(2−β)−1)]。",
+        "y(2)=u+vA+a/(2−β)(7/3−A)，其中 A=(2^(β+1)−1)/(β+1)，结果为 431/30。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "67/5",
+          "why": "只积分了齐次部分 v x^β，漏掉非齐次响应。"
+        },
+        {
+          "wrong": "169/15",
+          "why": "非齐次响应中的 x^(2−β)−1 符号写反。"
+        }
+      ],
+      "pet": "缺 y 方程先令 p=y′，求出 p 后还要再积分一次才能回到 y。",
+      "check": "独立验算：y(2)=u+vA+a/(2−β)(7/3−A)=431/30。"
+    },
+    {
+      "id": "7.5:M03:V04",
+      "parentId": "M03",
+      "slot": 4,
+      "params": {
+        "beta": 0,
+        "a": 2,
+        "u": 3,
+        "v": 1
+      },
+      "skill": "reducible-missing-y-linear-ivp",
+      "type": "number",
+      "stem": "方程 y″−(0)/x·y′=(2)x 满足 y(1)=3、y′(1)=1，求 y(2)。",
+      "options": [],
+      "answer": "16/3",
+      "hints": [
+        "令 p=y′，得 p′−βp/x=ax，积分因子为 x^(−β)。",
+        "先求 p(x)，再从 1 积分到 2 得到 y(2)。"
+      ],
+      "solution": [
+        "p(x)=x^β[v+a(2−β)^(−1)(x^(2−β)−1)]。",
+        "y(2)=u+vA+a/(2−β)(7/3−A)，其中 A=(2^(β+1)−1)/(β+1)，结果为 16/3。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "4",
+          "why": "只积分了齐次部分 v x^β，漏掉非齐次响应。"
+        },
+        {
+          "wrong": "22/3",
+          "why": "非齐次响应中的 x^(2−β)−1 符号写反。"
+        }
+      ],
+      "pet": "缺 y 方程先令 p=y′，求出 p 后还要再积分一次才能回到 y。",
+      "check": "独立验算：y(2)=u+vA+a/(2−β)(7/3−A)=16/3。"
+    },
+    {
+      "id": "7.5:M03:V05",
+      "parentId": "M03",
+      "slot": 5,
+      "params": {
+        "beta": 5,
+        "a": "1/2",
+        "u": 1,
+        "v": 1
+      },
+      "skill": "reducible-missing-y-linear-ivp",
+      "type": "number",
+      "stem": "方程 y″−(5)/x·y′=(1/2)x 满足 y(1)=1、y′(1)=1，求 y(2)。",
+      "options": [],
+      "answer": "463/36",
+      "hints": [
+        "令 p=y′，得 p′−βp/x=ax，积分因子为 x^(−β)。",
+        "先求 p(x)，再从 1 积分到 2 得到 y(2)。"
+      ],
+      "solution": [
+        "p(x)=x^β[v+a(2−β)^(−1)(x^(2−β)−1)]。",
+        "y(2)=u+vA+a/(2−β)(7/3−A)，其中 A=(2^(β+1)−1)/(β+1)，结果为 463/36。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "23/2",
+          "why": "只积分了齐次部分 v x^β，漏掉非齐次响应。"
+        },
+        {
+          "wrong": "337/36",
+          "why": "非齐次响应中的 x^(2−β)−1 符号写反。"
+        }
+      ],
+      "pet": "缺 y 方程先令 p=y′，求出 p 后还要再积分一次才能回到 y。",
+      "check": "独立验算：y(2)=u+vA+a/(2−β)(7/3−A)=463/36。"
+    },
+    {
+      "id": "7.5:M03:V06",
+      "parentId": "M03",
+      "slot": 6,
+      "params": {
+        "beta": 6,
+        "a": 1,
+        "u": 2,
+        "v": 3
+      },
+      "skill": "reducible-missing-y-linear-ivp",
+      "type": "number",
+      "stem": "方程 y″−(6)/x·y′=(1)x 满足 y(1)=2、y′(1)=3，求 y(2)。",
+      "options": [],
+      "answer": "1268/21",
+      "hints": [
+        "令 p=y′，得 p′−βp/x=ax，积分因子为 x^(−β)。",
+        "先求 p(x)，再从 1 积分到 2 得到 y(2)。"
+      ],
+      "solution": [
+        "p(x)=x^β[v+a(2−β)^(−1)(x^(2−β)−1)]。",
+        "y(2)=u+vA+a/(2−β)(7/3−A)，其中 A=(2^(β+1)−1)/(β+1)，结果为 1268/21。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "395/7",
+          "why": "只积分了齐次部分 v x^β，漏掉非齐次响应。"
+        },
+        {
+          "wrong": "2155/42",
+          "why": "非齐次响应中的 x^(2−β)−1 符号写反。"
+        }
+      ],
+      "pet": "缺 y 方程先令 p=y′，求出 p 后还要再积分一次才能回到 y。",
+      "check": "独立验算：y(2)=u+vA+a/(2−β)(7/3−A)=1268/21。"
+    },
+    {
+      "id": "7.5:M04:V01",
+      "parentId": "M04",
+      "slot": 1,
+      "params": {
+        "a": "1/2",
+        "v": 1
+      },
+      "skill": "reducible-missing-y-separable-velocity",
+      "type": "number",
+      "stem": "方程 y″=(1/2)(y′)² 满足 y′(0)=1，求 y′(1)。",
+      "options": [],
+      "answer": "2",
+      "hints": [
+        "令 p=y′，则 p′=ap²，初值为 p(0)=v>0。",
+        "分离变量得 −1/p=ax+C，所以 1/p=1/v−ax。"
+      ],
+      "solution": [
+        "p(1)=1/(1/v−a)=2。",
+        "参数满足 av<1，保证 p(1) 为正且有限。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "2/3",
+          "why": "分离积分后把 −ax 的符号写反。"
+        },
+        {
+          "wrong": "1/2",
+          "why": "只求出 1/p，忘记取倒数。"
+        }
+      ],
+      "pet": "缺 y 且只含 y′ 时，令 p=y′ 后往往可直接分离变量。",
+      "check": "独立验算：1/y′(1)=1/v−a，所以 y′(1)=2。"
+    },
+    {
+      "id": "7.5:M04:V02",
+      "parentId": "M04",
+      "slot": 2,
+      "params": {
+        "a": "1/3",
+        "v": 1
+      },
+      "skill": "reducible-missing-y-separable-velocity",
+      "type": "number",
+      "stem": "方程 y″=(1/3)(y′)² 满足 y′(0)=1，求 y′(1)。",
+      "options": [],
+      "answer": "3/2",
+      "hints": [
+        "令 p=y′，则 p′=ap²，初值为 p(0)=v>0。",
+        "分离变量得 −1/p=ax+C，所以 1/p=1/v−ax。"
+      ],
+      "solution": [
+        "p(1)=1/(1/v−a)=3/2。",
+        "参数满足 av<1，保证 p(1) 为正且有限。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "3/4",
+          "why": "分离积分后把 −ax 的符号写反。"
+        },
+        {
+          "wrong": "2/3",
+          "why": "只求出 1/p，忘记取倒数。"
+        }
+      ],
+      "pet": "缺 y 且只含 y′ 时，令 p=y′ 后往往可直接分离变量。",
+      "check": "独立验算：1/y′(1)=1/v−a，所以 y′(1)=3/2。"
+    },
+    {
+      "id": "7.5:M04:V03",
+      "parentId": "M04",
+      "slot": 3,
+      "params": {
+        "a": "1/4",
+        "v": 2
+      },
+      "skill": "reducible-missing-y-separable-velocity",
+      "type": "number",
+      "stem": "方程 y″=(1/4)(y′)² 满足 y′(0)=2，求 y′(1)。",
+      "options": [],
+      "answer": "4",
+      "hints": [
+        "令 p=y′，则 p′=ap²，初值为 p(0)=v>0。",
+        "分离变量得 −1/p=ax+C，所以 1/p=1/v−ax。"
+      ],
+      "solution": [
+        "p(1)=1/(1/v−a)=4。",
+        "参数满足 av<1，保证 p(1) 为正且有限。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "4/3",
+          "why": "分离积分后把 −ax 的符号写反。"
+        },
+        {
+          "wrong": "1/4",
+          "why": "只求出 1/p，忘记取倒数。"
+        }
+      ],
+      "pet": "缺 y 且只含 y′ 时，令 p=y′ 后往往可直接分离变量。",
+      "check": "独立验算：1/y′(1)=1/v−a，所以 y′(1)=4。"
+    },
+    {
+      "id": "7.5:M04:V04",
+      "parentId": "M04",
+      "slot": 4,
+      "params": {
+        "a": "1/2",
+        "v": "1/2"
+      },
+      "skill": "reducible-missing-y-separable-velocity",
+      "type": "number",
+      "stem": "方程 y″=(1/2)(y′)² 满足 y′(0)=1/2，求 y′(1)。",
+      "options": [],
+      "answer": "2/3",
+      "hints": [
+        "令 p=y′，则 p′=ap²，初值为 p(0)=v>0。",
+        "分离变量得 −1/p=ax+C，所以 1/p=1/v−ax。"
+      ],
+      "solution": [
+        "p(1)=1/(1/v−a)=2/3。",
+        "参数满足 av<1，保证 p(1) 为正且有限。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "2/5",
+          "why": "分离积分后把 −ax 的符号写反。"
+        },
+        {
+          "wrong": "3/2",
+          "why": "只求出 1/p，忘记取倒数。"
+        }
+      ],
+      "pet": "缺 y 且只含 y′ 时，令 p=y′ 后往往可直接分离变量。",
+      "check": "独立验算：1/y′(1)=1/v−a，所以 y′(1)=2/3。"
+    },
+    {
+      "id": "7.5:M04:V05",
+      "parentId": "M04",
+      "slot": 5,
+      "params": {
+        "a": "1/5",
+        "v": 3
+      },
+      "skill": "reducible-missing-y-separable-velocity",
+      "type": "number",
+      "stem": "方程 y″=(1/5)(y′)² 满足 y′(0)=3，求 y′(1)。",
+      "options": [],
+      "answer": "15/2",
+      "hints": [
+        "令 p=y′，则 p′=ap²，初值为 p(0)=v>0。",
+        "分离变量得 −1/p=ax+C，所以 1/p=1/v−ax。"
+      ],
+      "solution": [
+        "p(1)=1/(1/v−a)=15/2。",
+        "参数满足 av<1，保证 p(1) 为正且有限。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "15/8",
+          "why": "分离积分后把 −ax 的符号写反。"
+        },
+        {
+          "wrong": "2/15",
+          "why": "只求出 1/p，忘记取倒数。"
+        }
+      ],
+      "pet": "缺 y 且只含 y′ 时，令 p=y′ 后往往可直接分离变量。",
+      "check": "独立验算：1/y′(1)=1/v−a，所以 y′(1)=15/2。"
+    },
+    {
+      "id": "7.5:M04:V06",
+      "parentId": "M04",
+      "slot": 6,
+      "params": {
+        "a": "1/4",
+        "v": 1
+      },
+      "skill": "reducible-missing-y-separable-velocity",
+      "type": "number",
+      "stem": "方程 y″=(1/4)(y′)² 满足 y′(0)=1，求 y′(1)。",
+      "options": [],
+      "answer": "4/3",
+      "hints": [
+        "令 p=y′，则 p′=ap²，初值为 p(0)=v>0。",
+        "分离变量得 −1/p=ax+C，所以 1/p=1/v−ax。"
+      ],
+      "solution": [
+        "p(1)=1/(1/v−a)=4/3。",
+        "参数满足 av<1，保证 p(1) 为正且有限。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "4/5",
+          "why": "分离积分后把 −ax 的符号写反。"
+        },
+        {
+          "wrong": "3/4",
+          "why": "只求出 1/p，忘记取倒数。"
+        }
+      ],
+      "pet": "缺 y 且只含 y′ 时，令 p=y′ 后往往可直接分离变量。",
+      "check": "独立验算：1/y′(1)=1/v−a，所以 y′(1)=4/3。"
+    },
+    {
+      "id": "7.5:M05:V01",
+      "parentId": "M05",
+      "slot": 1,
+      "params": {
+        "a": 1,
+        "u": 2,
+        "v": 3
+      },
+      "skill": "reducible-missing-x-power-velocity",
+      "type": "number",
+      "stem": "方程 y″=((1)/y)·(y′)² 满足 y(0)=2、y′(0)=3。求当 y=1 时 y′ 的值。",
+      "options": [],
+      "answer": "3/2",
+      "hints": [
+        "令 p=y′，则 y″=p dp/dy，方程化为 dp/p=a dy/y。",
+        "积分得 p=Cy^a，再由 y=u、p=v 确定 C。"
+      ],
+      "solution": [
+        "C=v/u^a，所以 y=1 时 p=v/u^a。",
+        "p=3/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "6",
+          "why": "把比例关系 p=Cy^a 误写成 p=C y^(−a)。"
+        },
+        {
+          "wrong": "3/4",
+          "why": "确定 C 时把 u 的指数误写成 a+1。"
+        }
+      ],
+      "pet": "缺 x 方程令 p=y′ 后，要把 y″ 写成 p dp/dy，并以 y 为积分变量。",
+      "check": "独立验算：p(1)=v/u^a=3/2。"
+    },
+    {
+      "id": "7.5:M05:V02",
+      "parentId": "M05",
+      "slot": 2,
+      "params": {
+        "a": 2,
+        "u": 3,
+        "v": 2
+      },
+      "skill": "reducible-missing-x-power-velocity",
+      "type": "number",
+      "stem": "方程 y″=((2)/y)·(y′)² 满足 y(0)=3、y′(0)=2。求当 y=1 时 y′ 的值。",
+      "options": [],
+      "answer": "2/9",
+      "hints": [
+        "令 p=y′，则 y″=p dp/dy，方程化为 dp/p=a dy/y。",
+        "积分得 p=Cy^a，再由 y=u、p=v 确定 C。"
+      ],
+      "solution": [
+        "C=v/u^a，所以 y=1 时 p=v/u^a。",
+        "p=2/9。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "18",
+          "why": "把比例关系 p=Cy^a 误写成 p=C y^(−a)。"
+        },
+        {
+          "wrong": "2/27",
+          "why": "确定 C 时把 u 的指数误写成 a+1。"
+        }
+      ],
+      "pet": "缺 x 方程令 p=y′ 后，要把 y″ 写成 p dp/dy，并以 y 为积分变量。",
+      "check": "独立验算：p(1)=v/u^a=2/9。"
+    },
+    {
+      "id": "7.5:M05:V03",
+      "parentId": "M05",
+      "slot": 3,
+      "params": {
+        "a": 3,
+        "u": 2,
+        "v": 1
+      },
+      "skill": "reducible-missing-x-power-velocity",
+      "type": "number",
+      "stem": "方程 y″=((3)/y)·(y′)² 满足 y(0)=2、y′(0)=1。求当 y=1 时 y′ 的值。",
+      "options": [],
+      "answer": "1/8",
+      "hints": [
+        "令 p=y′，则 y″=p dp/dy，方程化为 dp/p=a dy/y。",
+        "积分得 p=Cy^a，再由 y=u、p=v 确定 C。"
+      ],
+      "solution": [
+        "C=v/u^a，所以 y=1 时 p=v/u^a。",
+        "p=1/8。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "8",
+          "why": "把比例关系 p=Cy^a 误写成 p=C y^(−a)。"
+        },
+        {
+          "wrong": "1/16",
+          "why": "确定 C 时把 u 的指数误写成 a+1。"
+        }
+      ],
+      "pet": "缺 x 方程令 p=y′ 后，要把 y″ 写成 p dp/dy，并以 y 为积分变量。",
+      "check": "独立验算：p(1)=v/u^a=1/8。"
+    },
+    {
+      "id": "7.5:M05:V04",
+      "parentId": "M05",
+      "slot": 4,
+      "params": {
+        "a": -1,
+        "u": 2,
+        "v": 3
+      },
+      "skill": "reducible-missing-x-power-velocity",
+      "type": "number",
+      "stem": "方程 y″=((-1)/y)·(y′)² 满足 y(0)=2、y′(0)=3。求当 y=1 时 y′ 的值。",
+      "options": [],
+      "answer": "6",
+      "hints": [
+        "令 p=y′，则 y″=p dp/dy，方程化为 dp/p=a dy/y。",
+        "积分得 p=Cy^a，再由 y=u、p=v 确定 C。"
+      ],
+      "solution": [
+        "C=v/u^a，所以 y=1 时 p=v/u^a。",
+        "p=6。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "3/2",
+          "why": "把比例关系 p=Cy^a 误写成 p=C y^(−a)。"
+        },
+        {
+          "wrong": "3",
+          "why": "确定 C 时把 u 的指数误写成 a+1。"
+        }
+      ],
+      "pet": "缺 x 方程令 p=y′ 后，要把 y″ 写成 p dp/dy，并以 y 为积分变量。",
+      "check": "独立验算：p(1)=v/u^a=6。"
+    },
+    {
+      "id": "7.5:M05:V05",
+      "parentId": "M05",
+      "slot": 5,
+      "params": {
+        "a": 4,
+        "u": "1/2",
+        "v": 2
+      },
+      "skill": "reducible-missing-x-power-velocity",
+      "type": "number",
+      "stem": "方程 y″=((4)/y)·(y′)² 满足 y(0)=1/2、y′(0)=2。求当 y=1 时 y′ 的值。",
+      "options": [],
+      "answer": "32",
+      "hints": [
+        "令 p=y′，则 y″=p dp/dy，方程化为 dp/p=a dy/y。",
+        "积分得 p=Cy^a，再由 y=u、p=v 确定 C。"
+      ],
+      "solution": [
+        "C=v/u^a，所以 y=1 时 p=v/u^a。",
+        "p=32。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/8",
+          "why": "把比例关系 p=Cy^a 误写成 p=C y^(−a)。"
+        },
+        {
+          "wrong": "64",
+          "why": "确定 C 时把 u 的指数误写成 a+1。"
+        }
+      ],
+      "pet": "缺 x 方程令 p=y′ 后，要把 y″ 写成 p dp/dy，并以 y 为积分变量。",
+      "check": "独立验算：p(1)=v/u^a=32。"
+    },
+    {
+      "id": "7.5:M05:V06",
+      "parentId": "M05",
+      "slot": 6,
+      "params": {
+        "a": -2,
+        "u": 3,
+        "v": 1
+      },
+      "skill": "reducible-missing-x-power-velocity",
+      "type": "number",
+      "stem": "方程 y″=((-2)/y)·(y′)² 满足 y(0)=3、y′(0)=1。求当 y=1 时 y′ 的值。",
+      "options": [],
+      "answer": "9",
+      "hints": [
+        "令 p=y′，则 y″=p dp/dy，方程化为 dp/p=a dy/y。",
+        "积分得 p=Cy^a，再由 y=u、p=v 确定 C。"
+      ],
+      "solution": [
+        "C=v/u^a，所以 y=1 时 p=v/u^a。",
+        "p=9。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/9",
+          "why": "把比例关系 p=Cy^a 误写成 p=C y^(−a)。"
+        },
+        {
+          "wrong": "3",
+          "why": "确定 C 时把 u 的指数误写成 a+1。"
+        }
+      ],
+      "pet": "缺 x 方程令 p=y′ 后，要把 y″ 写成 p dp/dy，并以 y 为积分变量。",
+      "check": "独立验算：p(1)=v/u^a=9。"
+    },
+    {
+      "id": "7.5:M06:V01",
+      "parentId": "M06",
+      "slot": 1,
+      "params": {
+        "a": 3,
+        "u": "1/2",
+        "v": 2
+      },
+      "skill": "reducible-missing-x-energy-square",
+      "type": "number",
+      "stem": "方程 y″=(3)y² 满足 y(0)=1/2、y′(0)=2。求当 y=1 时 (y′)² 的值。",
+      "options": [],
+      "answer": "23/4",
+      "hints": [
+        "令 p=y′，则 y″=p dp/dy，方程化为 p dp=a y²dy。",
+        "积分得 p²/2=ay³/3+C，再用 y=u、p=v 定常数。"
+      ],
+      "solution": [
+        "p²=v²+(2a/3)(y³−u³)。",
+        "y=1 时 p²=v²+(2a/3)(1−u³)=23/4。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "39/8",
+          "why": "积分 p dp=a y²dy 后漏掉系数 2。"
+        },
+        {
+          "wrong": "25/4",
+          "why": "把 1−u³ 误写成 1+u³。"
+        }
+      ],
+      "pet": "缺 x 方程常用 p dp/dy 降阶，积分后得到的是 p² 与 y 的关系。",
+      "check": "独立验算：p²=v²+(2a/3)(1−u³)=23/4。"
+    },
+    {
+      "id": "7.5:M06:V02",
+      "parentId": "M06",
+      "slot": 2,
+      "params": {
+        "a": 6,
+        "u": "1/3",
+        "v": 1
+      },
+      "skill": "reducible-missing-x-energy-square",
+      "type": "number",
+      "stem": "方程 y″=(6)y² 满足 y(0)=1/3、y′(0)=1。求当 y=1 时 (y′)² 的值。",
+      "options": [],
+      "answer": "131/27",
+      "hints": [
+        "令 p=y′，则 y″=p dp/dy，方程化为 p dp=a y²dy。",
+        "积分得 p²/2=ay³/3+C，再用 y=u、p=v 定常数。"
+      ],
+      "solution": [
+        "p²=v²+(2a/3)(y³−u³)。",
+        "y=1 时 p²=v²+(2a/3)(1−u³)=131/27。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "79/27",
+          "why": "积分 p dp=a y²dy 后漏掉系数 2。"
+        },
+        {
+          "wrong": "139/27",
+          "why": "把 1−u³ 误写成 1+u³。"
+        }
+      ],
+      "pet": "缺 x 方程常用 p dp/dy 降阶，积分后得到的是 p² 与 y 的关系。",
+      "check": "独立验算：p²=v²+(2a/3)(1−u³)=131/27。"
+    },
+    {
+      "id": "7.5:M06:V03",
+      "parentId": "M06",
+      "slot": 3,
+      "params": {
+        "a": "3/2",
+        "u": "2/3",
+        "v": 3
+      },
+      "skill": "reducible-missing-x-energy-square",
+      "type": "number",
+      "stem": "方程 y″=(3/2)y² 满足 y(0)=2/3、y′(0)=3。求当 y=1 时 (y′)² 的值。",
+      "options": [],
+      "answer": "262/27",
+      "hints": [
+        "令 p=y′，则 y″=p dp/dy，方程化为 p dp=a y²dy。",
+        "积分得 p²/2=ay³/3+C，再用 y=u、p=v 定常数。"
+      ],
+      "solution": [
+        "p²=v²+(2a/3)(y³−u³)。",
+        "y=1 时 p²=v²+(2a/3)(1−u³)=262/27。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "505/54",
+          "why": "积分 p dp=a y²dy 后漏掉系数 2。"
+        },
+        {
+          "wrong": "278/27",
+          "why": "把 1−u³ 误写成 1+u³。"
+        }
+      ],
+      "pet": "缺 x 方程常用 p dp/dy 降阶，积分后得到的是 p² 与 y 的关系。",
+      "check": "独立验算：p²=v²+(2a/3)(1−u³)=262/27。"
+    },
+    {
+      "id": "7.5:M06:V04",
+      "parentId": "M06",
+      "slot": 4,
+      "params": {
+        "a": 9,
+        "u": "1/4",
+        "v": 1
+      },
+      "skill": "reducible-missing-x-energy-square",
+      "type": "number",
+      "stem": "方程 y″=(9)y² 满足 y(0)=1/4、y′(0)=1。求当 y=1 时 (y′)² 的值。",
+      "options": [],
+      "answer": "221/32",
+      "hints": [
+        "令 p=y′，则 y″=p dp/dy，方程化为 p dp=a y²dy。",
+        "积分得 p²/2=ay³/3+C，再用 y=u、p=v 定常数。"
+      ],
+      "solution": [
+        "p²=v²+(2a/3)(y³−u³)。",
+        "y=1 时 p²=v²+(2a/3)(1−u³)=221/32。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "253/64",
+          "why": "积分 p dp=a y²dy 后漏掉系数 2。"
+        },
+        {
+          "wrong": "227/32",
+          "why": "把 1−u³ 误写成 1+u³。"
+        }
+      ],
+      "pet": "缺 x 方程常用 p dp/dy 降阶，积分后得到的是 p² 与 y 的关系。",
+      "check": "独立验算：p²=v²+(2a/3)(1−u³)=221/32。"
+    },
+    {
+      "id": "7.5:M06:V05",
+      "parentId": "M06",
+      "slot": 5,
+      "params": {
+        "a": "3/2",
+        "u": "3/4",
+        "v": 2
+      },
+      "skill": "reducible-missing-x-energy-square",
+      "type": "number",
+      "stem": "方程 y″=(3/2)y² 满足 y(0)=3/4、y′(0)=2。求当 y=1 时 (y′)² 的值。",
+      "options": [],
+      "answer": "293/64",
+      "hints": [
+        "令 p=y′，则 y″=p dp/dy，方程化为 p dp=a y²dy。",
+        "积分得 p²/2=ay³/3+C，再用 y=u、p=v 定常数。"
+      ],
+      "solution": [
+        "p²=v²+(2a/3)(y³−u³)。",
+        "y=1 时 p²=v²+(2a/3)(1−u³)=293/64。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "549/128",
+          "why": "积分 p dp=a y²dy 后漏掉系数 2。"
+        },
+        {
+          "wrong": "347/64",
+          "why": "把 1−u³ 误写成 1+u³。"
+        }
+      ],
+      "pet": "缺 x 方程常用 p dp/dy 降阶，积分后得到的是 p² 与 y 的关系。",
+      "check": "独立验算：p²=v²+(2a/3)(1−u³)=293/64。"
+    },
+    {
+      "id": "7.5:M06:V06",
+      "parentId": "M06",
+      "slot": 6,
+      "params": {
+        "a": 6,
+        "u": "1/5",
+        "v": 1
+      },
+      "skill": "reducible-missing-x-energy-square",
+      "type": "number",
+      "stem": "方程 y″=(6)y² 满足 y(0)=1/5、y′(0)=1。求当 y=1 时 (y′)² 的值。",
+      "options": [],
+      "answer": "621/125",
+      "hints": [
+        "令 p=y′，则 y″=p dp/dy，方程化为 p dp=a y²dy。",
+        "积分得 p²/2=ay³/3+C，再用 y=u、p=v 定常数。"
+      ],
+      "solution": [
+        "p²=v²+(2a/3)(y³−u³)。",
+        "y=1 时 p²=v²+(2a/3)(1−u³)=621/125。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "373/125",
+          "why": "积分 p dp=a y²dy 后漏掉系数 2。"
+        },
+        {
+          "wrong": "629/125",
+          "why": "把 1−u³ 误写成 1+u³。"
+        }
+      ],
+      "pet": "缺 x 方程常用 p dp/dy 降阶，积分后得到的是 p² 与 y 的关系。",
+      "check": "独立验算：p²=v²+(2a/3)(1−u³)=621/125。"
+    }
+  ]
+}

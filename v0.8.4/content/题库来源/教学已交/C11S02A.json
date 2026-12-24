@@ -1,0 +1,479 @@
+{
+  "sectionId": "11.2",
+  "questions": [
+    {
+      "id": "N01",
+      "category": "概念辨析",
+      "level": "L1",
+      "skill": "line-integral2-direction",
+      "requires": [],
+      "type": "choice",
+      "stem": "把有向曲线L的方向反向得到L⁻，则对坐标的曲线积分∫_L Pdx+Qdy会怎样变化？",
+      "options": [
+        {
+          "text": "变为原来的相反数",
+          "why": "对：对坐标的曲线积分与方向有关，反向变号。"
+        },
+        {
+          "text": "保持不变",
+          "why": "错：那是第一类对弧长积分的性质。"
+        },
+        {
+          "text": "变为原来的两倍",
+          "why": "错：dx、dy在反向时都变号，整体取负。"
+        },
+        {
+          "text": "变为0",
+          "why": "错：反向一般不能直接抵消为零。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "dx、dy在路径反向时变号。",
+        "第二类曲线积分有方向性。"
+      ],
+      "solution": [
+        "∫_{L⁻}Pdx+Qdy=−∫_L Pdx+Qdy。",
+        "所以第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "不变",
+          "why": "混淆第一类与第二类曲线积分。"
+        },
+        {
+          "wrong": "翻倍",
+          "why": "没有翻倍性质。"
+        }
+      ],
+      "pet": "第二类曲线积分反向变号。",
+      "check": "独立验证：沿x轴0→1∫dx=1，反方向1→0∫dx=−1，第一项吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §11.2 对坐标曲线积分的性质（PDF p.193–202 / 书页186–195）",
+        "solutionRef": "教材第二类曲线积分",
+        "solutionMode": "依据教材定义独立辨析并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N02",
+      "category": "基础题",
+      "level": "L1",
+      "skill": "line-integral2-horizontal-exact",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "设L为从(0,1)到(2,1)的水平直线段，求∫_L (y dx+x dy)。",
+      "options": [],
+      "answer": "2",
+      "hints": [
+        "y=1，dy=0。",
+        "被积式化为1·dx+x·0=dx。"
+      ],
+      "solution": [
+        "L上y=1，dy=0。",
+        "积分=∫0²dx=2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "0",
+          "why": "把dy=0误使整体为0；y dx项仍贡献2。"
+        },
+        {
+          "wrong": "4",
+          "why": "把被积式误算成2；y=1，结果为2。"
+        }
+      ],
+      "pet": "y=1,dy=0，∫dx从0到2=2。",
+      "check": "独立验证：d(xy)=y dx+x dy，端点xy从0到2，积分2，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §11.2 对坐标曲线积分计算（PDF p.193–202 / 书页186–195）",
+        "solutionRef": "教材参数化计算",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N03",
+      "category": "基础题",
+      "level": "L1",
+      "skill": "line-integral2-vertical",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "设L为从(1,0)到(1,2)的竖直线段，求∫_L x dy。",
+      "options": [],
+      "answer": "2",
+      "hints": [
+        "x=1，dy从0积到2。",
+        "把x=1代入被积式，只剩dy。"
+      ],
+      "solution": [
+        "L上x=1。",
+        "∫_L x dy=∫0²1 dy=2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1",
+          "why": "漏乘y方向长度2；结果2。"
+        },
+        {
+          "wrong": "0",
+          "why": "误以为dx=0则积分为0；被积式是x dy。"
+        }
+      ],
+      "pet": "x=1，∫0²dy=2。",
+      "check": "独立验证：∫0²dy=2，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §11.2 竖直路径积分（PDF p.193–202 / 书页186–195）",
+        "solutionRef": "教材参数化计算",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N04",
+      "category": "基础题",
+      "level": "L1",
+      "skill": "line-integral2-diagonal-xdy",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "设L为从(0,0)到(1,1)的直线段，求∫_L x dy。",
+      "options": [],
+      "answer": "1/2",
+      "hints": [
+        "令x=t,y=t，0≤t≤1。",
+        "dy=dt，被积式t dt。"
+      ],
+      "solution": [
+        "∫_L x dy=∫0¹t dt。",
+        "=1/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1",
+          "why": "把∫t dt算成1；结果1/2。"
+        },
+        {
+          "wrong": "0",
+          "why": "漏掉dy=dt。"
+        }
+      ],
+      "pet": "x=t,dy=dt，∫0¹t dt=1/2。",
+      "check": "独立验证：∫0¹t dt=1/2，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §11.2 直线段对坐标积分（PDF p.193–202 / 书页186–195）",
+        "solutionRef": "教材参数化计算",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N05",
+      "category": "基础题",
+      "level": "L1",
+      "skill": "line-integral2-slope-half",
+      "requires": [
+        "N04"
+      ],
+      "type": "number",
+      "stem": "设L为从(0,0)到(2,1)的直线段，求∫_L x dy。",
+      "options": [],
+      "answer": "1",
+      "hints": [
+        "令x=2t,y=t，0≤t≤1。",
+        "dy=dt，x dy=2t dt。"
+      ],
+      "solution": [
+        "∫_L x dy=∫0¹2t dt。",
+        "=[t²]_0¹=1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "2",
+          "why": "漏积分1/2；结果1。"
+        },
+        {
+          "wrong": "1/2",
+          "why": "漏x的系数2或误用另一段；结果1。"
+        }
+      ],
+      "pet": "x=2t,dy=dt，∫2t dt=1。",
+      "check": "独立验证：∫0¹2t dt=1，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §11.2 直线段对坐标积分（PDF p.193–202 / 书页186–195）",
+        "solutionRef": "教材参数化计算",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N06",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "line-integral2-semicircle-ydx",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "设L为上半单位圆周x²+y²=1,y≥0，方向从(1,0)到(−1,0)，若∫_L y dx=kπ，求k。",
+      "options": [],
+      "answer": "-1/2",
+      "hints": [
+        "x=cos t,y=sin t，t从0到π。",
+        "dx=−sin t dt，y dx=−sin²t dt。"
+      ],
+      "solution": [
+        "∫_L y dx=∫0πsin t·(−sin t)dt=−∫0πsin²t dt。",
+        "=−π/2，所以k=−1/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1/2",
+          "why": "漏掉dx=−sin t dt的负号；k=−1/2。"
+        },
+        {
+          "wrong": "−1",
+          "why": "漏∫sin²的一半；k=−1/2。"
+        }
+      ],
+      "pet": "dx=−sin tdt，−∫0πsin²=−π/2，k=−1/2。",
+      "check": "独立验证：∫0πsin²=π/2，加负号k=−1/2，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §11.2 圆弧对坐标积分（PDF p.193–202 / 书页186–195）",
+        "solutionRef": "教材参数化计算",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N07",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "line-integral2-circle-area-form",
+      "requires": [
+        "N06"
+      ],
+      "type": "number",
+      "stem": "设L为单位圆周x²+y²=1取逆时针方向，若∮_L (x dy−y dx)=kπ，求k。",
+      "options": [],
+      "answer": "2",
+      "hints": [
+        "x=cos t,y=sin t，t从0到2π。",
+        "x dy−y dx=(cos²t+sin²t)dt=dt。"
+      ],
+      "solution": [
+        "∮(x dy−y dx)=∫0^{2π}dt。",
+        "=2π，所以k=2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1",
+          "why": "漏掉两项相加或2π的一半；k=2。"
+        },
+        {
+          "wrong": "−2",
+          "why": "方向逆时针为正；顺时针才为−2π。"
+        }
+      ],
+      "pet": "x dy−y dx=dt，转一圈积2π，k=2。",
+      "check": "独立验证：2π，k=2，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §11.2 圆周对坐标积分（PDF p.193–202 / 书页186–195）",
+        "solutionRef": "教材参数化计算",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N08",
+      "category": "概念辨析",
+      "level": "L1",
+      "skill": "line-integral-two-types-relation",
+      "requires": [
+        "N01"
+      ],
+      "type": "choice",
+      "stem": "两类曲线积分之间的联系式∫_L Pdx+Qdy=∫_L(P cosα+Q cosβ)ds中，α、β表示什么？",
+      "options": [
+        {
+          "text": "曲线L在点处切线方向的方向角",
+          "why": "对：cosα、cosβ是切向量的方向余弦。"
+        },
+        {
+          "text": "曲线L在点处法线的方向角",
+          "why": "错：公式中是与路径切向对应的方向余弦。"
+        },
+        {
+          "text": "原点到点的向径角度",
+          "why": "错：不是向径角。"
+        },
+        {
+          "text": "任意两个常数角",
+          "why": "错：随曲线点变化且由切向决定。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "dx=ds cosα，dy=ds cosβ。",
+        "cosα、cosβ是切向方向余弦。"
+      ],
+      "solution": [
+        "有向弧微元dx=ds cosα，dy=ds cosβ。",
+        "代入得∫Pdx+Qdy=∫(Pcosα+Qcosβ)ds。",
+        "第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "法线角",
+          "why": "dx、dy对应切线方向。"
+        },
+        {
+          "wrong": "向径角",
+          "why": "不是极角。"
+        }
+      ],
+      "pet": "联系式中的α、β是切线方向角。",
+      "check": "独立验证：取L为x轴正向，α=0,β=π/2，∫Pdx=∫P ds，第一项吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §11.2 两类曲线积分联系（PDF p.193–202 / 书页186–195）",
+        "solutionRef": "教材两类积分联系公式",
+        "solutionMode": "依据教材公式独立辨析并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N09",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "line-integral2-exact-differential",
+      "requires": [
+        "N02"
+      ],
+      "type": "number",
+      "stem": "设L为从(0,0)到(2,3)的任意光滑曲线，求∫_L (2xy dx+x² dy)。",
+      "options": [],
+      "answer": "12",
+      "hints": [
+        "被积式是d(x²y)=2xy dx+x² dy。",
+        "积分等于x²y在终点减起点。"
+      ],
+      "solution": [
+        "2xy dx+x² dy=d(x²y)。",
+        "∫_L=d(x²y)积分=x²y|_(0,0)^(2,3)=4×3=12。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "6",
+          "why": "只取x²或xy；终点x²y=12。"
+        },
+        {
+          "wrong": "0",
+          "why": "误以为与路径有关；这是全微分，结果12。"
+        }
+      ],
+      "pet": "原式=d(x²y)，终点值4×3=12。",
+      "check": "独立验证：沿直线x=2t,y=3t，积分∫0¹(2xy·2+x²·3)dt=∫0¹36t²dt=12，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §11.2 全微分型曲线积分（PDF p.193–202 / 书页186–195）",
+        "solutionRef": "教材对坐标曲线积分计算",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N10",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "line-integral2-polyline-xdy",
+      "requires": [
+        "N03"
+      ],
+      "type": "number",
+      "stem": "设L为折线(0,0)→(1,0)→(0,1)，求∫_L x dy。",
+      "options": [],
+      "answer": "1/2",
+      "hints": [
+        "第一段y=0，dy=0，贡献0。",
+        "第二段从(1,0)到(0,1)：x=1−t,y=t，t从0到1。"
+      ],
+      "solution": [
+        "第一段贡献0。",
+        "第二段∫0¹(1−t)dt=1/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1",
+          "why": "漏积分1/2；结果1/2。"
+        },
+        {
+          "wrong": "0",
+          "why": "只算第一段；第二段有贡献1/2。"
+        }
+      ],
+      "pet": "第一段0，第二段∫(1−t)=1/2。",
+      "check": "独立验证：∫0¹(1−t)dt=1/2，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §11.2 折线路径积分（PDF p.193–202 / 书页186–195）",
+        "solutionRef": "教材分段计算",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N11",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "line-integral2-square-closed-ydx",
+      "requires": [
+        "N10"
+      ],
+      "type": "number",
+      "stem": "设L为正方形[0,1]×[0,1]的边界，取逆时针方向，求∮_L y dx。",
+      "options": [],
+      "answer": "-1",
+      "hints": [
+        "分四条边，水平边才有dx，竖直边dx=0。",
+        "上边从(1,1)到(0,1)，y=1，dx从1到0。"
+      ],
+      "solution": [
+        "下边y=0贡献0；左右边dx=0贡献0。",
+        "上边∫1^0 1 dx=−1。",
+        "所以结果−1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1",
+          "why": "方向弄反；逆时针上边从右向左dx<0，结果−1。"
+        },
+        {
+          "wrong": "0",
+          "why": "漏了上边贡献−1。"
+        }
+      ],
+      "pet": "只有上边贡献，∫1^0 dx=−1。",
+      "check": "独立验证：四条边贡献0+0+(−1)+0=−1，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §11.2 闭合路径对坐标积分（PDF p.193–202 / 书页186–195）",
+        "solutionRef": "教材分段计算",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    }
+  ]
+}

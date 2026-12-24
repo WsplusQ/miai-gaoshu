@@ -1,0 +1,52 @@
+{
+  "sectionId": "2.2",
+  "questions": [
+    {
+      "id": "mx-c02-s02-01",
+      "type": "number",
+      "stem": "设 y=sin x/(1+cos x)，定义域限定为 0<x<π，角度用弧度。求 y′(π/3)。答案填最简分数。",
+      "options": [],
+      "answer": "2/3",
+      "origin": "早期草稿",
+      "details": {
+        "id": "mx-c02-s02-01",
+        "sectionId": "2.2",
+        "skillId": "quotient-rule",
+        "role": "基础题",
+        "level": 1,
+        "kind": "numeric",
+        "prompt": "设 y=sin x/(1+cos x)，定义域限定为 0<x<π，角度用弧度。求 y′(π/3)。答案填最简分数。",
+        "answer": {
+          "type": "number",
+          "value": "2/3"
+        },
+        "hints": [
+          "先看整体结构，并检查分母在 π/3 附近是否为 0。",
+          "把分子记作 u、分母记作 v。写出 u′v−uv′，先保留 v′ 的括号，最后再展开。"
+        ],
+        "solution": [
+          "最外层是商。在 0<x<π 上，1+cos x>0，所以 π/3 处满足商法则的分母非零条件。",
+          "分子的导数是 cos x，分母的导数是 −sin x。因此 y′=[cos x(1+cos x)−sin x(−sin x)]/(1+cos x)²。",
+          "分子化为 cos x+cos²x+sin²x=1+cos x，故 y′=1/(1+cos x)。这里能约去 1+cos x，是因为它在所给区间内不为 0。",
+          "代入 cos(π/3)=1/2，得到 y′(π/3)=2/3。检查未约分形式，应算得 (3/2)/(9/4)=2/3；若得到 0，多半是把分母求导后的符号弄错了。"
+        ],
+        "commonErrors": [
+          {
+            "wrong": "把分母的导数写成 sin x，算得 y′(π/3)=0",
+            "why": "1+cos x 的导数是 −sin x。商法则减去的是 sin x 与 −sin x 的乘积，展开后 sin²x 应取正号，不能与 cos²x 相消。"
+          },
+          {
+            "wrong": "把分母当常数，只对分子求导，算得 1/3",
+            "why": "分母 1+cos x 也随 x 变化。只算 cos x/(1+cos x) 会漏掉商法则中含分母导数的部分，代入后就只剩 (1/2)/(3/2)=1/3。"
+          }
+        ],
+        "source": {
+          "type": "original",
+          "ref": "咪爱高数 · Qoder 原创草稿 B02",
+          "url": "",
+          "verified": false
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,525 @@
+{
+  "sectionId": "9.3",
+  "questions": [
+    {
+      "id": "N01",
+      "category": "概念辨析",
+      "level": "L1",
+      "skill": "total-diff-definition",
+      "requires": [],
+      "type": "choice",
+      "stem": "若z=f(x,y)在点(x,y)可微，其全微分dz的表达式是什么？",
+      "options": [
+        {
+          "text": "dz=f_x(x,y)dx+f_y(x,y)dy",
+          "why": "对：可微时函数增量主部为两个偏微分之和。"
+        },
+        {
+          "text": "dz=f_x(x,y)dy+f_y(x,y)dx",
+          "why": "错：dx与f_x配对，dy与f_y配对，不能交叉。"
+        },
+        {
+          "text": "dz=(f_x+f_y)(dx+dy)",
+          "why": "错：全微分不是乘积展开，缺少对应配对。"
+        },
+        {
+          "text": "dz=f_x(x,y)+f_y(x,y)",
+          "why": "错：漏掉dx,dy，那是偏导数之和不是微分。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "全微分=对x的偏微分+对y的偏微分。",
+        "f_x对应dx，f_y对应dy。"
+      ],
+      "solution": [
+        "可微时Δz=AΔx+BΔy+o(ρ)，其中A=f_x，B=f_y。",
+        "所以dz=f_x dx+f_y dy。",
+        "第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "dx与dy配错",
+          "why": "f_x配dx，f_y配dy。"
+        },
+        {
+          "wrong": "漏写dx,dy",
+          "why": "全微分是微分形式。"
+        }
+      ],
+      "pet": "dz=f_x dx+f_y dy，各配各的。",
+      "check": "独立验证：z=x²y时dz=2xy dx+x² dy，与公式一致，第一项吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §9.3 全微分定义（PDF p.76–82 / 书页69–75）",
+        "solutionRef": "教材全微分定义",
+        "solutionMode": "依据教材定义独立辨析并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N02",
+      "category": "基础题",
+      "level": "L1",
+      "skill": "total-diff-polynomial-point",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "设z=3x²y，在点(1,2)处的全微分为dz=A dx+B dy，求A+B。",
+      "options": [],
+      "answer": "15",
+      "hints": [
+        "A=f_x=6xy，B=f_y=3x²。",
+        "代入(1,2)分别求。"
+      ],
+      "solution": [
+        "f_x=6xy，f_y=3x²。",
+        "在(1,2)：A=12，B=3×1=3。",
+        "A+B=15。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "9",
+          "why": "把A算成6；A=6×1×2=12，总和15。"
+        },
+        {
+          "wrong": "12",
+          "why": "漏加B=3；总和15。"
+        }
+      ],
+      "pet": "A=6xy=12，B=3x²=3，和15。",
+      "check": "独立验证：f_x=6xy=12，f_y=3x²=3，和15，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §9.3 全微分计算（PDF p.76–82 / 书页69–75）",
+        "solutionRef": "教材全微分公式",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N03",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "total-diff-exp-product",
+      "requires": [
+        "N01"
+      ],
+      "type": "number",
+      "stem": "设z=x e^y，在点(1,0)处的全微分为dz=A dx+B dy，求A+B。",
+      "options": [],
+      "answer": "2",
+      "hints": [
+        "f_x=e^y，f_y=x e^y。",
+        "e^0=1。"
+      ],
+      "solution": [
+        "f_x=e^y，f_y=x e^y。",
+        "在(1,0)：A=1，B=1×1=1。",
+        "A+B=2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "1",
+          "why": "漏B；A=1，B=1，和2。"
+        },
+        {
+          "wrong": "0",
+          "why": "把y=0误使e^y为0；e^0=1。"
+        }
+      ],
+      "pet": "A=e^y=1，B=x e^y=1，和2。",
+      "check": "独立验证：f_x=e^y=1，f_y=x e^y=1，和2，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §9.3 指数型全微分（PDF p.76–82 / 书页69–75）",
+        "solutionRef": "教材全微分公式",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N04",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "total-diff-log-composite",
+      "requires": [
+        "N02"
+      ],
+      "type": "number",
+      "stem": "设z=ln(x+y²)，在点(1,1)处的全微分为dz=A dx+B dy，求A+B。",
+      "options": [],
+      "answer": "3/2",
+      "hints": [
+        "f_x=1/(x+y²)，f_y=2y/(x+y²)。",
+        "在(1,1)分母为2。"
+      ],
+      "solution": [
+        "f_x=1/(x+y²)，f_y=2y/(x+y²)。",
+        "在(1,1)：A=1/2，B=2/2=1。",
+        "A+B=3/2。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "3/4",
+          "why": "把A+B误算成A×B；应为和3/2。"
+        },
+        {
+          "wrong": "1",
+          "why": "漏A=1/2；1/2+1=3/2。"
+        }
+      ],
+      "pet": "A=1/2，B=1，和3/2。",
+      "check": "独立验证：f_x=1/2，f_y=1，和3/2，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §9.3 复合函数全微分（PDF p.76–82 / 书页69–75）",
+        "solutionRef": "教材全微分公式",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N05",
+      "category": "概念辨析",
+      "level": "L1",
+      "skill": "total-diff-sufficiency",
+      "requires": [
+        "N01"
+      ],
+      "type": "choice",
+      "stem": "下列哪项条件能保证z=f(x,y)在点P(x₀,y₀)可微？",
+      "options": [
+        {
+          "text": "f的两个一阶偏导数在P的某邻域内存在且都连续",
+          "why": "对：偏导连续是可微的充分条件。"
+        },
+        {
+          "text": "f在P处连续",
+          "why": "错：连续不能保证可微。"
+        },
+        {
+          "text": "f_x,f_y在P点各自存在",
+          "why": "错：两个偏导存在只是必要条件，不充分。"
+        },
+        {
+          "text": "f在P沿任意方向的方向导数存在",
+          "why": "错：方向导数都存在也不一定能保证可微。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "可微的充分条件与偏导连续性有关。",
+        "仅偏导存在或连续不够。"
+      ],
+      "solution": [
+        "定理：若f_x,f_y在P邻域存在且在P连续，则f在P可微。",
+        "其他三项均不足。",
+        "第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "偏导存在即可微",
+          "why": "偏导存在不充分。"
+        },
+        {
+          "wrong": "连续即可微",
+          "why": "连续也不充分。"
+        }
+      ],
+      "pet": "偏导连续⇒可微，这是常用的充分条件。",
+      "check": "独立验证：教材定理给出偏导连续充分条件，第一项吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §9.3 可微的充分条件（PDF p.76–82 / 书页69–75）",
+        "solutionRef": "教材可微性定理",
+        "solutionMode": "依据教材定理独立辨析并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N06",
+      "category": "概念辨析",
+      "level": "L1",
+      "skill": "total-diff-implications",
+      "requires": [
+        "N01"
+      ],
+      "type": "choice",
+      "stem": "若z=f(x,y)在点P可微，则下列哪项一定成立？",
+      "options": [
+        {
+          "text": "f在P连续，并且f_x(P),f_y(P)都存在",
+          "why": "对：可微⇒连续，且可微⇒两个一阶偏导存在。"
+        },
+        {
+          "text": "f_x,f_y在P某邻域连续",
+          "why": "错：可微只说明偏导在P存在，不保证邻域连续。"
+        },
+        {
+          "text": "f的所有二阶偏导都存在",
+          "why": "错：可微不保证二阶偏导。"
+        },
+        {
+          "text": "f在P一定取得极值",
+          "why": "错：可微与极值无关。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "可微的必要结论有哪些。",
+        "可微⇒连续，且可微⇒偏导存在。"
+      ],
+      "solution": [
+        "可微推出连续。",
+        "可微还推出f_x,f_y在该点存在。",
+        "第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "可微⇒偏导连续",
+          "why": "只保证偏导存在。"
+        },
+        {
+          "wrong": "可微⇒二阶偏导存在",
+          "why": "无此结论。"
+        }
+      ],
+      "pet": "可微⇒连续且一阶偏导存在；不保证偏导连续。",
+      "check": "独立验证：可微定义lim Δz−dz=o(ρ)直接推出连续性，且A=f_x,B=f_y存在，第一项吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §9.3 可微的必要条件（PDF p.76–82 / 书页69–75）",
+        "solutionRef": "教材可微与连续、偏导关系",
+        "solutionMode": "依据教材定理独立辨析并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N07",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "total-diff-approx-increment",
+      "requires": [
+        "N01",
+        "N02"
+      ],
+      "type": "number",
+      "stem": "设z=x²+y²，在点(1,2)处取Δx=0.1，Δy=−0.1，求全微分dz的值。",
+      "options": [],
+      "answer": "-1/5",
+      "hints": [
+        "dz=f_xΔx+f_yΔy。",
+        "f_x=2x=2，f_y=2y=4。"
+      ],
+      "solution": [
+        "dz=2x Δx+2y Δy。",
+        "在(1,2)：dz=2×0.1+4×(−0.1)=0.2−0.4=−0.2=−1/5。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "3/5",
+          "why": "把−0.1的符号漏掉；应为−0.2=−1/5。"
+        },
+        {
+          "wrong": "-2/5",
+          "why": "把Δx项算成0.4而不是0.2；结果−1/5。"
+        }
+      ],
+      "pet": "dz=2×0.1+4×(−0.1)=−0.2=−1/5。",
+      "check": "独立验证：2(0.1)+4(−0.1)=−0.2=−1/5，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §9.3 全微分求增量近似（PDF p.76–82 / 书页69–75）",
+        "solutionRef": "教材全微分计算",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N08",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "total-diff-power-point-log-one",
+      "requires": [
+        "N03"
+      ],
+      "type": "number",
+      "stem": "设z=x^y（x>0），在点(1,1)处的全微分为dz=A dx+B dy，求A+B。",
+      "options": [],
+      "answer": "1",
+      "hints": [
+        "f_x=y x^{y−1}，f_y=x^y ln x。",
+        "在(1,1)，ln1=0。"
+      ],
+      "solution": [
+        "f_x=y x^{y−1}，f_y=x^y ln x。",
+        "在(1,1)：A=1，B=1×0=0。",
+        "A+B=1。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "2",
+          "why": "把B误算成1；ln1=0，B=0。"
+        },
+        {
+          "wrong": "0",
+          "why": "漏A=1；总和1。"
+        }
+      ],
+      "pet": "A=y x^{y−1}=1，B=x^y ln x=0，和1。",
+      "check": "独立验证：f_x(1,1)=1，f_y(1,1)=0，和1，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §9.3 幂指型全微分（PDF p.76–82 / 书页69–75）",
+        "solutionRef": "教材全微分公式",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N09",
+      "category": "概念辨析",
+      "level": "L1",
+      "skill": "total-diff-necessary-condition",
+      "requires": [
+        "N05",
+        "N06"
+      ],
+      "type": "choice",
+      "stem": "关于“可微”和“偏导数存在”的关系，下列说法正确的是哪项？",
+      "options": [
+        {
+          "text": "可微⇒偏导数存在；偏导数存在不一定可微",
+          "why": "对：偏导存在是可微的必要条件，但不是充分条件。"
+        },
+        {
+          "text": "偏导数存在⇒可微",
+          "why": "错：偏导存在不能保证可微。"
+        },
+        {
+          "text": "两者完全等价",
+          "why": "错：等价关系不成立。"
+        },
+        {
+          "text": "可微不一定推出偏导数存在",
+          "why": "错：可微必推出两个偏导存在。"
+        }
+      ],
+      "answer": 0,
+      "hints": [
+        "顺着方向想：可微能推出偏导吗。",
+        "反过来偏导存在能否推出可微。"
+      ],
+      "solution": [
+        "可微⇒f_x,f_y存在。",
+        "反之不成立：偏导存在仅说明沿两个坐标方向有变化率。",
+        "第一项正确。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "两者等价",
+          "why": "只有单向蕴含。"
+        },
+        {
+          "wrong": "偏导存在即可微",
+          "why": "不充分。"
+        }
+      ],
+      "pet": "可微⇒偏导存在；偏导存在不一定可微。",
+      "check": "独立验证：可微定义推出A=f_x,B=f_y；反例见xy/(x²+y²)在原点偏导存在但不可微，第一项吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §9.3 可微与偏导的关系（PDF p.76–82 / 书页69–75）",
+        "solutionRef": "教材可微必要条件",
+        "solutionMode": "依据教材定理独立辨析并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N10",
+      "category": "基础题",
+      "level": "L2",
+      "skill": "total-diff-radical-point",
+      "requires": [
+        "N04"
+      ],
+      "type": "number",
+      "stem": "设z=√(x²+y²)，在点(3,4)处的全微分为dz=A dx+B dy，求A+B。",
+      "options": [],
+      "answer": "7/5",
+      "hints": [
+        "f_x=x/√(x²+y²)，f_y=y/√(x²+y²)。",
+        "在(3,4)，√(x²+y²)=5。"
+      ],
+      "solution": [
+        "f_x=x/√(x²+y²)，f_y=y/√(x²+y²)。",
+        "在(3,4)：A=3/5，B=4/5。",
+        "A+B=7/5。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "7",
+          "why": "漏除以√=5；应为7/5。"
+        },
+        {
+          "wrong": "1",
+          "why": "误以为A+B=1；是7/5。"
+        }
+      ],
+      "pet": "A=3/5，B=4/5，和7/5。",
+      "check": "独立验证：f_x=3/5，f_y=4/5，和7/5，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §9.3 根式函数全微分（PDF p.76–82 / 书页69–75）",
+        "solutionRef": "教材全微分公式",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    },
+    {
+      "id": "N11",
+      "category": "综合应用",
+      "level": "L3",
+      "skill": "total-diff-approximate-value",
+      "requires": [
+        "N06",
+        "N07"
+      ],
+      "type": "number",
+      "stem": "用全微分近似计算 f(2.01,0.98)，其中f(x,y)=x²+xy。",
+      "options": [],
+      "answer": "6.01",
+      "hints": [
+        "取基准点(2,1)，f(2,1)=6。",
+        "f_x=2x+y=5，f_y=x=2，Δx=0.01，Δy=−0.02。"
+      ],
+      "solution": [
+        "取(x₀,y₀)=(2,1)，f=4+2=6，Δx=0.01，Δy=−0.02。",
+        "f_x=2x+y=5，f_y=x=2。",
+        "df≈5×0.01+2×(−0.02)=0.05−0.04=0.01。",
+        "f≈6+0.01=6.01。"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "5.99",
+          "why": "Δy符号错；2×(−0.02)=−0.04，加0.05得+0.01。"
+        },
+        {
+          "wrong": "6.1",
+          "why": "小数位算错；结果为6.01。"
+        }
+      ],
+      "pet": "基准6，fx=5，fy=2，微分0.01，近似6.01。",
+      "check": "独立验证：精确值(2.01)²+2.01×0.98=4.0401+1.9698=6.0099，近似6.01，误差0.0001，吻合。",
+      "source": {
+        "type": "textbook",
+        "ref": "《高等数学》第八版下册 §9.3 全微分近似计算（PDF p.76–82 / 书页69–75）",
+        "solutionRef": "教材全微分近似公式",
+        "solutionMode": "依据教材方法独立求解并验证",
+        "verified": true
+      }
+    }
+  ]
+}

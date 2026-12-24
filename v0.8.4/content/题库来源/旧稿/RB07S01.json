@@ -1,0 +1,93 @@
+{
+  "sectionId": "7.1",
+  "questions": [
+    {
+      "id": "mx-c07-s01-01",
+      "type": "number",
+      "stem": "若 y=exp(6x) 满足 y″=a y，求常数 a。",
+      "options": [],
+      "answer": "36",
+      "origin": "练习场同 ID，采用在用版本",
+      "details": {
+        "id": "mx-c07-s01-01",
+        "sectionId": "7.1",
+        "skillId": "ode-substitution",
+        "role": "基础题",
+        "level": 1,
+        "kind": "numeric",
+        "prompt": "若 y=exp(6x) 满足 y″=a y，求常数 a。",
+        "answer": {
+          "type": "number",
+          "value": "36"
+        },
+        "hints": [
+          "先求一次导数。",
+          "再求导时，原来的常数因子仍要保留。"
+        ],
+        "solution": [
+          "y′=6 exp(6x)，再求导得 y″=6² exp(6x)。",
+          "指数函数处处非零，两边除以 y 得 a=36。",
+          "自查：在 x=0 处，y=1，直接核对 y″(0) 是否等于 a。"
+        ],
+        "commonErrors": [
+          {
+            "wrong": "只求了一次导数",
+            "why": "在 x=0 处，y=1，直接核对 y″(0) 是否等于 a。"
+          }
+        ],
+        "source": {
+          "type": "original",
+          "ref": "咪爱高数 · 离线规则 v1 · B07 · ode-substitution · k=6",
+          "url": "",
+          "verified": false
+        },
+        "work": "y=e^{6x}\\Rightarrow y'=6e^{6x},\\ y''=36e^{6x}=36y;\\quad \\text{对照 }y''=ay\\Rightarrow a=36",
+        "key": "7.1:arena-mx-c07-s01-01"
+      }
+    },
+    {
+      "id": "mx-c07-s01-02",
+      "type": "number",
+      "stem": "已知 y′=2x 的通解为 y=x²+C，且 y(3)=13。求 C。",
+      "options": [],
+      "answer": "4",
+      "origin": "练习场同 ID，采用在用版本",
+      "details": {
+        "id": "mx-c07-s01-02",
+        "sectionId": "7.1",
+        "skillId": "initial-constant",
+        "role": "变式题",
+        "level": 2,
+        "kind": "numeric",
+        "prompt": "已知 y′=2x 的通解为 y=x²+C，且 y(3)=13。求 C。",
+        "answer": {
+          "type": "number",
+          "value": "4"
+        },
+        "hints": [
+          "初值给的是哪个点？",
+          "把横坐标和函数值同时代入通解。"
+        ],
+        "solution": [
+          "由 y(3)=3²+C，得到 9+C=13。",
+          "移项得 C=13−9=4。",
+          "自查：在 x=0 处的值才等于 C，在 x=3 时还包含平方项。"
+        ],
+        "commonErrors": [
+          {
+            "wrong": "直接把初值当作常数",
+            "why": "在 x=0 处的值才等于 C，在 x=3 时还包含平方项。"
+          }
+        ],
+        "source": {
+          "type": "original",
+          "ref": "咪爱高数 · 离线规则 v1 · B07 · initial-constant · k=3",
+          "url": "",
+          "verified": false
+        },
+        "work": "y=x^2+C;\\quad 13=3^2+C\\Rightarrow C=13-9=4",
+        "key": "7.1:arena-mx-c07-s01-02"
+      }
+    }
+  ]
+}
